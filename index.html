@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyHaven — Cozy Digital Hangout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Editorial Topbar -->
+    <header class="topbar-wrapper">
+      <nav class="top-pill-navbar" aria-label="เมนูหลัก">
+        <div class="brand-badge">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">myhaven</span>
+        </div>
+
+        <div class="nav-tabs" role="tablist">
+          <button class="nav-pill is-active" type="button" role="tab" data-tab="home" aria-selected="true">Home</button>
+          <button class="nav-pill" type="button" role="tab" data-tab="watch-party" aria-selected="false">Watch Party</button>
+          <button class="nav-pill" type="button" role="tab" data-tab="chat" aria-selected="false">Chat</button>
+          <button class="nav-pill" type="button" role="tab" data-tab="arcade" aria-selected="false">Arcade</button>
+          <button class="nav-pill" type="button" role="tab" data-tab="vault" aria-selected="false">Vault</button>
+        </div>
+
+        <div class="topbar-right">
+          <span class="sync-status-pill" id="sync-status-pill" title="สถานะการเชื่อมต่อ Firebase">
+            <span class="sync-dot"></span>
+            <span id="sync-status-text">Live</span>
+          </span>
+          <button class="avatar-auth-btn" type="button" id="auth-open-btn" title="บัญชีและการเข้าถึง">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="auth-nav-label">Account</span>
+          </button>
+          <span class="topbar-clock" id="topbar-clock">00:00</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="main-container">
+      <!-- ==================== HOME VIEW ==================== -->
+      <section class="view-section is-active" id="view-home" data-view="home">
+        <div class="bento-grid home-bento-3">
+          <!-- Column 1: Focus & Sound -->
+          <article class="bento-card editorial-card">
+            <div class="editorial-card-head">
+              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">🎧</span>Focus &amp; Sound</h2>
+              <span class="quiet-meta" id="pomo-sessions-badge">0 sessions</span>
+            </div>
+
+            <div class="editorial-card-body focus-body">
+              <div class="pomo-modes compact-modes" role="group" aria-label="โหมด Pomodoro">
+                <button type="button" class="pill-chip is-active" data-pomo-mode="focus">25m</button>
+                <button type="button" class="pill-chip" data-pomo-mode="short">5m</button>
+                <button type="button" class="pill-chip" data-pomo-mode="long">15m</button>
+              </div>
+
+              <div class="pomo-clock-box">
+                <div class="pomo-svg-ring" id="pomo-ring">
+                  <svg viewBox="0 0 220 220" class="pomo-svg" aria-hidden="true">
+                    <circle class="pomo-track" cx="110" cy="110" r="96"></circle>
+                    <circle class="pomo-progress" id="pomo-progress-arc" cx="110" cy="110" r="96"></circle>
+                  </svg>
+                  <div class="pomo-inner">
+                    <div class="pomo-time" id="pomo-display">25:00</div>
+                    <div class="pomo-mode-label" id="pomo-mode-label">WORK SESSION</div>
+                    <div class="pomo-circle-controls">
+                      <button type="button" class="pomo-circle-btn is-primary" id="pomo-toggle-btn" title="Start / Pause" aria-label="Start or Pause">Start</button>
+                      <button type="button" class="pomo-circle-btn is-secondary" id="pomo-reset-btn" title="Reset" aria-label="Reset">Reset</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ambient-section">
+                <div class="ambient-head">
+                  <span class="section-mini-title">Ambient</span>
+                  <button type="button" class="text-btn" id="ambience-stop-all">Mute</button>
+                </div>
+                <div class="sound-tracks" id="sound-tracks-list">
+                  <!-- Rendered by home.js -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 2: Today & Notes -->
+          <article class="bento-card editorial-card">
+            <div class="editorial-card-head">
+              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">📝</span>Today &amp; Notes</h2>
+              <span class="quiet-meta" id="todo-remaining-pill">0 left</span>
+            </div>
+
+            <div class="editorial-card-body today-body">
+              <div class="todo-block">
+                <ul class="todo-list clean-todo-list" id="todo-list">
+                  <!-- Rendered by home.js -->
+                </ul>
+                <form class="add-item-form" id="todo-form">
+                  <input
+                    type="text"
+                    id="todo-input"
+                    class="add-item-input"
+                    placeholder="+ Add a task..."
+                    maxlength="120"
+                    required
+                  />
+                </form>
+              </div>
+
+              <div class="sticky-block">
+                <div class="ambient-head" style="margin-bottom:12px;">
+                  <span class="section-mini-title">Notes</span>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <span class="autosave-status" id="sticky-save-status">Saved</span>
+                    <button type="button" class="text-btn" id="add-sticky-btn">+ New</button>
+                  </div>
+                </div>
+                <div class="sticky-board" id="sticky-board">
+                  <!-- Rendered by home.js -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 3: Meal Roll -->
+          <article class="bento-card editorial-card meal-card">
+            <div class="editorial-card-head">
+              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">🍚</span>Meal Roll</h2>
+              <span class="quiet-meta" id="meal-pool-count">0 items</span>
+            </div>
+
+            <div class="editorial-card-body meal-body">
+              <div class="budget-filters centered-filters" id="meal-budget-filters" role="group" aria-label="กรองช่วงงบ">
+                <button type="button" class="pill-chip budget-pill is-active" data-budget="all">All</button>
+                <button type="button" class="pill-chip budget-pill" data-budget="ประหยัด">Budget</button>
+                <button type="button" class="pill-chip budget-pill" data-budget="ปานกลาง">Mid</button>
+                <button type="button" class="pill-chip budget-pill" data-budget="จัดเต็ม">Treat</button>
+              </div>
+
+              <div class="meal-hero-stage" id="meal-result-box">
+                <img src="assets/images/meal-dish.svg" class="meal-editorial-img" alt="เมนูอาหารประจำวัน" />
+                <span class="meal-kicker">Today's pick</span>
+                <div class="meal-result-name" id="meal-result-name">กะเพราหมูกรอบ + ไข่ดาว</div>
+                <div class="meal-result-sub" id="meal-result-tier">งบ: ประหยัด</div>
+              </div>
+
+              <div class="meal-cta-row">
+                <button type="button" class="btn-pill btn-ink" id="meal-randomize-btn">Roll again</button>
+                <button type="button" class="btn-pill btn-outline" id="meal-send-chat-btn">Send to chat</button>
+              </div>
+
+              <details class="meal-pool-details">
+                <summary>Manage meals &amp; history</summary>
+                <form class="meal-add-form" id="meal-add-form">
+                  <div class="meal-form-row">
+                    <input
+                      type="text"
+                      id="meal-name-input"
+                      class="pill-input"
+                      placeholder="เพิ่มเมนูหรือร้านโปรด..."
+                      maxlength="80"
+                      required
+                    />
+                    <select id="meal-budget-select" class="pill-select" aria-label="ช่วงงบ">
+                      <option value="ประหยัด">ประหยัด</option>
+                      <option value="ปานกลาง" selected>ปานกลาง</option>
+                      <option value="จัดเต็ม">จัดเต็ม</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-pill btn-ghost btn-sm">Add meal</button>
+                </form>
+
+                <div class="meal-subpanel">
+                  <div class="subpanel-head">
+                    <h3>Recent</h3>
+                    <button type="button" class="text-btn" id="clear-meal-history-btn">Clear</button>
+                  </div>
+                  <ul class="meal-history-list" id="meal-history-list"></ul>
+                </div>
+
+                <div class="meal-subpanel">
+                  <div class="subpanel-head"><h3>All meals</h3></div>
+                  <ul class="meal-pool-list" id="meal-pool-list"></ul>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== WATCH PARTY VIEW ==================== -->
+      <section class="view-section" id="view-watch-party" data-view="watch-party">
+        <div id="watch-party-root"></div>
+      </section>
+
+      <!-- ==================== CHAT VIEW ==================== -->
+      <section class="view-section" id="view-chat" data-view="chat">
+        <div id="chat-root"></div>
+      </section>
+
+      <!-- ==================== ARCADE VIEW ==================== -->
+      <section class="view-section" id="view-arcade" data-view="arcade">
+        <div id="arcade-root"></div>
+      </section>
+
+      <!-- ==================== VAULT VIEW ==================== -->
+      <section class="view-section" id="view-vault" data-view="vault">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">🗂️</span>Vault</h1>
+            <p class="view-subtitle">คลังรวมลิสต์หนัง ซีรีส์ เกม ความทรงจำ และไฟล์ข้ามเครื่อง</p>
+          </div>
+          <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Vault">
+            <button type="button" class="pill-chip is-active" data-vault-subtab="backlog">Backlog</button>
+            <button type="button" class="pill-chip" data-vault-subtab="memories">Memories</button>
+            <button type="button" class="pill-chip" data-vault-subtab="file-drop">File Drop</button>
+          </div>
+        </div>
+
+        <div id="vault-backlog-panel" class="vault-subpanel is-active"></div>
+        <div id="vault-memories-panel" class="vault-subpanel"></div>
+        <div id="vault-filedrop-panel" class="vault-subpanel"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Modal (Phase 4) -->
+  <div class="modal-backdrop" id="auth-modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="card-header" style="margin-bottom:10px;">
+        <div class="card-title-group">
+          <span class="card-badge badge-violet">Firebase Auth</span>
+          <h2 class="card-title" id="auth-modal-title">บัญชีและการเข้าถึง MyHaven</h2>
+        </div>
+        <button type="button" class="icon-del-btn" id="auth-close-btn" title="ปิด">✕</button>
+      </div>
+      <div id="auth-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Memories Fullscreen Lightbox (Phase 4) -->
+  <div class="lightbox-backdrop" id="memories-lightbox" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- YouTube IFrame Player API (Phase 3 Watch Party) -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
+
+  <!-- Firebase Compat SDKs (App, Realtime Database, Auth, Storage) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/storage-adapters.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/hangout.js"></script>
+  <script src="js/arcade.js"></script>
+</body>
+</html>

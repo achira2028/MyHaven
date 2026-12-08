@@ -1,0 +1,50 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+
+    "watchParties": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+
+    "chats": {
+      "$channelId": {
+        "messages": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          "$msgId": {
+            ".validate": "newData.hasChildren(['sender', 'senderId', 'createdAt'])"
+          }
+        }
+      }
+    },
+
+    "vault": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "clipboard": {
+        ".validate": "newData.hasChildren(['currentText', 'updatedAt'])"
+      },
+      "fileDrops": {
+        "$dropId": {
+          ".validate": "newData.hasChildren(['name', 'size', 'downloadUrl', 'expiresAt']) && newData.child('size').isNumber() && newData.child('size').val() <= 10485760"
+        }
+      },
+      "memories": {
+        "$memId": {
+          ".validate": "newData.hasChildren(['title', 'album', 'mediaType', 'mediaUrl'])"
+        }
+      }
+    }
+  }
+}

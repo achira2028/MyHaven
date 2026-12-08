@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <rect width="420" height="260" rx="14" fill="#FAF9F6"/>
+  <!-- Soft table shadow -->
+  <ellipse cx="212" cy="198" rx="116" ry="20" fill="#ECE9E2"/>
+  <!-- Ceramic plate -->
+  <ellipse cx="210" cy="144" rx="124" ry="74" fill="#FFFFFF" stroke="#292524" stroke-width="2.2"/>
+  <ellipse cx="210" cy="144" rx="98" ry="55" fill="#FBF9F5" stroke="#D6D3CD" stroke-width="1.4"/>
+  <!-- Steamed rice -->
+  <path d="M214 118 C242 108, 282 118, 286 146 C290 172, 256 186, 224 180 C196 174, 192 128, 214 118 Z" fill="#FFFFFF" stroke="#292524" stroke-width="1.8"/>
+  <!-- Rice grain strokes -->
+  <path d="M242 134 l4 2 M258 144 l4 1 M236 156 l5 1 M264 162 l4 -1" stroke="#D6D3CD" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Crispy fried egg -->
+  <path d="M196 98 C218 82, 260 88, 264 110 C268 130, 240 144, 214 136 C190 128, 182 108, 196 98 Z" fill="#FFFDF9" stroke="#292524" stroke-width="1.8"/>
+  <circle cx="228" cy="110" r="16" fill="#E08E45" stroke="#292524" stroke-width="1.8"/>
+  <circle cx="223" cy="105" r="4" fill="#FBE5C8"/>
+  <!-- Crispy pork & holy basil -->
+  <rect x="134" y="128" width="28" height="17" rx="6" fill="#B5653B" stroke="#292524" stroke-width="1.8" transform="rotate(-14 134 128)"/>
+  <rect x="160" y="144" width="30" height="17" rx="6" fill="#9E522D" stroke="#292524" stroke-width="1.8" transform="rotate(8 160 144)"/>
+  <rect x="142" y="156" width="28" height="16" rx="6" fill="#C9794A" stroke="#292524" stroke-width="1.8" transform="rotate(-6 142 156)"/>
+  <!-- Basil leaves -->
+  <path d="M158 118 C166 106, 182 108, 186 118 C178 126, 164 126, 158 118 Z" fill="#5A7D65" stroke="#292524" stroke-width="1.5"/>
+  <path d="M174 132 C184 122, 198 126, 198 136 C190 142, 178 140, 174 132 Z" fill="#4D7C5F" stroke="#292524" stroke-width="1.5"/>
+  <!-- Chili accents -->
+  <circle cx="152" cy="144" r="3.2" fill="#C25E3E"/>
+  <circle cx="182" cy="166" r="3.2" fill="#C25E3E"/>
+  <!-- Chopsticks / Spoon minimalist line -->
+  <path d="M312 68 L352 178" stroke="#78716C" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M324 64 L362 174" stroke="#78716C" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

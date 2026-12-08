@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#F4F1EA"/>
+  <!-- Warm window light beam -->
+  <polygon points="90,0 380,0 520,420 210,420" fill="#FAF8F3" opacity="0.72"/>
+  <!-- Wooden desk horizon -->
+  <rect y="278" width="640" height="142" fill="#E8E1D5"/>
+  <line x1="0" y1="278" x2="640" y2="278" stroke="#292524" stroke-width="2"/>
+  <!-- Linen notebook -->
+  <rect x="98" y="246" width="218" height="114" rx="8" fill="#FFFFFF" stroke="#292524" stroke-width="2"/>
+  <line x1="206" y1="246" x2="206" y2="360" stroke="#D6D3CD" stroke-width="1.6"/>
+  <line x1="120" y1="274" x2="188" y2="274" stroke="#A8A29E" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="120" y1="294" x2="176" y2="294" stroke="#D6D3CD" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="226" y1="274" x2="294" y2="274" stroke="#D6D3CD" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Iced coffee glass -->
+  <path d="M396 150 L492 150 L480 320 C479 330, 470 336, 460 336 L428 336 C418 336, 409 330, 408 320 Z" fill="#FFFFFF" stroke="#292524" stroke-width="2.2"/>
+  <!-- Coffee & milk swirl -->
+  <path d="M402 216 L486 216 L478 318 C477 326, 470 330, 462 330 L426 330 C418 330, 411 326, 410 318 Z" fill="#C69B74"/>
+  <path d="M402 216 Q444 232 486 216 L482 254 Q444 268 406 254 Z" fill="#8C5A3C"/>
+  <!-- Ice cubes -->
+  <rect x="418" y="182" width="24" height="24" rx="4" fill="#FAF9F6" stroke="#292524" stroke-width="1.6" transform="rotate(-8 418 182)"/>
+  <rect x="448" y="186" width="24" height="24" rx="4" fill="#FAF9F6" stroke="#292524" stroke-width="1.6" transform="rotate(10 448 186)"/>
+  <!-- Straw -->
+  <line x1="454" y1="98" x2="438" y2="262" stroke="#292524" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#ECEAE4"/>
+  <!-- Sunset sky bands -->
+  <rect width="640" height="230" fill="#E6DDD0"/>
+  <circle cx="454" cy="138" r="54" fill="#DF9C72"/>
+  <!-- Quiet rolling hills -->
+  <path d="M0 246 Q180 184 360 232 T640 218 L640 420 L0 420 Z" fill="#C8C4B8"/>
+  <path d="M0 294 Q220 238 430 286 T640 274 L640 420 L0 420 Z" fill="#5F6F65"/>
+  <!-- Minimalist silhouette trees -->
+  <line x1="142" y1="242" x2="142" y2="286" stroke="#292524" stroke-width="2.5"/>
+  <circle cx="142" cy="232" r="18" fill="#4D6656" stroke="#292524" stroke-width="1.8"/>
+  <line x1="176" y1="256" x2="176" y2="290" stroke="#292524" stroke-width="2.2"/>
+  <circle cx="176" cy="248" r="13" fill="#3F5648" stroke="#292524" stroke-width="1.8"/>
+  <!-- Analog film frame border -->
+  <rect x="24" y="24" width="592" height="372" rx="6" stroke="#292524" stroke-width="1.8" stroke-opacity="0.35"/>
+</svg>

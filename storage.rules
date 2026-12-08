@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// MyHaven — Firebase Storage Security Rules (Phase 4)
+// วิธีใช้งาน: คัดลอกกฎนี้ไปวางใน Firebase Console > Build > Storage > Rules แล้วกด Publish
+// หากต้องการจำกัดเฉพาะบัญชีส่วนตัว ให้แทนที่ isAllowedUser() ด้วย UID หรือ Email ของคุณเอง
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // ตัวอย่างจำกัดเฉพาะสมาชิกส่วนตัว (ปลดคอมเมนต์แล้วใส่ UID จริงจากปุ่ม "บัญชี" บนเว็บ)
+    function isAllowedUser() {
+      return isSignedIn();
+      // return isSignedIn() && request.auth.uid in [
+      //   "YOUR_UID_1",
+      //   "YOUR_UID_2"
+      // ];
+    }
+
+    // 1) Quick File Drop: ไฟล์โยนชั่วคราว ขนาดไม่เกิน 10 MB ต่อไฟล์
+    match /fileDrops/{fileName} {
+      allow read: if isAllowedUser();
+      allow write: if isAllowedUser()
+                   && request.resource != null
+                   && request.resource.size <= 10 * 1024 * 1024;
+      allow delete: if isAllowedUser();
+    }
+
+    // 2) Memories Archive: รูปภาพและวิดีโอความทรงจำ ขนาดไม่เกิน 50 MB
+    match /memories/{album}/{fileName} {
+      allow read: if isAllowedUser();
+      allow write: if isAllowedUser()
+                   && request.resource != null
+                   && request.resource.size <= 50 * 1024 * 1024
+                   && (
+                     request.resource.contentType.matches('image/.*')
+                     || request.resource.contentType.matches('video/.*')
+                   );
+      allow delete: if isAllowedUser();
+    }
+
+    // ปิดสิทธิ์เข้าถึง path อื่นทั้งหมดเป็นค่าเริ่มต้น
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
