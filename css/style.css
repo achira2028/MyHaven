@@ -6251,6 +6251,257 @@ html[data-theme="dark"] .gacha-cloud-pill.is-error {
   }
 }
 
+/* ==================== GACHA REDEEM CODE SYSTEM ==================== */
+.gacha-redeem-box {
+  background: linear-gradient(155deg, rgba(245, 243, 255, 0.72), rgba(255, 247, 237, 0.72));
+  border: 1.5px solid rgba(167, 139, 250, 0.28);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.gacha-redeem-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.gacha-redeem-form .field-input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 9999px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.gacha-redeem-form .btn-pill {
+  flex-shrink: 0;
+  padding: 8px 14px;
+}
+
+.gacha-code-chips-head {
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.gacha-code-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gacha-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.gacha-code-chip:hover {
+  transform: translateY(-1px);
+  border-color: #8B5CF6;
+  background: #F5F3FF;
+}
+
+.gacha-code-chip-key {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #6D28D9;
+}
+
+.gacha-code-chip-meta {
+  color: var(--text-muted);
+  font-size: 0.69rem;
+}
+
+.gacha-code-chip.is-used {
+  opacity: 0.58;
+  border-style: dashed;
+}
+
+.gacha-code-chip.is-used .gacha-code-chip-key {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.gacha-code-chip.is-expired {
+  opacity: 0.5;
+  border-color: rgba(225, 29, 72, 0.3);
+}
+
+.gacha-code-chip.is-expired .gacha-code-chip-meta {
+  color: var(--accent-rose);
+  font-weight: 700;
+}
+
+.gacha-code-drawer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gacha-code-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.gacha-code-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gacha-code-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gacha-code-drawer .field-group {
+  margin: 0;
+}
+
+.gacha-code-drawer .field-label {
+  font-size: 0.72rem;
+  margin-bottom: 4px;
+}
+
+.gacha-code-drawer .field-input {
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+.gacha-custom-code-wrap {
+  margin-top: 4px;
+}
+
+.gacha-custom-code-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gacha-custom-code-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 0.78rem;
+}
+
+.gacha-custom-code-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gacha-custom-code-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.gacha-redeem-history-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.gacha-redeem-history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gacha-redeem-history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 0.76rem;
+}
+
+.gacha-redeem-code-tag {
+  font-weight: 800;
+  font-size: 0.69rem;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(139, 92, 246, 0.14);
+  color: #6D28D9;
+  flex-shrink: 0;
+}
+
+.gacha-redeem-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+}
+
+/* Dark Mode Overrides for Redeem Code System */
+html[data-theme="dark"] .gacha-redeem-box {
+  background: linear-gradient(155deg, rgba(139, 92, 246, 0.12), rgba(251, 146, 60, 0.08));
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+html[data-theme="dark"] .gacha-code-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(167, 139, 250, 0.26);
+}
+
+html[data-theme="dark"] .gacha-code-chip:hover {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: #A78BFA;
+}
+
+html[data-theme="dark"] .gacha-code-chip-key {
+  color: #C4B5FD;
+}
+
+html[data-theme="dark"] .gacha-redeem-code-tag {
+  background: rgba(167, 139, 250, 0.2);
+  color: #DDD6FE;
+}
+
+@media (max-width: 520px) {
+  .gacha-code-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 

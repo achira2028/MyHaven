@@ -319,6 +319,56 @@
     }
   ];
 
+  const BUILTIN_REDEEM_CODES = [
+    {
+      code: "STAR500",
+      label: "+500 เศษดาว ✧",
+      type: "stardust",
+      amount: 500,
+      maxUses: 1,
+      expiresAt: "",
+      isBuiltin: true
+    },
+    {
+      code: "GACHA10",
+      label: "+10 เหรียญสุ่ม ✦",
+      type: "tokens",
+      amount: 10,
+      maxUses: 1,
+      expiresAt: "",
+      isBuiltin: true
+    },
+    {
+      code: "CHILLGIFT",
+      label: "การ์ด R 1 ใบ + 50 เศษดาว ✧",
+      type: "card",
+      cardRarity: "R",
+      stardust: 50,
+      maxUses: 1,
+      expiresAt: "",
+      isBuiltin: true
+    },
+    {
+      code: "PITYBOOST",
+      label: "ลดตัวนับการันตี (Pity) ลง 5",
+      type: "pity",
+      amount: 5,
+      maxUses: 1,
+      expiresAt: "",
+      isBuiltin: true
+    },
+    {
+      code: "VIPSTAR",
+      label: "แพ็ก VIP: +200 เศษดาว ✧ & +5 เหรียญ ✦",
+      type: "bundle",
+      stardust: 200,
+      tokens: 5,
+      maxUses: 1,
+      expiresAt: "",
+      isBuiltin: true
+    }
+  ];
+
   function cloneDefaults() {
     return DEFAULT_CARDS.map((c) => ({ ...c }));
   }
@@ -326,6 +376,10 @@
   function getTodayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function normalizeCodeKey(raw) {
+    return String(raw || "").trim().toUpperCase();
   }
 
   function normalizeState(raw) {
@@ -364,6 +418,39 @@
 
     const claimedQuests = Array.isArray(base.claimedQuests) ? base.claimedQuests : [];
 
+    const redeemedCodes = {};
+    if (base.redeemedCodes && typeof base.redeemedCodes === "object") {
+      Object.entries(base.redeemedCodes).forEach(([k, v]) => {
+        const key = normalizeCodeKey(k);
+        const count = typeof v === "number" ? Math.max(0, Math.floor(v)) : (v ? 1 : 0);
+        if (key && count > 0) redeemedCodes[key] = count;
+      });
+    }
+
+    const customCodes = Array.isArray(base.customCodes)
+      ? base.customCodes
+          .filter((c) => c && normalizeCodeKey(c.code) && ["stardust", "tokens", "card", "pity", "bundle"].includes(c.type))
+          .map((c) => ({
+            code: normalizeCodeKey(c.code),
+            label: typeof c.label === "string" ? c.label : "",
+            type: c.type,
+            amount: Math.max(0, Math.floor(Number(c.amount) || 0)),
+            tokens: Math.max(0, Math.floor(Number(c.tokens) || 0)),
+            stardust: Math.max(0, Math.floor(Number(c.stardust) || 0)),
+            cardRarity: RARITY_META[c.cardRarity] ? c.cardRarity : "R",
+            cardId: typeof c.cardId === "string" ? c.cardId : "",
+            maxUses: Math.max(0, Math.floor(Number(c.maxUses) || 0)),
+            expiresAt: typeof c.expiresAt === "string" ? c.expiresAt.trim() : "",
+            isBuiltin: false
+          }))
+      : [];
+
+    const redeemHistory = Array.isArray(base.redeemHistory)
+      ? base.redeemHistory
+          .filter((h) => h && h.code && h.summary)
+          .slice(0, 30)
+      : [];
+
     return {
       tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 15,
       stardust: typeof base.stardust === "number" && base.stardust >= 0 ? Math.floor(base.stardust) : 0,
@@ -380,6 +467,9 @@
       equippedBadge: typeof base.equippedBadge === "string" ? base.equippedBadge : "",
       sfxEnabled: typeof base.sfxEnabled === "boolean" ? base.sfxEnabled : true,
       history: Array.isArray(base.history) ? base.history.slice(0, 40) : [],
+      redeemedCodes,
+      redeemHistory,
+      customCodes,
       updatedAt: typeof base.updatedAt === "number" ? base.updatedAt : Date.now()
     };
   }
@@ -414,6 +504,8 @@
   let newCardPendingImage = "";
   let firebaseSyncTimer = null;
   let sfxCtx = null;
+  let isCodeDrawerOpen = false;
+  let codeDrawerType = "stardust";
 
   /* ==================== WEB AUDIO API SYNTH SFX ==================== */
   function getSfxContext() {
@@ -606,6 +698,9 @@
       equippedBadge: state.equippedBadge,
       sfxEnabled: state.sfxEnabled,
       history: state.history.slice(0, 30),
+      redeemedCodes: state.redeemedCodes,
+      redeemHistory: state.redeemHistory.slice(0, 30),
+      customCodes: state.customCodes,
       updatedAt: state.updatedAt
     };
   }
@@ -645,6 +740,9 @@
       equippedBadge: remote.equippedBadge,
       sfxEnabled: remote.sfxEnabled,
       history: remote.history,
+      redeemedCodes: remote.redeemedCodes,
+      redeemHistory: remote.redeemHistory,
+      customCodes: remote.customCodes,
       updatedAt: remote.updatedAt
     });
   }
@@ -667,11 +765,35 @@
 
     const mergedQuests = Array.from(new Set([...(secondary.claimedQuests || []), ...(primary.claimedQuests || [])]));
 
+    // Union of redeemedCodes (keep max redemption count per code)
+    const mergedRedeemed = { ...(secondary.redeemedCodes || {}) };
+    Object.entries(primary.redeemedCodes || {}).forEach(([k, v]) => {
+      mergedRedeemed[k] = Math.max(mergedRedeemed[k] || 0, v || 0);
+    });
+
+    // Union of customCodes by uppercase code key (primary wins on conflict)
+    const codeMap = new Map();
+    (secondary.customCodes || []).forEach((c) => codeMap.set(c.code, c));
+    (primary.customCodes || []).forEach((c) => codeMap.set(c.code, c));
+
+    // Union of redeemHistory deduped by id
+    const histMap = new Map();
+    [...(secondary.redeemHistory || []), ...(primary.redeemHistory || [])].forEach((h) => {
+      const k = h.id || `${h.code}-${h.redeemedAt}`;
+      histMap.set(k, h);
+    });
+    const mergedRedeemHistory = Array.from(histMap.values())
+      .sort((a, b) => (b.redeemedAt || 0) - (a.redeemedAt || 0))
+      .slice(0, 30);
+
     return normalizeState({
       ...primary,
       cards: Array.from(cardMap.values()),
       owned: mergedOwned,
       claimedQuests: mergedQuests,
+      redeemedCodes: mergedRedeemed,
+      customCodes: Array.from(codeMap.values()),
+      redeemHistory: mergedRedeemHistory,
       updatedAt: Math.max(remoteState.updatedAt || 0, localState.updatedAt || 0)
     });
   }
@@ -931,6 +1053,218 @@
     updateTopbarWallet(true);
     playGachaSfx("R");
     toast("รับโบนัสรายวัน +1 เหรียญกาชาแล้ว! ✦", "success");
+    renderGachaView();
+  }
+
+  /* ==================== REDEEM CODE SYSTEM ==================== */
+  function getAllRedeemCodes() {
+    const builtinMap = new Set(BUILTIN_REDEEM_CODES.map((c) => c.code));
+    const customs = (state.customCodes || []).filter((c) => !builtinMap.has(c.code));
+    return [...BUILTIN_REDEEM_CODES, ...customs];
+  }
+
+  function isCodeExpired(codeObj) {
+    if (!codeObj || !codeObj.expiresAt) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(codeObj.expiresAt)) return false;
+    return codeObj.expiresAt < getTodayKey();
+  }
+
+  function formatCodeRewardLabel(codeObj) {
+    if (codeObj.label) return codeObj.label;
+    if (codeObj.type === "stardust") return `+${codeObj.amount || 0} เศษดาว ✧`;
+    if (codeObj.type === "tokens") return `+${codeObj.amount || 0} เหรียญสุ่ม ✦`;
+    if (codeObj.type === "pity") return `ลด Pity ลง ${codeObj.amount || 1}`;
+    if (codeObj.type === "card") {
+      const targetCard = codeObj.cardId ? state.cards.find((c) => c.id === codeObj.cardId) : null;
+      const cardPart = targetCard ? `การ์ด ${targetCard.name}` : `การ์ดระดับ ${codeObj.cardRarity || "R"} 1 ใบ`;
+      const extraParts = [];
+      if (codeObj.stardust > 0) extraParts.push(`+${codeObj.stardust} ✧`);
+      if (codeObj.tokens > 0) extraParts.push(`+${codeObj.tokens} ✦`);
+      return extraParts.length ? `${cardPart} + ${extraParts.join(" ")}` : cardPart;
+    }
+    if (codeObj.type === "bundle") {
+      const parts = [];
+      if (codeObj.stardust > 0) parts.push(`+${codeObj.stardust} เศษดาว ✧`);
+      if (codeObj.tokens > 0) parts.push(`+${codeObj.tokens} เหรียญ ✦`);
+      return parts.length ? parts.join(" & ") : "แพ็กของขวัญพิเศษ";
+    }
+    return "รางวัลพิเศษ";
+  }
+
+  function pickRewardCard(codeObj) {
+    if (codeObj.cardId) {
+      const exact = state.cards.find((c) => c.id === codeObj.cardId);
+      if (exact) return exact;
+    }
+    const rarity = RARITY_META[codeObj.cardRarity] ? codeObj.cardRarity : "R";
+    let pool = state.cards.filter((c) => c.rarity === rarity);
+    if (!pool.length) pool = state.cards;
+    const unowned = pool.filter((c) => !(state.owned[c.id] || 0));
+    const targetPool = unowned.length ? unowned : pool;
+    return targetPool[Math.floor(Math.random() * targetPool.length)] || state.cards[0];
+  }
+
+  function redeemCode(rawCode) {
+    const key = normalizeCodeKey(rawCode);
+    if (!key) {
+      toast("กรุณากรอกรหัสโค้ดก่อนกดรับรางวัล", "warn");
+      return { ok: false, reason: "empty" };
+    }
+
+    const codeObj = getAllRedeemCodes().find((c) => c.code === key);
+    if (!codeObj) {
+      toast(`ไม่พบโค้ด "${key}" ในระบบ กรุณาตรวจสอบตัวสะกดอีกครั้ง`, "warn");
+      return { ok: false, reason: "not_found" };
+    }
+
+    if (isCodeExpired(codeObj)) {
+      toast(`โค้ด "${key}" หมดอายุแล้ว (${codeObj.expiresAt})`, "warn");
+      return { ok: false, reason: "expired" };
+    }
+
+    const usedCount = state.redeemedCodes[key] || 0;
+    if (codeObj.maxUses > 0 && usedCount >= codeObj.maxUses) {
+      toast(`คุณใช้โค้ด "${key}" ครบสิทธิ์แล้ว (${usedCount}/${codeObj.maxUses} ครั้ง)`, "warn");
+      return { ok: false, reason: "used" };
+    }
+
+    const grantedParts = [];
+    let sfxKind = "SR";
+
+    if (codeObj.type === "stardust") {
+      const amt = Math.max(1, codeObj.amount || 0);
+      state.stardust += amt;
+      grantedParts.push(`+${amt} เศษดาว ✧`);
+      if (amt >= 500) sfxKind = "SSR";
+    } else if (codeObj.type === "tokens") {
+      const amt = Math.max(1, codeObj.amount || 0);
+      state.tokens += amt;
+      grantedParts.push(`+${amt} เหรียญสุ่ม ✦`);
+      if (amt >= 10) sfxKind = "SSR";
+    } else if (codeObj.type === "card") {
+      const card = pickRewardCard(codeObj);
+      if (card) {
+        const wasOwned = (state.owned[card.id] || 0) > 0;
+        state.owned[card.id] = (state.owned[card.id] || 0) + 1;
+        grantedParts.push(`การ์ด [${card.rarity}] ${card.name}${wasOwned ? "" : " (NEW!)"}`);
+        sfxKind = card.rarity === "SSR" ? "SSR" : "SR";
+      }
+      if (codeObj.stardust > 0) {
+        state.stardust += codeObj.stardust;
+        grantedParts.push(`+${codeObj.stardust} เศษดาว ✧`);
+      }
+      if (codeObj.tokens > 0) {
+        state.tokens += codeObj.tokens;
+        grantedParts.push(`+${codeObj.tokens} เหรียญ ✦`);
+      }
+    } else if (codeObj.type === "pity") {
+      const amt = Math.max(1, codeObj.amount || 1);
+      const pityMax = getPityThreshold();
+      const before = state.pityCount;
+      state.pityCount = Math.min(pityMax - 1, state.pityCount + amt);
+      const gained = state.pityCount - before;
+      grantedParts.push(
+        gained > 0
+          ? `ลดระยะ Pity ลง ${gained} (${state.pityCount}/${pityMax})`
+          : `Pity เต็มพร้อมการันตีแล้ว (${state.pityCount}/${pityMax})`
+      );
+      sfxKind = "SR";
+    } else if (codeObj.type === "bundle") {
+      if (codeObj.stardust > 0) {
+        state.stardust += codeObj.stardust;
+        grantedParts.push(`+${codeObj.stardust} เศษดาว ✧`);
+      }
+      if (codeObj.tokens > 0) {
+        state.tokens += codeObj.tokens;
+        grantedParts.push(`+${codeObj.tokens} เหรียญ ✦`);
+      }
+      sfxKind = "SSR";
+    }
+
+    const summary = grantedParts.join(" · ") || formatCodeRewardLabel(codeObj);
+    state.redeemedCodes[key] = usedCount + 1;
+    state.redeemHistory.unshift({
+      id: `rdm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      code: key,
+      summary,
+      redeemedAt: Date.now()
+    });
+    state.redeemHistory = state.redeemHistory.slice(0, 30);
+
+    saveState();
+    updateTopbarWallet(true);
+    renderHomeShowcase();
+    playGachaSfx(sfxKind);
+    toast(`🎁 ใช้โค้ด "${key}" สำเร็จ! รับ ${summary}`, "success");
+    renderGachaView();
+    return { ok: true, code: key, summary };
+  }
+
+  function createCustomCode(payload) {
+    const key = normalizeCodeKey(payload.code);
+    if (!/^[A-Z0-9_-]{3,24}$/.test(key)) {
+      toast("รหัสโค้ดต้องยาว 3–24 ตัว (A-Z, 0-9, -, _ เท่านั้น)", "warn");
+      return false;
+    }
+    if (getAllRedeemCodes().some((c) => c.code === key)) {
+      toast(`โค้ด "${key}" มีอยู่แล้วในระบบ กรุณาใช้ชื่ออื่น`, "warn");
+      return false;
+    }
+
+    const type = ["stardust", "tokens", "card", "pity", "bundle"].includes(payload.type) ? payload.type : "stardust";
+    const maxUses = payload.maxUses === 0 ? 0 : Math.max(1, Math.floor(Number(payload.maxUses) || 1));
+    const expiresAt = typeof payload.expiresAt === "string" ? payload.expiresAt.trim() : "";
+
+    const entry = {
+      code: key,
+      label: "",
+      type,
+      amount: Math.max(0, Math.floor(Number(payload.amount) || 0)),
+      tokens: Math.max(0, Math.floor(Number(payload.tokens) || 0)),
+      stardust: Math.max(0, Math.floor(Number(payload.stardust) || 0)),
+      cardRarity: RARITY_META[payload.cardRarity] ? payload.cardRarity : "R",
+      cardId: typeof payload.cardId === "string" ? payload.cardId : "",
+      maxUses,
+      expiresAt,
+      isBuiltin: false
+    };
+
+    if (type === "stardust" && entry.amount <= 0) entry.amount = 100;
+    if (type === "tokens" && entry.amount <= 0) entry.amount = 5;
+    if (type === "pity" && entry.amount <= 0) entry.amount = 3;
+    if (type === "bundle" && entry.stardust <= 0 && entry.tokens <= 0) {
+      entry.stardust = 100;
+      entry.tokens = 3;
+    }
+    entry.label = formatCodeRewardLabel(entry);
+
+    state.customCodes.unshift(entry);
+    saveState();
+    toast(`✨ สร้างโค้ดใหม่ "${key}" (${entry.label}) แล้ว!`, "success");
+    renderGachaView();
+    return true;
+  }
+
+  function deleteCustomCode(codeKey) {
+    const key = normalizeCodeKey(codeKey);
+    state.customCodes = state.customCodes.filter((c) => c.code !== key);
+    saveState();
+    toast(`ลบโค้ด "${key}" แล้ว`);
+    renderGachaView();
+  }
+
+  function resetRedeemedCode(codeKey) {
+    const key = normalizeCodeKey(codeKey);
+    if (key === "__ALL__") {
+      state.redeemedCodes = {};
+      saveState();
+      toast("รีเซ็ตสิทธิ์การใช้โค้ดทั้งหมดแล้ว (ทดลองใช้ซ้ำได้)");
+      renderGachaView();
+      return;
+    }
+    delete state.redeemedCodes[key];
+    saveState();
+    toast(`รีเซ็ตสิทธิ์โค้ด "${key}" แล้ว`);
     renderGachaView();
   }
 
@@ -1907,6 +2241,8 @@
           </div>
           ${fortuneCardHtml}
 
+          ${renderRedeemSection()}
+
           <div class="meal-subpanel" style="margin-top:18px;">
             <div class="subpanel-head">
               <h3>วิธีรับเหรียญเพิ่ม</h3>
@@ -1925,6 +2261,212 @@
             <ul class="gacha-history-list">${historyHtml}</ul>
           </div>
         </article>
+      </div>
+    `;
+  }
+
+  function renderRedeemSection() {
+    const allCodes = getAllRedeemCodes();
+    const chipsHtml = allCodes
+      .slice(0, 12)
+      .map((c) => {
+        const used = state.redeemedCodes[c.code] || 0;
+        const exhausted = c.maxUses > 0 && used >= c.maxUses;
+        const expired = isCodeExpired(c);
+        const statusClass = expired ? "is-expired" : exhausted ? "is-used" : "";
+        const badgeText = expired ? "หมดอายุ" : exhausted ? "✓ ใช้แล้ว" : formatCodeRewardLabel(c);
+        return `
+          <button type="button" class="gacha-code-chip ${statusClass}" data-fill-code="${escapeHtml(c.code)}" title="คลิกเพื่อก๊อปปี้และกรอกโค้ด ${escapeHtml(c.code)} (${escapeHtml(badgeText)})">
+            <span class="gacha-code-chip-key">${escapeHtml(c.code)}</span>
+            <span class="gacha-code-chip-meta">${escapeHtml(badgeText)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    let dynamicFieldsHtml = "";
+    if (codeDrawerType === "stardust") {
+      dynamicFieldsHtml = `
+        <div class="field-group">
+          <label class="field-label" for="gacha-cc-amount">จำนวนเศษดาว (✧)</label>
+          <input type="number" id="gacha-cc-amount" class="field-input" min="1" max="99999" value="500" />
+        </div>
+      `;
+    } else if (codeDrawerType === "tokens") {
+      dynamicFieldsHtml = `
+        <div class="field-group">
+          <label class="field-label" for="gacha-cc-amount">จำนวนเหรียญสุ่ม (✦)</label>
+          <input type="number" id="gacha-cc-amount" class="field-input" min="1" max="999" value="10" />
+        </div>
+      `;
+    } else if (codeDrawerType === "pity") {
+      dynamicFieldsHtml = `
+        <div class="field-group">
+          <label class="field-label" for="gacha-cc-amount">ลดระยะ Pity ลง (1–9)</label>
+          <input type="number" id="gacha-cc-amount" class="field-input" min="1" max="9" value="5" />
+        </div>
+      `;
+    } else if (codeDrawerType === "card") {
+      dynamicFieldsHtml = `
+        <div class="gacha-code-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="gacha-cc-rarity">ระดับการ์ด</label>
+            <select id="gacha-cc-rarity" class="field-input">
+              <option value="SSR">SSR (หายากสุด)</option>
+              <option value="SR">SR</option>
+              <option value="R" selected>R</option>
+              <option value="N">N</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gacha-cc-card-dust">แถมเศษดาว (✧)</label>
+            <input type="number" id="gacha-cc-card-dust" class="field-input" min="0" max="99999" value="50" />
+          </div>
+        </div>
+      `;
+    } else if (codeDrawerType === "bundle") {
+      dynamicFieldsHtml = `
+        <div class="gacha-code-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="gacha-cc-bundle-dust">เศษดาว (✧)</label>
+            <input type="number" id="gacha-cc-bundle-dust" class="field-input" min="0" max="99999" value="200" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gacha-cc-bundle-tokens">เหรียญสุ่ม (✦)</label>
+            <input type="number" id="gacha-cc-bundle-tokens" class="field-input" min="0" max="999" value="5" />
+          </div>
+        </div>
+      `;
+    }
+
+    const customListHtml = state.customCodes.length
+      ? state.customCodes
+          .map((c) => {
+            const used = state.redeemedCodes[c.code] || 0;
+            const expired = isCodeExpired(c);
+            const usageTxt = c.maxUses === 0 ? `ใช้แล้ว ${used} (ไม่จำกัด)` : `ใช้แล้ว ${used}/${c.maxUses}`;
+            const expTxt = c.expiresAt ? (expired ? `· หมดอายุ ${c.expiresAt}` : `· ถึง ${c.expiresAt}`) : "";
+            return `
+              <li class="gacha-custom-code-item">
+                <div style="min-width:0;flex:1;">
+                  <div class="gacha-custom-code-head">
+                    <strong>${escapeHtml(c.code)}</strong>
+                    <span class="quiet-meta">${escapeHtml(usageTxt)} ${escapeHtml(expTxt)}</span>
+                  </div>
+                  <div class="quiet-meta">${escapeHtml(formatCodeRewardLabel(c))}</div>
+                </div>
+                <div class="gacha-custom-code-actions">
+                  ${used > 0 ? `<button type="button" class="text-btn" data-reset-code="${escapeHtml(c.code)}">รีเซ็ต</button>` : ""}
+                  <button type="button" class="text-btn" style="color:var(--accent-rose);" data-del-code="${escapeHtml(c.code)}">ลบ</button>
+                </div>
+              </li>
+            `;
+          })
+          .join("")
+      : `<li class="quiet-meta" style="padding:6px 0;">ยังไม่มีโค้ดที่สร้างเอง ลองสร้างโค้ดใหม่ด้านบนได้เลย!</li>`;
+
+    const hasAnyRedeemed = Object.keys(state.redeemedCodes || {}).length > 0;
+    const drawerHtml = isCodeDrawerOpen
+      ? `
+        <div class="gacha-code-drawer">
+          <div class="gacha-code-drawer-head">
+            <strong>⚙ สร้าง &amp; จัดการโค้ดรางวัล</strong>
+            ${hasAnyRedeemed ? `<button type="button" class="text-btn" id="gacha-reset-all-codes">↺ รีเซ็ตสิทธิ์ทั้งหมด</button>` : ""}
+          </div>
+          <form id="gacha-create-code-form" class="gacha-code-form">
+            <div class="gacha-code-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="gacha-cc-code">รหัสโค้ด</label>
+                <input type="text" id="gacha-cc-code" class="field-input" placeholder="เช่น MYGIFT200" maxlength="24" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gacha-cc-type">ประเภทรางวัล</label>
+                <select id="gacha-cc-type" class="field-input">
+                  <option value="stardust" ${codeDrawerType === "stardust" ? "selected" : ""}>✧ เศษดาว (Star Dust)</option>
+                  <option value="tokens" ${codeDrawerType === "tokens" ? "selected" : ""}>✦ เหรียญสุ่ม (Tokens)</option>
+                  <option value="card" ${codeDrawerType === "card" ? "selected" : ""}>🃏 การ์ดในตู้ (Card)</option>
+                  <option value="pity" ${codeDrawerType === "pity" ? "selected" : ""}>🎯 ลดการันตี (Pity)</option>
+                  <option value="bundle" ${codeDrawerType === "bundle" ? "selected" : ""}>🎁 แพ็กผสม (Bundle)</option>
+                </select>
+              </div>
+            </div>
+            ${dynamicFieldsHtml}
+            <div class="gacha-code-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="gacha-cc-limit">สิทธิ์ต่อบัญชี</label>
+                <select id="gacha-cc-limit" class="field-input">
+                  <option value="1" selected>1 ครั้ง / บัญชี</option>
+                  <option value="0">ไม่จำกัดครั้ง</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gacha-cc-expires">วันหมดอายุ (ไม่บังคับ)</label>
+                <input type="date" id="gacha-cc-expires" class="field-input" />
+              </div>
+            </div>
+            <button type="submit" class="btn-pill btn-gacha-lime btn-sm btn-full">✨ สร้างโค้ดใหม่</button>
+          </form>
+
+          <div class="gacha-custom-code-wrap">
+            <div class="quiet-meta" style="margin-bottom:6px;">โค้ดที่สร้างเอง (${state.customCodes.length})</div>
+            <ul class="gacha-custom-code-list">${customListHtml}</ul>
+          </div>
+        </div>
+      `
+      : "";
+
+    const redeemHistHtml = state.redeemHistory.length
+      ? `
+        <div class="gacha-redeem-history-wrap">
+          <div class="quiet-meta" style="margin-bottom:6px;">ประวัติการรับโค้ดล่าสุด (${state.redeemHistory.length})</div>
+          <ul class="gacha-redeem-history">
+            ${state.redeemHistory
+              .slice(0, 5)
+              .map((h) => {
+                const t = h.redeemedAt
+                  ? new Date(h.redeemedAt).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
+                  : "";
+                return `
+                  <li class="gacha-redeem-history-item">
+                    <span class="gacha-redeem-code-tag">${escapeHtml(h.code)}</span>
+                    <span class="gacha-redeem-summary">${escapeHtml(h.summary)}</span>
+                    ${t ? `<span class="quiet-meta">${escapeHtml(t)}</span>` : ""}
+                  </li>
+                `;
+              })
+              .join("")}
+          </ul>
+        </div>
+      `
+      : "";
+
+    return `
+      <div class="meal-subpanel gacha-redeem-box" style="margin-top:18px;">
+        <div class="subpanel-head">
+          <h3>🎁 กรอกโค้ดรับรางวัล</h3>
+          <button type="button" class="text-btn" id="gacha-toggle-code-drawer">
+            ${isCodeDrawerOpen ? "✕ ปิดจัดการโค้ด" : "⚙ จัดการโค้ด"}
+          </button>
+        </div>
+        <form id="gacha-redeem-form" class="gacha-redeem-form">
+          <input
+            type="text"
+            id="gacha-redeem-input"
+            class="field-input"
+            placeholder="กรอกโค้ด เช่น STAR500"
+            autocomplete="off"
+            aria-label="รหัสโค้ดรับรางวัล"
+          />
+          <button type="submit" class="btn-pill btn-gacha-violet btn-sm">รับรางวัล</button>
+        </form>
+        <div class="gacha-code-chips-head">
+          <span class="quiet-meta">โค้ดพร้อมใช้งาน (คลิกเพื่อก๊อปปี้/กรอก):</span>
+        </div>
+        <div class="gacha-code-chips">
+          ${chipsHtml}
+        </div>
+        ${drawerHtml}
+        ${redeemHistHtml}
       </div>
     `;
   }
@@ -2475,6 +3017,81 @@
       renderGachaView();
     });
 
+    // Redeem Code & Admin Drawer
+    root.querySelector("#gacha-redeem-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = root.querySelector("#gacha-redeem-input");
+      const val = input ? input.value : "";
+      const res = redeemCode(val);
+      if (res && res.ok && input) input.value = "";
+    });
+
+    root.querySelectorAll("[data-fill-code]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.fillCode || "";
+        const input = root.querySelector("#gacha-redeem-input");
+        if (input) {
+          input.value = code;
+          input.focus();
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(code).catch(() => {});
+        }
+        toast(`คัดลอกและกรอกโค้ด "${code}" แล้ว กดปุ่มรับรางวัลได้เลย 🎁`);
+      });
+    });
+
+    root.querySelector("#gacha-toggle-code-drawer")?.addEventListener("click", () => {
+      isCodeDrawerOpen = !isCodeDrawerOpen;
+      renderGachaView();
+    });
+
+    root.querySelector("#gacha-cc-type")?.addEventListener("change", (e) => {
+      const prevCode = root.querySelector("#gacha-cc-code")?.value || "";
+      const prevExp = root.querySelector("#gacha-cc-expires")?.value || "";
+      const prevLim = root.querySelector("#gacha-cc-limit")?.value || "1";
+      codeDrawerType = e.target.value;
+      renderGachaView();
+      const codeInput = root.querySelector("#gacha-cc-code");
+      const expInput = root.querySelector("#gacha-cc-expires");
+      const limInput = root.querySelector("#gacha-cc-limit");
+      if (codeInput) codeInput.value = prevCode;
+      if (expInput) expInput.value = prevExp;
+      if (limInput) limInput.value = prevLim;
+    });
+
+    root.querySelector("#gacha-create-code-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = root.querySelector("#gacha-cc-code")?.value || "";
+      const type = root.querySelector("#gacha-cc-type")?.value || "stardust";
+      const maxUses = Number(root.querySelector("#gacha-cc-limit")?.value ?? 1);
+      const expiresAt = root.querySelector("#gacha-cc-expires")?.value || "";
+      const amount = Number(root.querySelector("#gacha-cc-amount")?.value || 0);
+      const cardRarity = root.querySelector("#gacha-cc-rarity")?.value || "R";
+      const cardDust = Number(root.querySelector("#gacha-cc-card-dust")?.value || 0);
+      const bundleDust = Number(root.querySelector("#gacha-cc-bundle-dust")?.value || 0);
+      const bundleTokens = Number(root.querySelector("#gacha-cc-bundle-tokens")?.value || 0);
+
+      createCustomCode({
+        code,
+        type,
+        amount,
+        cardRarity,
+        stardust: type === "card" ? cardDust : bundleDust,
+        tokens: type === "bundle" ? bundleTokens : 0,
+        maxUses,
+        expiresAt
+      });
+    });
+
+    root.querySelectorAll("[data-del-code]").forEach((btn) => {
+      btn.addEventListener("click", () => deleteCustomCode(btn.dataset.delCode));
+    });
+    root.querySelectorAll("[data-reset-code]").forEach((btn) => {
+      btn.addEventListener("click", () => resetRedeemedCode(btn.dataset.resetCode));
+    });
+    root.querySelector("#gacha-reset-all-codes")?.addEventListener("click", () => resetRedeemedCode("__ALL__"));
+
     // Card preview, share, fav, recycle, craft
     root.querySelectorAll("[data-gacha-preview]").forEach((el) => {
       el.addEventListener("click", () => openCardModal(el.dataset.gachaPreview));
@@ -2684,6 +3301,7 @@
   window.MyHavenGacha = {
     earnToken,
     earnArcadeReward,
+    redeemCode,
     syncNow: manualSyncNow,
     getSyncStatus: () => cloudSyncStatus,
     getTokens: () => state.tokens,
