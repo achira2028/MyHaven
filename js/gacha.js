@@ -507,6 +507,188 @@
     }
   ];
 
+  const EXPEDITION_SPEEDUP_COST = 50;
+  const EXPEDITION_MISSIONS = [
+    {
+      id: "cafe-walk",
+      name: "เดินเล่นคาเฟ่",
+      durationLabel: "1 ชม.",
+      durationMs: 1 * 60 * 60 * 1000,
+      icon: "☕",
+      tone: "lime",
+      baseDust: 30,
+      baseTokens: 0,
+      bonusTokenChance: 0.2,
+      bonusTokenAmount: 1,
+      bonusDustChance: 0,
+      bonusDustAmount: 0,
+      pityReduce: 0,
+      rewardText: "+30 เศษดาว ✧ · โอกาส 20% รับ +1 เหรียญสุ่ม ✦"
+    },
+    {
+      id: "stage-rehearsal",
+      name: "ซ้อมใหญ่หน้าเวที",
+      durationLabel: "4 ชม.",
+      durationMs: 4 * 60 * 60 * 1000,
+      icon: "🎤",
+      tone: "violet",
+      baseDust: 120,
+      baseTokens: 1,
+      bonusTokenChance: 0,
+      bonusTokenAmount: 0,
+      bonusDustChance: 0.35,
+      bonusDustAmount: 50,
+      pityReduce: 0,
+      rewardText: "+120 เศษดาว ✧ · +1 เหรียญ ✦ · โอกาส 35% โบนัส +50 ✧"
+    },
+    {
+      id: "world-tour",
+      name: "เวิลด์ทัวร์ข้ามคืน",
+      durationLabel: "8 ชม.",
+      durationMs: 8 * 60 * 60 * 1000,
+      icon: "✈️",
+      tone: "peach",
+      baseDust: 250,
+      baseTokens: 2,
+      bonusTokenChance: 0,
+      bonusTokenAmount: 0,
+      bonusDustChance: 0,
+      bonusDustAmount: 0,
+      pityReduce: 1,
+      rewardText: "+250 เศษดาว ✧ · +2 เหรียญ ✦ · ลดการันตี (Pity) ลง 1"
+    }
+  ];
+
+  const CARD_POWER_META = {
+    N: { base: 100, perDup: 25 },
+    R: { base: 250, perDup: 60 },
+    SR: { base: 550, perDup: 130 },
+    SSR: { base: 1200, perDup: 280 }
+  };
+
+  const EXPEDITION_STAGES = [
+    {
+      id: "stage-1",
+      number: 1,
+      name: "Matcha Morning Walk",
+      theme: "คาเฟ่ยามเช้า",
+      icon: "🍵",
+      recommendedPower: 250,
+      durationLabel: "30 นาที",
+      durationMs: 30 * 60 * 1000,
+      baseDust: 40,
+      baseTokens: 0,
+      pityReduce: 0,
+      firstClearDust: 60,
+      firstClearTokens: 2
+    },
+    {
+      id: "stage-2",
+      number: 2,
+      name: "Pastel Street Shoot",
+      theme: "สตรีทแฟชั่นพาสเทล",
+      icon: "📸",
+      recommendedPower: 600,
+      durationLabel: "1 ชม.",
+      durationMs: 60 * 60 * 1000,
+      baseDust: 75,
+      baseTokens: 0,
+      pityReduce: 0,
+      firstClearDust: 100,
+      firstClearTokens: 2
+    },
+    {
+      id: "stage-3",
+      number: 3,
+      name: "Sunset Beach Runway",
+      theme: "รันเวย์ริมทะเล",
+      icon: "🏖️",
+      recommendedPower: 1100,
+      durationLabel: "2 ชม.",
+      durationMs: 2 * 60 * 60 * 1000,
+      baseDust: 120,
+      baseTokens: 1,
+      pityReduce: 0,
+      firstClearDust: 150,
+      firstClearTokens: 3
+    },
+    {
+      id: "stage-4",
+      number: 4,
+      name: "Neon Stage Showcase",
+      theme: "คอนเสิร์ตแสงนีออน",
+      icon: "🎤",
+      recommendedPower: 1650,
+      durationLabel: "3 ชม.",
+      durationMs: 3 * 60 * 60 * 1000,
+      baseDust: 170,
+      baseTokens: 1,
+      pityReduce: 0,
+      firstClearDust: 200,
+      firstClearTokens: 3
+    },
+    {
+      id: "stage-5",
+      number: 5,
+      name: "Bangkok Gala Night",
+      theme: "พรมแดงกรุงเทพฯ",
+      icon: "✨",
+      recommendedPower: 2200,
+      durationLabel: "4 ชม.",
+      durationMs: 4 * 60 * 60 * 1000,
+      baseDust: 230,
+      baseTokens: 2,
+      pityReduce: 0,
+      firstClearDust: 260,
+      firstClearTokens: 4
+    },
+    {
+      id: "stage-6",
+      number: 6,
+      name: "Paris Haute Couture",
+      theme: "แฟชั่นวีคปารีส",
+      icon: "🗼",
+      recommendedPower: 2800,
+      durationLabel: "6 ชม.",
+      durationMs: 6 * 60 * 60 * 1000,
+      baseDust: 310,
+      baseTokens: 2,
+      pityReduce: 0,
+      firstClearDust: 350,
+      firstClearTokens: 5
+    },
+    {
+      id: "stage-7",
+      number: 7,
+      name: "Cannes Red Carpet",
+      theme: "เทศกาลเมืองคานส์",
+      icon: "🎬",
+      recommendedPower: 3400,
+      durationLabel: "7 ชม.",
+      durationMs: 7 * 60 * 60 * 1000,
+      baseDust: 400,
+      baseTokens: 3,
+      pityReduce: 0,
+      firstClearDust: 450,
+      firstClearTokens: 6
+    },
+    {
+      id: "stage-8",
+      number: 8,
+      name: "World Tour Grand Finale",
+      theme: "เวิลด์ทัวร์รอบชิงชนะเลิศ",
+      icon: "👑",
+      recommendedPower: 4000,
+      durationLabel: "8 ชม.",
+      durationMs: 8 * 60 * 60 * 1000,
+      baseDust: 520,
+      baseTokens: 4,
+      pityReduce: 1,
+      firstClearDust: 600,
+      firstClearTokens: 10
+    }
+  ];
+
   function cloneDefaults() {
     return DEFAULT_CARDS.map((c) => ({ ...c }));
   }
@@ -589,6 +771,55 @@
           .slice(0, 30)
       : [];
 
+    const validMissionIds = new Set(EXPEDITION_MISSIONS.map((m) => m.id));
+    const validStageIds = new Set(EXPEDITION_STAGES.map((s) => s.id));
+    const rawExps = Array.isArray(base.activeExpeditions)
+      ? base.activeExpeditions
+      : Array.isArray(base.expeditions)
+        ? base.expeditions
+        : [];
+    const activeExpeditions = rawExps
+      .filter((e) => {
+        if (!e || !e.id || !Array.isArray(e.cardIds) || e.cardIds.length === 0) return false;
+        if (e.kind === "stage" || validStageIds.has(e.stageId)) return validStageIds.has(e.stageId);
+        return validMissionIds.has(e.missionId);
+      })
+      .map((e) => {
+        const isStage = e.kind === "stage" || validStageIds.has(e.stageId);
+        return {
+          id: String(e.id),
+          kind: isStage ? "stage" : "mission",
+          missionId: isStage ? "" : e.missionId,
+          stageId: isStage ? e.stageId : "",
+          cardIds: e.cardIds.filter((id) => cards.some((c) => c.id === id)).slice(0, 3),
+          teamPower: typeof e.teamPower === "number" ? Math.max(0, Math.floor(e.teamPower)) : 0,
+          successChance: typeof e.successChance === "number" ? Math.max(10, Math.min(100, Math.floor(e.successChance))) : 100,
+          rewardMult: typeof e.rewardMult === "number" && e.rewardMult > 0 ? e.rewardMult : 1,
+          startTime: typeof e.startTime === "number" ? e.startTime : Date.now(),
+          endTime: typeof e.endTime === "number" ? e.endTime : Date.now()
+        };
+      })
+      .filter((e) => e.cardIds.length > 0);
+
+    const highestClearedStage =
+      typeof base.highestClearedStage === "number" && base.highestClearedStage >= 0
+        ? Math.min(EXPEDITION_STAGES.length, Math.floor(base.highestClearedStage))
+        : 0;
+
+    const stageClearStats = {};
+    if (base.stageClearStats && typeof base.stageClearStats === "object") {
+      Object.entries(base.stageClearStats).forEach(([sid, cnt]) => {
+        if (validStageIds.has(sid) && typeof cnt === "number" && cnt > 0) {
+          stageClearStats[sid] = Math.floor(cnt);
+        }
+      });
+    }
+
+    const lastExpeditionTeam = Array.isArray(base.lastExpeditionTeam)
+      ? base.lastExpeditionTeam.filter((id) => (owned[id] || 0) > 0 && cards.some((c) => c.id === id)).slice(0, 3)
+      : [];
+    const lastTeamPower = typeof base.lastTeamPower === "number" && base.lastTeamPower >= 0 ? Math.floor(base.lastTeamPower) : 0;
+
     return {
       tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 15,
       stardust: typeof base.stardust === "number" && base.stardust >= 0 ? Math.floor(base.stardust) : 0,
@@ -608,6 +839,11 @@
       redeemedCodes,
       redeemHistory,
       customCodes,
+      activeExpeditions,
+      highestClearedStage,
+      stageClearStats,
+      lastExpeditionTeam,
+      lastTeamPower,
       updatedAt: typeof base.updatedAt === "number" ? base.updatedAt : Date.now()
     };
   }
@@ -626,7 +862,7 @@
 
   let state = loadInitialState();
   let activeSubtab = storage.get(SUBTAB_KEY, "pull");
-  if (!["pull", "album", "quests", "manage"].includes(activeSubtab)) activeSubtab = "pull";
+  if (!["pull", "album", "expedition", "quests", "manage"].includes(activeSubtab)) activeSubtab = "pull";
 
   let albumFilter = "ALL";
   let albumSetFilter = "ALL";
@@ -644,6 +880,12 @@
   let sfxCtx = null;
   let isCodeDrawerOpen = false;
   let codeDrawerType = "stardust";
+  let expeditionMode = "stage"; // "stage" | "mission"
+  let selectedStageId = `stage-${Math.min(EXPEDITION_STAGES.length, (state.highestClearedStage || 0) + 1)}`;
+  let selectedExpeditionMissionId = "cafe-walk";
+  let selectedExpeditionTeam = [];
+  let lastExpeditionReward = null;
+  let expeditionTickTimer = null;
 
   /* ==================== WEB AUDIO API SYNTH SFX ==================== */
   function getSfxContext() {
@@ -839,6 +1081,11 @@
       redeemedCodes: state.redeemedCodes,
       redeemHistory: state.redeemHistory.slice(0, 30),
       customCodes: state.customCodes,
+      expeditions: state.activeExpeditions,
+      highestClearedStage: state.highestClearedStage,
+      stageClearStats: state.stageClearStats,
+      lastExpeditionTeam: state.lastExpeditionTeam,
+      lastTeamPower: state.lastTeamPower,
       updatedAt: state.updatedAt
     };
   }
@@ -881,6 +1128,11 @@
       redeemedCodes: remote.redeemedCodes,
       redeemHistory: remote.redeemHistory,
       customCodes: remote.customCodes,
+      activeExpeditions: Array.isArray(remote.expeditions) ? remote.expeditions : remote.activeExpeditions,
+      highestClearedStage: remote.highestClearedStage,
+      stageClearStats: remote.stageClearStats,
+      lastExpeditionTeam: remote.lastExpeditionTeam,
+      lastTeamPower: remote.lastTeamPower,
       updatedAt: remote.updatedAt
     });
   }
@@ -924,6 +1176,13 @@
       .sort((a, b) => (b.redeemedAt || 0) - (a.redeemedAt || 0))
       .slice(0, 30);
 
+    // Non-destructive Stage Progression merge (keep highest stage & max clear count per stage)
+    const mergedHighestStage = Math.max(primary.highestClearedStage || 0, secondary.highestClearedStage || 0);
+    const mergedStageStats = { ...(secondary.stageClearStats || {}) };
+    Object.entries(primary.stageClearStats || {}).forEach(([sid, cnt]) => {
+      mergedStageStats[sid] = Math.max(mergedStageStats[sid] || 0, cnt || 0);
+    });
+
     return normalizeState({
       ...primary,
       cards: Array.from(cardMap.values()),
@@ -932,6 +1191,8 @@
       redeemedCodes: mergedRedeemed,
       customCodes: Array.from(codeMap.values()),
       redeemHistory: mergedRedeemHistory,
+      highestClearedStage: mergedHighestStage,
+      stageClearStats: mergedStageStats,
       updatedAt: Math.max(remoteState.updatedAt || 0, localState.updatedAt || 0)
     });
   }
@@ -1538,12 +1799,432 @@
     renderGachaView();
   }
 
+  /* ==================== CARD EXPEDITION, POWER & STAGE PROGRESSION ==================== */
+  function getCardPower(cardOrId) {
+    const card = typeof cardOrId === "string" ? state.cards.find((c) => c.id === cardOrId) : cardOrId;
+    if (!card) return { base: 0, dupBonus: 0, level: 1, total: 0 };
+    const meta = CARD_POWER_META[card.rarity] || CARD_POWER_META.N;
+    const count = Math.max(1, state.owned[card.id] || 1);
+    const dupBonus = (count - 1) * meta.perDup;
+    return {
+      base: meta.base,
+      dupBonus,
+      level: count,
+      total: meta.base + dupBonus
+    };
+  }
+
+  function calculateTeamPower(cardIds) {
+    const cards = (cardIds || []).map((id) => state.cards.find((c) => c.id === id)).filter(Boolean);
+    const rawPower = cards.reduce((sum, c) => sum + getCardPower(c).total, 0);
+    const setCounts = {};
+    cards.forEach((c) => {
+      const s = c.set || "Custom";
+      setCounts[s] = (setCounts[s] || 0) + 1;
+    });
+    let bestSet = "";
+    let bestCount = 0;
+    Object.entries(setCounts).forEach(([s, cnt]) => {
+      if (cnt > bestCount) {
+        bestSet = s;
+        bestCount = cnt;
+      }
+    });
+    const setPowerPct = bestCount >= 3 ? 20 : bestCount === 2 ? 10 : 0;
+    const totalPower = Math.round(rawPower * (1 + setPowerPct / 100));
+    return {
+      rawPower,
+      setPowerPct,
+      synergySet: setPowerPct > 0 ? bestSet : "",
+      synergyCount: bestCount,
+      totalPower
+    };
+  }
+
+  function isStageUnlocked(stage) {
+    if (!stage) return false;
+    return stage.number <= (state.highestClearedStage || 0) + 1;
+  }
+
+  function evaluateStageReadiness(stage, teamPower) {
+    if (!stage) {
+      return { isUnderpowered: false, successChance: 100, rewardMult: 1, durationMult: 1, effectiveDurationMs: 0 };
+    }
+    if (teamPower >= stage.recommendedPower) {
+      return {
+        isUnderpowered: false,
+        successChance: 100,
+        rewardMult: 1,
+        durationMult: 1,
+        effectiveDurationMs: stage.durationMs
+      };
+    }
+    const ratio = Math.max(0.25, Math.min(0.99, teamPower / Math.max(1, stage.recommendedPower)));
+    const successChance = Math.max(45, Math.min(95, Math.round(ratio * 100)));
+    const rewardMult = Number(Math.max(0.6, ratio).toFixed(2));
+    const durationMult = Number(Math.min(1.5, 1 + (1 - ratio) * 0.5).toFixed(2));
+    return {
+      isUnderpowered: true,
+      successChance,
+      rewardMult,
+      durationMult,
+      effectiveDurationMs: Math.round(stage.durationMs * durationMult)
+    };
+  }
+
+  function getBusyExpeditionCardIds() {
+    const busy = new Set();
+    (state.activeExpeditions || []).forEach((exp) => {
+      (exp.cardIds || []).forEach((id) => busy.add(id));
+    });
+    return busy;
+  }
+
+  function isCardOnExpedition(cardId) {
+    return getBusyExpeditionCardIds().has(cardId);
+  }
+
+  function calculateExpeditionSynergy(cardIds) {
+    const cards = (cardIds || []).map((id) => state.cards.find((c) => c.id === id)).filter(Boolean);
+    let srCount = 0;
+    let ssrCount = 0;
+    cards.forEach((c) => {
+      if (c.rarity === "SR") srCount += 1;
+      if (c.rarity === "SSR") ssrCount += 1;
+    });
+    const sameSet = cards.length === 3 && cards.every((c) => (c.set || "Custom") === (cards[0].set || "Custom"));
+    const rarityPct = srCount * 15 + ssrCount * 30;
+    const setPct = sameSet ? 20 : 0;
+    return {
+      srCount,
+      ssrCount,
+      sameSet,
+      setName: sameSet ? (cards[0].set || "Custom") : "",
+      rarityPct,
+      setPct,
+      totalPct: rarityPct + setPct
+    };
+  }
+
+  function formatDurationHMS(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function validateExpeditionTeam(cardIds) {
+    const uniqueIds = Array.from(new Set(cardIds || [])).slice(0, 3);
+    if (uniqueIds.length < 1 || uniqueIds.length > 3) {
+      toast("กรุณาเลือกการ์ดเข้าทีม 1–3 ใบก่อนส่งภารกิจ", "warn");
+      return null;
+    }
+    const busy = getBusyExpeditionCardIds();
+    for (const id of uniqueIds) {
+      if ((state.owned[id] || 0) <= 0) {
+        toast("สามารถส่งได้เฉพาะการ์ดที่ปลดล็อกแล้วเท่านั้น", "warn");
+        return null;
+      }
+      if (busy.has(id)) {
+        toast("มีบางการ์ดกำลังทำภารกิจอื่นอยู่ กรุณาเลือกใหม่", "warn");
+        return null;
+      }
+    }
+    return uniqueIds;
+  }
+
+  function startExpedition(missionId, cardIds) {
+    const mission = EXPEDITION_MISSIONS.find((m) => m.id === missionId);
+    if (!mission) {
+      toast("ไม่พบภารกิจที่เลือก", "warn");
+      return false;
+    }
+    if ((state.activeExpeditions || []).some((e) => e.kind !== "stage" && e.missionId === missionId)) {
+      toast(`ภารกิจ "${mission.name}" กำลังดำเนินการอยู่แล้ว`, "warn");
+      return false;
+    }
+    const uniqueIds = validateExpeditionTeam(cardIds);
+    if (!uniqueIds) return false;
+
+    const powerInfo = calculateTeamPower(uniqueIds);
+    const now = Date.now();
+    const exp = {
+      id: `exp-${now}-${Math.random().toString(36).slice(2, 6)}`,
+      kind: "mission",
+      missionId: mission.id,
+      stageId: "",
+      cardIds: uniqueIds,
+      teamPower: powerInfo.totalPower,
+      successChance: 100,
+      rewardMult: 1,
+      startTime: now,
+      endTime: now + mission.durationMs
+    };
+    state.activeExpeditions.push(exp);
+    state.lastExpeditionTeam = [...uniqueIds];
+    state.lastTeamPower = powerInfo.totalPower;
+    selectedExpeditionTeam = [];
+    lastExpeditionReward = null;
+    saveState();
+    playGachaSfx("SR");
+    toast(`🧭 ส่งทีม (พลัง ⚡${powerInfo.totalPower.toLocaleString()}) ทำภารกิจ "${mission.name}" แล้ว!`, "success");
+    renderGachaView();
+    return true;
+  }
+
+  function startStageExpedition(stageId, cardIds) {
+    const stage = EXPEDITION_STAGES.find((s) => s.id === stageId);
+    if (!stage) {
+      toast("ไม่พบด่านที่เลือก", "warn");
+      return false;
+    }
+    if (!isStageUnlocked(stage)) {
+      toast(`ด่าน ${stage.number} ยังล็อกอยู่ กรุณาเคลียร์ด่าน ${stage.number - 1} ก่อนนะ`, "warn");
+      return false;
+    }
+    if ((state.activeExpeditions || []).some((e) => e.kind === "stage" && e.stageId === stageId)) {
+      toast(`กำลังลุยด่าน ${stage.number} (${stage.name}) อยู่แล้ว`, "warn");
+      return false;
+    }
+    if ((state.activeExpeditions || []).length >= 3) {
+      toast("ส่งภารกิจ/ลุยด่านพร้อมกันได้สูงสุด 3 ทีม", "warn");
+      return false;
+    }
+    const uniqueIds = validateExpeditionTeam(cardIds);
+    if (!uniqueIds) return false;
+
+    const powerInfo = calculateTeamPower(uniqueIds);
+    const readiness = evaluateStageReadiness(stage, powerInfo.totalPower);
+    const now = Date.now();
+    const exp = {
+      id: `stg-${now}-${Math.random().toString(36).slice(2, 6)}`,
+      kind: "stage",
+      missionId: "",
+      stageId: stage.id,
+      cardIds: uniqueIds,
+      teamPower: powerInfo.totalPower,
+      successChance: readiness.successChance,
+      rewardMult: readiness.rewardMult,
+      startTime: now,
+      endTime: now + readiness.effectiveDurationMs
+    };
+    state.activeExpeditions.push(exp);
+    state.lastExpeditionTeam = [...uniqueIds];
+    state.lastTeamPower = powerInfo.totalPower;
+    selectedExpeditionTeam = [];
+    lastExpeditionReward = null;
+    saveState();
+    playGachaSfx("SR");
+    const note = readiness.isUnderpowered ? ` (โอกาสสำเร็จ ${readiness.successChance}%)` : "";
+    toast(`🏆 ส่งทีมพลัง ⚡${powerInfo.totalPower.toLocaleString()} ลุยด่าน ${stage.number}: ${stage.name}${note}!`, "success");
+    renderGachaView();
+    return true;
+  }
+
+  function speedUpExpedition(expId) {
+    const exp = (state.activeExpeditions || []).find((e) => e.id === expId);
+    if (!exp) return false;
+    if (Date.now() >= exp.endTime) {
+      toast("ภารกิจนี้เสร็จพร้อมรับรางวัลแล้ว!");
+      renderGachaView();
+      return true;
+    }
+    if (state.stardust < EXPEDITION_SPEEDUP_COST) {
+      toast(`เศษดาวไม่พอสำหรับเร่งเวลา (ต้องการ ${EXPEDITION_SPEEDUP_COST} ✧ · มี ${state.stardust} ✧)`, "warn");
+      return false;
+    }
+    state.stardust -= EXPEDITION_SPEEDUP_COST;
+    exp.endTime = Date.now();
+    saveState();
+    playGachaSfx("SR");
+    toast(`⚡ เร่งเวลาสำเร็จ (-${EXPEDITION_SPEEDUP_COST} ✧) กดรับรางวัลได้เลย!`, "success");
+    renderGachaView();
+    return true;
+  }
+
+  function claimExpeditionReward(expId) {
+    const idx = (state.activeExpeditions || []).findIndex((e) => e.id === expId);
+    if (idx < 0) return false;
+    const exp = state.activeExpeditions[idx];
+    if (Date.now() < exp.endTime) {
+      toast("ภารกิจยังไม่ครบเวลา (หรือกดเร่งเวลาด้วย 50 ✧)", "warn");
+      return false;
+    }
+
+    const synergy = calculateExpeditionSynergy(exp.cardIds);
+
+    if (exp.kind === "stage") {
+      const stage = EXPEDITION_STAGES.find((s) => s.id === exp.stageId) || EXPEDITION_STAGES[0];
+      const chance = typeof exp.successChance === "number" ? exp.successChance : 100;
+      const succeeded = chance >= 100 || Math.random() * 100 < chance;
+      const rewardMult = typeof exp.rewardMult === "number" ? exp.rewardMult : 1;
+
+      state.activeExpeditions.splice(idx, 1);
+
+      if (!succeeded) {
+        const consolationDust = Math.max(15, Math.round(stage.baseDust * 0.5));
+        state.stardust += consolationDust;
+        lastExpeditionReward = {
+          missionName: `ด่าน ${stage.number}: ${stage.name}`,
+          missionIcon: "💫",
+          failed: true,
+          dust: consolationDust,
+          tokens: 0,
+          pityReduced: 0,
+          synergyPct: synergy.totalPct,
+          firstClear: false,
+          claimedAt: Date.now()
+        };
+        saveState();
+        updateTopbarWallet(true);
+        playGachaSfx("N");
+        toast(`พลังทีมยังไม่พอผ่านด่าน ${stage.number} — ได้รับเศษดาวปลอบใจ +${consolationDust} ✧ ลองอัปพลังทีมแล้วลุยใหม่นะ!`, "warn");
+        renderGachaView();
+        return true;
+      }
+
+      const isFirstClear = (state.stageClearStats[stage.id] || 0) === 0;
+      const farmDust = Math.round(stage.baseDust * rewardMult * (1 + synergy.totalPct / 100));
+      const finalDust = farmDust + (isFirstClear ? stage.firstClearDust : 0);
+      const finalTokens = stage.baseTokens + (isFirstClear ? stage.firstClearTokens : 0);
+
+      let pityReduced = 0;
+      if (stage.pityReduce > 0) {
+        const pityMax = getPityThreshold();
+        const before = state.pityCount;
+        state.pityCount = Math.min(pityMax - 1, state.pityCount + stage.pityReduce);
+        pityReduced = state.pityCount - before;
+      }
+
+      state.stardust += finalDust;
+      state.tokens += finalTokens;
+      state.stageClearStats[stage.id] = (state.stageClearStats[stage.id] || 0) + 1;
+      const unlockedNext = stage.number > state.highestClearedStage && stage.number < EXPEDITION_STAGES.length;
+      if (stage.number > state.highestClearedStage) {
+        state.highestClearedStage = stage.number;
+        if (stage.number < EXPEDITION_STAGES.length) {
+          selectedStageId = `stage-${stage.number + 1}`;
+        }
+      }
+
+      lastExpeditionReward = {
+        missionName: `ด่าน ${stage.number}: ${stage.name}`,
+        missionIcon: stage.icon,
+        failed: false,
+        firstClear: isFirstClear,
+        unlockedNextStage: unlockedNext ? stage.number + 1 : 0,
+        dust: finalDust,
+        tokens: finalTokens,
+        pityReduced,
+        synergyPct: synergy.totalPct,
+        claimedAt: Date.now()
+      };
+
+      saveState();
+      updateTopbarWallet(true);
+      playGachaSfx(isFirstClear ? "SSR" : "SR");
+      if (isFirstClear) triggerSsrCelebration();
+      const parts = [`+${finalDust} เศษดาว ✧`];
+      if (finalTokens > 0) parts.push(`+${finalTokens} เหรียญ ✦`);
+      if (pityReduced > 0) parts.push(`ลด Pity -${pityReduced}`);
+      const fcTag = isFirstClear ? " [FIRST CLEAR!]" : "";
+      toast(`🏆 เคลียร์ด่าน ${stage.number} สำเร็จ!${fcTag} รับ ${parts.join(" · ")}`, "success");
+      renderGachaView();
+      return true;
+    }
+
+    const mission = EXPEDITION_MISSIONS.find((m) => m.id === exp.missionId) || EXPEDITION_MISSIONS[0];
+
+    let rawDust = mission.baseDust;
+    let bonusDustHit = false;
+    if (mission.bonusDustChance > 0 && Math.random() < mission.bonusDustChance) {
+      rawDust += mission.bonusDustAmount;
+      bonusDustHit = true;
+    }
+    const finalDust = Math.round(rawDust * (1 + synergy.totalPct / 100));
+
+    let finalTokens = mission.baseTokens;
+    let bonusTokenHit = false;
+    if (mission.bonusTokenChance > 0 && Math.random() < mission.bonusTokenChance) {
+      finalTokens += mission.bonusTokenAmount;
+      bonusTokenHit = true;
+    }
+
+    let pityReduced = 0;
+    if (mission.pityReduce > 0) {
+      const pityMax = getPityThreshold();
+      const before = state.pityCount;
+      state.pityCount = Math.min(pityMax - 1, state.pityCount + mission.pityReduce);
+      pityReduced = state.pityCount - before;
+    }
+
+    state.stardust += finalDust;
+    state.tokens += finalTokens;
+    state.activeExpeditions.splice(idx, 1);
+
+    lastExpeditionReward = {
+      missionName: mission.name,
+      missionIcon: mission.icon,
+      failed: false,
+      firstClear: false,
+      dust: finalDust,
+      tokens: finalTokens,
+      pityReduced,
+      synergyPct: synergy.totalPct,
+      bonusDustHit,
+      bonusTokenHit,
+      claimedAt: Date.now()
+    };
+
+    saveState();
+    updateTopbarWallet(true);
+    playGachaSfx(finalTokens > 0 || finalDust >= 200 ? "SSR" : "SR");
+    const parts = [`+${finalDust} เศษดาว ✧`];
+    if (finalTokens > 0) parts.push(`+${finalTokens} เหรียญ ✦`);
+    if (pityReduced > 0) parts.push(`ลด Pity -${pityReduced}`);
+    toast(`🎁 รับรางวัลภารกิจ "${mission.name}" สำเร็จ! ${parts.join(" · ")}`, "success");
+    renderGachaView();
+    return true;
+  }
+
+  function startExpeditionTicker() {
+    if (expeditionTickTimer) return;
+    expeditionTickTimer = setInterval(() => {
+      if (!state.activeExpeditions || !state.activeExpeditions.length) return;
+      const gachaView = document.getElementById("view-gacha");
+      if (!gachaView || !gachaView.classList.contains("is-active")) return;
+
+      const now = Date.now();
+      let justFinished = false;
+      state.activeExpeditions.forEach((exp) => {
+        const timerEl = gachaView.querySelector(`[data-exp-timer="${exp.id}"]`);
+        const progEl = gachaView.querySelector(`[data-exp-progress="${exp.id}"]`);
+        const total = Math.max(1, exp.endTime - exp.startTime);
+        const remaining = Math.max(0, exp.endTime - now);
+        const pct = Math.min(100, Math.max(0, Math.round(((total - remaining) / total) * 100)));
+        if (timerEl) timerEl.textContent = remaining > 0 ? formatDurationHMS(remaining) : "00:00:00";
+        if (progEl) progEl.style.width = `${pct}%`;
+        if (remaining === 0 && timerEl && timerEl.dataset.expState === "running") {
+          justFinished = true;
+        }
+      });
+      if (justFinished) {
+        renderGachaView();
+      }
+    }, 1000);
+  }
+
   /* ==================== RECYCLE, CRAFT, SHOWCASE & QUESTS ==================== */
   function recycleCard(cardId) {
     const card = state.cards.find((c) => c.id === cardId);
     const count = state.owned[cardId] || 0;
     if (!card || count <= 1) {
       toast("ต้องมีใบซ้ำมากกว่า 1 ใบจึงจะย่อยได้", "warn");
+      return;
+    }
+    if (isCardOnExpedition(cardId)) {
+      toast("การ์ดใบนี้กำลังทำภารกิจ (On Expedition) ไม่สามารถย่อยได้จนกว่าภารกิจจะเสร็จ", "warn");
       return;
     }
     const dustGain = RARITY_META[card.rarity]?.dustRecycle || 10;
@@ -1556,15 +2237,25 @@
   }
 
   function getTotalDuplicateCount() {
-    return state.cards.reduce((sum, c) => sum + Math.max(0, (state.owned[c.id] || 0) - 1), 0);
+    const busy = getBusyExpeditionCardIds();
+    return state.cards.reduce((sum, c) => {
+      if (busy.has(c.id)) return sum;
+      return sum + Math.max(0, (state.owned[c.id] || 0) - 1);
+    }, 0);
   }
 
   function recycleAllDuplicates() {
+    const busy = getBusyExpeditionCardIds();
     let totalCards = 0;
     let totalDust = 0;
+    let skippedBusy = 0;
     state.cards.forEach((card) => {
       const count = state.owned[card.id] || 0;
       if (count > 1) {
+        if (busy.has(card.id)) {
+          skippedBusy += 1;
+          return;
+        }
         const extra = count - 1;
         state.owned[card.id] = 1;
         totalCards += extra;
@@ -1572,13 +2263,18 @@
       }
     });
     if (totalCards === 0) {
-      toast("ยังไม่มีการ์ดซ้ำให้ย่อยในตอนนี้");
+      toast(
+        skippedBusy > 0
+          ? "การ์ดซ้ำที่มีอยู่กำลังทำภารกิจ (On Expedition) จึงถูกล็อกไว้"
+          : "ยังไม่มีการ์ดซ้ำให้ย่อยในตอนนี้"
+      );
       return;
     }
     state.stardust += totalDust;
     saveState();
     playGachaSfx("SR");
-    toast(`ย่อยการ์ดซ้ำ ${totalCards} ใบ ได้รับ +${totalDust} เศษดาว ✧`, "success");
+    const skipNote = skippedBusy > 0 ? ` (ข้าม ${skippedBusy} ใบที่กำลังทำภารกิจ)` : "";
+    toast(`ย่อยการ์ดซ้ำ ${totalCards} ใบ ได้รับ +${totalDust} เศษดาว ✧${skipNote}`, "success");
     renderGachaView();
   }
 
@@ -2635,22 +3331,25 @@
       filtered = [...filtered].sort((a, b) => String(a.name).localeCompare(String(b.name)));
     }
 
+    const busyCardIds = getBusyExpeditionCardIds();
     const cardsHtml = filtered.length
       ? filtered
           .map((card) => {
             const count = state.owned[card.id] || 0;
             const owned = count > 0;
             const isFav = state.showcase.includes(card.id);
+            const onExp = busyCardIds.has(card.id);
             const rLower = card.rarity.toLowerCase();
             const craftCost = RARITY_META[card.rarity]?.dustCraft || 60;
             const recycleVal = RARITY_META[card.rarity]?.dustRecycle || 10;
 
             return `
-              <article class="gacha-album-card rarity-${rLower} ${owned ? "is-owned" : "is-unowned"}">
+              <article class="gacha-album-card rarity-${rLower} ${owned ? "is-owned" : "is-unowned"} ${onExp ? "is-on-expedition" : ""}">
                 <div class="gacha-card-click" ${owned ? `data-gacha-preview="${escapeHtml(card.id)}" title="คลิกเพื่อดูเต็มใบ"` : ""}>
                   ${renderCardArtHtml(card, !owned, true)}
                   ${owned && count > 1 ? `<span class="gacha-dup-badge">×${count}</span>` : ""}
                   ${owned && isFav ? `<span class="gacha-fav-badge" title="แปะโชว์หน้า Home & Chat">★</span>` : ""}
+                  ${owned && onExp ? `<span class="gacha-exp-badge" title="การ์ดใบนี้กำลังทำภารกิจอยู่">🧭 On Expedition</span>` : ""}
                 </div>
                 <div class="gacha-album-meta">
                   <div class="gacha-card-name">${owned ? escapeHtml(card.name) : "??? (ยังไม่ปลดล็อก)"}</div>
@@ -2669,7 +3368,9 @@
                           <button type="button" class="btn-pill btn-ghost btn-sm" data-gacha-share="${escapeHtml(card.id)}" style="flex:1;padding:4px 8px;font-size:0.72rem;">อวดแชท</button>
                           ${
                             count > 1
-                              ? `<button type="button" class="btn-pill btn-ghost btn-sm" data-gacha-recycle="${escapeHtml(card.id)}" title="ย่อยใบซ้ำ +${recycleVal}✧" style="padding:4px 8px;font-size:0.72rem;">ย่อย +${recycleVal}✧</button>`
+                              ? onExp
+                                ? `<button type="button" class="btn-pill btn-ghost btn-sm" disabled title="ล็อกไว้ระหว่างทำภารกิจ" style="padding:4px 8px;font-size:0.72rem;opacity:0.6;">🔒 ติดภารกิจ</button>`
+                                : `<button type="button" class="btn-pill btn-ghost btn-sm" data-gacha-recycle="${escapeHtml(card.id)}" title="ย่อยใบซ้ำ +${recycleVal}✧" style="padding:4px 8px;font-size:0.72rem;">ย่อย +${recycleVal}✧</button>`
                               : ""
                           }
                         </div>
@@ -2733,6 +3434,370 @@
       </article>
 
       <div class="gacha-album-grid">${cardsHtml}</div>
+    `;
+  }
+
+  /* ==================== SUBTAB 2.5: CARD EXPEDITION, POWER & STAGE PROGRESSION ==================== */
+  function renderExpeditionPanel() {
+    const now = Date.now();
+    const busyIds = getBusyExpeditionCardIds();
+    selectedExpeditionTeam = selectedExpeditionTeam.filter(
+      (id) => (state.owned[id] || 0) > 0 && !busyIds.has(id)
+    );
+
+    const activeMissionIds = new Set((state.activeExpeditions || []).filter((e) => e.kind !== "stage").map((e) => e.missionId));
+    const activeStageIds = new Set((state.activeExpeditions || []).filter((e) => e.kind === "stage").map((e) => e.stageId));
+
+    const selectedMission =
+      EXPEDITION_MISSIONS.find((m) => m.id === selectedExpeditionMissionId) || EXPEDITION_MISSIONS[0];
+    const isSelectedMissionRunning = activeMissionIds.has(selectedMission.id);
+
+    const selectedStage =
+      EXPEDITION_STAGES.find((s) => s.id === selectedStageId) || EXPEDITION_STAGES[0];
+    const isSelectedStageUnlocked = isStageUnlocked(selectedStage);
+    const isSelectedStageRunning = activeStageIds.has(selectedStage.id);
+    const isSelectedStageFirstClear = (state.stageClearStats[selectedStage.id] || 0) === 0;
+
+    const teamPowerInfo = calculateTeamPower(selectedExpeditionTeam);
+    const synergy = calculateExpeditionSynergy(selectedExpeditionTeam);
+    const readiness = evaluateStageReadiness(selectedStage, teamPowerInfo.totalPower);
+
+    const previewMissionDust = Math.round(selectedMission.baseDust * (1 + synergy.totalPct / 100));
+    const previewStageDust = Math.round(
+      selectedStage.baseDust * readiness.rewardMult * (1 + synergy.totalPct / 100)
+    );
+
+    // Animated Reward Claim Summary Banner
+    const rewardBannerHtml = lastExpeditionReward
+      ? `
+        <article class="bento-card gacha-exp-reward-banner ${lastExpeditionReward.failed ? "is-failed" : ""}">
+          <div class="gacha-exp-reward-left">
+            <span class="gacha-exp-reward-icon">${escapeHtml(lastExpeditionReward.missionIcon || "🎁")}</span>
+            <div>
+              <div class="quiet-meta">
+                ${lastExpeditionReward.failed ? "💫 พลังทีมยังไม่ถึงเกณฑ์" : "✨ ภารกิจสำเร็จ"} · ${escapeHtml(lastExpeditionReward.missionName)}
+              </div>
+              <div class="gacha-exp-reward-nums">
+                ${lastExpeditionReward.firstClear ? `<span class="gacha-exp-reward-pill is-firstclear">🎉 FIRST CLEAR!</span>` : ""}
+                ${lastExpeditionReward.unlockedNextStage ? `<span class="gacha-exp-reward-pill is-unlock">🔓 ปลดล็อกด่าน ${lastExpeditionReward.unlockedNextStage}!</span>` : ""}
+                <span class="gacha-exp-reward-pill is-dust">+${lastExpeditionReward.dust} เศษดาว ✧</span>
+                ${lastExpeditionReward.tokens > 0 ? `<span class="gacha-exp-reward-pill is-token">+${lastExpeditionReward.tokens} เหรียญ ✦</span>` : ""}
+                ${lastExpeditionReward.pityReduced > 0 ? `<span class="gacha-exp-reward-pill is-pity">ลด Pity -${lastExpeditionReward.pityReduced}</span>` : ""}
+                ${lastExpeditionReward.synergyPct > 0 && !lastExpeditionReward.failed ? `<span class="gacha-exp-reward-pill is-syn">Synergy +${lastExpeditionReward.synergyPct}%</span>` : ""}
+                ${lastExpeditionReward.bonusDustHit ? `<span class="gacha-exp-reward-pill is-bonus">โบนัส +50 ✧ ติด!</span>` : ""}
+                ${lastExpeditionReward.bonusTokenHit ? `<span class="gacha-exp-reward-pill is-bonus">ดรอปเหรียญพิเศษ!</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="text-btn" id="gacha-exp-dismiss-reward">✕ ปิด</button>
+        </article>
+      `
+      : "";
+
+    // Active Expeditions List (supports both Stage & Timed Missions)
+    const activeListHtml = (state.activeExpeditions || []).length
+      ? state.activeExpeditions
+          .map((exp) => {
+            const isStage = exp.kind === "stage";
+            const stage = isStage ? (EXPEDITION_STAGES.find((s) => s.id === exp.stageId) || EXPEDITION_STAGES[0]) : null;
+            const mission = !isStage ? (EXPEDITION_MISSIONS.find((m) => m.id === exp.missionId) || EXPEDITION_MISSIONS[0]) : null;
+
+            const titleText = isStage
+              ? `ด่าน ${stage.number}: ${stage.name}`
+              : `${mission.name} (${mission.durationLabel})`;
+            const iconText = isStage ? stage.icon : mission.icon;
+            const total = Math.max(1, exp.endTime - exp.startTime);
+            const remaining = Math.max(0, exp.endTime - now);
+            const isDone = remaining <= 0;
+            const pct = Math.min(100, Math.max(0, Math.round(((total - remaining) / total) * 100)));
+            const expSynergy = calculateExpeditionSynergy(exp.cardIds);
+            const expPower = exp.teamPower || calculateTeamPower(exp.cardIds).totalPower;
+            const metaLine = isStage
+              ? `พลังทีม ⚡${expPower.toLocaleString()} / ${stage.recommendedPower.toLocaleString()} · โอกาสสำเร็จ ${exp.successChance || 100}%${expSynergy.totalPct > 0 ? ` · Synergy +${expSynergy.totalPct}%` : ""}`
+              : `${mission.rewardText} · พลังทีม ⚡${expPower.toLocaleString()}${expSynergy.totalPct > 0 ? ` · Synergy +${expSynergy.totalPct}%` : ""}`;
+
+            const teamHtml = exp.cardIds
+              .map((id) => {
+                const c = state.cards.find((x) => x.id === id);
+                if (!c) return "";
+                return `
+                  <div class="gacha-exp-team-chip rarity-${c.rarity.toLowerCase()}">
+                    <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" onerror="this.style.display='none';" />
+                    <span>${escapeHtml(c.name.split("—")[0].trim())}</span>
+                    <span class="gacha-rarity-chip rarity-${c.rarity.toLowerCase()}">${escapeHtml(c.rarity)}</span>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="gacha-exp-active-card ${isDone ? "is-ready" : ""}">
+                <div class="gacha-exp-active-head">
+                  <div class="gacha-exp-title-row">
+                    <span class="gacha-exp-icon">${iconText}</span>
+                    <div>
+                      <strong>${escapeHtml(titleText)}</strong>
+                      <div class="quiet-meta">${escapeHtml(metaLine)}</div>
+                    </div>
+                  </div>
+                  <span class="gacha-exp-timer-pill ${isDone ? "is-ready" : ""}" data-exp-timer="${escapeHtml(exp.id)}" data-exp-state="${isDone ? "done" : "running"}">
+                    ${isDone ? "✓ พร้อมรับรางวัล!" : formatDurationHMS(remaining)}
+                  </span>
+                </div>
+
+                <div class="progress-bar-track" style="margin:10px 0;">
+                  <div class="progress-fill gacha-progress-fill" data-exp-progress="${escapeHtml(exp.id)}" style="width:${pct}%;"></div>
+                </div>
+
+                <div class="gacha-exp-active-foot">
+                  <div class="gacha-exp-team-row">${teamHtml}</div>
+                  <div class="gacha-exp-active-actions">
+                    ${
+                      isDone
+                        ? `<button type="button" class="btn-pill btn-gacha-lime btn-sm" data-exp-claim="${escapeHtml(exp.id)}">🎁 รับรางวัล (Claim Reward)</button>`
+                        : `<button type="button" class="btn-pill btn-ghost btn-sm" data-exp-speedup="${escapeHtml(exp.id)}" title="ใช้ ${EXPEDITION_SPEEDUP_COST} เศษดาวเพื่อจบภารกิจทันที">⚡ เร่งเวลา (${EXPEDITION_SPEEDUP_COST} ✧)</button>`
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div class="empty-state" style="padding:16px;">ยังไม่มีทีมที่กำลังลุยด่าน/ทำภารกิจ เลือกด่านและจัดทีม 1–3 ใบด้านล่างเพื่อเริ่มได้เลย!</div>`;
+
+    // Stage Progression Cards (Stage 1 - 8)
+    const stagesHtml = EXPEDITION_STAGES.map((st) => {
+      const unlocked = isStageUnlocked(st);
+      const clearCount = state.stageClearStats[st.id] || 0;
+      const cleared = clearCount > 0 || st.number <= state.highestClearedStage;
+      const running = activeStageIds.has(st.id);
+      const selected = selectedStageId === st.id;
+      return `
+        <button
+          type="button"
+          class="gacha-stage-card ${selected ? "is-selected" : ""} ${cleared ? "is-cleared" : ""} ${!unlocked ? "is-locked" : ""} ${running ? "is-running" : ""}"
+          data-exp-select-stage="${escapeHtml(st.id)}"
+          ${!unlocked ? "disabled" : ""}
+        >
+          <div class="gacha-stage-top">
+            <span class="gacha-stage-num">STAGE ${st.number}</span>
+            <span class="gacha-stage-power">⚡ ${st.recommendedPower.toLocaleString()}</span>
+          </div>
+          <div class="gacha-stage-title-row">
+            <span class="gacha-stage-icon">${unlocked ? st.icon : "🔒"}</span>
+            <div style="min-width:0;">
+              <strong class="gacha-stage-name">${escapeHtml(st.name)}</strong>
+              <div class="quiet-meta">${escapeHtml(st.theme)} · ${escapeHtml(st.durationLabel)}</div>
+            </div>
+          </div>
+          <div class="gacha-stage-rewards">
+            <span>ฟาร์ม: +${st.baseDust}✧${st.baseTokens > 0 ? ` · +${st.baseTokens}✦` : ""}${st.pityReduce > 0 ? ` · Pity-${st.pityReduce}` : ""}</span>
+          </div>
+          <div class="gacha-stage-status">
+            ${
+              !unlocked
+                ? `<span class="gacha-stage-pill is-locked">🔒 ผ่านด่าน ${st.number - 1} ก่อน</span>`
+                : running
+                  ? `<span class="gacha-stage-pill is-running">🧭 กำลังลุยด่าน</span>`
+                  : cleared
+                    ? `<span class="gacha-stage-pill is-cleared">✓ ผ่านแล้ว (×${Math.max(1, clearCount)}) · ฟาร์มซ้ำได้</span>`
+                    : `<span class="gacha-stage-pill is-first">🎁 First Clear: +${st.firstClearTokens}✦ +${st.firstClearDust}✧</span>`
+            }
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    // Timed Mission Cards (3 tiers)
+    const missionsHtml = EXPEDITION_MISSIONS.map((m) => {
+      const running = activeMissionIds.has(m.id);
+      const selected = selectedExpeditionMissionId === m.id;
+      return `
+        <button type="button" class="gacha-exp-mission-card tone-${m.tone} ${selected ? "is-selected" : ""} ${running ? "is-running" : ""}" data-exp-select-mission="${escapeHtml(m.id)}">
+          <div class="gacha-exp-mission-top">
+            <span class="gacha-exp-icon">${m.icon}</span>
+            <span class="count-pill">${escapeHtml(m.durationLabel)}</span>
+          </div>
+          <strong class="gacha-exp-mission-name">${escapeHtml(m.name)}</strong>
+          <p class="gacha-exp-mission-reward">${escapeHtml(m.rewardText)}</p>
+          ${running ? `<span class="gacha-exp-running-tag">🧭 กำลังดำเนินการ</span>` : ""}
+        </button>
+      `;
+    }).join("");
+
+    // Owned Cards Picker sorted by Card Power descending
+    const ownedCards = state.cards
+      .filter((c) => (state.owned[c.id] || 0) > 0)
+      .sort((a, b) => getCardPower(b).total - getCardPower(a).total);
+
+    const pickerHtml = ownedCards.length
+      ? ownedCards
+          .map((card) => {
+            const isPicked = selectedExpeditionTeam.includes(card.id);
+            const isBusy = busyIds.has(card.id);
+            const rLower = card.rarity.toLowerCase();
+            const cp = getCardPower(card);
+            return `
+              <button
+                type="button"
+                class="gacha-exp-pick-card rarity-${rLower} ${isPicked ? "is-picked" : ""} ${isBusy ? "is-busy" : ""}"
+                data-exp-toggle-card="${escapeHtml(card.id)}"
+                ${isBusy ? "disabled" : ""}
+              >
+                <div class="gacha-exp-pick-thumb">
+                  <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" onerror="this.style.display='none';" />
+                  <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(card.rarity)}</span>
+                  <span class="gacha-power-badge">⚡${cp.total}</span>
+                  ${isPicked ? `<span class="gacha-exp-picked-check">✓</span>` : ""}
+                  ${isBusy ? `<span class="gacha-exp-busy-tag">On Expedition</span>` : ""}
+                </div>
+                <div class="gacha-exp-pick-info">
+                  <div class="gacha-exp-pick-name">${escapeHtml(card.name)}</div>
+                  <div class="quiet-meta">เซ็ต ${escapeHtml(card.set || "Custom")}${cp.level > 1 ? ` · Lv.${cp.level}` : ""}</div>
+                </div>
+              </button>
+            `;
+          })
+          .join("")
+      : `<div class="empty-state" style="grid-column:1/-1;">ยังไม่มีการ์ดในสมุดสะสม ลองไปสุ่มการ์ดในแท็บ "ตู้สุ่ม" ก่อนนะ!</div>`;
+
+    const synergyParts = [];
+    if (synergy.ssrCount > 0) synergyParts.push(`SSR ×${synergy.ssrCount} (+${synergy.ssrCount * 30}%)`);
+    if (synergy.srCount > 0) synergyParts.push(`SR ×${synergy.srCount} (+${synergy.srCount * 15}%)`);
+    if (synergy.sameSet) synergyParts.push(`เซ็ต ${synergy.setName} ครบ 3 ใบ (+20%)`);
+    const synergyDetailText = synergyParts.length
+      ? `โบนัสรางวัล: ${synergyParts.join(" · ")} (รวม +${synergy.totalPct}%)`
+      : "ใส่การ์ด SR (+15%), SSR (+30%) หรือเซ็ตเดียวกัน (+10%/+20% Power) เพื่อเพิ่มพลังและรางวัล!";
+
+    // Readiness / Warning Box for Stage mode
+    let stageReadinessHtml = "";
+    if (expeditionMode === "stage") {
+      if (selectedExpeditionTeam.length === 0) {
+        stageReadinessHtml = `
+          <div class="gacha-stage-readiness is-neutral">
+            <span>🎯 ด่าน ${selectedStage.number}: <strong>${escapeHtml(selectedStage.name)}</strong> — แนะนำพลัง <strong>⚡${selectedStage.recommendedPower.toLocaleString()}</strong> (เลือกการ์ด 1–3 ใบด้านล่างเพื่อคำนวณพลังทีม)</span>
+          </div>
+        `;
+      } else if (readiness.isUnderpowered) {
+        const extraTimePct = Math.round((readiness.durationMult - 1) * 100);
+        const rewPct = Math.round(readiness.rewardMult * 100);
+        stageReadinessHtml = `
+          <div class="gacha-stage-readiness is-warn">
+            <span>⚠️ <strong>พลังทีมต่ำกว่าเกณฑ์</strong> (⚡${teamPowerInfo.totalPower.toLocaleString()} / ⚡${selectedStage.recommendedPower.toLocaleString()}) — ส่งลุยได้แต่โอกาสสำเร็จ <strong>${readiness.successChance}%</strong> · ใช้เวลานานขึ้น <strong>+${extraTimePct}%</strong> (${formatDurationHMS(readiness.effectiveDurationMs)}) · รางวัลฟาร์มเหลือ <strong>${rewPct}%</strong></span>
+          </div>
+        `;
+      } else {
+        stageReadinessHtml = `
+          <div class="gacha-stage-readiness is-optimal">
+            <span>✓ <strong>พลังทีมถึงเกณฑ์!</strong> (⚡${teamPowerInfo.totalPower.toLocaleString()} / ⚡${selectedStage.recommendedPower.toLocaleString()}) · โอกาสสำเร็จ <strong>100%</strong> · รางวัลเต็ม <strong>+${previewStageDust} ✧</strong>${selectedStage.baseTokens > 0 ? ` · +${selectedStage.baseTokens} ✦` : ""}${isSelectedStageFirstClear ? ` (+โบนัส First Clear +${selectedStage.firstClearTokens}✦ +${selectedStage.firstClearDust}✧)` : ""}</span>
+          </div>
+        `;
+      }
+    }
+
+    const canReuseLastTeam =
+      (state.lastExpeditionTeam || []).length > 0 &&
+      state.lastExpeditionTeam.some((id) => (state.owned[id] || 0) > 0 && !busyIds.has(id));
+
+    return `
+      ${rewardBannerHtml}
+
+      <article class="bento-card" style="margin-bottom:20px;">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div class="card-title-group">
+            <span class="card-badge badge-violet">IDLE FARM · REAL-TIME</span>
+            <h2 class="card-title">ภารกิจที่กำลังดำเนินการ (${(state.activeExpeditions || []).length}/3)</h2>
+          </div>
+          <div class="gacha-exp-wallet-mini">
+            <span class="count-pill">🏆 ผ่านแล้ว ${state.highestClearedStage}/${EXPEDITION_STAGES.length} ด่าน</span>
+            <span class="count-pill">✦ ${state.tokens}</span>
+            <span class="count-pill">✧ ${state.stardust}</span>
+          </div>
+        </div>
+        <div class="gacha-exp-active-list">${activeListHtml}</div>
+      </article>
+
+      <article class="bento-card">
+        <div class="card-header" style="margin-bottom:14px;">
+          <div class="card-title-group">
+            <span class="card-badge badge-peach">EXPEDITION &amp; STAGE PROGRESSION</span>
+            <h2 class="card-title">${expeditionMode === "stage" ? "ลุยด่านปลดล็อก (Stage 1–8)" : "ภารกิจเวลา (1 / 4 / 8 ชม.)"}</h2>
+          </div>
+          <div class="gacha-exp-mode-tabs" role="tablist" aria-label="โหมดส่งภารกิจ">
+            <button type="button" class="pill-chip ${expeditionMode === "stage" ? "is-active" : ""}" data-exp-mode="stage">🏆 ลุยด่าน (1–8)</button>
+            <button type="button" class="pill-chip ${expeditionMode === "mission" ? "is-active" : ""}" data-exp-mode="mission">⏱️ ภารกิจเวลา</button>
+          </div>
+        </div>
+
+        ${
+          expeditionMode === "stage"
+            ? `<div class="gacha-stages-grid">${stagesHtml}</div>`
+            : `<div class="gacha-exp-missions-grid">${missionsHtml}</div>`
+        }
+
+        <div class="gacha-exp-synergy-bar">
+          <div class="gacha-team-power-summary">
+            <span class="gacha-team-power-pill">⚡ พลังทีม: ${teamPowerInfo.totalPower.toLocaleString()}</span>
+            ${
+              teamPowerInfo.setPowerPct > 0
+                ? `<span class="gacha-set-power-chip">✨ เซ็ต ${escapeHtml(teamPowerInfo.synergySet)} ×${teamPowerInfo.synergyCount} (+${teamPowerInfo.setPowerPct}% Power)</span>`
+                : ""
+            }
+            <span class="quiet-meta">${escapeHtml(synergyDetailText)}</span>
+          </div>
+          ${
+            expeditionMode === "mission"
+              ? `<div class="gacha-exp-preview-reward">
+                  <span>คาดว่าจะได้รับ: <strong>+${previewMissionDust} เศษดาว ✧</strong>${selectedMission.baseTokens > 0 ? ` · <strong>+${selectedMission.baseTokens} ✦</strong>` : ""}${selectedMission.pityReduce > 0 ? ` · <strong>Pity -${selectedMission.pityReduce}</strong>` : ""}</span>
+                </div>`
+              : ""
+          }
+        </div>
+
+        ${stageReadinessHtml}
+
+        <div class="gacha-exp-dispatch-row">
+          ${
+            expeditionMode === "stage"
+              ? `
+                <button
+                  type="button"
+                  class="btn-pill btn-gacha-violet"
+                  id="gacha-exp-start-stage-btn"
+                  ${!isSelectedStageUnlocked || isSelectedStageRunning || selectedExpeditionTeam.length < 1 ? "disabled" : ""}
+                >
+                  ${
+                    isSelectedStageRunning
+                      ? `🧭 กำลังลุยด่าน ${selectedStage.number} อยู่`
+                      : `🏆 ส่งทีมลุยด่าน ${selectedStage.number}: ${escapeHtml(selectedStage.name)} (${selectedExpeditionTeam.length}/3)`
+                  }
+                </button>
+              `
+              : `
+                <button
+                  type="button"
+                  class="btn-pill btn-gacha-violet"
+                  id="gacha-exp-start-btn"
+                  ${isSelectedMissionRunning || selectedExpeditionTeam.length < 1 ? "disabled" : ""}
+                >
+                  ${
+                    isSelectedMissionRunning
+                      ? `🧭 ภารกิจ "${escapeHtml(selectedMission.name)}" กำลังทำงานอยู่`
+                      : `🧭 ส่งทีมทำภารกิจ "${escapeHtml(selectedMission.name)}" (${selectedExpeditionTeam.length}/3)`
+                  }
+                </button>
+              `
+          }
+          <button type="button" class="btn-pill btn-gacha-lime btn-sm" id="gacha-exp-auto-team" ${ownedCards.length === 0 ? "disabled" : ""}>✨ จัดทีมพลังสูงสุด</button>
+          ${canReuseLastTeam ? `<button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-exp-last-team">↺ ทีมล่าสุด (⚡${(state.lastTeamPower || 0).toLocaleString()})</button>` : ""}
+          ${selectedExpeditionTeam.length > 0 ? `<button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-exp-clear-team">ล้างทีม</button>` : ""}
+        </div>
+
+        <div class="gacha-exp-picker-head">
+          <span class="quiet-meta">เลือกการ์ดเข้าทีม (${ownedCards.length} ใบ · เรียงตามค่าพลัง ⚡ · การ์ดซ้ำช่วยเพิ่ม Lv &amp; Power)</span>
+        </div>
+        <div class="gacha-exp-picker-grid">${pickerHtml}</div>
+      </article>
     `;
   }
 
@@ -3072,21 +4137,25 @@
     if (!root) return;
 
     const claimableQuests = SET_QUESTS.filter((q) => isQuestCompleted(q) && !state.claimedQuests.includes(q.id)).length;
+    const readyExpeditions = (state.activeExpeditions || []).filter((e) => Date.now() >= e.endTime).length;
+    const activeExpCount = (state.activeExpeditions || []).length;
 
     const panelHtml =
       activeSubtab === "album"
         ? renderAlbumPanel()
-        : activeSubtab === "quests"
-          ? renderQuestsPanel()
-          : activeSubtab === "manage"
-            ? renderManagePanel()
-            : renderPullPanel();
+        : activeSubtab === "expedition"
+          ? renderExpeditionPanel()
+          : activeSubtab === "quests"
+            ? renderQuestsPanel()
+            : activeSubtab === "manage"
+              ? renderManagePanel()
+              : renderPullPanel();
 
     root.innerHTML = `
       <div class="view-header">
         <div>
           <h1 class="view-title">${icon("gacha", "is-lg")}Photo Card Gacha</h1>
-          <p class="view-subtitle">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · การ์ดดวงประจำวัน · บันทึก PNG &amp; ซิงก์ข้ามเครื่อง</p>
+          <p class="view-subtitle">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · ส่งการ์ดทำภารกิจ · บันทึก PNG &amp; ซิงก์ข้ามเครื่อง</p>
         </div>
         <div class="gacha-header-controls">
           <div class="gacha-cloud-bar">
@@ -3101,6 +4170,9 @@
           <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Gacha">
             <button type="button" class="pill-chip ${activeSubtab === "pull" ? "is-active" : ""}" data-gacha-subtab="pull">ตู้สุ่ม</button>
             <button type="button" class="pill-chip ${activeSubtab === "album" ? "is-active" : ""}" data-gacha-subtab="album">สมุดสะสม</button>
+            <button type="button" class="pill-chip ${activeSubtab === "expedition" ? "is-active" : ""}" data-gacha-subtab="expedition">
+              🧭 ส่งภารกิจ${readyExpeditions > 0 ? ` (รับได้ ${readyExpeditions}!)` : activeExpCount > 0 ? ` (${activeExpCount})` : ""}
+            </button>
             <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
               เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
             </button>
@@ -3123,6 +4195,89 @@
         storage.set(SUBTAB_KEY, activeSubtab);
         renderGachaView();
       });
+    });
+
+    // Expedition Board & Stage Progression events
+    root.querySelectorAll("[data-exp-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        expeditionMode = btn.dataset.expMode === "mission" ? "mission" : "stage";
+        renderGachaView();
+      });
+    });
+    root.querySelectorAll("[data-exp-select-stage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStageId = btn.dataset.expSelectStage;
+        renderGachaView();
+      });
+    });
+    root.querySelectorAll("[data-exp-select-mission]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedExpeditionMissionId = btn.dataset.expSelectMission;
+        renderGachaView();
+      });
+    });
+    root.querySelectorAll("[data-exp-toggle-card]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.expToggleCard;
+        if (!id || isCardOnExpedition(id)) return;
+        const idx = selectedExpeditionTeam.indexOf(id);
+        if (idx >= 0) {
+          selectedExpeditionTeam.splice(idx, 1);
+        } else {
+          if (selectedExpeditionTeam.length >= 3) {
+            toast("เลือกการ์ดเข้าทีมได้สูงสุด 3 ใบ", "warn");
+            return;
+          }
+          selectedExpeditionTeam.push(id);
+        }
+        renderGachaView();
+      });
+    });
+    root.querySelector("#gacha-exp-start-stage-btn")?.addEventListener("click", () => {
+      startStageExpedition(selectedStageId, selectedExpeditionTeam);
+    });
+    root.querySelector("#gacha-exp-start-btn")?.addEventListener("click", () => {
+      startExpedition(selectedExpeditionMissionId, selectedExpeditionTeam);
+    });
+    root.querySelector("#gacha-exp-auto-team")?.addEventListener("click", () => {
+      const busy = getBusyExpeditionCardIds();
+      const top3 = state.cards
+        .filter((c) => (state.owned[c.id] || 0) > 0 && !busy.has(c.id))
+        .sort((a, b) => getCardPower(b).total - getCardPower(a).total)
+        .slice(0, 3)
+        .map((c) => c.id);
+      if (!top3.length) {
+        toast("ไม่มีการ์ดว่างให้จัดทีมในตอนนี้", "warn");
+        return;
+      }
+      selectedExpeditionTeam = top3;
+      const tp = calculateTeamPower(top3);
+      toast(`✨ จัดทีมพลังสูงสุดแล้ว (⚡${tp.totalPower.toLocaleString()})`, "success");
+      renderGachaView();
+    });
+    root.querySelector("#gacha-exp-last-team")?.addEventListener("click", () => {
+      const busy = getBusyExpeditionCardIds();
+      const usable = (state.lastExpeditionTeam || []).filter((id) => (state.owned[id] || 0) > 0 && !busy.has(id)).slice(0, 3);
+      if (!usable.length) {
+        toast("การ์ดในทีมล่าสุดกำลังติดภารกิจอยู่", "warn");
+        return;
+      }
+      selectedExpeditionTeam = usable;
+      renderGachaView();
+    });
+    root.querySelector("#gacha-exp-clear-team")?.addEventListener("click", () => {
+      selectedExpeditionTeam = [];
+      renderGachaView();
+    });
+    root.querySelectorAll("[data-exp-speedup]").forEach((btn) => {
+      btn.addEventListener("click", () => speedUpExpedition(btn.dataset.expSpeedup));
+    });
+    root.querySelectorAll("[data-exp-claim]").forEach((btn) => {
+      btn.addEventListener("click", () => claimExpeditionReward(btn.dataset.expClaim));
+    });
+    root.querySelector("#gacha-exp-dismiss-reward")?.addEventListener("click", () => {
+      lastExpeditionReward = null;
+      renderGachaView();
     });
 
     // Banner selection
@@ -3440,6 +4595,12 @@
     earnToken,
     earnArcadeReward,
     redeemCode,
+    startExpedition,
+    startStageExpedition,
+    speedUpExpedition,
+    claimExpeditionReward,
+    getCardPower,
+    calculateTeamPower,
     syncNow: manualSyncNow,
     getSyncStatus: () => cloudSyncStatus,
     getTokens: () => state.tokens,
@@ -3453,13 +4614,17 @@
     render: renderGachaView
   };
 
-  window.addEventListener("beforeunload", detachCloudListener);
+  window.addEventListener("beforeunload", () => {
+    detachCloudListener();
+    if (expeditionTickTimer) clearInterval(expeditionTickTimer);
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
     applyFortuneTheme();
     updateTopbarWallet();
     renderHomeShowcase();
     renderGachaView();
+    startExpeditionTicker();
 
     document.getElementById("topbar-gacha-tokens")?.addEventListener("click", () => {
       switchTab("gacha");

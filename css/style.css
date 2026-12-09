@@ -6502,6 +6502,638 @@ html[data-theme="dark"] .gacha-redeem-code-tag {
   }
 }
 
+/* ==================== CARD EXPEDITION / IDLE FARM ==================== */
+.gacha-exp-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 6;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(109, 40, 217, 0.9);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.gacha-album-card.is-on-expedition {
+  border-color: #8B5CF6;
+}
+
+.gacha-exp-reward-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #F5F3FF 0%, #ECFCCB 52%, #FFF7ED 100%) !important;
+  border: 1.5px solid #A78BFA !important;
+  animation: gachaCardReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gacha-exp-reward-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gacha-exp-reward-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.gacha-exp-reward-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.gacha-exp-reward-pill {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.gacha-exp-reward-pill.is-dust { background: #EDE9FE; color: #5B21B6; }
+.gacha-exp-reward-pill.is-token { background: #FEF3C7; color: #92400E; }
+.gacha-exp-reward-pill.is-pity { background: #ECFCCB; color: #365314; }
+.gacha-exp-reward-pill.is-syn { background: #FCE7F3; color: #9D174D; }
+.gacha-exp-reward-pill.is-bonus { background: #FFEDD5; color: #9A3412; }
+
+.gacha-exp-wallet-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gacha-exp-active-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gacha-exp-active-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-soft);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.gacha-exp-active-card.is-ready {
+  border-color: #84CC16;
+  box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.25);
+}
+
+.gacha-exp-active-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gacha-exp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gacha-exp-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.gacha-exp-timer-pill {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: rgba(139, 92, 246, 0.12);
+  color: #6D28D9;
+}
+
+.gacha-exp-timer-pill.is-ready {
+  background: #ECFCCB;
+  color: #365314;
+}
+
+.gacha-exp-active-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gacha-exp-team-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gacha-exp-team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 9999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.gacha-exp-team-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.gacha-exp-missions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gacha-exp-mission-card {
+  position: relative;
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.gacha-exp-mission-card:hover {
+  transform: translateY(-2px);
+}
+
+.gacha-exp-mission-card.is-selected {
+  border-color: #8B5CF6;
+  background: linear-gradient(150deg, #F5F3FF, #FFFFFF);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.gacha-exp-mission-card.is-running {
+  opacity: 0.72;
+}
+
+.gacha-exp-mission-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gacha-exp-mission-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.gacha-exp-mission-reward {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.gacha-exp-running-tag {
+  margin-top: 4px;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(139, 92, 246, 0.14);
+  color: #6D28D9;
+}
+
+.gacha-exp-synergy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(245, 243, 255, 0.8), rgba(255, 247, 237, 0.8));
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.gacha-exp-preview-reward {
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+.gacha-exp-dispatch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.gacha-exp-picker-head {
+  margin-bottom: 10px;
+}
+
+.gacha-exp-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.gacha-exp-pick-card {
+  text-align: left;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.gacha-exp-pick-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #A78BFA;
+}
+
+.gacha-exp-pick-card.is-picked {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.28);
+  background: #F5F3FF;
+}
+
+.gacha-exp-pick-card.is-busy {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gacha-exp-pick-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.gacha-exp-pick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gacha-exp-pick-thumb .gacha-rarity-chip {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+.gacha-exp-picked-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #8B5CF6;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.gacha-exp-busy-tag {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 9999px;
+  background: rgba(24, 24, 27, 0.8);
+  color: #FFFFFF;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.gacha-exp-pick-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark Mode Overrides for Card Expedition */
+html[data-theme="dark"] .gacha-exp-reward-banner {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(132, 204, 22, 0.12), rgba(251, 146, 60, 0.14)) !important;
+  border-color: rgba(167, 139, 250, 0.45) !important;
+}
+
+html[data-theme="dark"] .gacha-exp-mission-card.is-selected {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: #A78BFA;
+}
+
+html[data-theme="dark"] .gacha-exp-synergy-bar {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(251, 146, 60, 0.08));
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+html[data-theme="dark"] .gacha-exp-pick-card.is-picked {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: #A78BFA;
+}
+
+html[data-theme="dark"] .gacha-exp-timer-pill {
+  background: rgba(167, 139, 250, 0.2);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .gacha-exp-timer-pill.is-ready {
+  background: rgba(132, 204, 22, 0.22);
+  color: #BEF264;
+}
+
+@media (max-width: 767px) {
+  .gacha-exp-missions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== CARD POWER & STAGE PROGRESSION ==================== */
+.gacha-exp-mode-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gacha-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gacha-stage-card {
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.gacha-stage-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #A78BFA;
+}
+
+.gacha-stage-card.is-selected {
+  border-color: #8B5CF6;
+  background: linear-gradient(155deg, #F5F3FF, #FFFFFF);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.22);
+}
+
+.gacha-stage-card.is-cleared:not(.is-selected) {
+  border-color: rgba(132, 204, 22, 0.45);
+}
+
+.gacha-stage-card.is-locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.gacha-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gacha-stage-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #6D28D9;
+  background: rgba(139, 92, 246, 0.12);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.gacha-stage-power {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.gacha-stage-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gacha-stage-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.gacha-stage-name {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gacha-stage-rewards {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gacha-stage-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.gacha-stage-pill.is-first { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+.gacha-stage-pill.is-cleared { background: #ECFCCB; color: #365314; }
+.gacha-stage-pill.is-running { background: #EDE9FE; color: #5B21B6; }
+.gacha-stage-pill.is-locked { background: var(--bg-subtle); color: var(--text-muted); }
+
+.gacha-team-power-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gacha-team-power-pill {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #F59E0B, #FB923C);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+}
+
+.gacha-set-power-chip {
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #EDE9FE;
+  color: #5B21B6;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.gacha-power-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  z-index: 4;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(24, 24, 27, 0.8);
+  color: #FDE68A;
+  font-size: 0.65rem;
+  font-weight: 800;
+  backdrop-filter: blur(4px);
+}
+
+.gacha-stage-readiness {
+  padding: 10px 14px;
+  border-radius: 13px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.gacha-stage-readiness.is-neutral {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+.gacha-stage-readiness.is-optimal {
+  background: #F7FEE7;
+  border: 1.5px solid #BEF264;
+  color: #365314;
+}
+
+.gacha-stage-readiness.is-warn {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  color: #92400E;
+}
+
+.gacha-exp-reward-banner.is-failed {
+  background: linear-gradient(135deg, #FFFBEB, #FFF1F2) !important;
+  border-color: #FCD34D !important;
+}
+
+.gacha-exp-reward-pill.is-firstclear {
+  background: linear-gradient(135deg, #F59E0B, #EC4899);
+  color: #FFFFFF;
+}
+
+.gacha-exp-reward-pill.is-unlock {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+/* Dark Mode Overrides for Card Power & Stage Progression */
+html[data-theme="dark"] .gacha-stage-card.is-selected {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: #A78BFA;
+}
+
+html[data-theme="dark"] .gacha-stage-num {
+  background: rgba(167, 139, 250, 0.2);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .gacha-stage-power {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .gacha-stage-pill.is-first {
+  background: rgba(251, 146, 60, 0.16);
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #FDBA74;
+}
+
+html[data-theme="dark"] .gacha-stage-pill.is-cleared {
+  background: rgba(132, 204, 22, 0.2);
+  color: #BEF264;
+}
+
+html[data-theme="dark"] .gacha-set-power-chip {
+  background: rgba(167, 139, 250, 0.22);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .gacha-stage-readiness.is-optimal {
+  background: rgba(132, 204, 22, 0.14);
+  border-color: rgba(163, 230, 53, 0.35);
+  color: #BEF264;
+}
+
+html[data-theme="dark"] .gacha-stage-readiness.is-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .gacha-exp-reward-banner.is-failed {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(225, 29, 72, 0.12)) !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
+}
+
 
 
 
