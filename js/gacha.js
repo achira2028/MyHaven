@@ -68,6 +68,30 @@
         "card-luxe-07-sr", "card-luxe-08-sr", "card-luxe-09-sr", "card-luxe-10-sr", "card-luxe-11-sr", "card-luxe-12-sr"
       ],
       isBuiltin: true
+    },
+    {
+      id: "angel-rateup",
+      name: "ตู้พิเศษ Angel Runway",
+      tag: "ANGEL VIP",
+      desc: "รวมนางแบบ & ดารารันเวย์ระดับสูง SSR 14% · SR 36% (Rate-Up เซ็ต Angel 2×)",
+      rates: { SSR: 14, SR: 36, R: 25, N: 25 },
+      featuredIds: [
+        "card-angel-01-ssr", "card-angel-02-ssr", "card-angel-03-ssr", "card-angel-04-ssr", "card-angel-05-ssr",
+        "card-angel-06-ssr", "card-angel-07-ssr", "card-angel-08-ssr", "card-angel-09-ssr", "card-angel-10-ssr"
+      ],
+      isBuiltin: true
+    },
+    {
+      id: "noir-rateup",
+      name: "ตู้พิเศษ Velvet Noir",
+      tag: "AFTER DARK",
+      desc: "คอลเล็กชันพรมแดง & After-Dark Glamour ระดับสูง SSR 14% · SR 36% (Rate-Up เซ็ต Noir 2×)",
+      rates: { SSR: 14, SR: 36, R: 25, N: 25 },
+      featuredIds: [
+        "card-noir-01-ssr", "card-noir-02-ssr", "card-noir-03-ssr", "card-noir-04-ssr",
+        "card-noir-05-ssr", "card-noir-06-ssr", "card-noir-07-ssr", "card-noir-08-ssr"
+      ],
+      isBuiltin: true
     }
   ];
 
@@ -181,7 +205,51 @@
     { id: "card-luxe-09-sr", name: "Studio Velvet — Warm Glow", subtitle: "Portrait Muse", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-09-sr.jpg", isDefault: true },
     { id: "card-luxe-10-sr", name: "Ruby Corset — Velvet Night", subtitle: "Bold Silhouette", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-10-sr.jpg", isDefault: true },
     { id: "card-luxe-11-sr", name: "Pearl Silk — Morning Lounge", subtitle: "Luxury Editorial", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-11-sr.jpg", isDefault: true },
-    { id: "card-luxe-12-sr", name: "Parisian Muse — Couture Finale", subtitle: "Runway Radiance", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-12-sr.jpg", isDefault: true }
+    { id: "card-luxe-12-sr", name: "Parisian Muse — Couture Finale", subtitle: "Runway Radiance", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-12-sr.jpg", isDefault: true },
+
+    // --- 24 High-Rarity Celebrity & Supermodel Angel Runway Cards (10 SSR + 14 SR) ---
+    { id: "card-angel-01-ssr", name: "Adriana Lima — Angel Wing", subtitle: "Runway Legend", set: "Angel", rarity: "SSR", image: "assets/cards/angel-01-ssr.jpg", isDefault: true },
+    { id: "card-angel-02-ssr", name: "Alessandra Ambrosio — Golden Lace", subtitle: "Couture Icon", set: "Angel", rarity: "SSR", image: "assets/cards/angel-02-ssr.jpg", isDefault: true },
+    { id: "card-angel-03-ssr", name: "Candice Swanepoel — Pearl Aura", subtitle: "Sunlit Angel", set: "Angel", rarity: "SSR", image: "assets/cards/angel-03-ssr.jpg", isDefault: true },
+    { id: "card-angel-04-ssr", name: "Miranda Kerr — Silk Radiance", subtitle: "Runway Darling", set: "Angel", rarity: "SSR", image: "assets/cards/angel-04-ssr.jpg", isDefault: true },
+    { id: "card-angel-05-ssr", name: "Barbara Palvin — Velvet Rose", subtitle: "Budapest Siren", set: "Angel", rarity: "SSR", image: "assets/cards/angel-05-ssr.jpg", isDefault: true },
+    { id: "card-angel-06-ssr", name: "Elsa Hosk — Nordic Couture", subtitle: "Runway Muse", set: "Angel", rarity: "SSR", image: "assets/cards/angel-06-ssr.jpg", isDefault: true },
+    { id: "card-angel-07-ssr", name: "Taylor Hill — Midnight Star", subtitle: "Editorial Angel", set: "Angel", rarity: "SSR", image: "assets/cards/angel-07-ssr.jpg", isDefault: true },
+    { id: "card-angel-08-ssr", name: "Irina Shayk — Scarlet Silk", subtitle: "High Fashion Diva", set: "Angel", rarity: "SSR", image: "assets/cards/angel-08-ssr.jpg", isDefault: true },
+    { id: "card-angel-09-ssr", name: "Rosie Huntington — Champagne Glow", subtitle: "British Couture", set: "Angel", rarity: "SSR", image: "assets/cards/angel-09-ssr.jpg", isDefault: true },
+    { id: "card-angel-10-ssr", name: "Gisele Bündchen — Golden Runway", subtitle: "Supermodel Legend", set: "Angel", rarity: "SSR", image: "assets/cards/angel-10-ssr.jpg", isDefault: true },
+
+    { id: "card-angel-11-sr", name: "Sara Sampaio — Velvet Allure", subtitle: "Lisbon Glamour", set: "Angel", rarity: "SR", image: "assets/cards/angel-11-sr.jpg", isDefault: true },
+    { id: "card-angel-12-sr", name: "Josephine Skriver — Crystal Chic", subtitle: "Runway Spark", set: "Angel", rarity: "SR", image: "assets/cards/angel-12-sr.jpg", isDefault: true },
+    { id: "card-angel-13-sr", name: "Romee Strijd — Pastel Dream", subtitle: "Dutch Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-13-sr.jpg", isDefault: true },
+    { id: "card-angel-14-sr", name: "Jasmine Tookes — Fantasy Glow", subtitle: "Diamond Runway", set: "Angel", rarity: "SR", image: "assets/cards/angel-14-sr.jpg", isDefault: true },
+    { id: "card-angel-15-sr", name: "Lais Ribeiro — Golden Horizon", subtitle: "Rio Couture", set: "Angel", rarity: "SR", image: "assets/cards/angel-15-sr.jpg", isDefault: true },
+    { id: "card-angel-16-sr", name: "Martha Hunt — Satin Spotlight", subtitle: "Catwalk Poise", set: "Angel", rarity: "SR", image: "assets/cards/angel-16-sr.jpg", isDefault: true },
+    { id: "card-angel-17-sr", name: "Stella Maxwell — Neon Glamour", subtitle: "Editorial Edge", set: "Angel", rarity: "SR", image: "assets/cards/angel-17-sr.jpg", isDefault: true },
+    { id: "card-angel-18-sr", name: "Heidi Klum — Starlit Couture", subtitle: "Runway Queen", set: "Angel", rarity: "SR", image: "assets/cards/angel-18-sr.jpg", isDefault: true },
+    { id: "card-angel-19-sr", name: "Karlie Kloss — Parisian Grace", subtitle: "Haute Couture", set: "Angel", rarity: "SR", image: "assets/cards/angel-19-sr.jpg", isDefault: true },
+    { id: "card-angel-20-sr", name: "Behati Prinsloo — Rock Angel", subtitle: "Effortless Chic", set: "Angel", rarity: "SR", image: "assets/cards/angel-20-sr.jpg", isDefault: true },
+    { id: "card-angel-21-sr", name: "Doutzen Kroes — Ivory Satin", subtitle: "Classic Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-21-sr.jpg", isDefault: true },
+    { id: "card-angel-22-sr", name: "Lily Aldridge — Velvet Spark", subtitle: "Runway Muse", set: "Angel", rarity: "SR", image: "assets/cards/angel-22-sr.jpg", isDefault: true },
+    { id: "card-angel-23-sr", name: "Shanina Shaik — Bronze Glow", subtitle: "Resort Glamour", set: "Angel", rarity: "SR", image: "assets/cards/angel-23-sr.jpg", isDefault: true },
+    { id: "card-angel-24-sr", name: "Grace Elizabeth — Pearl Silk", subtitle: "Next-Gen Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-24-sr.jpg", isDefault: true },
+
+    // --- 15 High-Rarity Velvet Noir / After-Dark Red-Carpet Couture Cards (8 SSR + 7 SR) ---
+    { id: "card-noir-01-ssr", name: "Monica Bellucci — Velvet Noir", subtitle: "Italian Cinema Icon", set: "Noir", rarity: "SSR", image: "assets/cards/noir-01-ssr.jpg", isDefault: true },
+    { id: "card-noir-02-ssr", name: "Megan Fox — Midnight Glamour", subtitle: "Red Carpet Siren", set: "Noir", rarity: "SSR", image: "assets/cards/noir-02-ssr.jpg", isDefault: true },
+    { id: "card-noir-03-ssr", name: "Salma Hayek — Crimson Evening", subtitle: "Cannes Couture", set: "Noir", rarity: "SSR", image: "assets/cards/noir-03-ssr.jpg", isDefault: true },
+    { id: "card-noir-04-ssr", name: "Eiza González — Noir Silk", subtitle: "Hollywood Allure", set: "Noir", rarity: "SSR", image: "assets/cards/noir-04-ssr.jpg", isDefault: true },
+    { id: "card-noir-05-ssr", name: "Alexandra Daddario — Sapphire Gaze", subtitle: "Evening Glamour", set: "Noir", rarity: "SSR", image: "assets/cards/noir-05-ssr.jpg", isDefault: true },
+    { id: "card-noir-06-ssr", name: "Dua Lipa — Met Gala Noir", subtitle: "High Fashion Edge", set: "Noir", rarity: "SSR", image: "assets/cards/noir-06-ssr.jpg", isDefault: true },
+    { id: "card-noir-07-ssr", name: "Rihanna — Diamond Couture", subtitle: "Met Gala Legend", set: "Noir", rarity: "SSR", image: "assets/cards/noir-07-ssr.jpg", isDefault: true },
+    { id: "card-noir-08-ssr", name: "Beyoncé — Golden Spotlight", subtitle: "Stage Diva Icon", set: "Noir", rarity: "SSR", image: "assets/cards/noir-08-ssr.jpg", isDefault: true },
+    { id: "card-noir-09-sr", name: "Priyanka Chopra — Cannes Velvet", subtitle: "Global Glamour", set: "Noir", rarity: "SR", image: "assets/cards/noir-09-sr.jpg", isDefault: true },
+    { id: "card-noir-10-sr", name: "Deepika Padukone — Emerald Gown", subtitle: "Cannes Couture", set: "Noir", rarity: "SR", image: "assets/cards/noir-10-sr.jpg", isDefault: true },
+    { id: "card-noir-11-sr", name: "Aishwarya Rai — Royal Noir", subtitle: "Red Carpet Queen", set: "Noir", rarity: "SR", image: "assets/cards/noir-11-sr.jpg", isDefault: true },
+    { id: "card-noir-12-sr", name: "Eva Green — Gothic Velvet", subtitle: "Cinematic Allure", set: "Noir", rarity: "SR", image: "assets/cards/noir-12-sr.jpg", isDefault: true },
+    { id: "card-noir-13-sr", name: "Charlize Theron — Liquid Gold", subtitle: "Couture Icon", set: "Noir", rarity: "SR", image: "assets/cards/noir-13-sr.jpg", isDefault: true },
+    { id: "card-noir-14-sr", name: "Angelina Jolie — Noir Elegance", subtitle: "Timeless Siren", set: "Noir", rarity: "SR", image: "assets/cards/noir-14-sr.jpg", isDefault: true },
+    { id: "card-noir-15-sr", name: "Penélope Cruz — Scarlet Silk", subtitle: "Madrid Glamour", set: "Noir", rarity: "SR", image: "assets/cards/noir-15-sr.jpg", isDefault: true }
   ];
 
   const SET_QUESTS = [
@@ -224,6 +292,22 @@
       badge: "🎀 Luxe Angel",
       rewardTokens: 6,
       requiredIds: ["card-luxe-01-ssr", "card-luxe-02-ssr", "card-luxe-03-ssr", "card-luxe-04-ssr"]
+    },
+    {
+      id: "quest-angel",
+      title: "ครบเซ็ต Angel Runway SSR (5/5)",
+      desc: "สะสมดารานางแบบ Angel ระดับ SSR 5 ใบแรก (Adriana, Alessandra, Candice, Miranda, Barbara)",
+      badge: "🪽 Runway Angel",
+      rewardTokens: 6,
+      requiredIds: ["card-angel-01-ssr", "card-angel-02-ssr", "card-angel-03-ssr", "card-angel-04-ssr", "card-angel-05-ssr"]
+    },
+    {
+      id: "quest-noir",
+      title: "ครบเซ็ต Velvet Noir SSR (5/5)",
+      desc: "สะสมคอลเล็กชันพรมแดง After-Dark ระดับ SSR 5 ใบแรก",
+      badge: "🖤 Velvet Siren",
+      rewardTokens: 6,
+      requiredIds: ["card-noir-01-ssr", "card-noir-02-ssr", "card-noir-03-ssr", "card-noir-04-ssr", "card-noir-05-ssr"]
     },
     {
       id: "quest-master",
@@ -2124,6 +2208,8 @@
                     <option value="Glam">Glam</option>
                     <option value="Summer">Summer</option>
                     <option value="Luxe">Luxe</option>
+                    <option value="Angel">Angel</option>
+                    <option value="Noir">Noir</option>
                     <option value="Chill">Chill</option>
                     <option value="Custom" selected>Custom</option>
                   </select>
