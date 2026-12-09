@@ -102,7 +102,8 @@
         if (pomoState.mode === "focus") {
           pomoState.sessions += 1;
           storage.set(POMO_SESSIONS_KEY, pomoState.sessions);
-          toast("จบรอบ Focus แล้ว! พักสายตาสักนิดนะ 🎉", "success");
+          toast("จบรอบ Focus แล้ว! พักสายตาสักนิดนะ 🎉 (+1 เหรียญกาชา ✦)", "success");
+          window.MyHavenGacha?.earnToken?.("จบรอบ Pomodoro Focus", { silent: true });
         } else {
           toast("หมดเวลาพักแล้ว กลับมาลุยกันต่อ ✨", "success");
         }
@@ -530,9 +531,18 @@
     listEl.querySelectorAll("[data-todo-toggle]").forEach((chk) => {
       chk.addEventListener("change", () => {
         const id = chk.dataset.todoToggle;
-        todos = todos.map((t) => (t.id === id ? { ...t, done: chk.checked } : t));
+        let newlyRewarded = false;
+        todos = todos.map((t) => {
+          if (t.id !== id) return t;
+          const shouldReward = chk.checked && !t.rewarded;
+          if (shouldReward) newlyRewarded = true;
+          return { ...t, done: chk.checked, rewarded: t.rewarded || shouldReward };
+        });
         saveTodos();
         renderTodos();
+        if (newlyRewarded) {
+          window.MyHavenGacha?.earnToken?.("ทำ To-Do เสร็จ");
+        }
       });
     });
 

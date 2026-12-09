@@ -3,7 +3,7 @@
  */
 (function () {
   const ACTIVE_TAB_KEY = "myhaven_active_tab";
-  const VALID_TABS = ["home", "watch-party", "chat", "arcade", "vault"];
+  const VALID_TABS = ["home", "watch-party", "chat", "arcade", "vault", "gacha"];
 
   const storage = {
     get(key, fallback) {
@@ -247,6 +247,10 @@
     cloud: {
       tone: "tone-sky",
       svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 17.5h9.2a3.8 3.8 0 0 0 .5-7.56A5.6 5.6 0 0 0 6.3 8.8 4 4 0 0 0 7.5 17.5Z" fill="currentColor" fill-opacity="0.18"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/></svg>`
+    },
+    gacha: {
+      tone: "tone-violet",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3L12 8Z" fill="currentColor" stroke="none"/></svg>`
     }
   };
 

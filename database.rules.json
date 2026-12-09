@@ -45,6 +45,13 @@
           ".validate": "newData.hasChildren(['title', 'album', 'mediaType', 'mediaUrl'])"
         }
       }
+    },
+
+    "gacha": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
     }
   }
 }

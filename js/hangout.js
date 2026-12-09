@@ -892,6 +892,18 @@
     chat.activeCb = null;
   }
 
+  function canUseLiveChat() {
+    if (!FB.isConfigured || !FB.db) return false;
+    const user = FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!user) return false;
+    if (typeof FB.isAuthorizedUser === "function" && !FB.isAuthorizedUser(user)) return false;
+    return true;
+  }
+
+  function getLocalChatKey(channelId) {
+    return `myhaven_chat_local_${channelId || "general-vibes"}`;
+  }
+
   function connectChatChannel(channelId) {
     const cleanId = String(channelId || "general-vibes")
       .trim()
@@ -907,7 +919,9 @@
 
     renderChatShell();
 
-    if (!FB.isConfigured || !FB.db) {
+    if (!canUseLiveChat()) {
+      const localSaved = storage.get(getLocalChatKey(cleanId), []);
+      chat.messages = Array.isArray(localSaved) ? localSaved : [];
       renderChatMessages();
       return;
     }
@@ -923,7 +937,11 @@
 
     chat.activeRef = ref;
     chat.activeCb = cb;
-    ref.on("value", cb);
+    ref.on("value", cb, () => {
+      const localSaved = storage.get(getLocalChatKey(cleanId), []);
+      chat.messages = Array.isArray(localSaved) ? localSaved : [];
+      renderChatMessages();
+    });
   }
 
   function pushChatPayload(payload) {
@@ -934,10 +952,15 @@
       ...payload
     };
 
-    if (FB.isConfigured && FB.db) {
-      FB.getChatRef(chat.channelId).child("messages").push(full);
+    if (canUseLiveChat()) {
+      FB.getChatRef(chat.channelId).child("messages").push(full).catch(() => {
+        chat.messages.push({ id: `c_${Date.now()}`, ...full });
+        storage.set(getLocalChatKey(chat.channelId), chat.messages.slice(-80));
+        renderChatMessages();
+      });
     } else {
       chat.messages.push({ id: `c_${Date.now()}`, ...full });
+      storage.set(getLocalChatKey(chat.channelId), chat.messages.slice(-80));
       renderChatMessages();
     }
   }
@@ -1162,6 +1185,38 @@
           `;
         }
 
+        if (m.type === "gacha_card") {
+          const rLower = String(m.rarity || "N").toLowerCase();
+          const safeImg = escapeHtml(m.image || "");
+          const safeName = escapeHtml(m.cardName || "Photo Card");
+          return `
+            <div class="chat-msg-row ${isSelf ? "is-self" : ""}">
+              <span class="chat-msg-meta">${escapeHtml(m.sender || "Guest")} · ${formatTimeShort(m.createdAt)}</span>
+              <div class="chat-interactive-card is-gacha rarity-${rLower}">
+                <div class="chat-gacha-flex">
+                  <div class="chat-gacha-thumb rarity-${rLower} ${!safeImg ? "is-fallback" : ""}">
+                    <div class="gacha-card-fallback rarity-${rLower}" aria-hidden="true">
+                      <span class="gacha-fb-sparkle">✦</span>
+                      <span class="gacha-fb-rarity">${escapeHtml(m.rarity || "N")}</span>
+                    </div>
+                    ${
+                      safeImg
+                        ? `<img src="${safeImg}" alt="${safeName}" class="gacha-card-img" loading="lazy" onerror="this.classList.add('is-broken');this.parentElement.classList.add('is-fallback');" />`
+                        : ""
+                    }
+                  </div>
+                  <div class="chat-gacha-body">
+                    <span class="gacha-rarity-chip rarity-${rLower}">✦ ${escapeHtml(m.rarity || "N")} PHOTO CARD</span>
+                    <h4 class="icard-title" style="margin:6px 0 2px;">${safeName}</h4>
+                    ${m.subtitle ? `<p class="icard-note" style="margin:0 0 6px;">${escapeHtml(m.subtitle)}</p>` : ""}
+                    <span class="quiet-meta">สะสมแล้ว ×${escapeHtml(m.ownedCount || 1)} ใบ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="chat-msg-row ${isSelf ? "is-self" : ""}">
             <span class="chat-msg-meta">${escapeHtml(m.sender || "Guest")} · ${formatTimeShort(m.createdAt)}</span>
@@ -1341,10 +1396,31 @@
     toast(`ส่งเมนู "${mealName}" เข้าห้องแชท #${chat.channelId} แล้ว 🍜`, "success");
   }
 
+  function sendGachaCardToChat(cardObj) {
+    if (!cardObj) return;
+    const cardName = cardObj.name || "Photo Card";
+    const rarity = cardObj.rarity || "N";
+    // Avoid oversized inline base64 payloads in Firebase RTDB (>120KB)
+    const rawImg = String(cardObj.image || "");
+    const safeImg = rawImg.startsWith("data:") && rawImg.length > 120000 ? "" : rawImg;
+    pushChatPayload({
+      type: "gacha_card",
+      cardId: cardObj.id || "",
+      cardName,
+      subtitle: cardObj.subtitle || "",
+      rarity,
+      image: safeImg,
+      ownedCount: cardObj.ownedCount || 1
+    });
+    switchTab("chat");
+    toast(`ส่งการ์ด "${cardName}" (${rarity}) อวดลงแชท #${chat.channelId} แล้ว ✦`, "success");
+  }
+
   window.MyHavenHangout = {
     sendYoutubeToWatchParty,
     sendFileToChat,
-    sendMealToChat
+    sendMealToChat,
+    sendGachaCardToChat
   };
 
   window.addEventListener("beforeunload", () => {
