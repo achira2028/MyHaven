@@ -56,6 +56,18 @@
         "card-summer-11-sr", "card-summer-12-sr", "card-summer-13-sr", "card-summer-14-sr"
       ],
       isBuiltin: true
+    },
+    {
+      id: "luxe-rateup",
+      name: "ตู้พิเศษ Luxe Couture",
+      tag: "LUXE ANGEL",
+      desc: "รวมคอลเล็กชัน Luxe Couture ระดับสูง SSR 14% · SR 36% (Rate-Up 2×)",
+      rates: { SSR: 14, SR: 36, R: 25, N: 25 },
+      featuredIds: [
+        "card-luxe-01-ssr", "card-luxe-02-ssr", "card-luxe-03-ssr", "card-luxe-04-ssr", "card-luxe-05-ssr", "card-luxe-06-ssr",
+        "card-luxe-07-sr", "card-luxe-08-sr", "card-luxe-09-sr", "card-luxe-10-sr", "card-luxe-11-sr", "card-luxe-12-sr"
+      ],
+      isBuiltin: true
     }
   ];
 
@@ -155,7 +167,21 @@
     { id: "card-summer-21-sr", name: "Sanya Bay — Golden Sand", subtitle: "Tropical Sun", set: "Summer", rarity: "SR", image: "assets/cards/summer-21-sr.jpg", isDefault: true },
     { id: "card-summer-22-sr", name: "Gold Coast — Sunburst", subtitle: "Aussie Summer", set: "Summer", rarity: "SR", image: "assets/cards/summer-22-sr.jpg", isDefault: true },
     { id: "card-summer-23-sr", name: "Cancun Wave — Turquoise Aura", subtitle: "Caribbean Glow", set: "Summer", rarity: "SR", image: "assets/cards/summer-23-sr.jpg", isDefault: true },
-    { id: "card-summer-24-sr", name: "Hua Hin Dawn — Peach Horizon", subtitle: "Thai Coast Vibes", set: "Summer", rarity: "SR", image: "assets/cards/summer-24-sr.jpg", isDefault: true }
+    { id: "card-summer-24-sr", name: "Hua Hin Dawn — Peach Horizon", subtitle: "Thai Coast Vibes", set: "Summer", rarity: "SR", image: "assets/cards/summer-24-sr.jpg", isDefault: true },
+
+    // --- 12 High-Rarity Luxe Couture / Runway Collection Cards (6 SSR + 6 SR) ---
+    { id: "card-luxe-01-ssr", name: "Angel Runway — Pearl Wings", subtitle: "Haute Couture Show", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-01-ssr.jpg", isDefault: true },
+    { id: "card-luxe-02-ssr", name: "Paris Atelier — Velvet Lace", subtitle: "Midnight Runway", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-02-ssr.jpg", isDefault: true },
+    { id: "card-luxe-03-ssr", name: "Chantilly Noir — Rose Silk", subtitle: "Editorial Glamour", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-03-ssr.jpg", isDefault: true },
+    { id: "card-luxe-04-ssr", name: "Golden Corset — Spotlight", subtitle: "Runway Muse", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-04-ssr.jpg", isDefault: true },
+    { id: "card-luxe-05-ssr", name: "Champagne Satin — Evening Glow", subtitle: "Silk Lounge Couture", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-05-ssr.jpg", isDefault: true },
+    { id: "card-luxe-06-ssr", name: "Ivory Couture — Crystal Aura", subtitle: "Grand Finale", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-06-ssr.jpg", isDefault: true },
+    { id: "card-luxe-07-sr", name: "Blush Ribbon — Soft Lace", subtitle: "Pastel Boudoir Chic", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-07-sr.jpg", isDefault: true },
+    { id: "card-luxe-08-sr", name: "Milan Catwalk — Sheer Elegance", subtitle: "Fashion Week Star", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-08-sr.jpg", isDefault: true },
+    { id: "card-luxe-09-sr", name: "Studio Velvet — Warm Glow", subtitle: "Portrait Muse", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-09-sr.jpg", isDefault: true },
+    { id: "card-luxe-10-sr", name: "Ruby Corset — Velvet Night", subtitle: "Bold Silhouette", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-10-sr.jpg", isDefault: true },
+    { id: "card-luxe-11-sr", name: "Pearl Silk — Morning Lounge", subtitle: "Luxury Editorial", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-11-sr.jpg", isDefault: true },
+    { id: "card-luxe-12-sr", name: "Parisian Muse — Couture Finale", subtitle: "Runway Radiance", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-12-sr.jpg", isDefault: true }
   ];
 
   const SET_QUESTS = [
@@ -192,6 +218,14 @@
       requiredIds: ["card-summer-01-ssr", "card-summer-02-ssr", "card-summer-03-ssr", "card-summer-04-ssr", "card-summer-05-ssr"]
     },
     {
+      id: "quest-luxe",
+      title: "ครบเซ็ต Luxe Couture SSR (4/4)",
+      desc: "สะสมการ์ดคอลเล็กชัน Luxe ระดับ SSR 4 ใบแรก",
+      badge: "🎀 Luxe Angel",
+      rewardTokens: 6,
+      requiredIds: ["card-luxe-01-ssr", "card-luxe-02-ssr", "card-luxe-03-ssr", "card-luxe-04-ssr"]
+    },
+    {
       id: "quest-master",
       title: "นักสะสม MyHaven (8/8)",
       desc: "สะสมการ์ดชุดเริ่มต้นครบ 8 ใบแรก",
@@ -219,7 +253,8 @@
           .filter((c) => c && c.id && c.name && RARITY_META[c.rarity])
           .map((c) => ({
             ...c,
-            set: c.set || defaultById[c.id]?.set || "Custom"
+            set: c.set || defaultById[c.id]?.set || "Custom",
+            image: c.image || defaultById[c.id]?.image || "assets/cards/jennie-ssr.jpg"
           }))
       : cloneDefaults();
 
@@ -246,8 +281,11 @@
     const claimedQuests = Array.isArray(base.claimedQuests) ? base.claimedQuests : [];
 
     return {
-      tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 10,
+      tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 15,
       stardust: typeof base.stardust === "number" && base.stardust >= 0 ? Math.floor(base.stardust) : 0,
+      pityCount: typeof base.pityCount === "number" && base.pityCount >= 0 ? Math.min(9, Math.floor(base.pityCount)) : 0,
+      dailyFortune: base.dailyFortune && typeof base.dailyFortune === "object" ? base.dailyFortune : null,
+      fortuneTintEnabled: typeof base.fortuneTintEnabled === "boolean" ? base.fortuneTintEnabled : true,
       lastDailyClaim: typeof base.lastDailyClaim === "string" ? base.lastDailyClaim : null,
       activeBannerId,
       customBanners,
@@ -280,9 +318,14 @@
 
   let albumFilter = "ALL";
   let albumSetFilter = "ALL";
+  let albumStatusFilter = "ALL"; // ALL | OWNED | MISSING
+  let albumSort = "default"; // default | rarity | owned | name
   let lastPullResults = [];
   let isPullAnimating = false;
   let pendingPullRarity = "N";
+  let pendingRip = null; // { pulls, highestRarity, bannerTag, bannerName }
+  let imageHealth = {}; // { [cardId]: "ok" | "broken" }
+  let imageHealthSummary = "";
   let editingCardId = null;
   let newCardPendingImage = "";
   let firebaseSyncTimer = null;
@@ -398,62 +441,286 @@
     });
   }
 
-  /* ==================== PERSISTENCE & FIREBASE SYNC ==================== */
-  function syncToFirebase() {
-    if (!FB || !FB.isConfigured || !FB.db) return;
-    const user = FB.getCurrentUser ? FB.getCurrentUser() : null;
-    if (!user || !user.uid) return;
-    if (typeof FB.isAuthorizedUser === "function" && !FB.isAuthorizedUser(user)) return;
+  /* ==================== PERSISTENCE & REALTIME FIREBASE CLOUD SYNC ==================== */
+  let cloudSyncStatus = "local"; // local | syncing | synced | error
+  let cloudSyncError = "";
+  let lastSyncedAt = null;
+  let activeCloudRef = null;
+  let activeCloudCb = null;
+  let activeCloudUid = null;
+  let suppressNextCloudWrite = false;
 
-    clearTimeout(firebaseSyncTimer);
-    firebaseSyncTimer = setTimeout(() => {
-      try {
-        FB.db.ref(`gacha/${user.uid}`).set({
-          tokens: state.tokens,
-          stardust: state.stardust,
-          lastDailyClaim: state.lastDailyClaim || "",
-          activeBannerId: state.activeBannerId,
-          customBanners: state.customBanners,
-          cards: state.cards,
-          owned: state.owned,
-          showcase: state.showcase,
-          claimedQuests: state.claimedQuests,
-          equippedBadge: state.equippedBadge,
-          sfxEnabled: state.sfxEnabled,
-          history: state.history.slice(0, 30),
-          updatedAt: state.updatedAt
-        }).catch(() => {});
-      } catch {
-        // offline fallback
-      }
-    }, 350);
+  function canUseCloudSync(userOverride) {
+    if (!FB || !FB.isConfigured || !FB.db) return null;
+    const user = userOverride !== undefined ? userOverride : (FB.getCurrentUser ? FB.getCurrentUser() : null);
+    if (!user || !user.uid) return null;
+    if (typeof FB.isAuthorizedUser === "function" && !FB.isAuthorizedUser(user)) return null;
+    return user;
   }
 
-  function loadFromFirebase(user) {
-    if (!FB || !FB.isConfigured || !FB.db || !user || !user.uid) return;
-    if (typeof FB.isAuthorizedUser === "function" && !FB.isAuthorizedUser(user)) return;
+  function setCloudStatus(nextStatus, errMsg = "") {
+    cloudSyncStatus = nextStatus;
+    cloudSyncError = errMsg || "";
+    if (nextStatus === "synced") lastSyncedAt = Date.now();
+    const pill = document.getElementById("gacha-cloud-status-pill");
+    if (pill) {
+      pill.className = `gacha-cloud-pill is-${cloudSyncStatus}`;
+      pill.title = getCloudStatusTooltip();
+      const txt = pill.querySelector(".gacha-cloud-text");
+      if (txt) txt.textContent = getCloudStatusLabel();
+    }
+  }
 
-    FB.db
-      .ref(`gacha/${user.uid}`)
-      .once("value")
-      .then((snap) => {
-        const remote = snap.val();
-        if (!remote) {
-          syncToFirebase();
-          return;
-        }
-        const normalized = normalizeState(remote);
-        if (normalized.updatedAt > state.updatedAt) {
-          state = normalized;
+  function getCloudStatusLabel() {
+    if (cloudSyncStatus === "synced") return "Synced with Cloud";
+    if (cloudSyncStatus === "syncing") return "Syncing...";
+    if (cloudSyncStatus === "error") return "Sync Error";
+    return "Local Mode";
+  }
+
+  function getCloudStatusTooltip() {
+    if (cloudSyncStatus === "synced" && lastSyncedAt) {
+      const t = new Date(lastSyncedAt).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return `ซิงก์กับ Firebase Cloud แล้ว (${t})`;
+    }
+    if (cloudSyncStatus === "error") return cloudSyncError || "ไม่สามารถซิงก์กับ Firebase ได้ (ตรวจสอบ Security Rules)";
+    if (cloudSyncStatus === "syncing") return "กำลังซิงก์ข้อมูลกับ Firebase Cloud...";
+    return "ใช้งานแบบออฟไลน์ในเครื่อง (ล็อกอินที่ปุ่ม Account เพื่อซิงก์ข้ามอุปกรณ์)";
+  }
+
+  function serializeForCloud() {
+    const defaultById = Object.fromEntries(DEFAULT_CARDS.map((c) => [c.id, c]));
+    const added = [];
+    const overrides = {};
+    state.cards.forEach((c) => {
+      const def = defaultById[c.id];
+      if (!def) {
+        added.push(c);
+      } else if (c.image !== def.image || c.name !== def.name || c.rarity !== def.rarity || c.set !== def.set) {
+        overrides[c.id] = { image: c.image, name: c.name, subtitle: c.subtitle || "", rarity: c.rarity, set: c.set };
+      }
+    });
+
+    return {
+      tokens: state.tokens,
+      starDust: state.stardust,
+      pityCount: state.pityCount,
+      collection: {
+        owned: state.owned,
+        showcaseCards: state.showcase
+      },
+      customCards: {
+        added,
+        overrides
+      },
+      dailyFortune: state.dailyFortune || null,
+      fortuneTintEnabled: state.fortuneTintEnabled,
+      lastDailyClaim: state.lastDailyClaim || "",
+      activeBannerId: state.activeBannerId,
+      customBanners: state.customBanners,
+      claimedQuests: state.claimedQuests,
+      equippedBadge: state.equippedBadge,
+      sfxEnabled: state.sfxEnabled,
+      history: state.history.slice(0, 30),
+      updatedAt: state.updatedAt
+    };
+  }
+
+  function deserializeFromCloud(remote) {
+    if (!remote || typeof remote !== "object") return null;
+    const owned = remote.collection && typeof remote.collection.owned === "object"
+      ? remote.collection.owned
+      : (remote.owned || {});
+    const showcase = remote.collection && Array.isArray(remote.collection.showcaseCards)
+      ? remote.collection.showcaseCards
+      : (Array.isArray(remote.showcase) ? remote.showcase : []);
+
+    let cards = cloneDefaults();
+    if (remote.customCards && typeof remote.customCards === "object") {
+      const overrides = remote.customCards.overrides || {};
+      cards = cards.map((c) => (overrides[c.id] ? { ...c, ...overrides[c.id] } : c));
+      const added = Array.isArray(remote.customCards.added) ? remote.customCards.added : [];
+      cards = [...added, ...cards];
+    } else if (Array.isArray(remote.cards) && remote.cards.length > 0) {
+      cards = remote.cards;
+    }
+
+    return normalizeState({
+      tokens: remote.tokens,
+      stardust: typeof remote.starDust === "number" ? remote.starDust : remote.stardust,
+      pityCount: remote.pityCount,
+      dailyFortune: remote.dailyFortune || null,
+      fortuneTintEnabled: remote.fortuneTintEnabled,
+      lastDailyClaim: remote.lastDailyClaim || null,
+      activeBannerId: remote.activeBannerId,
+      customBanners: remote.customBanners,
+      cards,
+      owned,
+      showcase,
+      claimedQuests: remote.claimedQuests,
+      equippedBadge: remote.equippedBadge,
+      sfxEnabled: remote.sfxEnabled,
+      history: remote.history,
+      updatedAt: remote.updatedAt
+    });
+  }
+
+  function mergeCloudAndLocal(remoteState, localState) {
+    const remoteNewer = (remoteState.updatedAt || 0) >= (localState.updatedAt || 0);
+    const primary = remoteNewer ? remoteState : localState;
+    const secondary = remoteNewer ? localState : remoteState;
+
+    // Non-destructive union of owned cards (keep max count so neither device loses cards)
+    const mergedOwned = { ...secondary.owned };
+    Object.keys(primary.owned || {}).forEach((id) => {
+      mergedOwned[id] = Math.max(mergedOwned[id] || 0, primary.owned[id] || 0);
+    });
+
+    // Union of custom cards by id (primary wins on conflict)
+    const cardMap = new Map();
+    secondary.cards.forEach((c) => cardMap.set(c.id, c));
+    primary.cards.forEach((c) => cardMap.set(c.id, c));
+
+    const mergedQuests = Array.from(new Set([...(secondary.claimedQuests || []), ...(primary.claimedQuests || [])]));
+
+    return normalizeState({
+      ...primary,
+      cards: Array.from(cardMap.values()),
+      owned: mergedOwned,
+      claimedQuests: mergedQuests,
+      updatedAt: Math.max(remoteState.updatedAt || 0, localState.updatedAt || 0)
+    });
+  }
+
+  function detachCloudListener() {
+    if (activeCloudRef && activeCloudCb) {
+      activeCloudRef.off("value", activeCloudCb);
+    }
+    activeCloudRef = null;
+    activeCloudCb = null;
+    activeCloudUid = null;
+  }
+
+  function pushCloudNow(userOverride) {
+    const user = canUseCloudSync(userOverride);
+    if (!user) {
+      setCloudStatus("local");
+      return Promise.resolve(false);
+    }
+    setCloudStatus("syncing");
+    return FB.db
+      .ref(`users/${user.uid}/gacha`)
+      .set(serializeForCloud())
+      .then(() => {
+        setCloudStatus("synced");
+        return true;
+      })
+      .catch((err) => {
+        const msg = err && err.code ? err.code : (err && err.message) || "PERMISSION_DENIED";
+        setCloudStatus("error", msg);
+        return false;
+      });
+  }
+
+  function syncToFirebase() {
+    if (suppressNextCloudWrite) return;
+    const user = canUseCloudSync();
+    if (!user) {
+      setCloudStatus("local");
+      return;
+    }
+    setCloudStatus("syncing");
+    clearTimeout(firebaseSyncTimer);
+    firebaseSyncTimer = setTimeout(() => {
+      pushCloudNow(user);
+    }, 320);
+  }
+
+  function attachCloudSync(user) {
+    detachCloudListener();
+    const validUser = canUseCloudSync(user);
+    if (!validUser) {
+      setCloudStatus("local");
+      return;
+    }
+
+    activeCloudUid = validUser.uid;
+    setCloudStatus("syncing");
+    const ref = FB.db.ref(`users/${validUser.uid}/gacha`);
+    const cb = (snap) => {
+      const remoteRaw = snap.val();
+      if (!remoteRaw) {
+        pushCloudNow(validUser);
+        return;
+      }
+      const remoteState = deserializeFromCloud(remoteRaw);
+      if (!remoteState) return;
+
+      if (remoteState.updatedAt === state.updatedAt) {
+        setCloudStatus("synced");
+        return;
+      }
+
+      const merged = mergeCloudAndLocal(remoteState, state);
+      const localWasAhead = state.updatedAt > remoteState.updatedAt;
+      state = merged;
+      storage.set(STORAGE_KEY, state);
+      applyFortuneTheme();
+      updateTopbarWallet();
+      renderHomeShowcase();
+      if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+      setCloudStatus("synced");
+      if (localWasAhead) {
+        suppressNextCloudWrite = false;
+        pushCloudNow(validUser);
+      }
+    };
+
+    const errCb = (err) => {
+      const msg = err && err.code ? err.code : (err && err.message) || "PERMISSION_DENIED";
+      setCloudStatus("error", msg);
+    };
+
+    activeCloudRef = ref;
+    activeCloudCb = cb;
+    ref.on("value", cb, errCb);
+  }
+
+  async function manualSyncNow() {
+    const user = canUseCloudSync();
+    if (!user) {
+      toast("ยังไม่ได้ล็อกอิน — กดปุ่ม Account ด้านบนเพื่อเปิดใช้งาน Firebase Cloud Sync", "warn");
+      setCloudStatus("local");
+      return;
+    }
+    setCloudStatus("syncing");
+    try {
+      const snap = await FB.db.ref(`users/${user.uid}/gacha`).once("value");
+      const remoteRaw = snap.val();
+      if (remoteRaw) {
+        const remoteState = deserializeFromCloud(remoteRaw);
+        if (remoteState) {
+          state = mergeCloudAndLocal(remoteState, state);
           storage.set(STORAGE_KEY, state);
+          applyFortuneTheme();
           updateTopbarWallet();
           renderHomeShowcase();
-          renderGachaView();
-        } else if (state.updatedAt > normalized.updatedAt) {
-          syncToFirebase();
         }
-      })
-      .catch(() => {});
+      }
+      const ok = await pushCloudNow(user);
+      if (ok) {
+        toast("✓ ซิงก์ข้อมูลกาชากับ Firebase Cloud เรียบร้อยแล้ว!", "success");
+        renderGachaView();
+      } else {
+        toast(`ซิงก์ไม่สำเร็จ: ${cloudSyncError || "ตรวจสอบ Firebase Rules"}`, "warn");
+      }
+    } catch (err) {
+      const msg = err && err.code ? err.code : (err && err.message) || "Sync failed";
+      setCloudStatus("error", msg);
+      toast(`ซิงก์ไม่สำเร็จ: ${msg}`, "warn");
+    }
   }
 
   function saveState() {
@@ -478,15 +745,88 @@
     }
   }
 
+  /* ==================== DAILY FORTUNE CARD & BUFF ==================== */
+  const FORTUNE_BUFFS = [
+    { type: "token_boost", label: "✦ บัฟงานปัง (To-Do/Pomodoro +2 เหรียญ)", short: "✦ งานปัง +2 เหรียญ", tint: "lime" },
+    { type: "pity_boost", label: "🍀 บัฟลดการันตี (Pity เหลือ 9 ครั้ง)", short: "🍀 ลดการันตี -1", tint: "violet" },
+    { type: "pastel_theme", label: "🎨 บัฟธีมสีพาสเทลนำโชค", short: "🎨 ธีมสีนำโชค", tint: "peach" }
+  ];
+
+  function getActiveFortune() {
+    if (!state.dailyFortune || state.dailyFortune.date !== getTodayKey()) return null;
+    return state.dailyFortune;
+  }
+
+  function applyFortuneTheme() {
+    const f = getActiveFortune();
+    if (f && f.buffType === "pastel_theme" && state.fortuneTintEnabled && f.themeTint) {
+      document.documentElement.setAttribute("data-fortune-tint", f.themeTint);
+    } else {
+      document.documentElement.removeAttribute("data-fortune-tint");
+    }
+  }
+
+  function drawDailyFortune() {
+    if (getActiveFortune()) {
+      toast("วันนี้คุณเปิดการ์ดดวงประจำวันไปแล้วนะ กลับมาใหม่พรุ่งนี้ ✨");
+      return;
+    }
+    if (state.cards.length === 0) return;
+    const card = state.cards[Math.floor(Math.random() * state.cards.length)];
+    const buff = FORTUNE_BUFFS[Math.floor(Math.random() * FORTUNE_BUFFS.length)];
+    const tintByRarity = { SSR: "peach", SR: "violet", R: "lime", N: "sky" };
+    state.dailyFortune = {
+      date: getTodayKey(),
+      cardId: card.id,
+      cardName: card.name,
+      cardRarity: card.rarity,
+      cardImage: card.image || "",
+      buffType: buff.type,
+      buffLabel: buff.label,
+      buffShort: buff.short,
+      themeTint: tintByRarity[card.rarity] || buff.tint
+    };
+    state.fortuneTintEnabled = true;
+    saveState();
+    applyFortuneTheme();
+    playGachaSfx("SR");
+    toast(`🔮 การ์ดดวงวันนี้: ${card.name} — ${buff.short}!`, "success");
+    renderGachaView();
+  }
+
+  function getPityThreshold() {
+    const f = getActiveFortune();
+    return f && f.buffType === "pity_boost" ? 9 : 10;
+  }
+
   function earnToken(reason = "", options = {}) {
-    const amount = typeof options.amount === "number" && options.amount > 0 ? options.amount : 1;
+    let amount = typeof options.amount === "number" && options.amount > 0 ? options.amount : 1;
+    const f = getActiveFortune();
+    const hasBoost = Boolean(options.fromTask && f && f.buffType === "token_boost");
+    if (hasBoost) amount += 1;
+
     state.tokens += amount;
     saveState();
     updateTopbarWallet(true);
     if (!options.silent) {
       const label = reason ? `${reason} ` : "";
-      toast(`✦ ${label}ได้รับ +${amount} เหรียญกาชา (คงเหลือ ${state.tokens})`, "success");
+      const boostNote = hasBoost ? " [บัฟดวง +1!]" : "";
+      toast(`✦ ${label}ได้รับ +${amount} เหรียญกาชา${boostNote} (คงเหลือ ${state.tokens})`, "success");
     }
+    if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+      renderGachaView();
+    }
+  }
+
+  function earnArcadeReward(tokens = 1, dust = 15, label = "Card Memory Flip") {
+    const t = Math.max(0, Math.floor(tokens));
+    const d = Math.max(0, Math.floor(dust));
+    state.tokens += t;
+    state.stardust += d;
+    saveState();
+    updateTopbarWallet(true);
+    playGachaSfx("SR");
+    toast(`🎮 ชนะ ${label}! รับ +${t} เหรียญ ✦ และ +${d} เศษดาว ✧`, "success");
     if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
       renderGachaView();
     }
@@ -510,7 +850,7 @@
     renderGachaView();
   }
 
-  /* ==================== BANNERS & WEIGHTED PULL ENGINE ==================== */
+  /* ==================== BANNERS & WEIGHTED PULL ENGINE (WITH PITY) ==================== */
   function getAllBanners() {
     return [...BUILTIN_BANNERS, ...state.customBanners];
   }
@@ -519,7 +859,7 @@
     return getAllBanners().find((b) => b.id === state.activeBannerId) || BUILTIN_BANNERS[0];
   }
 
-  function rollSingleCard(banner) {
+  function rollSingleCard(banner, forceHighRarity = false) {
     const rates = banner?.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
     const featured = new Set(banner?.featuredIds || []);
 
@@ -528,7 +868,11 @@
       availableByRarity[r] = state.cards.filter((c) => c.rarity === r);
     });
 
-    const activeRarities = RARITY_ORDER.filter((r) => availableByRarity[r].length > 0);
+    const candidateRarities = forceHighRarity ? ["SSR", "SR"] : RARITY_ORDER;
+    let activeRarities = candidateRarities.filter((r) => availableByRarity[r].length > 0);
+    if (activeRarities.length === 0) {
+      activeRarities = RARITY_ORDER.filter((r) => availableByRarity[r].length > 0);
+    }
     if (activeRarities.length === 0) return null;
 
     const totalWeight = activeRarities.reduce((sum, r) => sum + (rates[r] ?? RARITY_META[r].weight), 0);
@@ -544,7 +888,6 @@
     }
 
     const pool = availableByRarity[chosenRarity];
-    // Featured cards on the active banner receive 2x selection weight within their rarity tier
     const weightedPool = [];
     pool.forEach((card) => {
       weightedPool.push(card);
@@ -553,8 +896,31 @@
     return weightedPool[Math.floor(Math.random() * weightedPool.length)];
   }
 
+  function completeRipOpen() {
+    if (!pendingRip || isPullAnimating) return;
+    const { pulls, highestRarity } = pendingRip;
+    pendingRip = null;
+    pendingPullRarity = highestRarity;
+    isPullAnimating = true;
+    playGachaSfx("open");
+    renderGachaView();
+
+    setTimeout(() => {
+      isPullAnimating = false;
+      lastPullResults = pulls;
+      renderGachaView();
+      playGachaSfx(highestRarity);
+      if (highestRarity === "SSR") {
+        triggerSsrCelebration();
+        toast("✨ JACKPOT!! คุณสุ่มได้การ์ดระดับ SSR!", "success");
+      } else if (highestRarity === "SR") {
+        toast("💜 ยินดีด้วย! สุ่มได้การ์ดระดับ SR!", "success");
+      }
+    }, 520);
+  }
+
   function executePull(count) {
-    if (isPullAnimating) return;
+    if (isPullAnimating || pendingRip) return;
     if (state.cards.length === 0) {
       toast("ยังไม่มีการ์ดในตู้ ลองเพิ่มการ์ดในหน้าจัดการก่อนนะ", "warn");
       return;
@@ -565,15 +931,24 @@
     }
 
     const banner = getActiveBanner();
+    const pityThreshold = getPityThreshold();
     state.tokens -= count;
     const pulls = [];
     for (let i = 0; i < count; i++) {
-      const card = rollSingleCard(banner);
+      const hitPity = state.pityCount >= pityThreshold - 1;
+      const card = rollSingleCard(banner, hitPity);
       if (!card) continue;
+
+      if (card.rarity === "SR" || card.rarity === "SSR") {
+        state.pityCount = 0;
+      } else {
+        state.pityCount = Math.min(pityThreshold - 1, state.pityCount + 1);
+      }
+
       const prevCount = state.owned[card.id] || 0;
       state.owned[card.id] = prevCount + 1;
       const isNew = prevCount === 0;
-      pulls.push({ card, isNew, ownedCount: state.owned[card.id] });
+      pulls.push({ card, isNew, ownedCount: state.owned[card.id], wasPity: hitPity });
       state.history.unshift({
         id: `pull_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
         cardId: card.id,
@@ -595,24 +970,16 @@
           ? "R"
           : "N";
 
-    pendingPullRarity = highestRarity;
-    isPullAnimating = true;
     lastPullResults = [];
-    playGachaSfx("open");
+    pendingPullRarity = highestRarity;
+    pendingRip = {
+      pulls,
+      highestRarity,
+      count: pulls.length,
+      bannerTag: banner.tag || "MYHAVEN",
+      bannerName: banner.name
+    };
     renderGachaView();
-
-    setTimeout(() => {
-      isPullAnimating = false;
-      lastPullResults = pulls;
-      renderGachaView();
-      playGachaSfx(highestRarity);
-      if (highestRarity === "SSR") {
-        triggerSsrCelebration();
-        toast("✨ JACKPOT!! คุณสุ่มได้การ์ดระดับ SSR!", "success");
-      } else if (highestRarity === "SR") {
-        toast("💜 ยินดีด้วย! สุ่มได้การ์ดระดับ SR!", "success");
-      }
-    }, 760);
   }
 
   /* ==================== RECYCLE, CRAFT, SHOWCASE & QUESTS ==================== */
@@ -797,8 +1164,8 @@
     };
   }
 
-  /* ==================== IMAGE COMPRESSION HELPER ==================== */
-  function compressImageFile(file, maxDim = 540, quality = 0.78) {
+  /* ==================== IMAGE COMPRESSION & FIREBASE STORAGE UPLOAD ==================== */
+  function renderResizedCanvas(file, maxDim = 600) {
     return new Promise((resolve, reject) => {
       if (!file || !file.type.startsWith("image/")) {
         reject(new Error("กรุณาเลือกไฟล์รูปภาพ (.jpg, .png, .webp)"));
@@ -824,19 +1191,50 @@
           canvas.width = width;
           canvas.height = height;
           canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-          let dataUrl = "";
-          try {
-            dataUrl = canvas.toDataURL("image/webp", quality);
-            if (!dataUrl.startsWith("data:image/webp")) dataUrl = canvas.toDataURL("image/jpeg", quality);
-          } catch {
-            dataUrl = canvas.toDataURL("image/jpeg", quality);
-          }
-          resolve(dataUrl);
+          resolve(canvas);
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     });
+  }
+
+  async function compressImageFile(file, maxDim = 600, quality = 0.8) {
+    // Guarantee Base64 Data URL <= 200KB (~200 * 1024 chars) for safe RTDB/localStorage sync
+    const MAX_DATAURL_CHARS = 200 * 1024;
+    let dim = maxDim;
+    let q = quality;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const canvas = await renderResizedCanvas(file, dim);
+      const dataUrl = canvas.toDataURL("image/jpeg", q);
+      if (dataUrl.length <= MAX_DATAURL_CHARS || attempt === 4) {
+        return { dataUrl, canvas };
+      }
+      q = Math.max(0.45, q - 0.12);
+      dim = Math.max(320, Math.round(dim * 0.82));
+    }
+    const fallbackCanvas = await renderResizedCanvas(file, 360);
+    return { dataUrl: fallbackCanvas.toDataURL("image/jpeg", 0.55), canvas: fallbackCanvas };
+  }
+
+  async function uploadOrCompressCardImage(file, cardId) {
+    const { dataUrl, canvas } = await compressImageFile(file, 600, 0.8);
+    const user = canUseCloudSync();
+    if (user && FB && FB.storage) {
+      try {
+        const blob = await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/jpeg", 0.8));
+        if (blob) {
+          const safeCardId = String(cardId || `card_${Date.now()}`).replace(/[^a-zA-Z0-9_-]/g, "_");
+          const storageRef = FB.storage.ref().child(`gacha_cards/${user.uid}/${safeCardId}.jpg`);
+          const snap = await storageRef.put(blob, { contentType: "image/jpeg" });
+          const downloadUrl = await snap.ref.getDownloadURL();
+          return { url: downloadUrl, via: "storage" };
+        }
+      } catch {
+        // Fallback smoothly to <=200KB compressed Base64 Data URL stored in RTDB/localStorage
+      }
+    }
+    return { url: dataUrl, via: "inline" };
   }
 
   /* ==================== CARD ART MARKUP (HOLO + FALLBACK) ==================== */
@@ -873,6 +1271,140 @@
     `;
   }
 
+  /* ==================== EXPORT PHOTOCARD PNG (HTML5 CANVAS) ==================== */
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function exportCardPng(card) {
+    if (!card) return;
+    const W = 600;
+    const H = 840;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    const palettes = {
+      SSR: ["#FEF3C7", "#F59E0B", "#F472B6"],
+      SR: ["#EDE9FE", "#8B5CF6", "#EC4899"],
+      R: ["#ECFCCB", "#84CC16", "#38BDF8"],
+      N: ["#F5F5F4", "#A8A29E", "#78716C"]
+    };
+    const pal = palettes[card.rarity] || palettes.N;
+
+    const finalize = (loadedImg) => {
+      // Outer gradient frame
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, pal[0]);
+      grad.addColorStop(0.5, pal[1]);
+      grad.addColorStop(1, pal[2]);
+      drawRoundedRect(ctx, 0, 0, W, H, 36);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Inner white card mat
+      drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 26);
+      ctx.fillStyle = "#FAF9F6";
+      ctx.fill();
+
+      // Photo area (clipped rounded rect)
+      const px = 38, py = 38, pw = W - 76, ph = 610;
+      ctx.save();
+      drawRoundedRect(ctx, px, py, pw, ph, 20);
+      ctx.clip();
+
+      if (loadedImg) {
+        const imgRatio = loadedImg.naturalWidth / loadedImg.naturalHeight;
+        const boxRatio = pw / ph;
+        let sx = 0, sy = 0, sw = loadedImg.naturalWidth, sh = loadedImg.naturalHeight;
+        if (imgRatio > boxRatio) {
+          sw = loadedImg.naturalHeight * boxRatio;
+          sx = (loadedImg.naturalWidth - sw) / 2;
+        } else {
+          sh = loadedImg.naturalWidth / boxRatio;
+          sy = (loadedImg.naturalHeight - sh) / 2;
+        }
+        try {
+          ctx.drawImage(loadedImg, sx, sy, sw, sh, px, py, pw, ph);
+        } catch {
+          ctx.fillStyle = pal[0];
+          ctx.fillRect(px, py, pw, ph);
+        }
+      } else {
+        const fbGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+        fbGrad.addColorStop(0, pal[0]);
+        fbGrad.addColorStop(1, pal[1]);
+        ctx.fillStyle = fbGrad;
+        ctx.fillRect(px, py, pw, ph);
+        ctx.fillStyle = "#1C1917";
+        ctx.font = "700 44px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦ " + (card.rarity || "N"), W / 2, py + ph / 2);
+      }
+      ctx.restore();
+
+      // Rarity badge pill
+      drawRoundedRect(ctx, 56, 56, 118, 42, 21);
+      ctx.fillStyle = card.rarity === "SSR" ? "#F59E0B" : card.rarity === "SR" ? "#7C3AED" : card.rarity === "R" ? "#65A30D" : "#292524";
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`✦ ${card.rarity || "N"}`, 115, 84);
+
+      // Card title, subtitle & set tag
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1C1917";
+      ctx.font = "800 28px 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif";
+      ctx.fillText(String(card.name || "Photo Card").slice(0, 32), 42, 704);
+
+      ctx.fillStyle = "#78716C";
+      ctx.font = "600 18px 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif";
+      const subLine = [card.subtitle || "", `Set: ${card.set || "MyHaven"}`].filter(Boolean).join("  ·  ");
+      ctx.fillText(subLine.slice(0, 44), 42, 738);
+
+      ctx.fillStyle = "#A8A29E";
+      ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("MYHAVEN COLLECTIBLE PHOTOCARD", 42, 786);
+
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        const safeFile = String(card.id || card.name || "photocard").replace(/[^a-zA-Z0-9_-]/g, "_");
+        a.download = `myhaven_${safeFile}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast(`บันทึกไฟล์ "${a.download}" แล้ว ⬇`, "success");
+      } catch {
+        // Fallback if external URL tainted canvas: re-render graphic card without external img
+        if (loadedImg) {
+          finalize(null);
+        } else {
+          toast("ไม่สามารถส่งออก PNG ของรูปนี้ได้", "warn");
+        }
+      }
+    };
+
+    if (card.image) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => finalize(img);
+      img.onerror = () => finalize(null);
+      img.src = card.image;
+    } else {
+      finalize(null);
+    }
+  }
+
   /* ==================== HOME PROFILE & BIAS SHOWCASE ==================== */
   function renderHomeShowcase() {
     const mount = document.getElementById("home-gacha-showcase");
@@ -883,6 +1415,7 @@
       .filter(Boolean);
 
     const uniqueOwned = state.cards.filter((c) => (state.owned[c.id] || 0) > 0).length;
+    const fortune = getActiveFortune();
 
     const slotsHtml = [0, 1, 2]
       .map((idx) => {
@@ -911,6 +1444,7 @@
           <div class="home-showcase-title-row">
             <span class="home-showcase-kicker">MY BIAS SHOWCASE</span>
             ${state.equippedBadge ? `<span class="gacha-badge-pill">${escapeHtml(state.equippedBadge)}</span>` : ""}
+            ${fortune ? `<span class="gacha-fortune-pill" title="${escapeHtml(fortune.buffLabel)}">🔮 ${escapeHtml(fortune.buffShort)}</span>` : ""}
           </div>
           <div class="home-showcase-meta">
             สะสมแล้ว <strong>${uniqueOwned}/${state.cards.length}</strong> ใบ · เหรียญ <strong>✦ ${state.tokens}</strong> · เศษดาว <strong>✧ ${state.stardust}</strong>
@@ -936,6 +1470,48 @@
   }
 
   /* ==================== FULLSCREEN CARD PREVIEW MODAL ==================== */
+  function openCardModalByData(cardObj) {
+    if (!cardObj) return;
+    const matched = state.cards.find((c) => c.id === cardObj.id || c.name === cardObj.name);
+    if (matched) {
+      openCardModal(matched.id);
+      return;
+    }
+    const modal = document.getElementById("gacha-card-modal");
+    if (!modal) return;
+    const rLower = String(cardObj.rarity || "N").toLowerCase();
+    modal.innerHTML = `
+      <div class="modal-card gacha-preview-modal rarity-${rLower}" role="dialog" aria-modal="true" aria-label="${escapeHtml(cardObj.name || "Photo Card")}">
+        <div class="gacha-preview-head">
+          <span class="gacha-rarity-badge rarity-${rLower}" style="position:static;">${escapeHtml(cardObj.rarity || "N")} · ${escapeHtml(cardObj.set || "Shared")}</span>
+          <button type="button" class="icon-del-btn" id="gacha-modal-close" title="ปิด">✕</button>
+        </div>
+        <div class="gacha-preview-stage">
+          ${renderCardArtHtml(cardObj, false, true)}
+        </div>
+        <div class="gacha-preview-info">
+          <h3 class="gacha-preview-name">${escapeHtml(cardObj.name || "Photo Card")}</h3>
+          ${cardObj.subtitle ? `<p class="gacha-preview-sub">${escapeHtml(cardObj.subtitle)}</p>` : ""}
+        </div>
+        <div class="gacha-preview-actions">
+          <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="gacha-modal-export-btn" style="flex:1;">⬇ บันทึก PNG</button>
+          <button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-modal-done-btn">ปิด</button>
+        </div>
+      </div>
+    `;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    bindHoloTilt(modal);
+    const close = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+    modal.querySelector("#gacha-modal-close")?.addEventListener("click", close);
+    modal.querySelector("#gacha-modal-done-btn")?.addEventListener("click", close);
+    modal.querySelector("#gacha-modal-export-btn")?.addEventListener("click", () => exportCardPng(cardObj));
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+  }
+
   function openCardModal(cardId) {
     const card = state.cards.find((c) => c.id === cardId);
     const modal = document.getElementById("gacha-card-modal");
@@ -972,6 +1548,9 @@
           </button>
           <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="gacha-modal-share-btn" style="flex:1;">ส่งอวดลงแชท 💬</button>
         </div>
+        <div class="gacha-preview-actions">
+          <button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-modal-export-btn" style="flex:1;">⬇ บันทึกการ์ด PNG</button>
+        </div>
         ${
           count > 1
             ? `
@@ -1003,6 +1582,7 @@
       close();
       sendCardToChat(card.id, "showcase");
     });
+    modal.querySelector("#gacha-modal-export-btn")?.addEventListener("click", () => exportCardPng(card));
     modal.querySelector("#gacha-modal-gift-btn")?.addEventListener("click", () => {
       close();
       sendCardToChat(card.id, "gift");
@@ -1016,13 +1596,16 @@
     };
   }
 
-  /* ==================== SUBTAB 1: PULL MACHINE + BANNERS ==================== */
+  /* ==================== SUBTAB 1: PULL MACHINE + BANNERS + PITY + RIP ==================== */
   function renderPullPanel() {
     const dailyReady = canClaimDailyBonus();
+    const fortune = getActiveFortune();
     const banner = getActiveBanner();
     const allBanners = getAllBanners();
     const rates = banner.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
     const totalOwnedUnique = state.cards.filter((c) => (state.owned[c.id] || 0) > 0).length;
+    const pityMax = getPityThreshold();
+    const pityPct = Math.min(100, Math.round((state.pityCount / pityMax) * 100));
 
     const bannerTabsHtml = allBanners
       .map((b) => {
@@ -1037,7 +1620,30 @@
       .join("");
 
     let stageContent = "";
-    if (isPullAnimating) {
+    if (pendingRip) {
+      const fxClass = `fx-${pendingRip.highestRarity.toLowerCase()}`;
+      stageContent = `
+        <div class="gacha-rip-stage ${fxClass}">
+          <div class="gacha-rip-pack ${fxClass}" id="gacha-rip-pack" style="--rip:0%;">
+            <div class="gacha-rip-foil-top">
+              <span class="gacha-pack-label">${escapeHtml(pendingRip.bannerTag)}</span>
+              <span class="gacha-pack-sub">${pendingRip.count} CARDS INSIDE</span>
+            </div>
+            <div class="gacha-rip-seam" id="gacha-rip-seam" title="ลากเมาส์หรือลากนิ้วปาดขวาเพื่อฉีกซอง">
+              <div class="gacha-rip-progress-fill"></div>
+              <span class="gacha-rip-hint">✂ ลากปาดเพื่อฉีกซอง ➔</span>
+            </div>
+            <div class="gacha-rip-body">
+              <span class="gacha-pack-star">✦</span>
+              <span class="gacha-pack-sub">MYHAVEN EDITION</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+            <button type="button" class="btn-pill btn-gacha-lime btn-sm" id="gacha-quick-open-btn">⚡ เปิดเร็ว</button>
+          </div>
+        </div>
+      `;
+    } else if (isPullAnimating) {
       const fxClass = `fx-${pendingPullRarity.toLowerCase()}`;
       stageContent = `
         <div class="gacha-opening-stage ${fxClass}">
@@ -1057,7 +1663,7 @@
             .map((res, idx) => {
               const rLower = res.card.rarity.toLowerCase();
               return `
-                <article class="gacha-result-card rarity-${rLower}" style="animation-delay:${idx * 95}ms;">
+                <article class="gacha-result-card rarity-${rLower}" style="animation-delay:${idx * 75}ms;">
                   <div class="gacha-card-click" data-gacha-preview="${escapeHtml(res.card.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
                     ${renderCardArtHtml(res.card, false, true)}
                     ${res.isNew ? `<span class="gacha-new-badge">NEW</span>` : `<span class="gacha-dup-badge">×${res.ownedCount}</span>`}
@@ -1077,14 +1683,14 @@
     } else {
       stageContent = `
         <div class="gacha-idle-stage">
-          <div class="gacha-pack-capsule ${banner.id === "special-rateup" ? "is-rateup" : ""}">
+          <div class="gacha-pack-capsule ${banner.id !== "standard" ? "is-rateup" : ""}">
             <span class="gacha-pack-star">✦</span>
             <span class="gacha-pack-label">${escapeHtml(banner.tag || "PHOTO CARD")}</span>
             <span class="gacha-pack-sub">${escapeHtml(banner.name.slice(0, 18))}</span>
           </div>
           <div class="gacha-idle-copy">
             <h3>${escapeHtml(banner.name)}</h3>
-            <p>${escapeHtml(banner.desc || "สุ่มการ์ดไอดอลและมุมโปรดสุดโคซี่ พร้อมเอฟเฟกต์ 3D Holo สำหรับ SR & SSR")}</p>
+            <p>${escapeHtml(banner.desc || "สุ่มการ์ดพร้อมโหมดฉีกซองแบบโต้ตอบ และเอฟเฟกต์ 3D Holo สำหรับ SR & SSR")}</p>
           </div>
         </div>
       `;
@@ -1105,6 +1711,33 @@
           })
           .join("")
       : `<li class="empty-state" style="padding:12px;">ยังไม่มีประวัติการสุ่ม ลองสุ่มใบแรกได้เลย!</li>`;
+
+    const fortuneCardHtml = fortune
+      ? `
+        <div class="gacha-fortune-active">
+          <div class="gacha-fortune-mini-row">
+            <img src="${escapeHtml(fortune.cardImage || "")}" alt="${escapeHtml(fortune.cardName)}" class="gacha-fortune-thumb" onerror="this.style.display='none';" />
+            <div style="min-width:0;flex:1;">
+              <div class="quiet-meta">🔮 การ์ดดวงวันนี้</div>
+              <strong style="font-size:0.84rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(fortune.cardName)}</strong>
+              <span class="gacha-fortune-pill" style="margin-top:4px;">${escapeHtml(fortune.buffLabel)}</span>
+            </div>
+          </div>
+          ${
+            fortune.buffType === "pastel_theme"
+              ? `<button type="button" class="text-btn" id="gacha-toggle-tint-btn" style="margin-top:8px;">
+                  ${state.fortuneTintEnabled ? "✓ กำลังใช้ธีมสีพาสเทลนำโชค (กดปิด)" : "เปิดใช้ธีมสีพาสเทลนำโชค"}
+                </button>`
+              : ""
+          }
+        </div>
+      `
+      : `
+        <div class="gacha-fortune-cta">
+          <p class="view-subtitle" style="margin:0 0 10px;font-size:0.82rem;">สุ่มการ์ดนำโชคฟรีวันละ 1 ใบ รับบัฟ +2 เหรียญ, ลด Pity หรือธีมสีพิเศษ!</p>
+          <button type="button" class="btn-pill btn-gacha-violet btn-sm btn-full" id="gacha-fortune-draw-btn">🔮 เปิดการ์ดดวงประจำวัน (ฟรี)</button>
+        </div>
+      `;
 
     return `
       <div class="gacha-banner-strip" role="tablist" aria-label="เลือกตู้สุ่ม">
@@ -1147,6 +1780,16 @@
             </div>
           </div>
 
+          <div class="gacha-pity-box">
+            <div class="gacha-pity-head">
+              <span>🎯 การันตีขั้นต่ำ SR / SSR (Pity)</span>
+              <strong>${state.pityCount} / ${pityMax} ${state.pityCount >= pityMax - 1 ? "· ครั้งหน้าการันตี!" : ""}</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-fill gacha-pity-fill" style="width:${pityPct}%;"></div>
+            </div>
+          </div>
+
           <div class="gacha-rates-bar" aria-label="อัตราการสุ่มของตู้ปัจจุบัน">
             <span class="gacha-rate-pill rarity-ssr">SSR ${rates.SSR}%</span>
             <span class="gacha-rate-pill rarity-sr">SR ${rates.SR}%</span>
@@ -1158,28 +1801,37 @@
             ${stageContent}
           </div>
 
-          <div class="gacha-pull-buttons">
-            <button type="button" class="btn-pill btn-gacha-violet gacha-pull-cta" id="gacha-pull-1" ${isPullAnimating ? "disabled" : ""}>
-              ✦ สุ่ม 1 ครั้ง (1 เหรียญ)
+          <div class="gacha-pull-buttons is-three">
+            <button type="button" class="btn-pill btn-gacha-violet gacha-pull-cta" id="gacha-pull-1" ${isPullAnimating || pendingRip ? "disabled" : ""}>
+              ✦ สุ่ม 1 ครั้ง (1)
             </button>
-            <button type="button" class="btn-pill btn-gacha-peach gacha-pull-cta" id="gacha-pull-5" ${isPullAnimating ? "disabled" : ""}>
-              ✦ สุ่ม 5 ครั้ง (5 เหรียญ)
+            <button type="button" class="btn-pill btn-gacha-peach gacha-pull-cta" id="gacha-pull-5" ${isPullAnimating || pendingRip ? "disabled" : ""}>
+              ✦ สุ่ม 5 ครั้ง (5)
+            </button>
+            <button type="button" class="btn-pill btn-gacha-gold gacha-pull-cta" id="gacha-pull-10" ${isPullAnimating || pendingRip ? "disabled" : ""}>
+              ✦ สุ่ม 10 ครั้ง (10)
             </button>
           </div>
         </article>
 
         <article class="bento-card gacha-side-card">
-          <div class="card-header" style="margin-bottom:12px;">
+          <div class="card-header" style="margin-bottom:10px;">
             <div class="card-title-group">
-              <span class="card-badge badge-violet">HOW TO EARN</span>
-              <h2 class="card-title">วิธีรับเหรียญ &amp; เศษดาว</h2>
+              <span class="card-badge badge-peach">DAILY FORTUNE</span>
+              <h2 class="card-title">การ์ดดวงประจำวัน &amp; บัฟ</h2>
             </div>
           </div>
-          <ul class="gacha-earn-list">
-            <li><span class="gacha-earn-dot tone-sage">✓</span><span>ติ๊กงาน <strong>To-Do List</strong> หน้า Home เสร็จ (+1 เหรียญ)</span></li>
-            <li><span class="gacha-earn-dot tone-violet">⏱</span><span>จบ <strong>Pomodoro Focus</strong> 1 รอบ (+1 เหรียญ)</span></li>
-            <li><span class="gacha-earn-dot tone-peach">✧</span><span>ย่อยใบซ้ำใน <strong>สมุดสะสม</strong> เป็นเศษดาวเพื่อแลกใบที่ยังขาด</span></li>
-          </ul>
+          ${fortuneCardHtml}
+
+          <div class="meal-subpanel" style="margin-top:18px;">
+            <div class="subpanel-head">
+              <h3>วิธีรับเหรียญเพิ่ม</h3>
+            </div>
+            <ul class="gacha-earn-list">
+              <li><span class="gacha-earn-dot tone-sage">✓</span><span>ติ๊ก <strong>To-Do</strong> / จบ <strong>Pomodoro</strong> (+1 เหรียญ)</span></li>
+              <li><span class="gacha-earn-dot tone-violet">🎮</span><span>เล่น <strong>Card Memory Flip</strong> ในหน้า Arcade</span></li>
+            </ul>
+          </div>
 
           <div class="meal-subpanel" style="margin-top:18px;">
             <div class="subpanel-head">
@@ -1201,11 +1853,23 @@
     const dupCount = getTotalDuplicateCount();
 
     const sets = ["ALL", ...Array.from(new Set(state.cards.map((c) => c.set || "Custom")))];
-    const filtered = state.cards.filter((c) => {
+    const rarityRank = { SSR: 4, SR: 3, R: 2, N: 1 };
+
+    let filtered = state.cards.filter((c) => {
       const rOk = albumFilter === "ALL" || c.rarity === albumFilter;
       const sOk = albumSetFilter === "ALL" || (c.set || "Custom") === albumSetFilter;
-      return rOk && sOk;
+      const owned = (state.owned[c.id] || 0) > 0;
+      const stOk = albumStatusFilter === "ALL" || (albumStatusFilter === "OWNED" ? owned : !owned);
+      return rOk && sOk && stOk;
     });
+
+    if (albumSort === "rarity") {
+      filtered = [...filtered].sort((a, b) => (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0));
+    } else if (albumSort === "owned") {
+      filtered = [...filtered].sort((a, b) => (state.owned[b.id] || 0) - (state.owned[a.id] || 0));
+    } else if (albumSort === "name") {
+      filtered = [...filtered].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    }
 
     const cardsHtml = filtered.length
       ? filtered
@@ -1265,6 +1929,12 @@
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="gacha-album-sort" class="pill-select" style="width:auto;padding:6px 12px;font-size:0.8rem;" aria-label="จัดเรียงการ์ด">
+              <option value="default" ${albumSort === "default" ? "selected" : ""}>เรียง: ค่าเริ่มต้น</option>
+              <option value="rarity" ${albumSort === "rarity" ? "selected" : ""}>เรียง: หายากสุด (SSR→N)</option>
+              <option value="owned" ${albumSort === "owned" ? "selected" : ""}>เรียง: ใบซ้ำมากสุด</option>
+              <option value="name" ${albumSort === "name" ? "selected" : ""}>เรียง: ชื่อ A-Z</option>
+            </select>
             <button type="button" class="btn-pill ${dupCount > 0 ? "btn-gacha-peach" : "btn-ghost"} btn-sm" id="gacha-recycle-all-btn" ${dupCount > 0 ? "" : "disabled"}>
               ✧ ย่อยใบซ้ำทั้งหมด (${dupCount} ใบ)
             </button>
@@ -1276,6 +1946,15 @@
         </div>
 
         <div class="gacha-filter-bars">
+          <div class="gacha-filter-row" role="group" aria-label="กรองสถานะ">
+            ${[
+              ["ALL", "ทั้งหมด"],
+              ["OWNED", "ได้แล้ว"],
+              ["MISSING", "ยังขาด"]
+            ]
+              .map(([k, lbl]) => `<button type="button" class="pill-chip ${albumStatusFilter === k ? "is-active" : ""}" data-album-status="${k}">${lbl}</button>`)
+              .join("")}
+          </div>
           <div class="gacha-filter-row" role="group" aria-label="กรองระดับ">
             ${["ALL", "SSR", "SR", "R", "N"]
               .map((f) => `<button type="button" class="pill-chip ${albumFilter === f ? "is-active" : ""}" data-album-filter="${f}">${f === "ALL" ? "ทุกระดับ" : f}</button>`)
@@ -1363,6 +2042,13 @@
       .map((card) => {
         const isEditing = editingCardId === card.id;
         const rLower = card.rarity.toLowerCase();
+        const health = imageHealth[card.id];
+        const healthBadge =
+          health === "ok"
+            ? `<span class="gacha-health-pill is-ok">✓ รูปปกติ</span>`
+            : health === "broken"
+              ? `<span class="gacha-health-pill is-broken">⚠ โหลดไม่ติด</span>`
+              : "";
         return `
           <article class="bento-card gacha-manage-item">
             <div class="gacha-manage-row">
@@ -1371,6 +2057,7 @@
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(card.rarity)}</span>
                   <strong>${escapeHtml(card.name)}</strong>
+                  ${healthBadge}
                 </div>
                 <div class="quiet-meta" style="margin-top:4px;">เซ็ต ${escapeHtml(card.set || "Custom")} · ${escapeHtml(card.subtitle || "ไม่มีคำโปรย")}</div>
                 <div class="gacha-manage-actions">
@@ -1436,6 +2123,7 @@
                     <option value="Idol">Idol</option>
                     <option value="Glam">Glam</option>
                     <option value="Summer">Summer</option>
+                    <option value="Luxe">Luxe</option>
                     <option value="Chill">Chill</option>
                     <option value="Custom" selected>Custom</option>
                   </select>
@@ -1509,10 +2197,107 @@
         </div>
 
         <div class="gacha-manage-list">
+          <article class="bento-card gacha-manage-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong>คลังรูปการ์ดทั้งหมด (${state.cards.length} ใบ)</strong>
+              <div class="quiet-meta" id="gacha-health-summary">${escapeHtml(imageHealthSummary || "กดปุ่มด้านขวาเพื่อตรวจสอบสถานะการโหลดรูปทุกใบ")}</div>
+            </div>
+            <button type="button" class="btn-pill btn-gacha-lime btn-sm" id="gacha-check-images-btn">🔍 ตรวจสอบสถานะรูปภาพ</button>
+          </article>
           ${cardsListHtml}
         </div>
       </div>
     `;
+  }
+
+  async function runImageHealthCheck() {
+    imageHealth = {};
+    imageHealthSummary = `กำลังตรวจสอบรูปภาพ ${state.cards.length} ใบ...`;
+    renderGachaView();
+
+    let okCount = 0;
+    let brokenCount = 0;
+    await Promise.all(
+      state.cards.map(
+        (card) =>
+          new Promise((resolve) => {
+            if (!card.image) {
+              imageHealth[card.id] = "broken";
+              brokenCount += 1;
+              resolve();
+              return;
+            }
+            const img = new Image();
+            const timer = setTimeout(() => {
+              imageHealth[card.id] = "broken";
+              brokenCount += 1;
+              resolve();
+            }, 6000);
+            img.onload = () => {
+              clearTimeout(timer);
+              imageHealth[card.id] = "ok";
+              okCount += 1;
+              resolve();
+            };
+            img.onerror = () => {
+              clearTimeout(timer);
+              imageHealth[card.id] = "broken";
+              brokenCount += 1;
+              resolve();
+            };
+            img.src = card.image;
+          })
+      )
+    );
+
+    imageHealthSummary =
+      brokenCount === 0
+        ? `✓ ตรวจสอบครบ ${okCount}/${state.cards.length} ใบ — รูปพร้อมใช้งานทุกใบ!`
+        : `พร้อมใช้งาน ${okCount} ใบ · โหลดไม่ติด ${brokenCount} ใบ (แสดงป้าย ⚠ ด้านล่าง)`;
+    toast(imageHealthSummary, brokenCount === 0 ? "success" : "warn");
+    renderGachaView();
+  }
+
+  function bindPackRipInteraction(root) {
+    const seam = root.querySelector("#gacha-rip-seam");
+    const pack = root.querySelector("#gacha-rip-pack");
+    if (!seam || !pack) return;
+
+    let dragging = false;
+    let startX = 0;
+    let ripped = false;
+
+    const updateProgress = (clientX) => {
+      if (ripped) return;
+      const rect = seam.getBoundingClientRect();
+      const dx = Math.max(0, clientX - Math.min(startX, rect.left + rect.width * 0.25));
+      const pct = Math.min(100, Math.round((dx / Math.max(rect.width * 0.78, 80)) * 100));
+      pack.style.setProperty("--rip", `${pct}%`);
+      if (pct >= 68) {
+        ripped = true;
+        dragging = false;
+        pack.classList.add("is-ripped");
+        setTimeout(() => completeRipOpen(), 220);
+      }
+    };
+
+    seam.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startX = e.clientX;
+      seam.setPointerCapture?.(e.pointerId);
+    });
+    seam.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      updateProgress(e.clientX);
+    });
+    const endDrag = () => {
+      if (!ripped) {
+        dragging = false;
+        pack.style.setProperty("--rip", "0%");
+      }
+    };
+    seam.addEventListener("pointerup", endDrag);
+    seam.addEventListener("pointercancel", endDrag);
   }
 
   /* ==================== MAIN RENDER & EVENT BINDING ==================== */
@@ -1535,15 +2320,26 @@
       <div class="view-header">
         <div>
           <h1 class="view-title">${icon("gacha", "is-lg")}Photo Card Gacha</h1>
-          <p class="view-subtitle">สุ่มสะสมการ์ด 3D Holo · สลับตู้ Rate-Up · ย่อยใบซ้ำเป็นเศษดาว · โชว์การ์ดโปรดหน้า Home &amp; Chat</p>
+          <p class="view-subtitle">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · การ์ดดวงประจำวัน · บันทึก PNG &amp; ซิงก์ข้ามเครื่อง</p>
         </div>
-        <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Gacha">
-          <button type="button" class="pill-chip ${activeSubtab === "pull" ? "is-active" : ""}" data-gacha-subtab="pull">ตู้สุ่ม</button>
-          <button type="button" class="pill-chip ${activeSubtab === "album" ? "is-active" : ""}" data-gacha-subtab="album">สมุดสะสม</button>
-          <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
-            เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
-          </button>
-          <button type="button" class="pill-chip ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">จัดการตู้</button>
+        <div class="gacha-header-controls">
+          <div class="gacha-cloud-bar">
+            <span class="gacha-cloud-pill is-${cloudSyncStatus}" id="gacha-cloud-status-pill" title="${escapeHtml(getCloudStatusTooltip())}">
+              <span class="gacha-cloud-dot" aria-hidden="true"></span>
+              <span class="gacha-cloud-text">${escapeHtml(getCloudStatusLabel())}</span>
+            </span>
+            <button type="button" class="btn-pill btn-ghost btn-sm gacha-sync-now-btn" id="gacha-sync-now-btn" title="บังคับซิงก์ข้อมูลกับ Firebase Cloud ทันที">
+              ↻ Sync Now
+            </button>
+          </div>
+          <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Gacha">
+            <button type="button" class="pill-chip ${activeSubtab === "pull" ? "is-active" : ""}" data-gacha-subtab="pull">ตู้สุ่ม</button>
+            <button type="button" class="pill-chip ${activeSubtab === "album" ? "is-active" : ""}" data-gacha-subtab="album">สมุดสะสม</button>
+            <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
+              เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
+            </button>
+            <button type="button" class="pill-chip ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">จัดการตู้</button>
+          </div>
         </div>
       </div>
 
@@ -1551,6 +2347,8 @@
     `;
 
     bindHoloTilt(root);
+    bindPackRipInteraction(root);
+    root.querySelector("#gacha-sync-now-btn")?.addEventListener("click", manualSyncNow);
 
     // Subtab switcher
     root.querySelectorAll("[data-gacha-subtab]").forEach((btn) => {
@@ -1566,15 +2364,25 @@
       btn.addEventListener("click", () => {
         state.activeBannerId = btn.dataset.selectBanner;
         lastPullResults = [];
+        pendingRip = null;
         saveState();
         renderGachaView();
       });
     });
 
-    // Pull & SFX & Daily actions
+    // Pull, Quick Open, Fortune, SFX & Daily actions
     root.querySelector("#gacha-pull-1")?.addEventListener("click", () => executePull(1));
     root.querySelector("#gacha-pull-5")?.addEventListener("click", () => executePull(5));
+    root.querySelector("#gacha-pull-10")?.addEventListener("click", () => executePull(10));
+    root.querySelector("#gacha-quick-open-btn")?.addEventListener("click", completeRipOpen);
     root.querySelector("#gacha-daily-btn")?.addEventListener("click", claimDailyBonus);
+    root.querySelector("#gacha-fortune-draw-btn")?.addEventListener("click", drawDailyFortune);
+    root.querySelector("#gacha-toggle-tint-btn")?.addEventListener("click", () => {
+      state.fortuneTintEnabled = !state.fortuneTintEnabled;
+      saveState();
+      applyFortuneTheme();
+      renderGachaView();
+    });
     root.querySelector("#gacha-sfx-toggle")?.addEventListener("click", () => {
       state.sfxEnabled = !state.sfxEnabled;
       saveState();
@@ -1611,7 +2419,13 @@
       });
     });
 
-    // Album filters
+    // Album filters & sort
+    root.querySelectorAll("[data-album-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        albumStatusFilter = btn.dataset.albumStatus;
+        renderGachaView();
+      });
+    });
     root.querySelectorAll("[data-album-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         albumFilter = btn.dataset.albumFilter;
@@ -1624,6 +2438,10 @@
         renderGachaView();
       });
     });
+    root.querySelector("#gacha-album-sort")?.addEventListener("change", (e) => {
+      albumSort = e.target.value;
+      renderGachaView();
+    });
 
     // Quests & badges
     root.querySelectorAll("[data-claim-quest]").forEach((btn) => {
@@ -1633,7 +2451,8 @@
       btn.addEventListener("click", () => equipBadge(btn.dataset.equipBadge));
     });
 
-    // Manage: edit, delete, replace file/url
+    // Manage: image health check, edit, delete, replace file/url
+    root.querySelector("#gacha-check-images-btn")?.addEventListener("click", runImageHealthCheck);
     root.querySelectorAll("[data-manage-edit]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.manageEdit;
@@ -1657,12 +2476,19 @@
         const file = input.files && input.files[0];
         if (!file) return;
         const id = input.dataset.replaceFile;
+        toast("กำลังบีบอัดและอัปโหลดรูปภาพ...", "default");
         try {
-          const dataUrl = await compressImageFile(file);
-          state.cards = state.cards.map((c) => (c.id === id ? { ...c, image: dataUrl } : c));
+          const uploaded = await uploadOrCompressCardImage(file, id);
+          state.cards = state.cards.map((c) => (c.id === id ? { ...c, image: uploaded.url } : c));
+          imageHealth[id] = "ok";
           editingCardId = null;
           saveState();
-          toast("เปลี่ยนรูปการ์ดเรียบร้อยแล้ว ✨", "success");
+          toast(
+            uploaded.via === "storage"
+              ? "อัปโหลดรูปขึ้น Firebase Storage และซิงก์แล้ว ☁️"
+              : "เปลี่ยนรูปการ์ดและบีบอัดพร้อมซิงก์แล้ว ✨",
+            "success"
+          );
           renderGachaView();
         } catch (err) {
           toast(err.message || "อัปโหลดรูปไม่สำเร็จ", "warn");
@@ -1676,6 +2502,7 @@
         const url = form.querySelector("input[type='url']")?.value.trim();
         if (!url) return;
         state.cards = state.cards.map((c) => (c.id === id ? { ...c, image: url } : c));
+        delete imageHealth[id];
         editingCardId = null;
         saveState();
         toast("อัปเดตลิงก์รูปการ์ดแล้ว ✨", "success");
@@ -1689,10 +2516,17 @@
     newFileInput?.addEventListener("change", async () => {
       const file = newFileInput.files && newFileInput.files[0];
       if (!file) return;
-      if (newFileStatus) newFileStatus.textContent = "กำลังบีบอัดรูปภาพ...";
+      if (newFileStatus) newFileStatus.textContent = "กำลังบีบอัดและเตรียมอัปโหลดรูปภาพ...";
       try {
-        newCardPendingImage = await compressImageFile(file);
-        if (newFileStatus) newFileStatus.textContent = "✓ บีบอัดรูปพร้อมใช้งานแล้ว";
+        const tempId = `custom_${Date.now()}`;
+        const uploaded = await uploadOrCompressCardImage(file, tempId);
+        newCardPendingImage = uploaded.url;
+        if (newFileStatus) {
+          newFileStatus.textContent =
+            uploaded.via === "storage"
+              ? "✓ อัปโหลดขึ้น Firebase Storage พร้อมใช้งานแล้ว"
+              : "✓ บีบอัดรูป (≤200KB) พร้อมซิงก์แล้ว";
+        }
       } catch (err) {
         newCardPendingImage = "";
         if (newFileStatus) newFileStatus.textContent = err.message || "โหลดรูปไม่สำเร็จ";
@@ -1763,14 +2597,24 @@
   /* ==================== PUBLIC API & INIT ==================== */
   window.MyHavenGacha = {
     earnToken,
+    earnArcadeReward,
+    syncNow: manualSyncNow,
+    getSyncStatus: () => cloudSyncStatus,
     getTokens: () => state.tokens,
     getStardust: () => state.stardust,
+    getAllCards: () => state.cards.map((c) => ({ ...c, ownedCount: state.owned[c.id] || 0 })),
     getProfileMeta,
+    openCardModal,
+    openCardModalByData,
+    exportCardPng,
     receiveGiftCard,
     render: renderGachaView
   };
 
+  window.addEventListener("beforeunload", detachCloudListener);
+
   document.addEventListener("DOMContentLoaded", () => {
+    applyFortuneTheme();
     updateTopbarWallet();
     renderHomeShowcase();
     renderGachaView();
@@ -1781,7 +2625,12 @@
 
     if (FB && typeof FB.onAuthStateChanged === "function") {
       FB.onAuthStateChanged((user) => {
-        if (user) loadFromFirebase(user);
+        if (user) {
+          attachCloudSync(user);
+        } else {
+          detachCloudListener();
+          setCloudStatus("local");
+        }
       });
     }
   });

@@ -103,7 +103,7 @@
           pomoState.sessions += 1;
           storage.set(POMO_SESSIONS_KEY, pomoState.sessions);
           toast("จบรอบ Focus แล้ว! พักสายตาสักนิดนะ 🎉 (+1 เหรียญกาชา ✦)", "success");
-          window.MyHavenGacha?.earnToken?.("จบรอบ Pomodoro Focus", { silent: true });
+          window.MyHavenGacha?.earnToken?.("จบรอบ Pomodoro Focus", { silent: true, fromTask: true });
         } else {
           toast("หมดเวลาพักแล้ว กลับมาลุยกันต่อ ✨", "success");
         }
@@ -541,7 +541,7 @@
         saveTodos();
         renderTodos();
         if (newlyRewarded) {
-          window.MyHavenGacha?.earnToken?.("ทำ To-Do เสร็จ");
+          window.MyHavenGacha?.earnToken?.("ทำ To-Do เสร็จ", { fromTask: true });
         }
       });
     });

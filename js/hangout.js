@@ -1220,7 +1220,7 @@
           return `
             <div class="chat-msg-row ${isSelf ? "is-self" : ""}">
               ${renderMeta()}
-              <div class="chat-interactive-card is-gacha rarity-${rLower}">
+              <div class="chat-interactive-card is-gacha rarity-${rLower} is-clickable" data-chat-expand-gacha="${escapeHtml(m.id)}" title="คลิกเพื่อขยายดูการ์ดเต็มใบ">
                 <div class="chat-gacha-flex">
                   <div class="chat-gacha-thumb rarity-${rLower} ${!safeImg ? "is-fallback" : ""}">
                     <div class="gacha-card-fallback rarity-${rLower}" aria-hidden="true">
@@ -1242,7 +1242,7 @@
                         ? `<button type="button" class="btn-pill ${alreadyClaimed ? "btn-ghost" : "btn-gacha-lime"} btn-sm" data-claim-gift="${escapeHtml(m.id)}" ${alreadyClaimed ? "disabled" : ""}>
                             ${alreadyClaimed ? "✓ รับการ์ดแล้ว" : "🎁 รับการ์ดเข้าอัลบั้ม"}
                           </button>`
-                        : `<span class="quiet-meta">สะสมแล้ว ×${escapeHtml(m.ownedCount || 1)} ใบ</span>`
+                        : `<span class="quiet-meta">สะสมแล้ว ×${escapeHtml(m.ownedCount || 1)} ใบ · คลิกเพื่อขยาย</span>`
                     }
                   </div>
                 </div>
@@ -1269,7 +1269,8 @@
     });
 
     box.querySelectorAll("[data-claim-gift]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         const msgId = btn.dataset.claimGift;
         const msg = chat.messages.find((x) => x.id === msgId);
         if (!msg) return;
@@ -1279,6 +1280,21 @@
           storage.set("myhaven_claimed_gifts", [...(Array.isArray(claimed) ? claimed : []), msgId].slice(-60));
           renderChatMessages();
         }
+      });
+    });
+
+    box.querySelectorAll("[data-chat-expand-gacha]").forEach((cardEl) => {
+      cardEl.addEventListener("click", () => {
+        const msg = chat.messages.find((x) => x.id === cardEl.dataset.chatExpandGacha);
+        if (!msg) return;
+        window.MyHavenGacha?.openCardModalByData?.({
+          id: msg.cardId,
+          name: msg.cardName,
+          subtitle: msg.subtitle || "",
+          set: msg.set || "Shared",
+          rarity: msg.rarity || "N",
+          image: msg.image || ""
+        });
       });
     });
 

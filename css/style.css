@@ -5819,6 +5819,440 @@ html[data-theme="dark"] .chat-msg-row.is-self .chat-msg-bubble {
   color: #F5F3EF;
 }
 
+/* =========================================================
+   Photo Card Gacha v3 — Pity Bar, 10x Pull, Daily Fortune,
+   Interactive Pack Ripping, Health Check & Arcade Memory Flip
+   ========================================================= */
+.gacha-pity-box {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+}
+
+.gacha-pity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.gacha-pity-head strong {
+  color: #7C3AED;
+}
+
+.gacha-pity-fill {
+  background: linear-gradient(90deg, #A78BFA, #F59E0B) !important;
+}
+
+.gacha-pull-buttons.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.btn-gacha-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #EC4899 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+}
+
+.btn-gacha-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.btn-gacha-gold:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Daily Fortune Card & Pastel Theme Tints */
+.gacha-fortune-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ECFCCB, #EDE9FE);
+  border: 1px solid #C4B5FD;
+  color: #4C1D95;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.gacha-fortune-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gacha-fortune-thumb {
+  width: 46px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #C4B5FD;
+  flex-shrink: 0;
+}
+
+html[data-fortune-tint="violet"] body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(167, 139, 250, 0.14), transparent 36%), radial-gradient(circle at 85% 90%, rgba(244, 114, 182, 0.1), transparent 34%);
+}
+html[data-fortune-tint="peach"] body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(251, 146, 60, 0.14), transparent 36%), radial-gradient(circle at 85% 90%, rgba(251, 191, 36, 0.12), transparent 34%);
+}
+html[data-fortune-tint="lime"] body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(163, 230, 53, 0.14), transparent 36%), radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.1), transparent 34%);
+}
+html[data-fortune-tint="sky"] body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%), radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.1), transparent 34%);
+}
+
+/* Interactive Pack Ripping Stage */
+.gacha-rip-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.gacha-rip-pack {
+  width: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(150deg, #7C3AED 0%, #EC4899 55%, #FB923C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.28);
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.gacha-rip-pack.fx-n { box-shadow: 0 0 28px rgba(212, 212, 216, 0.65); }
+.gacha-rip-pack.fx-r { box-shadow: 0 0 32px rgba(56, 189, 248, 0.55), 0 0 16px rgba(244, 114, 182, 0.4); }
+.gacha-rip-pack.fx-sr { box-shadow: 0 0 38px rgba(139, 92, 246, 0.75), 0 0 18px rgba(236, 72, 153, 0.55); }
+.gacha-rip-pack.fx-ssr {
+  background: linear-gradient(150deg, #F59E0B 0%, #EC4899 50%, #7C3AED 100%);
+  box-shadow: 0 0 46px rgba(251, 191, 36, 0.9), 0 0 24px rgba(244, 114, 182, 0.65);
+}
+
+.gacha-rip-foil-top {
+  padding: 14px 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.gacha-rip-pack.is-ripped .gacha-rip-foil-top {
+  transform: translate(36px, -28px) rotate(12deg);
+  opacity: 0;
+}
+
+.gacha-rip-seam {
+  position: relative;
+  height: 36px;
+  background: rgba(24, 24, 27, 0.35);
+  border-top: 2px dashed rgba(255, 255, 255, 0.75);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+
+.gacha-rip-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rip, 0%);
+  background: linear-gradient(90deg, #A3E635, #FBBF24);
+  opacity: 0.85;
+  transition: width 0.05s linear;
+}
+
+.gacha-rip-hint {
+  position: relative;
+  z-index: 2;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.gacha-rip-body {
+  padding: 26px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Image Health Check Pills */
+.gacha-health-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.gacha-health-pill.is-ok {
+  background: #ECFCCB;
+  color: #365314;
+}
+
+.gacha-health-pill.is-broken {
+  background: #FFE4E6;
+  color: #BE123C;
+}
+
+.chat-interactive-card.is-clickable {
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.chat-interactive-card.is-clickable:hover {
+  transform: translateY(-2px);
+}
+
+/* Arcade: Card Memory & Mystery Flip */
+.memory-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.memory-tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border: none;
+  padding: 0;
+  background: transparent;
+  perspective: 700px;
+}
+
+.memory-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memory-tile.is-open .memory-tile-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-soft);
+}
+
+.memory-back {
+  background: linear-gradient(145deg, #EDE9FE 0%, #FCE7F3 52%, #FFEDD5 100%);
+  color: #6D28D9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
+}
+
+.memory-back-star {
+  font-size: 1.4rem;
+}
+
+.memory-back small {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+.memory-front {
+  transform: rotateY(180deg);
+  background: var(--bg-subtle);
+}
+
+.memory-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.memory-front-label {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(24, 24, 27, 0.76);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-tile.is-matched .memory-front {
+  border-color: #84CC16;
+  box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.35);
+}
+
+/* Dark Mode Overrides for Gacha v3 & Memory Flip */
+html[data-theme="dark"] .gacha-pity-head strong {
+  color: #C4B5FD;
+}
+
+html[data-theme="dark"] .gacha-fortune-pill {
+  background: rgba(167, 139, 250, 0.16);
+  border-color: rgba(167, 139, 250, 0.32);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .memory-back {
+  background: linear-gradient(145deg, #2B243B 0%, #342131 55%, #33251D 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+  color: #DDD6FE;
+}
+
+@media (max-width: 900px) {
+  .memory-flip-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gacha-pull-buttons.is-three {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-flip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+/* =========================================================
+   Gacha Cloud Sync Status Pill & Sync Now Button
+   ========================================================= */
+.gacha-header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.gacha-cloud-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gacha-cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.gacha-cloud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #A8A29E;
+}
+
+.gacha-cloud-pill.is-synced {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.gacha-cloud-pill.is-synced .gacha-cloud-dot {
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.gacha-cloud-pill.is-syncing {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.gacha-cloud-pill.is-syncing .gacha-cloud-dot {
+  background: #F59E0B;
+  animation: syncPulse 1.2s ease-in-out infinite;
+}
+
+.gacha-cloud-pill.is-error {
+  background: #FFF1F2;
+  border-color: #FECDD3;
+  color: #9F1239;
+}
+
+.gacha-cloud-pill.is-error .gacha-cloud-dot {
+  background: #E11D48;
+}
+
+.gacha-sync-now-btn {
+  padding: 5px 11px !important;
+  font-size: 0.74rem !important;
+  border-radius: 9999px !important;
+}
+
+html[data-theme="dark"] .gacha-cloud-pill.is-synced {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6EE7B7;
+}
+
+html[data-theme="dark"] .gacha-cloud-pill.is-syncing {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .gacha-cloud-pill.is-error {
+  background: rgba(225, 29, 72, 0.15);
+  border-color: rgba(225, 29, 72, 0.32);
+  color: #FDA4AF;
+}
+
+@media (max-width: 767px) {
+  .gacha-header-controls {
+    align-items: flex-start;
+  }
+}
+
+
+
 
 
 

@@ -41,6 +41,17 @@ service firebase.storage {
       allow delete: if isAllowedUser();
     }
 
+    // 3) Gacha Custom Photo Cards: รูปการ์ดที่ผู้ใช้อัปโหลดเอง ขนาดไม่เกิน 2 MB
+    match /gacha_cards/{uid}/{fileName} {
+      allow read: if isAllowedUser();
+      allow write: if isAllowedUser()
+                   && request.auth.uid == uid
+                   && request.resource != null
+                   && request.resource.size <= 2 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isAllowedUser() && request.auth.uid == uid;
+    }
+
     // ปิดสิทธิ์เข้าถึง path อื่นทั้งหมดเป็นค่าเริ่มต้น
     match /{allPaths=**} {
       allow read, write: if false;

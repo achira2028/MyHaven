@@ -1410,6 +1410,157 @@
     storage.set(SUBTAB_KEY, target);
   }
 
+  /* ==================== CARD MEMORY & MYSTERY FLIP (GACHA CARDS) ==================== */
+  const MEMORY_STATS_KEY = "myhaven_arcade_memory_stats";
+  let memoryStats = storage.get(MEMORY_STATS_KEY, { wins: 0, bestMoves: null });
+  let memoryState = {
+    deck: [],
+    flipped: [],
+    matchedIds: new Set(),
+    moves: 0,
+    locked: false,
+    won: false
+  };
+
+  function buildMemoryDeck() {
+    const allCards = window.MyHavenGacha?.getAllCards?.() || [];
+    const fallback = [
+      { id: "fb-1", name: "Jennie", rarity: "SSR", image: "assets/cards/jennie-ssr.jpg" },
+      { id: "fb-2", name: "Lisa", rarity: "SR", image: "assets/cards/lisa-sr.jpg" },
+      { id: "fb-3", name: "Ryujin", rarity: "SR", image: "assets/cards/ryujin-sr.jpg" },
+      { id: "fb-4", name: "Lia", rarity: "R", image: "assets/cards/lia-r.jpg" },
+      { id: "fb-5", name: "Matcha", rarity: "R", image: "assets/cards/matcha-r.jpg" },
+      { id: "fb-6", name: "Lo-Fi", rarity: "N", image: "assets/cards/lofi-n.jpg" }
+    ];
+    const source = allCards.length >= 6 ? allCards : fallback;
+    const shuffledSource = [...source].sort(() => Math.random() - 0.5).slice(0, 6);
+    const pairs = [...shuffledSource, ...shuffledSource]
+      .map((card, idx) => ({
+        uid: `mem_${idx}_${card.id}`,
+        pairId: card.id,
+        name: card.name,
+        rarity: card.rarity || "N",
+        image: card.image || ""
+      }))
+      .sort(() => Math.random() - 0.5);
+
+    memoryState = {
+      deck: pairs,
+      flipped: [],
+      matchedIds: new Set(),
+      moves: 0,
+      locked: false,
+      won: false
+    };
+  }
+
+  function handleMemoryFlip(index) {
+    if (memoryState.locked || memoryState.won) return;
+    const item = memoryState.deck[index];
+    if (!item) return;
+    if (memoryState.matchedIds.has(item.pairId) || memoryState.flipped.includes(index)) return;
+
+    memoryState.flipped.push(index);
+    renderMemoryCard();
+
+    if (memoryState.flipped.length < 2) return;
+
+    memoryState.moves += 1;
+    const [idxA, idxB] = memoryState.flipped;
+    const cardA = memoryState.deck[idxA];
+    const cardB = memoryState.deck[idxB];
+
+    if (cardA.pairId === cardB.pairId) {
+      memoryState.matchedIds.add(cardA.pairId);
+      memoryState.flipped = [];
+      if (memoryState.matchedIds.size >= 6) {
+        memoryState.won = true;
+        memoryStats.wins += 1;
+        if (memoryStats.bestMoves === null || memoryState.moves < memoryStats.bestMoves) {
+          memoryStats.bestMoves = memoryState.moves;
+        }
+        storage.set(MEMORY_STATS_KEY, memoryStats);
+        window.MyHavenGacha?.earnArcadeReward?.(1, 15, "Card Memory Flip");
+      }
+      renderMemoryCard();
+      return;
+    }
+
+    memoryState.locked = true;
+    setTimeout(() => {
+      memoryState.flipped = [];
+      memoryState.locked = false;
+      renderMemoryCard();
+    }, 700);
+  }
+
+  function renderMemoryCard() {
+    const cardEl = document.getElementById("solo-memory-card");
+    if (!cardEl) return;
+    if (memoryState.deck.length === 0) buildMemoryDeck();
+
+    const matchedPairs = memoryState.matchedIds.size;
+
+    cardEl.innerHTML = `
+      <div class="card-header" style="margin-bottom:14px;">
+        <div class="card-title-group">
+          <span class="card-badge badge-violet">GACHA MINI-GAME</span>
+          <h2 class="card-title">Card Memory &amp; Mystery Flip</h2>
+          <p class="view-subtitle" style="margin:2px 0 0;">จับคู่การ์ดรูปภาพจากตู้กาชาให้ครบ 6 คู่ รับ <strong>+1 เหรียญ ✦</strong> และ <strong>+15 เศษดาว ✧</strong></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="count-pill">คู่ที่จับได้ ${matchedPairs}/6</span>
+          <span class="count-pill">เปิดแล้ว ${memoryState.moves} ครั้ง</span>
+          ${memoryStats.bestMoves !== null ? `<span class="count-pill">สถิติสุดยอด ${memoryStats.bestMoves} ครั้ง</span>` : ""}
+          <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="memory-reset-btn">🔄 สุ่มกระดานใหม่</button>
+        </div>
+      </div>
+
+      ${
+        memoryState.won
+          ? `<div class="mp-winner-banner" style="margin-bottom:14px;">🎉 จับคู่ครบทั้ง 6 คู่ใน ${memoryState.moves} ครั้ง! รับ +1 เหรียญสุ่ม ✦ และ +15 เศษดาว ✧ แล้ว</div>`
+          : ""
+      }
+
+      <div class="memory-flip-grid">
+        ${memoryState.deck
+          .map((item, idx) => {
+            const isMatched = memoryState.matchedIds.has(item.pairId);
+            const isOpen = isMatched || memoryState.flipped.includes(idx);
+            const rLower = String(item.rarity || "N").toLowerCase();
+            return `
+              <button
+                type="button"
+                class="memory-tile ${isOpen ? "is-open" : ""} ${isMatched ? "is-matched" : ""} rarity-${rLower}"
+                data-memory-idx="${idx}"
+                aria-label="${isOpen ? escapeHtml(item.name) : "ป้ายการ์ดลับ"}"
+              >
+                <div class="memory-tile-inner">
+                  <div class="memory-face memory-back">
+                    <span class="memory-back-star">✦</span>
+                    <small>MYHAVEN</small>
+                  </div>
+                  <div class="memory-face memory-front rarity-${rLower}">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none';" />
+                    <span class="memory-front-label">${escapeHtml(item.name.split("—")[0].trim())}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+
+    cardEl.querySelector("#memory-reset-btn")?.addEventListener("click", () => {
+      buildMemoryDeck();
+      renderMemoryCard();
+    });
+    cardEl.querySelectorAll("[data-memory-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => handleMemoryFlip(Number(btn.dataset.memoryIdx)));
+    });
+  }
+
   function initArcade() {
     const root = document.getElementById("arcade-root");
     if (!root) return;
@@ -1418,7 +1569,7 @@
       <div class="view-header">
         <div>
           <h1 class="view-title">${icon("arcade", "is-lg")}Arcade</h1>
-          <p class="view-subtitle">มินิเกมพักเบรกเก็บ Win Streak และห้องเล่น 2 คนแบบเรียลไทม์</p>
+          <p class="view-subtitle">มินิเกมพักเบรกเก็บ Win Streak จับคู่การ์ดรับเหรียญกาชา และห้องเล่น 2 คนแบบเรียลไทม์</p>
         </div>
         <div class="arcade-subtabs" role="tablist" aria-label="โหมด Arcade">
           <button type="button" class="pill-chip is-active" data-arcade-subtab="solo">Solo</button>
@@ -1431,6 +1582,7 @@
           <article class="bento-card" id="solo-ttt-card"></article>
           <article class="bento-card" id="solo-reaction-card"></article>
         </div>
+        <article class="bento-card" id="solo-memory-card" style="margin-top:20px;"></article>
       </div>
 
       <div id="arcade-mp-panel" class="arcade-panel"></div>
@@ -1442,6 +1594,7 @@
 
     renderTttCard();
     renderReactionCard();
+    renderMemoryCard();
     renderMultiplayerPanel();
 
     const initialSubtab = window.MyHaven.initialRoomCode
