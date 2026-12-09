@@ -945,9 +945,18 @@
   }
 
   function pushChatPayload(payload) {
+    const profile = window.MyHavenGacha?.getProfileMeta?.() || {};
+    const primaryBias = profile.primaryBias || null;
+    const rawBiasImg = primaryBias && primaryBias.image ? String(primaryBias.image) : "";
+    const safeBiasImg = rawBiasImg.startsWith("data:") && rawBiasImg.length > 60000 ? "" : rawBiasImg;
+
     const full = {
       sender: getNickname(),
       senderId: MY_CLIENT_ID,
+      senderBadge: profile.equippedBadge || "",
+      biasImage: safeBiasImg,
+      biasName: primaryBias ? primaryBias.name : "",
+      biasRarity: primaryBias ? primaryBias.rarity : "",
       createdAt: Date.now(),
       ...payload
     };
@@ -1185,13 +1194,32 @@
           `;
         }
 
+        const renderMeta = () => `
+          <span class="chat-msg-meta">
+            ${
+              m.biasImage
+                ? `<span class="chat-bias-wrap" title="Bias: ${escapeHtml(m.biasName || "")}"><img src="${escapeHtml(m.biasImage)}" alt="${escapeHtml(m.biasName || "Bias")}" class="chat-bias-ava rarity-${escapeHtml(String(m.biasRarity || "n").toLowerCase())}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" /><span class="chat-bias-dot" style="display:none;">★</span></span>`
+                : m.biasName
+                  ? `<span class="chat-bias-dot" title="Bias: ${escapeHtml(m.biasName)}">★</span>`
+                  : ""
+            }
+            <span>${escapeHtml(m.sender || "Guest")}</span>
+            ${m.senderBadge ? `<span class="chat-sender-badge">${escapeHtml(m.senderBadge)}</span>` : ""}
+            <span>· ${formatTimeShort(m.createdAt)}</span>
+          </span>
+        `;
+
         if (m.type === "gacha_card") {
           const rLower = String(m.rarity || "N").toLowerCase();
           const safeImg = escapeHtml(m.image || "");
           const safeName = escapeHtml(m.cardName || "Photo Card");
+          const isGift = m.mode === "gift";
+          const claimedGifts = storage.get("myhaven_claimed_gifts", []);
+          const alreadyClaimed = Array.isArray(claimedGifts) && claimedGifts.includes(m.id);
+
           return `
             <div class="chat-msg-row ${isSelf ? "is-self" : ""}">
-              <span class="chat-msg-meta">${escapeHtml(m.sender || "Guest")} · ${formatTimeShort(m.createdAt)}</span>
+              ${renderMeta()}
               <div class="chat-interactive-card is-gacha rarity-${rLower}">
                 <div class="chat-gacha-flex">
                   <div class="chat-gacha-thumb rarity-${rLower} ${!safeImg ? "is-fallback" : ""}">
@@ -1206,10 +1234,16 @@
                     }
                   </div>
                   <div class="chat-gacha-body">
-                    <span class="gacha-rarity-chip rarity-${rLower}">✦ ${escapeHtml(m.rarity || "N")} PHOTO CARD</span>
+                    <span class="gacha-rarity-chip rarity-${rLower}">${isGift ? "🎁 GIFT CARD" : "✦ PHOTO CARD"} · ${escapeHtml(m.rarity || "N")}</span>
                     <h4 class="icard-title" style="margin:6px 0 2px;">${safeName}</h4>
                     ${m.subtitle ? `<p class="icard-note" style="margin:0 0 6px;">${escapeHtml(m.subtitle)}</p>` : ""}
-                    <span class="quiet-meta">สะสมแล้ว ×${escapeHtml(m.ownedCount || 1)} ใบ</span>
+                    ${
+                      isGift
+                        ? `<button type="button" class="btn-pill ${alreadyClaimed ? "btn-ghost" : "btn-gacha-lime"} btn-sm" data-claim-gift="${escapeHtml(m.id)}" ${alreadyClaimed ? "disabled" : ""}>
+                            ${alreadyClaimed ? "✓ รับการ์ดแล้ว" : "🎁 รับการ์ดเข้าอัลบั้ม"}
+                          </button>`
+                        : `<span class="quiet-meta">สะสมแล้ว ×${escapeHtml(m.ownedCount || 1)} ใบ</span>`
+                    }
                   </div>
                 </div>
               </div>
@@ -1219,7 +1253,7 @@
 
         return `
           <div class="chat-msg-row ${isSelf ? "is-self" : ""}">
-            <span class="chat-msg-meta">${escapeHtml(m.sender || "Guest")} · ${formatTimeShort(m.createdAt)}</span>
+            ${renderMeta()}
             <div class="chat-msg-bubble">${escapeHtml(m.text)}</div>
           </div>
         `;
@@ -1232,6 +1266,20 @@
 
     box.querySelectorAll("[data-chat-reroll]").forEach((btn) => {
       btn.addEventListener("click", () => rerollMealCard(btn.dataset.chatReroll));
+    });
+
+    box.querySelectorAll("[data-claim-gift]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const msgId = btn.dataset.claimGift;
+        const msg = chat.messages.find((x) => x.id === msgId);
+        if (!msg) return;
+        const claimed = storage.get("myhaven_claimed_gifts", []);
+        if (Array.isArray(claimed) && claimed.includes(msgId)) return;
+        if (window.MyHavenGacha?.receiveGiftCard?.(msg)) {
+          storage.set("myhaven_claimed_gifts", [...(Array.isArray(claimed) ? claimed : []), msgId].slice(-60));
+          renderChatMessages();
+        }
+      });
     });
 
     box.querySelectorAll("[data-send-wp-url]").forEach((btn) => {
@@ -1400,7 +1448,7 @@
     if (!cardObj) return;
     const cardName = cardObj.name || "Photo Card";
     const rarity = cardObj.rarity || "N";
-    // Avoid oversized inline base64 payloads in Firebase RTDB (>120KB)
+    const mode = cardObj.mode === "gift" ? "gift" : "showcase";
     const rawImg = String(cardObj.image || "");
     const safeImg = rawImg.startsWith("data:") && rawImg.length > 120000 ? "" : rawImg;
     pushChatPayload({
@@ -1408,12 +1456,19 @@
       cardId: cardObj.id || "",
       cardName,
       subtitle: cardObj.subtitle || "",
+      set: cardObj.set || "Custom",
       rarity,
       image: safeImg,
-      ownedCount: cardObj.ownedCount || 1
+      ownedCount: cardObj.ownedCount || 1,
+      mode
     });
     switchTab("chat");
-    toast(`ส่งการ์ด "${cardName}" (${rarity}) อวดลงแชท #${chat.channelId} แล้ว ✦`, "success");
+    toast(
+      mode === "gift"
+        ? `ส่งมอบการ์ด "${cardName}" (${rarity}) ให้เพื่อนในแชท #${chat.channelId} แล้ว 🎁`
+        : `ส่งการ์ด "${cardName}" (${rarity}) อวดลงแชท #${chat.channelId} แล้ว ✦`,
+      "success"
+    );
   }
 
   window.MyHavenHangout = {

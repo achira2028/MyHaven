@@ -86,9 +86,12 @@
         </div>
 
         <div class="topbar-right">
-          <button class="token-pill-btn" type="button" id="topbar-gacha-tokens" title="เหรียญสุ่มกาชา (คลิกเพื่อไปหน้า Gacha)">
+          <button class="token-pill-btn" type="button" id="topbar-gacha-tokens" title="เหรียญสุ่มกาชา & เศษดาว (คลิกเพื่อไปหน้า Gacha)">
             <span class="token-coin-dot" aria-hidden="true">✦</span>
-            <span id="topbar-token-count">5</span>
+            <span id="topbar-token-count">10</span>
+            <span class="token-pill-sep" aria-hidden="true">·</span>
+            <span class="dust-coin-dot" aria-hidden="true">✧</span>
+            <span id="topbar-dust-count">0</span>
           </button>
           <span class="sync-status-pill" id="sync-status-pill" title="สถานะการเชื่อมต่อ Firebase">
             <span class="sync-dot"></span>
@@ -122,6 +125,7 @@
     <main class="main-container">
       <!-- ==================== HOME VIEW ==================== -->
       <section class="view-section is-active" id="view-home" data-view="home">
+        <div id="home-gacha-showcase" class="home-showcase-wrap"></div>
         <div class="bento-grid home-bento-3">
           <!-- Column 1: Focus & Sound -->
           <article class="bento-card editorial-card">
@@ -361,6 +365,9 @@
 
   <!-- Gacha Full Card Preview Modal -->
   <div class="modal-backdrop" id="gacha-card-modal" aria-hidden="true"></div>
+
+  <!-- Gacha SSR Flash & Confetti FX Overlay -->
+  <div id="gacha-fx-overlay" class="gacha-fx-overlay" aria-hidden="true"></div>
 
   <!-- Memories Fullscreen Lightbox (Phase 4) -->
   <div class="lightbox-backdrop" id="memories-lightbox" aria-hidden="true"></div>
