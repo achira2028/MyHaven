@@ -6,7 +6,7 @@
  *    with transaction guards, turn timer, listener cleanup, and Local 2P Demo fallback.
  */
 (function () {
-  const { storage, escapeHtml, toast, getInviteUrl } = window.MyHaven;
+  const { storage, escapeHtml, toast, getInviteUrl, icon } = window.MyHaven;
   const FB = window.MyHavenFirebase || { isConfigured: false, db: null };
 
   const SUBTAB_KEY = "myhaven_arcade_subtab";
@@ -1417,7 +1417,7 @@
     root.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">🎲</span>Arcade</h1>
+          <h1 class="view-title">${icon("arcade", "is-lg")}Arcade</h1>
           <p class="view-subtitle">มินิเกมพักเบรกเก็บ Win Streak และห้องเล่น 2 คนแบบเรียลไทม์</p>
         </div>
         <div class="arcade-subtabs" role="tablist" aria-label="โหมด Arcade">

@@ -5,7 +5,7 @@
  * 2. Main Realtime Chat: Channels / Private Rooms + Interactive Cards (Meal & Vault)
  */
 (function () {
-  const { storage, escapeHtml, toast, getInviteUrl, switchTab } = window.MyHaven;
+  const { storage, escapeHtml, toast, getInviteUrl, switchTab, icon } = window.MyHaven;
   const FB = window.MyHavenFirebase || { isConfigured: false, db: null };
 
   const PLAYER_ID_KEY = "myhaven_player_id";
@@ -108,7 +108,7 @@
      1. WATCH PARTY MODULE
      ========================================================= */
   const DRIFT_THRESHOLD_SEC = 1.5;
-  const REACTIONS = ["🔥", "😂", "❤️", "👏", "🍿"];
+  const REACTIONS = ["🔥", "🫶", "😂", "👏", "🍿", "✨"];
 
   const wp = {
     roomId: null,
@@ -649,7 +649,7 @@
       root.innerHTML = `
         <div class="view-header">
           <div>
-            <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">🎞️</span>Watch Party</h1>
+            <h1 class="view-title">${icon("cinema", "is-lg")}Watch Party</h1>
             <p class="view-subtitle">ดู YouTube และฟังเพลงพร้อมกันแบบซิงก์เวลา พร้อมคิวและแชทสด</p>
           </div>
           ${statusBadge}
@@ -717,7 +717,7 @@
     root.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">🎞️</span>Watch Party #${escapeHtml(wp.roomId)}</h1>
+          <h1 class="view-title">${icon("cinema", "is-lg")}Watch Party #${escapeHtml(wp.roomId)}</h1>
           <p class="view-subtitle" id="wp-now-playing">กำลังเชื่อมต่อห้อง...</p>
         </div>
         <div class="wp-topbar-controls">
@@ -735,7 +735,7 @@
           <div class="wp-stage-wrap">
             <div id="wp-yt-mount" class="wp-yt-mount"></div>
             <div id="wp-empty-stage" class="wp-empty-stage">
-              <div style="font-size:2.4rem;">🎬</div>
+              <div style="margin-bottom:6px;">${icon("cinema", "is-xl")}</div>
               <strong>ยังไม่มีวิดีโอในจอ</strong>
               <span style="font-size:0.86rem;opacity:0.82;">วางลิงก์ YouTube หรือ Video ID ด้านล่างเพื่อเพิ่มเข้าคิวและเริ่มดูพร้อมกัน</span>
             </div>
@@ -1199,7 +1199,7 @@
     root.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">💭</span>Chat</h1>
+          <h1 class="view-title">${icon("chat", "is-lg")}Chat</h1>
           <p class="view-subtitle">ห้องแชทเรียลไทม์สำหรับคุยส่วนตัว พร้อมส่งการ์ดเมนูอาหารและลิสต์หนัง</p>
         </div>
         ${statusBadge}

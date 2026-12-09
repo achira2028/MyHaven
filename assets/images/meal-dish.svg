@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
-  <rect width="420" height="260" rx="14" fill="#FAF9F6"/>
   <!-- Soft table shadow -->
-  <ellipse cx="212" cy="198" rx="116" ry="20" fill="#ECE9E2"/>
+  <ellipse cx="212" cy="198" rx="116" ry="20" fill="rgba(120, 113, 108, 0.16)"/>
   <!-- Ceramic plate -->
   <ellipse cx="210" cy="144" rx="124" ry="74" fill="#FFFFFF" stroke="#292524" stroke-width="2.2"/>
   <ellipse cx="210" cy="144" rx="98" ry="55" fill="#FBF9F5" stroke="#D6D3CD" stroke-width="1.4"/>

@@ -164,6 +164,99 @@
     }
   }
 
+  const THEME_KEY = "myhaven_theme";
+
+  function getPreferredTheme() {
+    const saved = storage.get(THEME_KEY, null);
+    if (saved === "dark" || saved === "light") return saved;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, persist = false) {
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    if (persist) {
+      storage.set(THEME_KEY, next);
+    }
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      const isDark = next === "dark";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "สลับเป็นโหมดสว่าง" : "สลับเป็นโหมดมืด");
+      btn.title = isDark ? "สลับเป็นโหมดสว่าง" : "สลับเป็นโหมดมืด";
+    }
+    window.dispatchEvent(new CustomEvent("myhaven:themechange", { detail: { theme: next } }));
+    return next;
+  }
+
+  function initThemeToggle() {
+    const initial = document.documentElement.getAttribute("data-theme") || getPreferredTheme();
+    applyTheme(initial, false);
+
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next, true);
+      });
+    }
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = (e) => {
+        const saved = storage.get(THEME_KEY, null);
+        if (saved !== "dark" && saved !== "light") {
+          applyTheme(e.matches ? "dark" : "light", false);
+        }
+      };
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", onChange);
+      }
+    }
+  }
+
+  const ICON_DEFS = {
+    rain: {
+      tone: "tone-sky",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.4 8.5 3.5 3.5 0 0 1 17 15H7Z" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 18.2l-.9 2M12.5 18.2l-.9 2M16.5 18.2l-.9 2"/></svg>`
+    },
+    cafe: {
+      tone: "tone-amber",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V10Z" fill="currentColor" fill-opacity="0.18"/><path d="M16 11h1.8a2.2 2.2 0 0 1 0 4.4H16M8.5 6.8c0-.9.6-1.3.6-2.2M12 6.8c0-.9.6-1.3.6-2.2"/></svg>`
+    },
+    lofi: {
+      tone: "tone-peach",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="2.8" fill="currentColor" fill-opacity="0.32"/><path d="M12 7.2a4.8 4.8 0 0 1 4.8 4.8"/></svg>`
+    },
+    cinema: {
+      tone: "tone-rose",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M3.5 10.5h17M8.5 6l2 4.5M14 6l2 4.5"/><path d="M10.8 13.3l3.4 2-3.4 2v-4Z" fill="currentColor"/></svg>`
+    },
+    chat: {
+      tone: "tone-violet",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6A2.5 2.5 0 0 1 16.5 15H11l-4 3.5V15H7.5A2.5 2.5 0 0 1 5 12.5v-6Z" fill="currentColor" fill-opacity="0.18"/><path d="M9 9.5h6M9 12h3.5"/></svg>`
+    },
+    arcade: {
+      tone: "tone-sage",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="10" rx="4.5" fill="currentColor" fill-opacity="0.16"/><path d="M8.5 10.5v4M6.5 12.5h4"/><circle cx="15.5" cy="11.3" r="0.9" fill="currentColor"/><circle cx="17.5" cy="13.5" r="0.9" fill="currentColor"/></svg>`
+    },
+    cloud: {
+      tone: "tone-sky",
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 17.5h9.2a3.8 3.8 0 0 0 .5-7.56A5.6 5.6 0 0 0 6.3 8.8 4 4 0 0 0 7.5 17.5Z" fill="currentColor" fill-opacity="0.18"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/></svg>`
+    }
+  };
+
+  function icon(name, sizeClass = "") {
+    const def = ICON_DEFS[name];
+    if (!def) return "";
+    const cls = ["ico-badge", def.tone, sizeClass].filter(Boolean).join(" ");
+    return `<span class="${cls}" aria-hidden="true">${def.svg}</span>`;
+  }
+
   window.MyHaven = {
     storage,
     escapeHtml,
@@ -171,6 +264,12 @@
     toast,
     switchTab,
     getInviteUrl,
+    icon,
+    theme: {
+      get: () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"),
+      set: (t) => applyTheme(t, true),
+      toggle: () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true)
+    },
     initialRoomCode: null,
     initialWatchRoomCode: null,
     initialChatChannel: null
@@ -316,6 +415,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     initNavigation();
     initHeaderDate();
     initAuthModal();

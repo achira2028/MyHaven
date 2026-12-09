@@ -3538,19 +3538,139 @@ body {
 }
 
 
-/* Subtle, muted human-picked emojis (never loud/neon) */
+/* =========================================================
+   Upgraded Icon Badge System & Refined Emoji Presentation
+   ========================================================= */
+:root {
+  --track-empty: #ECEAE4;
+}
+
 .subtle-ico {
   display: inline-block;
   font-style: normal;
-  font-size: 0.96em;
+  font-size: 1em;
   line-height: 1;
   margin-right: 6px;
-  filter: saturate(0.68) contrast(0.95);
-  opacity: 0.88;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.editorial-card-title,
+.view-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ico-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.ico-badge svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.ico-badge.is-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.ico-badge.is-sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ico-badge.is-lg {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.ico-badge.is-lg svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ico-badge.is-xl {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+
+.ico-badge.is-xl svg {
+  width: 28px;
+  height: 28px;
+}
+
+.editorial-card:hover .editorial-card-head .ico-badge,
+.ambient-label-btn:hover .ico-badge {
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* Soft Editorial Tones (Light Mode) */
+.ico-badge.tone-violet {
+  background: #F1ECFE;
+  border-color: #E2D6FC;
+  color: #6D28D9;
+}
+
+.ico-badge.tone-sage {
+  background: #EBF5EE;
+  border-color: #D2E8D8;
+  color: #2F6B48;
+}
+
+.ico-badge.tone-peach {
+  background: #FDEFE7;
+  border-color: #F7D8C6;
+  color: #C25329;
+}
+
+.ico-badge.tone-amber {
+  background: #FCF4E2;
+  border-color: #F3DFB5;
+  color: #A66516;
+}
+
+.ico-badge.tone-sky {
+  background: #EAF4FB;
+  border-color: #CFE5F5;
+  color: #256B99;
+}
+
+.ico-badge.tone-rose {
+  background: #FCEEF2;
+  border-color: #F6D5DF;
+  color: #BE2E5B;
 }
 
 .ambient-row-clean {
-  grid-template-columns: 78px 1fr;
+  grid-template-columns: 94px 1fr;
+}
+
+.ambient-label-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reaction-btn {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition);
+}
+
+.reaction-btn:hover {
+  transform: translateY(-2px) scale(1.12);
 }
 
 .meal-editorial-img {
@@ -3561,3 +3681,389 @@ body {
   margin-bottom: 14px;
   display: block;
 }
+
+/* =========================================================
+   Theme Toggle Button (Light / Dark)
+   ========================================================= */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: #FFFFFF;
+  color: var(--text-main);
+  padding: 0;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-subtle);
+  border-color: #C7C4BC;
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle-btn .theme-ico-sun {
+  display: none;
+}
+
+.theme-toggle-btn .theme-ico-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .theme-ico-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .theme-ico-moon {
+  display: none;
+}
+
+/* Smooth Theme Transitions */
+body,
+.bento-card,
+.editorial-card-head,
+.meal-hero-stage,
+.top-pill-navbar,
+.avatar-auth-btn,
+.theme-toggle-btn,
+.pill-input,
+.pill-select,
+.field-input,
+.modal-card {
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* =========================================================
+   Editorial Calm — Dark Mode (Warm Charcoal & Stone)
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #11100F;
+  --bg-card: #1A1917;
+  --bg-subtle: #242220;
+  --border-soft: #2E2B28;
+  --track-empty: #2D2A27;
+
+  --text-main: #F5F3EF;
+  --text-muted: #A8A29E;
+  --text-soft: #78716C;
+
+  --violet: #C4B5FD;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --violet-border: rgba(167, 139, 250, 0.28);
+
+  --lime: #86EFAC;
+  --lime-bright: #F5F3EF;
+  --lime-soft: rgba(74, 222, 128, 0.12);
+  --lime-border: rgba(74, 222, 128, 0.25);
+
+  --peach: #FDBA74;
+  --peach-bright: #F5F3EF;
+  --peach-soft: rgba(251, 146, 60, 0.14);
+  --peach-border: rgba(251, 146, 60, 0.28);
+
+  --pink: #F9A8D4;
+  --pink-soft: rgba(244, 114, 182, 0.14);
+  --pink-border: rgba(244, 114, 182, 0.28);
+
+  --yellow-note: #2A251B;
+  --yellow-note-border: #423926;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-pill: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark Mode Icon Badge Tones */
+html[data-theme="dark"] .ico-badge.tone-violet {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.28);
+  color: #C4B5FD;
+}
+
+html[data-theme="dark"] .ico-badge.tone-sage {
+  background: rgba(74, 222, 128, 0.13);
+  border-color: rgba(74, 222, 128, 0.26);
+  color: #86EFAC;
+}
+
+html[data-theme="dark"] .ico-badge.tone-peach {
+  background: rgba(251, 146, 60, 0.15);
+  border-color: rgba(251, 146, 60, 0.28);
+  color: #FDBA74;
+}
+
+html[data-theme="dark"] .ico-badge.tone-amber {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #FCD34D;
+}
+
+html[data-theme="dark"] .ico-badge.tone-sky {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #7DD3FC;
+}
+
+html[data-theme="dark"] .ico-badge.tone-rose {
+  background: rgba(251, 113, 133, 0.14);
+  border-color: rgba(251, 113, 133, 0.28);
+  color: #FDA4AF;
+}
+
+/* Dark Mode Topbar & Navigation */
+html[data-theme="dark"] .nav-pill.is-active,
+html[data-theme="dark"] .pill-chip.is-active,
+html[data-theme="dark"] .budget-pill.is-active,
+html[data-theme="dark"] .pomo-circle-btn.is-primary,
+html[data-theme="dark"] .btn-ink,
+html[data-theme="dark"] .btn-dark,
+html[data-theme="dark"] .btn-violet,
+html[data-theme="dark"] .btn-lime,
+html[data-theme="dark"] .btn-peach {
+  background: #F5F3EF;
+  border-color: #F5F3EF;
+  color: #141312;
+}
+
+html[data-theme="dark"] .btn-pill:hover {
+  filter: brightness(0.92);
+}
+
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .avatar-auth-btn,
+html[data-theme="dark"] .theme-toggle-btn {
+  background: #1A1917;
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .btn-outline:hover,
+html[data-theme="dark"] .avatar-auth-btn:hover,
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  background: var(--bg-subtle);
+  border-color: #44403C;
+}
+
+html[data-theme="dark"] .sync-dot {
+  background: #4ADE80;
+}
+
+html[data-theme="dark"] .sync-status-pill.is-offline .sync-dot {
+  background: #FB923C;
+}
+
+/* Dark Mode Home Cards, Pomodoro & Ambient Mixer */
+html[data-theme="dark"] .editorial-card-head,
+html[data-theme="dark"] .ambient-section {
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .pomo-track {
+  stroke: #2A2724;
+}
+
+html[data-theme="dark"] .pomo-progress {
+  stroke: #F5F3EF;
+}
+
+html[data-theme="dark"] .ambient-label-btn {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .ambient-label-btn.is-playing {
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .ambient-range {
+  background: var(--track-empty);
+}
+
+html[data-theme="dark"] .ambient-range::-webkit-slider-thumb {
+  background: #F5F3EF;
+  border-color: #1A1917;
+}
+
+/* Dark Mode Today & Notes */
+html[data-theme="dark"] .clean-todo-list .todo-check {
+  accent-color: #F5F3EF;
+}
+
+html[data-theme="dark"] .add-item-input {
+  border-bottom-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .add-item-input:focus {
+  border-bottom-color: var(--text-main);
+}
+
+html[data-theme="dark"] .today-body .sticky-note,
+html[data-theme="dark"] .today-body .sticky-note:nth-child(even) {
+  background: #24211A;
+  border-color: #3A3426;
+}
+
+html[data-theme="dark"] .today-body .sticky-note:focus-within {
+  border-color: #574E38;
+}
+
+html[data-theme="dark"] .today-body .sticky-note.tone-violet {
+  background: #221F2A;
+  border-color: #363145;
+}
+
+html[data-theme="dark"] .today-body .sticky-note.tone-peach {
+  background: #29201C;
+  border-color: #42322B;
+}
+
+html[data-theme="dark"] .today-body .sticky-note.tone-lime {
+  background: #1C251F;
+  border-color: #2E3F33;
+}
+
+/* Dark Mode Meal Roll */
+html[data-theme="dark"] .budget-pill {
+  background: transparent;
+  border-color: var(--border-soft);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .budget-pill:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .meal-hero-stage {
+  background: #201E1C;
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .meal-editorial-img {
+  filter: brightness(0.93) contrast(1.03);
+}
+
+/* Dark Mode Inputs & Forms */
+html[data-theme="dark"] .pill-input,
+html[data-theme="dark"] .pill-select,
+html[data-theme="dark"] .field-input,
+html[data-theme="dark"] .clipboard-textarea {
+  background: #141312;
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .pill-input:focus,
+html[data-theme="dark"] .pill-select:focus,
+html[data-theme="dark"] .field-input:focus,
+html[data-theme="dark"] .clipboard-textarea:focus {
+  background: #141312;
+  border-color: #78716C;
+}
+
+/* Dark Mode Chat & Watch Party */
+html[data-theme="dark"] .chat-bubble.is-other,
+html[data-theme="dark"] .chat-msg-bubble,
+html[data-theme="dark"] .chat-picker-item,
+html[data-theme="dark"] .chat-interactive-card,
+html[data-theme="dark"] .chat-interactive-card.is-meal,
+html[data-theme="dark"] .chat-interactive-card.is-vault,
+html[data-theme="dark"] .chat-interactive-card.is-file {
+  background: #201E1C;
+  border-color: var(--border-soft);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .wp-empty-stage {
+  background: #141312;
+  border-color: var(--border-soft);
+}
+
+/* Dark Mode Arcade */
+html[data-theme="dark"] .ttt-cell {
+  background: #201E1C;
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .ttt-cell:hover:not(:disabled) {
+  background: #2A2724;
+}
+
+html[data-theme="dark"] .reaction-pad.state-idle {
+  background: linear-gradient(135deg, #211E2B, #1A1917);
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .reaction-pad.state-waiting {
+  background: linear-gradient(135deg, #332018, #331B24);
+  border-color: #9A4A2E;
+}
+
+html[data-theme="dark"] .c4-grid {
+  background: linear-gradient(145deg, #252236, #1F2433);
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .c4-cell {
+  background: #141312;
+  border-color: #2E2B28;
+}
+
+html[data-theme="dark"] .chk-square.is-light {
+  background: #262421;
+}
+
+html[data-theme="dark"] .chk-square.is-dark {
+  background: #3B3452;
+}
+
+html[data-theme="dark"] .vault-pick-callout,
+html[data-theme="dark"] .mp-winner-banner,
+html[data-theme="dark"] .firebase-status-bar.is-live,
+html[data-theme="dark"] .firebase-status-bar.is-demo {
+  background: #201E1C;
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+/* Dark Mode Vault */
+html[data-theme="dark"] .backlog-cat-badge {
+  background: rgba(20, 19, 18, 0.86);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .polaroid-card {
+  background: #1A1917;
+  border-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .dropzone-box {
+  background: #171614;
+  border-color: #3D3934;
+}
+
+/* Dark Mode Modals & Toasts */
+html[data-theme="dark"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="dark"] .modal-card {
+  background: #1A1917;
+  border: 1px solid var(--border-soft);
+}
+
+html[data-theme="dark"] .toast-item {
+  background: #2A2724;
+  border: 1px solid #3D3934;
+  color: #F5F3EF;
+}
+

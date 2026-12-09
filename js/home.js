@@ -7,7 +7,7 @@
  * 5. Daily Meal Randomizer
  */
 (function () {
-  const { storage, escapeHtml, toast } = window.MyHaven;
+  const { storage, escapeHtml, toast, icon } = window.MyHaven;
 
   /* ==================== 1. POMODORO TIMER ==================== */
   const POMO_SESSIONS_KEY = "myhaven_pomo_sessions";
@@ -410,7 +410,7 @@
 
     container.innerHTML = SOUND_TRACKS.map((track) => {
       const player = audioPlayers[track.id];
-      const bgTrack = `linear-gradient(to right, ${track.color} 0%, ${track.color} ${player.volume}%, #EAECEF ${player.volume}%, #EAECEF 100%)`;
+      const bgTrack = `linear-gradient(to right, ${track.color} 0%, ${track.color} ${player.volume}%, var(--track-empty, #ECEAE4) ${player.volume}%, var(--track-empty, #ECEAE4) 100%)`;
 
       return `
         <div class="ambient-row-clean">
@@ -420,7 +420,7 @@
             data-sound-toggle="${track.id}"
             title="คลิกเพื่อเล่น/หยุดเสียง ${escapeHtml(track.name)}"
           >
-            <span class="subtle-ico" aria-hidden="true">${track.ico}</span>${escapeHtml(track.name)}${player.playing ? " •" : ""}
+            ${icon(track.id, "is-sm")}<span>${escapeHtml(track.name)}${player.playing ? " •" : ""}</span>
           </button>
           <input
             type="range"
@@ -454,7 +454,7 @@
         }
         savedVolumes[id] = val;
         storage.set(SOUND_PREFS_KEY, savedVolumes);
-        slider.style.background = `linear-gradient(to right, ${track.color} 0%, ${track.color} ${val}%, #EAECEF ${val}%, #EAECEF 100%)`;
+        slider.style.background = `linear-gradient(to right, ${track.color} 0%, ${track.color} ${val}%, var(--track-empty, #ECEAE4) ${val}%, var(--track-empty, #ECEAE4) 100%)`;
         if (val > 0 && !player.playing) {
           toggleTrack(id);
         } else if (val === 0 && player.playing) {

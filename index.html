@@ -10,6 +10,18 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("myhaven_theme");
+        var theme = saved ? JSON.parse(saved) : null;
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -35,6 +47,15 @@
             <span class="sync-dot"></span>
             <span id="sync-status-text">Live</span>
           </span>
+          <button class="theme-toggle-btn" type="button" id="theme-toggle-btn" title="สลับโหมดมืด / โหมดสว่าง" aria-label="สลับโหมดมืด" aria-pressed="false">
+            <svg class="theme-ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="theme-ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
           <button class="avatar-auth-btn" type="button" id="auth-open-btn" title="บัญชีและการเข้าถึง">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -55,7 +76,16 @@
           <!-- Column 1: Focus & Sound -->
           <article class="bento-card editorial-card">
             <div class="editorial-card-head">
-              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">🎧</span>Focus &amp; Sound</h2>
+              <h2 class="editorial-card-title">
+                <span class="ico-badge tone-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 13a8 8 0 0 1 16 0" />
+                    <rect x="3" y="13" width="4" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22" />
+                    <rect x="17" y="13" width="4" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22" />
+                  </svg>
+                </span>
+                Focus &amp; Sound
+              </h2>
               <span class="quiet-meta" id="pomo-sessions-badge">0 sessions</span>
             </div>
 
@@ -98,7 +128,15 @@
           <!-- Column 2: Today & Notes -->
           <article class="bento-card editorial-card">
             <div class="editorial-card-head">
-              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">📝</span>Today &amp; Notes</h2>
+              <h2 class="editorial-card-title">
+                <span class="ico-badge tone-sage" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="3.5" width="14" height="17" rx="3" fill="currentColor" fill-opacity="0.16" />
+                    <path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" />
+                  </svg>
+                </span>
+                Today &amp; Notes
+              </h2>
               <span class="quiet-meta" id="todo-remaining-pill">0 left</span>
             </div>
 
@@ -137,7 +175,15 @@
           <!-- Column 3: Meal Roll -->
           <article class="bento-card editorial-card meal-card">
             <div class="editorial-card-head">
-              <h2 class="editorial-card-title"><span class="subtle-ico" aria-hidden="true">🍚</span>Meal Roll</h2>
+              <h2 class="editorial-card-title">
+                <span class="ico-badge tone-peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12.5h16a8 8 0 0 1-16 0Z" fill="currentColor" fill-opacity="0.2" />
+                    <path d="M8.5 20h7M9 8.5c0-1.1.8-1.6.8-2.8M13 8.5c0-1.1.8-1.6.8-2.8M16.5 9.5l3.5-3.5" />
+                  </svg>
+                </span>
+                Meal Roll
+              </h2>
               <span class="quiet-meta" id="meal-pool-count">0 items</span>
             </div>
 
@@ -219,7 +265,15 @@
       <section class="view-section" id="view-vault" data-view="vault">
         <div class="view-header">
           <div>
-            <h1 class="view-title"><span class="subtle-ico" aria-hidden="true">🗂️</span>Vault</h1>
+            <h1 class="view-title">
+              <span class="ico-badge is-lg tone-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 7.5a2.5 2.5 0 0 1 2.5-2.5h4l2 2.2h6a2.5 2.5 0 0 1 2.5 2.5v7.8a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5V7.5Z" fill="currentColor" fill-opacity="0.18" />
+                  <path d="M9.5 13.5h5" />
+                </svg>
+              </span>
+              Vault
+            </h1>
             <p class="view-subtitle">คลังรวมลิสต์หนัง ซีรีส์ เกม ความทรงจำ และไฟล์ข้ามเครื่อง</p>
           </div>
           <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Vault">

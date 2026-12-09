@@ -4,7 +4,7 @@
  * - Placeholder UI: Memories & File Drop (Phase 2)
  */
 (function () {
-  const { storage, escapeHtml, formatDateThai, toast } = window.MyHaven;
+  const { storage, escapeHtml, formatDateThai, toast, icon } = window.MyHaven;
 
   const BACKLOG_KEY = "myhaven_vault_backlog";
   const SUBTAB_KEY = "myhaven_vault_subtab";
@@ -814,7 +814,7 @@
           </div>
 
           <div class="dropzone-box interactive-dropzone" id="fd-dropzone">
-            <div style="font-size:2.1rem;margin-bottom:6px;">☁️</div>
+            <div style="margin-bottom:10px;">${icon("cloud", "is-xl")}</div>
             <strong style="display:block;margin-bottom:4px;">ลากไฟล์มาวางที่นี่ หรือกดเลือกไฟล์</strong>
             <p class="view-subtitle" style="margin:0 0 12px;font-size:0.84rem;">
               เก็บผ่าน QuickDropAdapter (Firebase Storage + Fallback อัตโนมัติ)
