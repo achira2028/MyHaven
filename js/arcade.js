@@ -649,11 +649,46 @@
     timeoutHandledSeq: null
   };
 
+  function createCardDuelState() {
+    const CG = window.MyHavenCardGames;
+    const pool = CG ? CG.getCardPool() : [];
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const toMini = (c) => ({
+      id: c.id,
+      name: c.name,
+      rarity: c.rarity || "N",
+      set: c.set || "Idol",
+      image: c.image || ""
+    });
+    const p1Hand = shuffled.slice(0, 5).map(toMini);
+    const p2Hand = shuffled.slice(5, 10).map(toMini);
+    return {
+      round: 1,
+      p1Score: 0,
+      p2Score: 0,
+      p1Hand,
+      p2Hand,
+      p1Used: [],
+      p2Used: [],
+      p1Pick: null,
+      p2Pick: null,
+      lastRound: null
+    };
+  }
+
   function createInitialGameState(gameType, isStarted) {
     const now = Date.now();
+    const resolvedType =
+      gameType === "checkers" ? "checkers" : gameType === "connect4" ? "connect4" : "cardduel";
     return {
-      type: gameType === "checkers" ? "checkers" : "connect4",
-      board: gameType === "checkers" ? createCheckersBoard() : createConnect4Board(),
+      type: resolvedType,
+      board:
+        resolvedType === "checkers"
+          ? createCheckersBoard()
+          : resolvedType === "connect4"
+          ? createConnect4Board()
+          : [],
+      duel: resolvedType === "cardduel" ? createCardDuelState() : null,
       currentTurn: "p1",
       turnSeq: 1,
       turnDurationSec: TURN_DURATION_SEC,
@@ -1061,10 +1096,106 @@
     }
   }
 
+  let mpDuelStance = "strike"; // strike | guard
+
+  function handleCardDuelPick(cardIdx) {
+    commitGameMove((curGame, role) => {
+      if (curGame.type !== "cardduel" || !curGame.duel) return;
+      const duel = curGame.duel;
+      const hand = role === "p1" ? duel.p1Hand || [] : duel.p2Hand || [];
+      const used = role === "p1" ? duel.p1Used || [] : duel.p2Used || [];
+      const chosen = hand[cardIdx];
+      if (!chosen || used.includes(chosen.id)) return;
+
+      const now = Date.now();
+      const stance = mpDuelStance === "guard" ? "guard" : "strike";
+
+      if (role === "p1") {
+        duel.p1Pick = { card: chosen, stance };
+        curGame.currentTurn = "p2";
+        curGame.turnSeq = (curGame.turnSeq || 1) + 1;
+        curGame.turnDeadline = now + (curGame.turnDurationSec || TURN_DURATION_SEC) * 1000;
+        curGame.lastMove = "P1 วางการ์ดลับลงสนามแล้ว — ถึงตา P2 เลือกการ์ด!";
+        curGame.updatedAt = now;
+        window.MyHavenCardGames?.playSfx?.("flip");
+        return curGame;
+      }
+
+      // Role is p2 -> resolve clash with p1Pick!
+      const p1Pick = duel.p1Pick;
+      if (!p1Pick || !p1Pick.card) return;
+      const p2Pick = { card: chosen, stance };
+      const CG = window.MyHavenCardGames;
+
+      const s1 = CG ? CG.getCardCombatStats(p1Pick.card, false) : { atk: 150, def: 120, spd: 50 };
+      const s2 = CG ? CG.getCardCombatStats(p2Pick.card, false) : { atk: 150, def: 120, spd: 50 };
+      const e1 = CG ? CG.getElementMultiplier(p1Pick.card, p2Pick.card) : 1;
+      const e2 = CG ? CG.getElementMultiplier(p2Pick.card, p1Pick.card) : 1;
+
+      let m1 = 1;
+      let m2 = 1;
+      if (p1Pick.stance === "guard" && p2Pick.stance === "strike") {
+        m1 = 1.25;
+        m2 = 0.8;
+      } else if (p2Pick.stance === "guard" && p1Pick.stance === "strike") {
+        m2 = 1.25;
+        m1 = 0.8;
+      }
+
+      const off1 = p1Pick.stance === "guard" ? s1.def * 1.15 + s1.atk * 0.45 : s1.atk * 1.35 + s1.spd * 0.5;
+      const off2 = p2Pick.stance === "guard" ? s2.def * 1.15 + s2.atk * 0.45 : s2.atk * 1.35 + s2.spd * 0.5;
+      const dmg1 = Math.round(off1 * m1 * e1);
+      const dmg2 = Math.round(off2 * m2 * e2);
+
+      let roundWinner = "draw";
+      if (dmg1 > dmg2) {
+        roundWinner = "p1";
+        duel.p1Score = (duel.p1Score || 0) + 1;
+      } else if (dmg2 > dmg1) {
+        roundWinner = "p2";
+        duel.p2Score = (duel.p2Score || 0) + 1;
+      }
+
+      duel.p1Used = [...(duel.p1Used || []), p1Pick.card.id];
+      duel.p2Used = [...(duel.p2Used || []), p2Pick.card.id];
+      duel.lastRound = {
+        round: duel.round || 1,
+        p1Card: p1Pick.card,
+        p2Card: p2Pick.card,
+        p1Stance: p1Pick.stance,
+        p2Stance: p2Pick.stance,
+        dmg1,
+        dmg2,
+        roundWinner
+      };
+      duel.p1Pick = null;
+      duel.p2Pick = null;
+
+      curGame.turnSeq = (curGame.turnSeq || 1) + 1;
+      curGame.updatedAt = now;
+      curGame.lastMove = `รอบ ${duel.lastRound.round}: P1 (${dmg1}) vs P2 (${dmg2})`;
+
+      const finished = duel.p1Score >= 2 || duel.p2Score >= 2 || (duel.round || 1) >= 3;
+      if (finished) {
+        curGame.winner = duel.p1Score > duel.p2Score ? "p1" : duel.p2Score > duel.p1Score ? "p2" : "draw";
+        curGame.winReason = "normal";
+        curGame.turnDeadline = 0;
+        CG?.playSfx?.("win");
+      } else {
+        duel.round = (duel.round || 1) + 1;
+        curGame.currentTurn = "p1";
+        curGame.turnDeadline = now + (curGame.turnDurationSec || TURN_DURATION_SEC) * 1000;
+        CG?.playSfx?.("hit");
+      }
+
+      return curGame;
+    });
+  }
+
   function restartRoomGame(nextType) {
     const room = mpState.roomData;
     if (!room) return;
-    const gameType = nextType || room.game?.type || "connect4";
+    const gameType = nextType || room.game?.type || "cardduel";
     const isStarted = room.meta?.status === "playing";
     const fresh = createInitialGameState(gameType, isStarted);
 
@@ -1085,6 +1216,69 @@
   function renderActiveBoardHtml(room) {
     const game = room.game;
     const myCanAct = canActNow();
+
+    if (game.type === "cardduel" && game.duel) {
+      const CG = window.MyHavenCardGames;
+      const duel = game.duel;
+      const actingRole = getActingRole() || "p1";
+      const myHand = actingRole === "p1" ? duel.p1Hand || [] : duel.p2Hand || [];
+      const myUsed = actingRole === "p1" ? duel.p1Used || [] : duel.p2Used || [];
+      const last = duel.lastRound;
+
+      return `
+        <div class="cg-mp-duel-wrap">
+          <div class="cg-mp-scorebar">
+            <span>P1: <strong>${duel.p1Score || 0}</strong></span>
+            <span class="cg-round-pill">ROUND ${duel.round || 1} / 3</span>
+            <span>P2: <strong>${duel.p2Score || 0}</strong></span>
+          </div>
+
+          <div class="cg-mp-stage">
+            <div class="cg-mp-slot">
+              <span class="cg-fighter-tag">P1</span>
+              ${
+                duel.p1Pick?.card
+                  ? CG.renderPhotoCardVisual(duel.p1Pick.card, { hidden: true, compact: true })
+                  : last?.p1Card
+                  ? CG.renderPhotoCardVisual(last.p1Card, { compact: true, badgeText: `${last.dmg1}` })
+                  : `<div class="cg-bj-empty">รอ P1 เลือกการ์ด</div>`
+              }
+            </div>
+            <div class="cg-vs-badge">VS</div>
+            <div class="cg-mp-slot">
+              <span class="cg-fighter-tag is-ai-tag">P2</span>
+              ${
+                last?.p2Card && !duel.p1Pick
+                  ? CG.renderPhotoCardVisual(last.p2Card, { compact: true, badgeText: `${last.dmg2}` })
+                  : `<div class="cg-bj-empty">${duel.p1Pick ? "ถึงตา P2!" : "รอปะทะ"}</div>`
+              }
+            </div>
+          </div>
+
+          ${
+            !game.winner
+              ? `<div class="cg-mp-stance-bar">
+                  <span class="cg-strip-label">ท่าของ ${actingRole.toUpperCase()}:</span>
+                  <button type="button" class="pill-chip ${mpDuelStance === "strike" ? "is-active" : ""}" data-mp-stance="strike">⚔️ Strike</button>
+                  <button type="button" class="pill-chip ${mpDuelStance === "guard" ? "is-active" : ""}" data-mp-stance="guard">🛡️ Guard (สวนกลับ)</button>
+                </div>
+                <div class="cg-hand-grid">
+                  ${myHand
+                    .map((card, idx) => {
+                      const isUsed = myUsed.includes(card.id);
+                      return `
+                        <button type="button" class="cg-hand-btn" data-mp-duel-card="${idx}" ${!myCanAct || isUsed ? "disabled" : ""}>
+                          ${CG ? CG.renderPhotoCardVisual(card, { compact: true, used: isUsed, useOwnedLevel: false }) : escapeHtml(card.name)}
+                        </button>
+                      `;
+                    })
+                    .join("")}
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    }
 
     if (game.type === "connect4") {
       const board = normalizeArray(game.board, C4_ROWS * C4_COLS);
@@ -1212,6 +1406,7 @@
             <div class="form-field" style="margin-bottom:14px;">
               <label for="mp-game-select">เลือกเกมเริ่มต้น</label>
               <select id="mp-game-select" class="pill-select">
+                <option value="cardduel">⚔️ Photo Card Duel (ดวลการ์ดรูป 2 คน · 3 รอบ)</option>
                 <option value="connect4">🔴🟡 Connect 4 (เรียง 4 ชนะ)</option>
                 <option value="checkers">👑 หมากฮอสไทย (Thai Checkers 8×8)</option>
               </select>
@@ -1266,7 +1461,7 @@
         const gameType = panel.querySelector("#mp-game-select").value;
         startLocalDemoRoom(gameType);
       });
-      panel.querySelector("#mp-quick-demo-btn")?.addEventListener("click", () => startLocalDemoRoom("connect4"));
+      panel.querySelector("#mp-quick-demo-btn")?.addEventListener("click", () => startLocalDemoRoom("cardduel"));
       panel.querySelector("#mp-join-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const code = panel.querySelector("#mp-join-code").value;
@@ -1278,10 +1473,23 @@
     // Active Room View
     const room = mpState.roomData;
     const meta = room.meta || {};
-    const game = room.game || createInitialGameState("connect4", false);
+    const game = room.game || createInitialGameState("cardduel", false);
     const p1 = meta.players?.p1;
     const p2 = meta.players?.p2;
-    const gameLabel = game.type === "checkers" ? "👑 หมากฮอสไทย" : "🟣🟠 Connect 4";
+    const gameLabel =
+      game.type === "cardduel"
+        ? "⚔️ Photo Card Duel"
+        : game.type === "checkers"
+        ? "👑 หมากฮอสไทย"
+        : "🟣🟠 Connect 4";
+    const nextSwitchType =
+      game.type === "cardduel" ? "connect4" : game.type === "connect4" ? "checkers" : "cardduel";
+    const nextSwitchLabel =
+      nextSwitchType === "cardduel"
+        ? "⚔️ Photo Card Duel"
+        : nextSwitchType === "connect4"
+        ? "🟣🟠 Connect 4"
+        : "👑 หมากฮอสไทย";
 
     let winnerBannerHtml = "";
     if (game.winner) {
@@ -1345,7 +1553,7 @@
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button type="button" class="btn-pill btn-violet btn-sm btn-full" id="mp-rematch-btn">🔄 เริ่มเกมใหม่ (Rematch)</button>
             <button type="button" class="btn-pill btn-ghost btn-sm btn-full" id="mp-switch-game-btn">
-              สลับเป็น ${game.type === "connect4" ? "👑 หมากฮอสไทย" : "🟣🟠 Connect 4"}
+              สลับเป็น ${nextSwitchLabel}
             </button>
           </div>
         </article>
@@ -1355,7 +1563,7 @@
           <div class="card-accent-bar bar-lime"></div>
           <div class="card-header">
             <div class="card-title-group">
-              <span class="card-badge badge-lime">Realtime Board</span>
+              <span class="card-badge badge-lime">Realtime Arena</span>
               <h2 class="card-title">${gameLabel}</h2>
             </div>
             <span class="count-pill">Turn #${game.turnSeq || 1}</span>
@@ -1385,7 +1593,18 @@
 
     panel.querySelector("#mp-rematch-btn")?.addEventListener("click", () => restartRoomGame(game.type));
     panel.querySelector("#mp-switch-game-btn")?.addEventListener("click", () => {
-      restartRoomGame(game.type === "connect4" ? "checkers" : "connect4");
+      restartRoomGame(nextSwitchType);
+    });
+
+    panel.querySelectorAll("[data-mp-stance]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mpDuelStance = btn.dataset.mpStance;
+        renderMultiplayerPanel();
+      });
+    });
+
+    panel.querySelectorAll("[data-mp-duel-card]").forEach((btn) => {
+      btn.addEventListener("click", () => handleCardDuelPick(Number(btn.dataset.mpDuelCard)));
     });
 
     panel.querySelectorAll("[data-c4-col]").forEach((el) => {
@@ -1398,167 +1617,28 @@
   }
 
   /* =========================================================
-     ARCADE SHELL & INITIALIZATION
+     PHOTO CARD GAME ARENA SHELL & INITIALIZATION
      ========================================================= */
+  const VALID_CARD_SUBTABS = ["clash", "hilo", "blackjack", "memory", "multiplayer"];
+
   function switchArcadeSubtab(subtab) {
-    const target = subtab === "multiplayer" ? "multiplayer" : "solo";
+    const target = VALID_CARD_SUBTABS.includes(subtab) ? subtab : "clash";
     document.querySelectorAll("[data-arcade-subtab]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.arcadeSubtab === target);
     });
-    document.getElementById("arcade-solo-panel")?.classList.toggle("is-active", target === "solo");
-    document.getElementById("arcade-mp-panel")?.classList.toggle("is-active", target === "multiplayer");
+    VALID_CARD_SUBTABS.forEach((key) => {
+      document.getElementById(`arcade-panel-${key}`)?.classList.toggle("is-active", key === target);
+    });
     storage.set(SUBTAB_KEY, target);
-  }
 
-  /* ==================== CARD MEMORY & MYSTERY FLIP (GACHA CARDS) ==================== */
-  const MEMORY_STATS_KEY = "myhaven_arcade_memory_stats";
-  let memoryStats = storage.get(MEMORY_STATS_KEY, { wins: 0, bestMoves: null });
-  let memoryState = {
-    deck: [],
-    flipped: [],
-    matchedIds: new Set(),
-    moves: 0,
-    locked: false,
-    won: false
-  };
-
-  function buildMemoryDeck() {
-    const allCards = window.MyHavenGacha?.getAllCards?.() || [];
-    const fallback = [
-      { id: "fb-1", name: "Jennie", rarity: "SSR", image: "assets/cards/jennie-ssr.jpg" },
-      { id: "fb-2", name: "Lisa", rarity: "SR", image: "assets/cards/lisa-sr.jpg" },
-      { id: "fb-3", name: "Ryujin", rarity: "SR", image: "assets/cards/ryujin-sr.jpg" },
-      { id: "fb-4", name: "Lia", rarity: "R", image: "assets/cards/lia-r.jpg" },
-      { id: "fb-5", name: "Matcha", rarity: "R", image: "assets/cards/matcha-r.jpg" },
-      { id: "fb-6", name: "Lo-Fi", rarity: "N", image: "assets/cards/lofi-n.jpg" }
-    ];
-    const source = allCards.length >= 6 ? allCards : fallback;
-    const shuffledSource = [...source].sort(() => Math.random() - 0.5).slice(0, 6);
-    const pairs = [...shuffledSource, ...shuffledSource]
-      .map((card, idx) => ({
-        uid: `mem_${idx}_${card.id}`,
-        pairId: card.id,
-        name: card.name,
-        rarity: card.rarity || "N",
-        image: card.image || ""
-      }))
-      .sort(() => Math.random() - 0.5);
-
-    memoryState = {
-      deck: pairs,
-      flipped: [],
-      matchedIds: new Set(),
-      moves: 0,
-      locked: false,
-      won: false
-    };
-  }
-
-  function handleMemoryFlip(index) {
-    if (memoryState.locked || memoryState.won) return;
-    const item = memoryState.deck[index];
-    if (!item) return;
-    if (memoryState.matchedIds.has(item.pairId) || memoryState.flipped.includes(index)) return;
-
-    memoryState.flipped.push(index);
-    renderMemoryCard();
-
-    if (memoryState.flipped.length < 2) return;
-
-    memoryState.moves += 1;
-    const [idxA, idxB] = memoryState.flipped;
-    const cardA = memoryState.deck[idxA];
-    const cardB = memoryState.deck[idxB];
-
-    if (cardA.pairId === cardB.pairId) {
-      memoryState.matchedIds.add(cardA.pairId);
-      memoryState.flipped = [];
-      if (memoryState.matchedIds.size >= 6) {
-        memoryState.won = true;
-        memoryStats.wins += 1;
-        if (memoryStats.bestMoves === null || memoryState.moves < memoryStats.bestMoves) {
-          memoryStats.bestMoves = memoryState.moves;
-        }
-        storage.set(MEMORY_STATS_KEY, memoryStats);
-        window.MyHavenGacha?.earnArcadeReward?.(1, 15, "Card Memory Flip");
-      }
-      renderMemoryCard();
-      return;
+    const CG = window.MyHavenCardGames;
+    if (CG) {
+      if (target === "clash") CG.renderClash();
+      else if (target === "hilo") CG.renderHilo();
+      else if (target === "blackjack") CG.renderBlackjack();
+      else if (target === "memory") CG.renderMemory();
     }
-
-    memoryState.locked = true;
-    setTimeout(() => {
-      memoryState.flipped = [];
-      memoryState.locked = false;
-      renderMemoryCard();
-    }, 700);
-  }
-
-  function renderMemoryCard() {
-    const cardEl = document.getElementById("solo-memory-card");
-    if (!cardEl) return;
-    if (memoryState.deck.length === 0) buildMemoryDeck();
-
-    const matchedPairs = memoryState.matchedIds.size;
-
-    cardEl.innerHTML = `
-      <div class="card-header" style="margin-bottom:14px;">
-        <div class="card-title-group">
-          <span class="card-badge badge-violet">GACHA MINI-GAME</span>
-          <h2 class="card-title">Card Memory &amp; Mystery Flip</h2>
-          <p class="view-subtitle" style="margin:2px 0 0;">จับคู่การ์ดรูปภาพจากตู้กาชาให้ครบ 6 คู่ รับ <strong>+1 เหรียญ ✦</strong> และ <strong>+15 เศษดาว ✧</strong></p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <span class="count-pill">คู่ที่จับได้ ${matchedPairs}/6</span>
-          <span class="count-pill">เปิดแล้ว ${memoryState.moves} ครั้ง</span>
-          ${memoryStats.bestMoves !== null ? `<span class="count-pill">สถิติสุดยอด ${memoryStats.bestMoves} ครั้ง</span>` : ""}
-          <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="memory-reset-btn">🔄 สุ่มกระดานใหม่</button>
-        </div>
-      </div>
-
-      ${
-        memoryState.won
-          ? `<div class="mp-winner-banner" style="margin-bottom:14px;">🎉 จับคู่ครบทั้ง 6 คู่ใน ${memoryState.moves} ครั้ง! รับ +1 เหรียญสุ่ม ✦ และ +15 เศษดาว ✧ แล้ว</div>`
-          : ""
-      }
-
-      <div class="memory-flip-grid">
-        ${memoryState.deck
-          .map((item, idx) => {
-            const isMatched = memoryState.matchedIds.has(item.pairId);
-            const isOpen = isMatched || memoryState.flipped.includes(idx);
-            const rLower = String(item.rarity || "N").toLowerCase();
-            return `
-              <button
-                type="button"
-                class="memory-tile ${isOpen ? "is-open" : ""} ${isMatched ? "is-matched" : ""} rarity-${rLower}"
-                data-memory-idx="${idx}"
-                aria-label="${isOpen ? escapeHtml(item.name) : "ป้ายการ์ดลับ"}"
-              >
-                <div class="memory-tile-inner">
-                  <div class="memory-face memory-back">
-                    <span class="memory-back-star">✦</span>
-                    <small>MYHAVEN</small>
-                  </div>
-                  <div class="memory-face memory-front rarity-${rLower}">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none';" />
-                    <span class="memory-front-label">${escapeHtml(item.name.split("—")[0].trim())}</span>
-                  </div>
-                </div>
-              </button>
-            `;
-          })
-          .join("")}
-      </div>
-    `;
-
-    cardEl.querySelector("#memory-reset-btn")?.addEventListener("click", () => {
-      buildMemoryDeck();
-      renderMemoryCard();
-    });
-    cardEl.querySelectorAll("[data-memory-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => handleMemoryFlip(Number(btn.dataset.memoryIdx)));
-    });
+    if (target === "multiplayer") renderMultiplayerPanel();
   }
 
   function initArcade() {
@@ -1568,38 +1648,49 @@
     root.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title">${icon("arcade", "is-lg")}Arcade</h1>
-          <p class="view-subtitle">มินิเกมพักเบรกเก็บ Win Streak จับคู่การ์ดรับเหรียญกาชา และห้องเล่น 2 คนแบบเรียลไทม์</p>
+          <h1 class="view-title">${icon("arcade", "is-lg")}Card Game Arena</h1>
+          <p class="view-subtitle">ศูนย์รวมการ์ดเกมใช้รูปสุดมันส์! ดวลการ์ด 3v3 · ทายพลังสูง-ต่ำ · แบล็คแจ็ค 21 · จับคู่การ์ด และดวล 2 คนแบบเรียลไทม์</p>
         </div>
-        <div class="arcade-subtabs" role="tablist" aria-label="โหมด Arcade">
-          <button type="button" class="pill-chip is-active" data-arcade-subtab="solo">Solo</button>
-          <button type="button" class="pill-chip" data-arcade-subtab="multiplayer">2P Room</button>
+        <div class="arcade-subtabs cg-game-tabs" role="tablist" aria-label="เลือกการ์ดเกม">
+          <button type="button" class="pill-chip is-active" data-arcade-subtab="clash">⚔️ Card Clash 3v3</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="hilo">🔥 Higher / Lower</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="blackjack">🃏 Card 21</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="memory">🧠 Memory Flip</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="multiplayer">👥 2P Card Duel</button>
         </div>
       </div>
 
-      <div id="arcade-solo-panel" class="arcade-panel is-active">
-        <div class="arcade-solo-grid">
-          <article class="bento-card" id="solo-ttt-card"></article>
-          <article class="bento-card" id="solo-reaction-card"></article>
-        </div>
-        <article class="bento-card" id="solo-memory-card" style="margin-top:20px;"></article>
+      <div id="arcade-panel-clash" class="arcade-panel is-active">
+        <div id="cg-clash-root"></div>
       </div>
 
-      <div id="arcade-mp-panel" class="arcade-panel"></div>
+      <div id="arcade-panel-hilo" class="arcade-panel">
+        <div id="cg-hilo-root"></div>
+      </div>
+
+      <div id="arcade-panel-blackjack" class="arcade-panel">
+        <div id="cg-bj-root"></div>
+      </div>
+
+      <div id="arcade-panel-memory" class="arcade-panel">
+        <div id="cg-memory-root"></div>
+      </div>
+
+      <div id="arcade-panel-multiplayer" class="arcade-panel">
+        <div id="arcade-mp-panel"></div>
+      </div>
     `;
 
     root.querySelectorAll("[data-arcade-subtab]").forEach((btn) => {
       btn.addEventListener("click", () => switchArcadeSubtab(btn.dataset.arcadeSubtab));
     });
 
-    renderTttCard();
-    renderReactionCard();
-    renderMemoryCard();
-    renderMultiplayerPanel();
-
+    const savedSubtab = storage.get(SUBTAB_KEY, "clash");
     const initialSubtab = window.MyHaven.initialRoomCode
       ? "multiplayer"
-      : storage.get(SUBTAB_KEY, "solo");
+      : VALID_CARD_SUBTABS.includes(savedSubtab)
+      ? savedSubtab
+      : "clash";
     switchArcadeSubtab(initialSubtab);
   }
 
