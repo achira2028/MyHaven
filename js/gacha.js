@@ -30,9 +30,19 @@
       id: "standard",
       name: "ตู้ธรรมดา",
       tag: "NORMAL",
-      desc: "รวมการ์ดทั้งหมด 263 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      desc: "รวมการ์ดทั้งหมด 275 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
       featuredIds: [],
+      isBuiltin: true
+    },
+    {
+      id: "jennie-blackpink",
+      name: "🖤💗 ตู้ Jennie BLACKPINK Exclusive",
+      tag: "JENNIE ONLY",
+      desc: "ตู้พิเศษรูปเดี่ยว Jennie BLACKPINK ล้วน 100% (12 ใบ) · SSR 12% · SR 30% · R 33% · N 25%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Jennie BLACKPINK",
+      featuredIds: ["card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr"],
       isBuiltin: true
     },
     {
@@ -372,10 +382,44 @@
     { id: "card-tpop-swim-09-r", name: "Koh Samet — Sunhat Breeze", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-09-r.jpg", isDefault: true },
     { id: "card-tpop-swim-10-r", name: "Koh Tao — Chic Monokini", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-10-r.jpg", isDefault: true },
     { id: "card-tpop-swim-11-n", name: "Bangsaen — Scarlet Summer", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-11-n.jpg", isDefault: true },
-    { id: "card-tpop-swim-12-n", name: "Koh Chang — Turquoise Dip", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-12-n.jpg", isDefault: true }
+    { id: "card-tpop-swim-12-n", name: "Koh Chang — Turquoise Dip", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-12-n.jpg", isDefault: true },
+
+    // --- 12 Jennie BLACKPINK Exclusive Solo Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
+    { id: "card-jennie-bp-01-ssr", name: "Jennie — COEX Live Starlight", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-01-ssr.jpg", isDefault: true },
+    { id: "card-jennie-bp-02-ssr", name: "Jennie — Velvet Ruby Smile", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-02-ssr.jpg", isDefault: true },
+    { id: "card-jennie-bp-03-ssr", name: "Jennie — Seoul Spotlight Muse", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-03-ssr.jpg", isDefault: true },
+    { id: "card-jennie-bp-04-ssr", name: "Jennie — Iconic Stage Crown", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-04-ssr.jpg", isDefault: true },
+    { id: "card-jennie-bp-05-sr", name: "Jennie — Stage Shimmer Aura", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-05-sr.jpg", isDefault: true },
+    { id: "card-jennie-bp-06-sr", name: "Jennie — Encore Glow", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-06-sr.jpg", isDefault: true },
+    { id: "card-jennie-bp-07-sr", name: "Jennie — Golden Disc Grace", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-07-sr.jpg", isDefault: true },
+    { id: "card-jennie-bp-08-sr", name: "Jennie — Runway Elegance", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-08-sr.jpg", isDefault: true },
+    { id: "card-jennie-bp-09-r", name: "Jennie — Chic Portrait", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "R", image: "assets/cards/jennie-09-r.jpg", isDefault: true },
+    { id: "card-jennie-bp-10-r", name: "Jennie — Soft Glance", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "R", image: "assets/cards/jennie-10-r.jpg", isDefault: true },
+    { id: "card-jennie-bp-11-n", name: "Jennie — Seoul Finale Snap", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "N", image: "assets/cards/jennie-11-n.jpg", isDefault: true },
+    { id: "card-jennie-bp-12-n", name: "Jennie — Sweet Fansign", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "N", image: "assets/cards/jennie-12-n.jpg", isDefault: true }
   ];
 
   const SET_QUESTS = [
+    {
+      id: "quest-jennie-bp-ssr",
+      title: "🖤💗 Jennie BLACKPINK SSR (4/4)",
+      desc: "สะสมการ์ดเดี่ยว Jennie BLACKPINK ระดับ SSR ครบทั้ง 4 ใบ",
+      badge: "🖤💗 Jendeukie Queen",
+      rewardTokens: 8,
+      requiredIds: ["card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr"]
+    },
+    {
+      id: "quest-jennie-bp-all",
+      title: "👑 ครบคอลเลกชัน Jennie BLACKPINK (12/12)",
+      desc: "สะสมการ์ดเซ็ต Jennie BLACKPINK ล้วนครบทุกใบ",
+      badge: "💎 Ultimate BLINK",
+      rewardTokens: 12,
+      requiredIds: [
+        "card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr",
+        "card-jennie-bp-05-sr", "card-jennie-bp-06-sr", "card-jennie-bp-07-sr", "card-jennie-bp-08-sr",
+        "card-jennie-bp-09-r", "card-jennie-bp-10-r", "card-jennie-bp-11-n", "card-jennie-bp-12-n"
+      ]
+    },
     {
       id: "quest-tpop-swim-ssr",
       title: "🇹🇭🏖️ ชุดว่ายน้ำ T-Pop SSR (4/4)",
@@ -806,11 +850,11 @@
 
   function migrateCardImagePath(img) {
     if (typeof img !== "string") return "";
-    if (/assets\/cards\/(tpop-)?swim-/i.test(img)) return img;
+    if (/assets\/cards\/((tpop-)?swim-|jennie-\d{2}-)/i.test(img)) return img;
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 6;
+  const CATALOG_VERSION = 7;
 
   function normalizeState(raw) {
     const base = raw && typeof raw === "object" ? raw : {};
