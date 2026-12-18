@@ -18,16 +18,16 @@
 
   /* ==================== FALLBACK PHOTO CARDS ==================== */
   const FALLBACK_CARDS = [
-    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", ownedCount: 1 },
-    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/rose-ssr.webp", ownedCount: 1 },
-    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SSR", image: "assets/cards/davika-ssr.webp", ownedCount: 1 },
-    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/lisa-sr.webp", ownedCount: 1 },
-    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/ryujin-sr.webp", ownedCount: 1 },
-    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SR", image: "assets/cards/baifern-sr.webp", ownedCount: 1 },
-    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/lia-r.webp", ownedCount: 1 },
-    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "Chill", rarity: "R", image: "assets/cards/matcha-r.webp", ownedCount: 1 },
-    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/desk-n.webp", ownedCount: 1 },
-    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/sunset-n.webp", ownedCount: 1 }
+    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", ownedCount: 1 },
+    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/rose-ssr.webp", ownedCount: 1 },
+    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/davika-ssr.webp", ownedCount: 1 },
+    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/lisa-sr.webp", ownedCount: 1 },
+    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/ryujin-sr.webp", ownedCount: 1 },
+    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/baifern-sr.webp", ownedCount: 1 },
+    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/lia-r.webp", ownedCount: 1 },
+    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/matcha-r.webp", ownedCount: 1 },
+    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/desk-n.webp", ownedCount: 1 },
+    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/sunset-n.webp", ownedCount: 1 }
   ];
 
   /* ==================== WEB AUDIO SYNTH SFX ==================== */
