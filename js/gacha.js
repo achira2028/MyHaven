@@ -689,13 +689,74 @@
     }
   ];
 
+  const DAILY_LOGIN_REWARDS = [
+    { day: 1, tokens: 1, stardust: 0, icon: "✦", label: "+1 ✦" },
+    { day: 2, tokens: 1, stardust: 20, icon: "✧", label: "+1 ✦ · +20 ✧" },
+    { day: 3, tokens: 2, stardust: 0, icon: "✦", label: "+2 ✦" },
+    { day: 4, tokens: 1, stardust: 40, icon: "✧", label: "+1 ✦ · +40 ✧" },
+    { day: 5, tokens: 2, stardust: 30, icon: "✨", label: "+2 ✦ · +30 ✧" },
+    { day: 6, tokens: 3, stardust: 0, icon: "🎟️", label: "+3 ✦" },
+    { day: 7, tokens: 5, stardust: 100, icon: "👑", label: "+5 ✦ · +100 ✧", isJackpot: true }
+  ];
+
+  const STREAK_MILESTONES = [
+    { days: 3, tokens: 1, stardust: 30, label: "3 วันติด", rewardText: "+1 ✦ · +30 ✧" },
+    { days: 7, tokens: 3, stardust: 80, label: "7 วันติด", rewardText: "+3 ✦ · +80 ✧", badge: "🔥 7-Day Regular" },
+    { days: 14, tokens: 5, stardust: 150, label: "14 วันติด", rewardText: "+5 ✦ · +150 ✧", badge: "💎 14-Day Devoted" },
+    { days: 30, tokens: 10, stardust: 300, label: "30 วันติด", rewardText: "+10 ✦ · +300 ✧", badge: "👑 30-Day Legend" }
+  ];
+
   function cloneDefaults() {
     return DEFAULT_CARDS.map((c) => ({ ...c }));
   }
 
-  function getTodayKey() {
+  function getDateKeyOffset(daysOffset = 0) {
     const d = new Date();
+    d.setDate(d.getDate() + daysOffset);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getTodayKey() {
+    return getDateKeyOffset(0);
+  }
+
+  function getYesterdayKey() {
+    return getDateKeyOffset(-1);
+  }
+
+  function normalizeDailyStreak(rawStreak, legacyLastClaim) {
+    const src = rawStreak && typeof rawStreak === "object" ? rawStreak : {};
+    const validDate = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "");
+    let lastCheckIn = validDate(src.lastCheckIn);
+    const legacy = validDate(legacyLastClaim);
+    if (legacy && (!lastCheckIn || legacy > lastCheckIn)) {
+      lastCheckIn = legacy;
+    }
+    let streak = typeof src.streak === "number" && src.streak >= 0 ? Math.floor(src.streak) : 0;
+    let totalDays = typeof src.totalDays === "number" && src.totalDays >= 0 ? Math.floor(src.totalDays) : 0;
+    let bestStreak = typeof src.bestStreak === "number" && src.bestStreak >= 0 ? Math.floor(src.bestStreak) : 0;
+
+    if (lastCheckIn) {
+      if (streak === 0 && (lastCheckIn === getTodayKey() || lastCheckIn === getYesterdayKey())) {
+        streak = 1;
+      }
+      if (totalDays === 0) totalDays = Math.max(1, streak);
+      if (bestStreak < streak) bestStreak = streak;
+    }
+
+    const validMilestoneDays = new Set(STREAK_MILESTONES.map((m) => m.days));
+    const claimedMilestones = Array.isArray(src.claimedMilestones)
+      ? Array.from(new Set(src.claimedMilestones.map((n) => Number(n)).filter((n) => validMilestoneDays.has(n))))
+          .sort((a, b) => a - b)
+      : [];
+
+    return {
+      streak,
+      bestStreak,
+      totalDays,
+      lastCheckIn,
+      claimedMilestones
+    };
   }
 
   function normalizeCodeKey(raw) {
@@ -820,13 +881,16 @@
       : [];
     const lastTeamPower = typeof base.lastTeamPower === "number" && base.lastTeamPower >= 0 ? Math.floor(base.lastTeamPower) : 0;
 
+    const dailyStreak = normalizeDailyStreak(base.dailyStreak, base.lastDailyClaim);
+
     return {
       tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 15,
       stardust: typeof base.stardust === "number" && base.stardust >= 0 ? Math.floor(base.stardust) : 0,
       pityCount: typeof base.pityCount === "number" && base.pityCount >= 0 ? Math.min(9, Math.floor(base.pityCount)) : 0,
       dailyFortune: base.dailyFortune && typeof base.dailyFortune === "object" ? base.dailyFortune : null,
       fortuneTintEnabled: typeof base.fortuneTintEnabled === "boolean" ? base.fortuneTintEnabled : true,
-      lastDailyClaim: typeof base.lastDailyClaim === "string" ? base.lastDailyClaim : null,
+      lastDailyClaim: dailyStreak.lastCheckIn || (typeof base.lastDailyClaim === "string" ? base.lastDailyClaim : null),
+      dailyStreak,
       activeBannerId,
       customBanners,
       cards,
@@ -1072,6 +1136,7 @@
       dailyFortune: state.dailyFortune || null,
       fortuneTintEnabled: state.fortuneTintEnabled,
       lastDailyClaim: state.lastDailyClaim || "",
+      dailyStreak: state.dailyStreak || normalizeDailyStreak(null, state.lastDailyClaim),
       activeBannerId: state.activeBannerId,
       customBanners: state.customBanners,
       claimedQuests: state.claimedQuests,
@@ -1116,6 +1181,7 @@
       dailyFortune: remote.dailyFortune || null,
       fortuneTintEnabled: remote.fortuneTintEnabled,
       lastDailyClaim: remote.lastDailyClaim || null,
+      dailyStreak: remote.dailyStreak || null,
       activeBannerId: remote.activeBannerId,
       customBanners: remote.customBanners,
       cards,
@@ -1183,6 +1249,25 @@
       mergedStageStats[sid] = Math.max(mergedStageStats[sid] || 0, cnt || 0);
     });
 
+    // Non-destructive Daily Streak merge
+    const pStreak = normalizeDailyStreak(primary.dailyStreak, primary.lastDailyClaim);
+    const sStreak = normalizeDailyStreak(secondary.dailyStreak, secondary.lastDailyClaim);
+    let mergedLastCheckIn = pStreak.lastCheckIn;
+    let mergedStreakVal = pStreak.streak;
+    if (sStreak.lastCheckIn > pStreak.lastCheckIn) {
+      mergedLastCheckIn = sStreak.lastCheckIn;
+      mergedStreakVal = sStreak.streak;
+    } else if (sStreak.lastCheckIn === pStreak.lastCheckIn) {
+      mergedStreakVal = Math.max(pStreak.streak, sStreak.streak);
+    }
+    const mergedDailyStreak = normalizeDailyStreak({
+      streak: mergedStreakVal,
+      bestStreak: Math.max(pStreak.bestStreak, sStreak.bestStreak, mergedStreakVal),
+      totalDays: Math.max(pStreak.totalDays, sStreak.totalDays),
+      lastCheckIn: mergedLastCheckIn,
+      claimedMilestones: Array.from(new Set([...(pStreak.claimedMilestones || []), ...(sStreak.claimedMilestones || [])]))
+    }, mergedLastCheckIn);
+
     return normalizeState({
       ...primary,
       cards: Array.from(cardMap.values()),
@@ -1193,6 +1278,8 @@
       redeemHistory: mergedRedeemHistory,
       highestClearedStage: mergedHighestStage,
       stageClearStats: mergedStageStats,
+      dailyStreak: mergedDailyStreak,
+      lastDailyClaim: mergedDailyStreak.lastCheckIn || primary.lastDailyClaim,
       updatedAt: Math.max(remoteState.updatedAt || 0, localState.updatedAt || 0)
     });
   }
@@ -1438,21 +1525,282 @@
   }
 
   function canClaimDailyBonus() {
-    return state.lastDailyClaim !== getTodayKey();
+    const today = getTodayKey();
+    const last = state.dailyStreak?.lastCheckIn || state.lastDailyClaim || "";
+    return last !== today;
+  }
+
+  function getDailyStreakInfo() {
+    const ds = normalizeDailyStreak(state.dailyStreak, state.lastDailyClaim);
+    const today = getTodayKey();
+    const yesterday = getYesterdayKey();
+    const checkedInToday = ds.lastCheckIn === today;
+    const isStreakAlive = checkedInToday || ds.lastCheckIn === yesterday;
+    const activeStreak = isStreakAlive ? ds.streak : 0;
+    const nextStreak = checkedInToday ? activeStreak : activeStreak + 1;
+    const cycleDay = checkedInToday
+      ? ((Math.max(1, activeStreak) - 1) % 7) + 1
+      : ((nextStreak - 1) % 7) + 1;
+    const completedInCycle = checkedInToday
+      ? cycleDay
+      : (activeStreak > 0 ? activeStreak % 7 : 0);
+    const cycleNumber = Math.floor((Math.max(1, nextStreak) - 1) / 7) + 1;
+    const todayReward = DAILY_LOGIN_REWARDS[cycleDay - 1] || DAILY_LOGIN_REWARDS[0];
+    const nextDayIdx = cycleDay % 7;
+    const tomorrowReward = DAILY_LOGIN_REWARDS[nextDayIdx] || DAILY_LOGIN_REWARDS[0];
+    const streakBroken = !checkedInToday && !!ds.lastCheckIn && ds.lastCheckIn !== yesterday && ds.streak > 0;
+
+    return {
+      checkedInToday,
+      isStreakAlive,
+      streakBroken,
+      activeStreak,
+      nextStreak,
+      bestStreak: ds.bestStreak,
+      totalDays: ds.totalDays,
+      lastCheckIn: ds.lastCheckIn,
+      cycleDay,
+      completedInCycle,
+      cycleNumber,
+      todayReward,
+      tomorrowReward,
+      claimedMilestones: ds.claimedMilestones || []
+    };
   }
 
   function claimDailyBonus() {
-    if (!canClaimDailyBonus()) {
-      toast("วันนี้รับเหรียญโบนัสรายวันไปแล้วนะ กลับมาใหม่พรุ่งนี้ ✦");
-      return;
+    const info = getDailyStreakInfo();
+    if (info.checkedInToday) {
+      toast(`วันนี้เช็กอินแล้ว (Streak ${info.activeStreak} วันติด 🔥) กลับมาพรุ่งนี้เพื่อรับ ${info.tomorrowReward.label} นะ!`);
+      return { ok: false, reason: "already_claimed", info };
     }
-    state.lastDailyClaim = getTodayKey();
-    state.tokens += 1;
+
+    const today = getTodayKey();
+    const reward = info.todayReward;
+    const newStreak = info.nextStreak;
+    const ds = normalizeDailyStreak(state.dailyStreak, state.lastDailyClaim);
+
+    ds.streak = newStreak;
+    ds.bestStreak = Math.max(ds.bestStreak || 0, newStreak);
+    ds.totalDays = (ds.totalDays || 0) + 1;
+    ds.lastCheckIn = today;
+
+    let totalTokens = reward.tokens || 0;
+    let totalDust = reward.stardust || 0;
+    const unlockedMilestones = [];
+
+    STREAK_MILESTONES.forEach((m) => {
+      if (newStreak >= m.days && !ds.claimedMilestones.includes(m.days)) {
+        ds.claimedMilestones.push(m.days);
+        totalTokens += m.tokens || 0;
+        totalDust += m.stardust || 0;
+        unlockedMilestones.push(m);
+        if (m.badge && !state.equippedBadge) {
+          state.equippedBadge = m.badge;
+        }
+      }
+    });
+    ds.claimedMilestones.sort((a, b) => a - b);
+
+    state.dailyStreak = ds;
+    state.lastDailyClaim = today;
+    state.tokens += totalTokens;
+    state.stardust += totalDust;
     saveState();
     updateTopbarWallet(true);
-    playGachaSfx("R");
-    toast("รับโบนัสรายวัน +1 เหรียญกาชาแล้ว! ✦", "success");
+
+    if (reward.isJackpot || unlockedMilestones.length > 0) {
+      playGachaSfx("SSR");
+    } else if (info.cycleDay >= 5) {
+      playGachaSfx("SR");
+    } else {
+      playGachaSfx("R");
+    }
+
+    const rewardParts = [];
+    if (totalTokens > 0) rewardParts.push(`+${totalTokens} เหรียญ ✦`);
+    if (totalDust > 0) rewardParts.push(`+${totalDust} เศษดาว ✧`);
+    const milestoneNote = unlockedMilestones.length > 0
+      ? ` · ปลดล็อก Milestone ${unlockedMilestones.map((m) => m.label).join(", ")}!`
+      : "";
+
+    toast(
+      `🔥 เช็กอินวันที่ ${info.cycleDay}/7 (Streak ${newStreak} วันติด) รับ ${rewardParts.join(" และ ")}${milestoneNote}`,
+      "success"
+    );
+
     renderGachaView();
+    const modal = document.getElementById("gacha-card-modal");
+    if (modal && modal.classList.contains("is-open") && modal.querySelector(".gacha-daily-modal")) {
+      openDailyCheckInModal();
+    }
+    return { ok: true, streak: newStreak, totalTokens, totalDust, unlockedMilestones };
+  }
+
+  function renderDailyStreakCellsHtml(info) {
+    return DAILY_LOGIN_REWARDS.map((item) => {
+      const isClaimed = item.day <= info.completedInCycle;
+      const isTodayTarget = !info.checkedInToday && item.day === info.cycleDay;
+      const isTodayDone = info.checkedInToday && item.day === info.cycleDay;
+      const cls = [
+        "gacha-streak-day",
+        item.isJackpot ? "is-jackpot" : "",
+        isClaimed ? "is-claimed" : "",
+        isTodayTarget ? "is-today" : "",
+        isTodayDone ? "is-today-done" : ""
+      ].filter(Boolean).join(" ");
+
+      return `
+        <div class="${cls}" data-streak-day="${item.day}">
+          <div class="gacha-streak-day-top">
+            <span class="gacha-streak-day-num">Day ${item.day}</span>
+            ${isClaimed ? `<span class="gacha-streak-check" aria-label="รับแล้ว">✓</span>` : ""}
+          </div>
+          <div class="gacha-streak-day-ico">${item.icon}</div>
+          <div class="gacha-streak-day-reward">
+            <strong>+${item.tokens} ✦</strong>
+            ${item.stardust > 0 ? `<small>+${item.stardust} ✧</small>` : `<small>${item.isJackpot ? "JACKPOT" : "เหรียญสุ่ม"}</small>`}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderDailyMilestonesHtml(info) {
+    return STREAK_MILESTONES.map((m) => {
+      const done = info.claimedMilestones.includes(m.days);
+      const pct = Math.min(100, Math.round((Math.max(info.activeStreak, info.bestStreak) / m.days) * 100));
+      return `
+        <div class="gacha-milestone-pill ${done ? "is-done" : ""}" title="${escapeHtml(m.label)} — ${escapeHtml(m.rewardText)}">
+          <span class="gacha-milestone-head">
+            <span>${done ? "✓" : "🔥"} ${escapeHtml(m.label)}</span>
+            <strong>${escapeHtml(m.rewardText)}</strong>
+          </span>
+          <span class="gacha-milestone-bar"><i style="width:${done ? 100 : pct}%;"></i></span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderDailyStreakBannerHtml() {
+    const info = getDailyStreakInfo();
+    const canClaim = !info.checkedInToday;
+
+    if (!canClaim) {
+      return `
+        <div class="gacha-streak-compact-bar">
+          <div class="gacha-streak-compact-left">
+            <span class="gacha-streak-fire-badge">🔥 Streak ${info.activeStreak} วันติด</span>
+            <span class="gacha-streak-compact-meta">
+              เช็กอินวันนี้เรียบร้อย (รอบที่ ${info.cycleNumber} · Day ${info.cycleDay}/7) · พรุ่งนี้รับ <strong>${escapeHtml(info.tomorrowReward.label)}</strong> · สถิติสูงสุด ${info.bestStreak} วัน
+            </span>
+          </div>
+          <button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-open-streak-modal-btn">📅 ดูตาราง 7 วัน</button>
+        </div>
+      `;
+    }
+
+    return `
+      <article class="bento-card gacha-streak-card">
+        <div class="gacha-streak-head">
+          <div class="gacha-streak-title-wrap">
+            <span class="card-badge badge-amber">DAILY LOGIN &amp; STREAK</span>
+            <div class="gacha-streak-heading-row">
+              <h3 class="gacha-streak-title">เช็กอินรายวันสะสม Streak</h3>
+              <span class="gacha-streak-fire-badge">🔥 ${info.activeStreak} วันติด</span>
+              ${info.bestStreak > 0 ? `<span class="count-pill">สถิติสูงสุด ${info.bestStreak} วัน</span>` : ""}
+            </div>
+            <p class="gacha-streak-sub">
+              ${info.streakBroken
+                ? "ช่วงก่อนหน้าขาดช่วงไป เริ่มนับ Day 1 ใหม่วันนี้ได้เลย!"
+                : `รอบที่ ${info.cycleNumber} · วันนี้ Day ${info.cycleDay}/7 รับ <strong>${escapeHtml(info.todayReward.label)}</strong>`}
+            </p>
+          </div>
+          <div class="gacha-streak-actions">
+            <button type="button" class="btn-pill btn-gacha-lime btn-sm gacha-streak-claim-cta" id="gacha-streak-claim-btn">
+              🎁 เช็กอินวันนี้ (${escapeHtml(info.todayReward.label)})
+            </button>
+            <button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-open-streak-modal-btn" title="ดูรายละเอียด Milestone">
+              🏆 Milestones
+            </button>
+          </div>
+        </div>
+        <div class="gacha-streak-grid">
+          ${renderDailyStreakCellsHtml(info)}
+        </div>
+      </article>
+    `;
+  }
+
+  function openDailyCheckInModal() {
+    const modal = document.getElementById("gacha-card-modal");
+    if (!modal) return;
+    const info = getDailyStreakInfo();
+    const canClaim = !info.checkedInToday;
+
+    modal.innerHTML = `
+      <div class="modal-card gacha-daily-modal" role="dialog" aria-modal="true" aria-label="เช็กอินรายวันและสถิติ Streak">
+        <div class="gacha-daily-modal-head">
+          <div>
+            <span class="card-badge badge-amber">DAILY LOGIN &amp; STREAK</span>
+            <h3 class="gacha-daily-modal-title">เช็กอินรายวัน (รอบที่ ${info.cycleNumber})</h3>
+          </div>
+          <button type="button" class="icon-del-btn" id="gacha-daily-modal-close" title="ปิด">✕</button>
+        </div>
+
+        <div class="gacha-daily-stats-row">
+          <div class="gacha-daily-stat-box is-fire">
+            <span>🔥 Streak ปัจจุบัน</span>
+            <strong>${info.activeStreak} วัน</strong>
+          </div>
+          <div class="gacha-daily-stat-box">
+            <span>🏆 สถิติสูงสุด</span>
+            <strong>${info.bestStreak} วัน</strong>
+          </div>
+          <div class="gacha-daily-stat-box">
+            <span>📅 เช็กอินสะสม</span>
+            <strong>${info.totalDays} วัน</strong>
+          </div>
+        </div>
+
+        ${info.streakBroken ? `<p class="gacha-daily-broken-note">รอบก่อนหน้าขาดช่วงไป เริ่มนับ Streak ใหม่จาก Day 1 วันนี้ได้เลยนะ ✨</p>` : ""}
+
+        <div class="gacha-streak-grid is-modal">
+          ${renderDailyStreakCellsHtml(info)}
+        </div>
+
+        <div class="gacha-milestones-section">
+          <div class="gacha-milestones-label">โบนัส Milestone ต่อเนื่อง (รับอัตโนมัติเมื่อถึงเป้า)</div>
+          <div class="gacha-milestones-grid">
+            ${renderDailyMilestonesHtml(info)}
+          </div>
+        </div>
+
+        <div class="gacha-daily-modal-actions">
+          ${canClaim
+            ? `<button type="button" class="btn-pill btn-gacha-lime" id="gacha-daily-modal-claim" style="flex:1;">🎁 เช็กอิน Day ${info.cycleDay} รับ ${escapeHtml(info.todayReward.label)}</button>`
+            : `<button type="button" class="btn-pill btn-ghost" disabled style="flex:1;">✓ เช็กอินวันนี้แล้ว · พรุ่งนี้รับ ${escapeHtml(info.tomorrowReward.label)}</button>`
+          }
+          <button type="button" class="btn-pill btn-ghost" id="gacha-daily-modal-done">ปิด</button>
+        </div>
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+
+    const close = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+    modal.querySelector("#gacha-daily-modal-close")?.addEventListener("click", close);
+    modal.querySelector("#gacha-daily-modal-done")?.addEventListener("click", close);
+    modal.querySelector("#gacha-daily-modal-claim")?.addEventListener("click", () => {
+      claimDailyBonus();
+    });
+    modal.onclick = (e) => {
+      if (e.target === modal) close();
+    };
   }
 
   /* ==================== REDEEM CODE SYSTEM ==================== */
@@ -2668,6 +3016,8 @@
 
     const uniqueOwned = state.cards.filter((c) => (state.owned[c.id] || 0) > 0).length;
     const fortune = getActiveFortune();
+    const streakInfo = getDailyStreakInfo();
+    const streakReady = !streakInfo.checkedInToday;
 
     const slotsHtml = [0, 1, 2]
       .map((idx) => {
@@ -2695,6 +3045,9 @@
         <div class="home-showcase-left">
           <div class="home-showcase-title-row">
             <span class="home-showcase-kicker">MY BIAS SHOWCASE</span>
+            <button type="button" class="gacha-streak-pill ${streakReady ? "is-ready" : ""}" id="home-streak-pill-btn" title="ดูตารางเช็กอินรายวัน 7 วัน">
+              🔥 ${streakInfo.activeStreak > 0 ? `Streak ${streakInfo.activeStreak} วัน` : "เริ่ม Streak"}
+            </button>
             ${state.equippedBadge ? `<span class="gacha-badge-pill">${escapeHtml(state.equippedBadge)}</span>` : ""}
             ${fortune ? `<span class="gacha-fortune-pill" title="${escapeHtml(fortune.buffLabel)}">🔮 ${escapeHtml(fortune.buffShort)}</span>` : ""}
           </div>
@@ -2703,11 +3056,22 @@
           </div>
         </div>
         <div class="home-bias-slots">${slotsHtml}</div>
-        <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="home-open-gacha-btn">✦ ไปตู้กาชา</button>
+        <div class="home-showcase-actions">
+          ${streakReady
+            ? `<button type="button" class="btn-pill btn-gacha-lime btn-sm" id="home-daily-checkin-btn">🎁 เช็กอิน (${escapeHtml(streakInfo.todayReward.label)})</button>`
+            : ""
+          }
+          <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="home-open-gacha-btn">✦ ไปตู้กาชา</button>
+        </div>
       </div>
     `;
 
     mount.querySelector("#home-open-gacha-btn")?.addEventListener("click", () => switchTab("gacha"));
+    mount.querySelector("#home-streak-pill-btn")?.addEventListener("click", openDailyCheckInModal);
+    mount.querySelector("#home-daily-checkin-btn")?.addEventListener("click", () => {
+      claimDailyBonus();
+      openDailyCheckInModal();
+    });
     mount.querySelectorAll("[data-open-gacha-album]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeSubtab = "album";
@@ -2991,10 +3355,14 @@
         </div>
       `;
 
+    const dailyStreakInfo = getDailyStreakInfo();
+
     return `
       <div class="gacha-banner-strip" role="tablist" aria-label="เลือกตู้สุ่ม">
         ${bannerTabsHtml}
       </div>
+
+      ${renderDailyStreakBannerHtml()}
 
       <div class="gacha-pull-layout">
         <article class="bento-card gacha-machine-card">
@@ -3024,9 +3392,10 @@
                 type="button"
                 class="btn-pill ${dailyReady ? "btn-gacha-lime" : "btn-ghost"} btn-sm"
                 id="gacha-daily-btn"
-                ${dailyReady ? "" : "disabled"}
               >
-                ${dailyReady ? "🎁 โบนัสรายวัน (+1)" : "✓ รับวันนี้แล้ว"}
+                ${dailyReady
+                  ? `🎁 เช็กอิน Day ${dailyStreakInfo.cycleDay} (${escapeHtml(dailyStreakInfo.todayReward.label)})`
+                  : `🔥 Streak ${dailyStreakInfo.activeStreak} วัน`}
               </button>
               <span class="count-pill">สะสม ${totalOwnedUnique}/${state.cards.length}</span>
             </div>
@@ -4296,7 +4665,15 @@
     root.querySelector("#gacha-pull-5")?.addEventListener("click", () => executePull(5));
     root.querySelector("#gacha-pull-10")?.addEventListener("click", () => executePull(10));
     root.querySelector("#gacha-quick-open-btn")?.addEventListener("click", completeRipOpen);
-    root.querySelector("#gacha-daily-btn")?.addEventListener("click", claimDailyBonus);
+    root.querySelector("#gacha-daily-btn")?.addEventListener("click", () => {
+      if (canClaimDailyBonus()) {
+        claimDailyBonus();
+      } else {
+        openDailyCheckInModal();
+      }
+    });
+    root.querySelector("#gacha-streak-claim-btn")?.addEventListener("click", claimDailyBonus);
+    root.querySelector("#gacha-open-streak-modal-btn")?.addEventListener("click", openDailyCheckInModal);
     root.querySelector("#gacha-fortune-draw-btn")?.addEventListener("click", drawDailyFortune);
     root.querySelector("#gacha-toggle-tint-btn")?.addEventListener("click", () => {
       state.fortuneTintEnabled = !state.fortuneTintEnabled;
@@ -4594,6 +4971,9 @@
   window.MyHavenGacha = {
     earnToken,
     earnArcadeReward,
+    claimDailyBonus,
+    getDailyStreakInfo,
+    openDailyCheckInModal,
     redeemCode,
     startExpedition,
     startStageExpedition,

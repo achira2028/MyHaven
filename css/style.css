@@ -8082,3 +8082,409 @@ html[data-theme="dark"] .cg-bj-banner.is-lose {
     width: 100%;
   }
 }
+
+/* ==================== DAILY LOGIN & STREAK SYSTEM ==================== */
+.home-showcase-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gacha-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.9), rgba(255, 237, 213, 0.9));
+  color: #B45309;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gacha-streak-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+}
+
+.gacha-streak-pill.is-ready {
+  border-color: rgba(249, 115, 22, 0.65);
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.22);
+}
+
+.gacha-streak-card {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  background:
+    radial-gradient(circle at 4% 12%, rgba(251, 191, 36, 0.14), transparent 40%),
+    radial-gradient(circle at 96% 85%, rgba(167, 139, 250, 0.12), transparent 40%),
+    var(--bg-card);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.gacha-streak-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.gacha-streak-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.gacha-streak-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.gacha-streak-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.gacha-streak-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gacha-streak-fire-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #B45309;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.gacha-streak-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.gacha-streak-compact-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gacha-streak-compact-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.gacha-streak-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gacha-streak-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-soft);
+  text-align: center;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gacha-streak-day-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.gacha-streak-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #16A34A;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.gacha-streak-day-ico {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.gacha-streak-day-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.gacha-streak-day-reward strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.gacha-streak-day-reward small {
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.gacha-streak-day.is-claimed {
+  background: rgba(132, 204, 22, 0.1);
+  border-color: rgba(132, 204, 22, 0.45);
+}
+
+.gacha-streak-day.is-today {
+  background: linear-gradient(160deg, rgba(254, 243, 199, 0.9), rgba(236, 252, 203, 0.85));
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.26), 0 8px 18px rgba(245, 158, 11, 0.14);
+  transform: translateY(-2px);
+}
+
+.gacha-streak-day.is-today-done {
+  border-color: #22C55E;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+}
+
+.gacha-streak-day.is-jackpot {
+  background: linear-gradient(155deg, rgba(254, 243, 199, 0.85), rgba(243, 232, 255, 0.85));
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+.gacha-streak-day.is-jackpot.is-today {
+  border-color: #D97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.34), 0 10px 22px rgba(217, 119, 6, 0.2);
+}
+
+/* Daily Check-In Modal */
+.gacha-daily-modal {
+  width: min(640px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gacha-daily-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gacha-daily-modal-title {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.gacha-daily-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gacha-daily-stat-box {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gacha-daily-stat-box span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.gacha-daily-stat-box strong {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.gacha-daily-stat-box.is-fire {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.8), rgba(255, 237, 213, 0.75));
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.gacha-daily-broken-note {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(251, 146, 60, 0.12);
+  color: #C2410C;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.gacha-milestones-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gacha-milestones-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.gacha-milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gacha-milestone-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+.gacha-milestone-pill.is-done {
+  background: rgba(132, 204, 22, 0.1);
+  border-color: rgba(132, 204, 22, 0.45);
+}
+
+.gacha-milestone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gacha-milestone-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  display: block;
+}
+
+.gacha-milestone-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #F59E0B, #8B5CF6);
+}
+
+.gacha-milestone-pill.is-done .gacha-milestone-bar i {
+  background: linear-gradient(90deg, #22C55E, #84CC16);
+}
+
+.gacha-daily-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* Dark Mode Overrides for Daily Login & Streak */
+html[data-theme="dark"] .gacha-streak-pill,
+html[data-theme="dark"] .gacha-streak-fire-badge {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(249, 115, 22, 0.2));
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #FDE68A;
+}
+
+html[data-theme="dark"] .gacha-streak-card {
+  background:
+    radial-gradient(circle at 4% 12%, rgba(251, 191, 36, 0.12), transparent 42%),
+    radial-gradient(circle at 96% 85%, rgba(139, 92, 246, 0.14), transparent 42%),
+    var(--bg-card);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+html[data-theme="dark"] .gacha-streak-day.is-today {
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.24), rgba(132, 204, 22, 0.18));
+  border-color: #FBBF24;
+}
+
+html[data-theme="dark"] .gacha-streak-day.is-jackpot {
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.2), rgba(139, 92, 246, 0.22));
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+html[data-theme="dark"] .gacha-daily-stat-box.is-fire {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.16));
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+html[data-theme="dark"] .gacha-daily-broken-note {
+  background: rgba(251, 146, 60, 0.16);
+  color: #FDBA74;
+}
+
+@media (max-width: 720px) {
+  .gacha-streak-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gacha-streak-day.is-jackpot {
+    grid-column: span 2;
+  }
+
+  .gacha-daily-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .gacha-milestones-grid {
+    grid-template-columns: 1fr;
+  }
+}
