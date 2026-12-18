@@ -8,14 +8,14 @@
  */
 (function () {
   const firebaseConfig = {
-    apiKey: "AIzaSyBvdzMcyps05UFrOgQ6spcbzzqSXPdgAS0",
-    authDomain: "myhaven-45ce4.firebaseapp.com",
-    databaseURL: "https://myhaven-45ce4-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "myhaven-45ce4",
-    storageBucket: "myhaven-45ce4.firebasestorage.app",
-    messagingSenderId: "919957805571",
-    appId: "1:919957805571:web:7d6ec0c43a432b50a80c36",
-    measurementId: "G-QYX5GPG1G7"
+    apiKey: "AIzaSyDTxVZZTykEV56w_9RvRklohYBi5BqlV3o",
+    authDomain: "myhaven-e8b11.firebaseapp.com",
+    databaseURL: "https://myhaven-e8b11-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "myhaven-e8b11",
+    storageBucket: "myhaven-e8b11.firebasestorage.app",
+    messagingSenderId: "733011049355",
+    appId: "1:733011049355:web:da1714b8cb50e78b7d8d8e",
+    measurementId: "G-17Z7ZJ76JL"
   };
 
   // รายชื่ออีเมลหรือ UID ที่อนุญาตเข้าถึงพื้นที่ส่วนตัว (เว้นว่าง [] = อนุญาตทุกคนที่ล็อกอิน)
