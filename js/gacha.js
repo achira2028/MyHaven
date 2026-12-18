@@ -30,9 +30,19 @@
       id: "standard",
       name: "ตู้ธรรมดา",
       tag: "NORMAL",
-      desc: "รวมการ์ดทั้งหมด 239 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      desc: "รวมการ์ดทั้งหมด 251 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
       featuredIds: [],
+      isBuiltin: true
+    },
+    {
+      id: "swimwear-collection",
+      name: "🏖️ ตู้คอลเลกชันชุดว่ายน้ำ",
+      tag: "SWIMWEAR",
+      desc: "คอลเลกชันชุดว่ายน้ำ Summer Resort 12 ใบใหม่! · SSR 12% · SR 30% · R 33% · N 25%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "ชุดว่ายน้ำ",
+      featuredIds: ["card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr"],
       isBuiltin: true
     },
     {
@@ -324,10 +334,44 @@
     { id: "card-beach-47-n", name: "Music — Morning Vibe #8", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-47-n.webp", isDefault: true },
     { id: "card-beach-48-n", name: "Chorong — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-48-n.webp", isDefault: true },
     { id: "card-beach-49-n", name: "Bomi — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-49-n.webp", isDefault: true },
-    { id: "card-beach-50-n", name: "Eunji — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-50-n.webp", isDefault: true }
+    { id: "card-beach-50-n", name: "Eunji — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-50-n.webp", isDefault: true },
+
+    // --- 12 Summer Swimwear Resort Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
+    { id: "card-swim-01-ssr", name: "Yacht Sunset — Golden Silk", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-01-ssr.jpg", isDefault: true },
+    { id: "card-swim-02-ssr", name: "Santorini — Lavender Infinity", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-02-ssr.jpg", isDefault: true },
+    { id: "card-swim-03-ssr", name: "Maldives — Coral Lagoon", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-03-ssr.jpg", isDefault: true },
+    { id: "card-swim-04-ssr", name: "Bali Twilight — Emerald Pearl", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-04-ssr.jpg", isDefault: true },
+    { id: "card-swim-05-sr", name: "Malibu — Sky Gingham", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-05-sr.jpg", isDefault: true },
+    { id: "card-swim-06-sr", name: "Okinawa — Mint Surf Breeze", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-06-sr.jpg", isDefault: true },
+    { id: "card-swim-07-sr", name: "Phuket Cabana — Lemon Ruffle", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-07-sr.jpg", isDefault: true },
+    { id: "card-swim-08-sr", name: "Capri Cove — Riviera Stripe", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-08-sr.jpg", isDefault: true },
+    { id: "card-swim-09-r", name: "Jeju Promenade — Peach Sunhat", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-09-r.jpg", isDefault: true },
+    { id: "card-swim-10-r", name: "Hawaii Palms — Tropical Floral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-10-r.jpg", isDefault: true },
+    { id: "card-swim-11-n", name: "Rooftop Pool — Cream Lounge", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-11-n.jpg", isDefault: true },
+    { id: "card-swim-12-n", name: "Boardwalk — Pastel Coral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-12-n.jpg", isDefault: true }
   ];
 
   const SET_QUESTS = [
+    {
+      id: "quest-swimwear-ssr",
+      title: "🏖️ คอลเลกชันชุดว่ายน้ำ SSR (4/4)",
+      desc: "สะสมการ์ดชุดว่ายน้ำระดับ SSR ครบทั้ง 4 ใบ (Yacht, Santorini, Maldives, Bali)",
+      badge: "🏖️ Beach Queen",
+      rewardTokens: 8,
+      requiredIds: ["card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr"]
+    },
+    {
+      id: "quest-swimwear-all",
+      title: "👙 ครบคอลเลกชันชุดว่ายน้ำ (12/12)",
+      desc: "สะสมการ์ดเซ็ตชุดว่ายน้ำ Summer Resort ครบทุกใบ",
+      badge: "👙 Summer Icon",
+      rewardTokens: 12,
+      requiredIds: [
+        "card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr",
+        "card-swim-05-sr", "card-swim-06-sr", "card-swim-07-sr", "card-swim-08-sr",
+        "card-swim-09-r", "card-swim-10-r", "card-swim-11-n", "card-swim-12-n"
+      ]
+    },
     {
       id: "quest-idol",
       title: "ครบเซ็ต Idol รุ่นแรก (4/4)",
@@ -718,10 +762,11 @@
 
   function migrateCardImagePath(img) {
     if (typeof img !== "string") return "";
+    if (/assets\/cards\/swim-/i.test(img)) return img;
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 4;
+  const CATALOG_VERSION = 5;
 
   function normalizeState(raw) {
     const base = raw && typeof raw === "object" ? raw : {};
@@ -2422,10 +2467,15 @@
           }
         : baseRates;
     const featured = new Set(banner?.featuredIds || []);
+    const setFilter = banner?.filterSet ? String(banner.filterSet).trim() : "";
     const subFilter = banner?.filterSubtitle ? String(banner.filterSubtitle).toLowerCase() : "";
-    const filteredCards = subFilter
-      ? state.cards.filter((c) => String(c.subtitle || "").toLowerCase().includes(subFilter))
-      : state.cards;
+    let filteredCards = state.cards;
+    if (setFilter) {
+      filteredCards = filteredCards.filter((c) => String(c.set || "") === setFilter);
+    }
+    if (subFilter) {
+      filteredCards = filteredCards.filter((c) => String(c.subtitle || "").toLowerCase().includes(subFilter));
+    }
     const basePool = filteredCards.length > 0 ? filteredCards : state.cards;
 
     const availableByRarity = {};
