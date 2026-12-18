@@ -766,6 +766,13 @@
     const activeBannerId = validBannerIds.includes(base.activeBannerId) ? base.activeBannerId : "standard";
 
     const owned = base.owned && typeof base.owned === "object" ? { ...base.owned } : {};
+    const cardStars = {};
+    if (base.cardStars && typeof base.cardStars === "object") {
+      Object.entries(base.cardStars).forEach(([cid, st]) => {
+        const n = Math.floor(Number(st) || 1);
+        if (n >= 2 && n <= 5) cardStars[cid] = n;
+      });
+    }
     const showcase = Array.isArray(base.showcase)
       ? base.showcase.filter((id) => (owned[id] || 0) > 0 && cards.some((c) => c.id === id)).slice(0, 3)
       : [];
@@ -879,6 +886,7 @@
       customBanners,
       cards,
       owned,
+      cardStars,
       showcase,
       claimedQuests,
       equippedBadge: typeof base.equippedBadge === "string" ? base.equippedBadge : "",
@@ -1182,6 +1190,7 @@
       customBanners: remote.customBanners,
       cards,
       owned,
+      cardStars,
       showcase,
       claimedQuests: remote.claimedQuests,
       equippedBadge: remote.equippedBadge,
@@ -1420,6 +1429,7 @@
     updateTopbarWallet();
     renderHomeShowcase();
     syncToFirebase();
+    scheduleLeaderboardSync();
   }
 
   /* ==================== WALLET & TOKENS ==================== */
@@ -2537,18 +2547,112 @@
     renderGachaView();
   }
 
+  /* ==================== CARD LIMIT BREAK (★1 → ★5) & POWER ==================== */
+  const STAR_POWER_MULTS = { 1: 1.0, 2: 1.25, 3: 1.55, 4: 1.9, 5: 2.35 };
+  const STAR_DUST_BASE = { SSR: 250, SR: 160, R: 100, N: 60 };
+  const STAR_UNLOCK_LABELS = {
+    2: "พลัง +25%",
+    3: "พลัง +55% · ปลดกรอบ Silver Holo",
+    4: "พลัง +90% · ปลดกรอบ Gold Aura",
+    5: "พลัง +135% · ปลดกรอบ Prismatic Crown 👑"
+  };
+
+  function getCardStars(cardId) {
+    if (!cardId) return 1;
+    const raw = state.cardStars && state.cardStars[cardId];
+    const n = Math.floor(Number(raw) || 1);
+    return Math.max(1, Math.min(5, n));
+  }
+
+  function getUpgradeCost(card) {
+    if (!card) return null;
+    const currentStar = getCardStars(card.id);
+    if (currentStar >= 5) {
+      return { currentStar: 5, nextStar: 5, isMax: true, dupDustCost: 0, pureDustCost: 0, unlockLabel: "MAX LIMIT BREAK" };
+    }
+    const nextStar = currentStar + 1;
+    const baseDust = STAR_DUST_BASE[card.rarity] || 80;
+    const pureDustCost = baseDust * currentStar;
+    const dupDustCost = currentStar * 30;
+    return {
+      currentStar,
+      nextStar,
+      isMax: false,
+      dupDustCost,
+      pureDustCost,
+      unlockLabel: STAR_UNLOCK_LABELS[nextStar] || ""
+    };
+  }
+
+  function upgradeCardStar(cardId, mode = "dust") {
+    const card = state.cards.find((c) => c.id === cardId);
+    if (!card) return false;
+    const ownedCount = state.owned[cardId] || 0;
+    if (ownedCount <= 0) {
+      toast("ยังไม่ได้ครอบครองการ์ดใบนี้", "warn");
+      return false;
+    }
+    const cost = getUpgradeCost(card);
+    if (!cost || cost.isMax) {
+      toast("การ์ดใบนี้ตีบวกถึงระดับสูงสุด ★5 แล้ว!", "warn");
+      return false;
+    }
+
+    if (mode === "dup") {
+      if (ownedCount < 2) {
+        toast("ต้องมีการ์ดซ้ำอย่างน้อย 2 ใบขึ้นไปจึงจะใช้การ์ดซ้ำตีบวกได้", "warn");
+        return false;
+      }
+      if (state.stardust < cost.dupDustCost) {
+        toast(`เศษดาวไม่พอ (ต้องการ ${cost.dupDustCost} ✧ · มีอยู่ ${state.stardust} ✧)`, "warn");
+        return false;
+      }
+      state.owned[cardId] = ownedCount - 1;
+      state.stardust -= cost.dupDustCost;
+    } else {
+      if (state.stardust < cost.pureDustCost) {
+        toast(`เศษดาวไม่พอ (ต้องการ ${cost.pureDustCost} ✧ · มีอยู่ ${state.stardust} ✧)`, "warn");
+        return false;
+      }
+      state.stardust -= cost.pureDustCost;
+    }
+
+    if (!state.cardStars || typeof state.cardStars !== "object") state.cardStars = {};
+    state.cardStars[cardId] = cost.nextStar;
+
+    const newPower = getCardPower(card).total;
+    saveState();
+    updateTopbarWallet(true);
+    playGachaSfx(cost.nextStar >= 4 ? "SSR" : "SR");
+    toast(
+      `★ ตีบวก "${card.name}" ขึ้นระดับ ★${cost.nextStar} สำเร็จ! (⚡ พลัง ${newPower.toLocaleString()})`,
+      "success"
+    );
+    if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+      renderGachaView();
+    }
+    return true;
+  }
+
   /* ==================== CARD EXPEDITION, POWER & STAGE PROGRESSION ==================== */
   function getCardPower(cardOrId) {
     const card = typeof cardOrId === "string" ? state.cards.find((c) => c.id === cardOrId) : cardOrId;
-    if (!card) return { base: 0, dupBonus: 0, level: 1, total: 0 };
+    if (!card) return { base: 0, dupBonus: 0, stars: 1, starBonus: 0, level: 1, total: 0 };
     const meta = CARD_POWER_META[card.rarity] || CARD_POWER_META.N;
     const count = Math.max(1, state.owned[card.id] || 1);
     const dupBonus = (count - 1) * meta.perDup;
+    const stars = getCardStars(card.id);
+    const starMult = STAR_POWER_MULTS[stars] || 1;
+    const baseWithDup = meta.base + dupBonus;
+    const total = Math.round(baseWithDup * starMult);
+    const starBonus = total - baseWithDup;
     return {
       base: meta.base,
       dupBonus,
+      stars,
+      starBonus,
       level: count,
-      total: meta.base + dupBonus
+      total
     };
   }
 
@@ -3263,16 +3367,22 @@
     return { url: dataUrl, via: "inline" };
   }
 
-  /* ==================== CARD ART MARKUP (HOLO + FALLBACK) ==================== */
-  function renderCardArtHtml(card, locked = false, enableHolo = true) {
+  /* ==================== CARD ART MARKUP (HOLO + STAR FRAMES + FALLBACK) ==================== */
+  function renderCardArtHtml(card, locked = false, enableHolo = true, overrideStars = null) {
     const rLower = (card.rarity || "N").toLowerCase();
-    const isHolo = enableHolo && !locked && (card.rarity === "SR" || card.rarity === "SSR");
+    const stars = !locked ? (typeof overrideStars === "number" ? Math.max(1, Math.min(5, overrideStars)) : getCardStars(card.id)) : 1;
+    const starClass = !locked && stars >= 3 ? `star-tier-${stars}` : "";
+    const isHolo = enableHolo && !locked && (card.rarity === "SR" || card.rarity === "SSR" || stars >= 3);
     const safeImg = escapeHtml(card.image || "");
     const safeName = escapeHtml(card.name || "Photo Card");
     const safeSub = escapeHtml(card.subtitle || "");
+    const starBadgeHtml =
+      !locked && stars > 1
+        ? `<span class="gacha-star-badge is-star-${stars}" title="Limit Break ระดับ ★${stars}">${stars === 5 ? "👑 ★5" : `★${stars}`}</span>`
+        : "";
 
     return `
-      <div class="gacha-art-frame rarity-${rLower} ${locked ? "is-locked" : ""} ${!safeImg ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
+      <div class="gacha-art-frame rarity-${rLower} ${starClass} ${locked ? "is-locked" : ""} ${!safeImg ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
         <div class="gacha-card-fallback rarity-${rLower}" aria-hidden="true">
           <span class="gacha-fb-sparkle">✦</span>
           <span class="gacha-fb-rarity">${escapeHtml(card.rarity)}</span>
@@ -3294,6 +3404,7 @@
         ${isHolo ? `<div class="holo-sheen" aria-hidden="true"></div><div class="holo-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>` : ""}
         ${locked ? `<div class="gacha-lock-overlay"><span class="gacha-lock-pill">🔒 ล็อกอยู่</span></div>` : ""}
         <span class="gacha-rarity-badge rarity-${rLower}">${escapeHtml(card.rarity)}</span>
+        ${starBadgeHtml}
       </div>
     `;
   }
@@ -3531,6 +3642,7 @@
     const modal = document.getElementById("gacha-card-modal");
     if (!modal) return;
     const rLower = String(cardObj.rarity || "N").toLowerCase();
+    const overrideStars = typeof cardObj.stars === "number" ? cardObj.stars : null;
     modal.innerHTML = `
       <div class="modal-card gacha-preview-modal rarity-${rLower}" role="dialog" aria-modal="true" aria-label="${escapeHtml(cardObj.name || "Photo Card")}">
         <div class="gacha-preview-head">
@@ -3538,7 +3650,7 @@
           <button type="button" class="icon-del-btn" id="gacha-modal-close" title="ปิด">✕</button>
         </div>
         <div class="gacha-preview-stage">
-          ${renderCardArtHtml(cardObj, false, true)}
+          ${renderCardArtHtml(cardObj, false, true, overrideStars)}
         </div>
         <div class="gacha-preview-info">
           <h3 class="gacha-preview-name">${escapeHtml(cardObj.name || "Photo Card")}</h3>
@@ -3572,6 +3684,40 @@
     const isFav = state.showcase.includes(card.id);
     const rLower = card.rarity.toLowerCase();
     const dustVal = RARITY_META[card.rarity]?.dustRecycle || 10;
+    const pwr = getCardPower(card);
+    const upg = getUpgradeCost(card);
+    const starsTrack = Array.from({ length: 5 }, (_, i) => (i < pwr.stars ? "★" : "☆")).join("");
+
+    const limitBreakHtml = upg.isMax
+      ? `
+        <div class="gacha-lb-box is-max">
+          <div class="gacha-lb-head">
+            <span class="gacha-lb-stars">${starsTrack}</span>
+            <span class="count-pill">👑 MAX LIMIT BREAK</span>
+          </div>
+          <div class="quiet-meta">⚡ พลังการ์ด ${pwr.total.toLocaleString()} (โบนัสดาว +${pwr.starBonus.toLocaleString()}) · ปลดกรอบ Prismatic Crown แล้ว</div>
+        </div>
+      `
+      : `
+        <div class="gacha-lb-box">
+          <div class="gacha-lb-head">
+            <span class="gacha-lb-stars">${starsTrack}</span>
+            <span class="quiet-meta">อัปเป็น ★${upg.nextStar}: ${escapeHtml(upg.unlockLabel)}</span>
+          </div>
+          <div class="gacha-lb-actions">
+            <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="gacha-modal-upg-dust-btn" style="flex:1;" ${state.stardust < upg.pureDustCost ? "disabled" : ""}>
+              ✧ ตีบวกด้วยเศษดาว (-${upg.pureDustCost} ✧)
+            </button>
+            ${
+              count > 1
+                ? `<button type="button" class="btn-pill btn-gacha-lime btn-sm" id="gacha-modal-upg-dup-btn" style="flex:1;" ${state.stardust < upg.dupDustCost ? "disabled" : ""}>
+                    ⬆ ใช้การ์ดซ้ำ (-1 ใบ &amp; -${upg.dupDustCost} ✧)
+                  </button>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
 
     modal.innerHTML = `
       <div class="modal-card gacha-preview-modal rarity-${rLower}" role="dialog" aria-modal="true" aria-label="${escapeHtml(card.name)}">
@@ -3589,9 +3735,12 @@
           ${card.subtitle ? `<p class="gacha-preview-sub">${escapeHtml(card.subtitle)}</p>` : ""}
           <div class="gacha-preview-meta">
             <span class="count-pill">ครอบครองแล้ว ×${count}</span>
+            <span class="count-pill">⚡ พลัง ${pwr.total.toLocaleString()}</span>
             <span class="count-pill">เซ็ต ${escapeHtml(card.set || "Custom")}</span>
           </div>
         </div>
+
+        ${limitBreakHtml}
 
         <div class="gacha-preview-actions" style="flex-wrap:wrap;">
           <button type="button" class="btn-pill ${isFav ? "btn-gacha-lime" : "btn-ghost"} btn-sm" id="gacha-modal-fav-btn" style="flex:1;">
@@ -3625,6 +3774,12 @@
     };
 
     modal.querySelector("#gacha-modal-close")?.addEventListener("click", close);
+    modal.querySelector("#gacha-modal-upg-dust-btn")?.addEventListener("click", () => {
+      if (upgradeCardStar(card.id, "dust")) openCardModal(card.id);
+    });
+    modal.querySelector("#gacha-modal-upg-dup-btn")?.addEventListener("click", () => {
+      if (upgradeCardStar(card.id, "dup")) openCardModal(card.id);
+    });
     modal.querySelector("#gacha-modal-fav-btn")?.addEventListener("click", () => {
       toggleShowcase(card.id);
       openCardModal(card.id);
@@ -5214,6 +5369,307 @@
     `;
   }
 
+  /* ==================== REALTIME LEADERBOARD & PLAYER PROFILE ==================== */
+  let leaderboardEntries = [];
+  let leaderboardRef = null;
+  let leaderboardHandler = null;
+  let leaderboardSyncTimer = null;
+  let leaderboardSortBy = "power";
+
+  const LEADERBOARD_CATEGORIES = [
+    { key: "power", label: "⚡ พลังทีมสูงสุด", unit: "Power", field: "topTeamPower" },
+    { key: "cards", label: "🃏 การ์ดสะสม", unit: "ใบ", field: "uniqueCards" },
+    { key: "ssr", label: "✨ การ์ด SSR", unit: "SSR", field: "ssrCount" },
+    { key: "streak", label: "🔥 Login Streak", unit: "วัน", field: "loginStreak" },
+    { key: "stars", label: "👑 การ์ด ★5", unit: "ใบ", field: "maxStarCount" }
+  ];
+
+  function buildMyLeaderboardEntry(user) {
+    const ownedCards = state.cards.filter((c) => (state.owned[c.id] || 0) > 0);
+    const sortedByPower = [...ownedCards].sort((a, b) => getCardPower(b).total - getCardPower(a).total);
+    const top3Ids = sortedByPower.slice(0, 3).map((c) => c.id);
+    const teamInfo = calculateTeamPower(top3Ids);
+
+    const totalCards = Object.values(state.owned || {}).reduce((s, n) => s + Math.max(0, Number(n) || 0), 0);
+    const ssrCount = ownedCards.filter((c) => c.rarity === "SSR").length;
+    const maxStarCount = ownedCards.filter((c) => getCardStars(c.id) >= 5).length;
+    const totalStarUpgrades = ownedCards.reduce((s, c) => s + Math.max(0, getCardStars(c.id) - 1), 0);
+    const streakInfo = getDailyStreakInfo();
+
+    const showcaseIds = (state.showcase && state.showcase.length > 0 ? state.showcase : top3Ids).slice(0, 3);
+    const showcaseCards = showcaseIds
+      .map((id) => state.cards.find((c) => c.id === id))
+      .filter(Boolean)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        subtitle: c.subtitle || "",
+        rarity: c.rarity,
+        set: c.set || "ธรรมดา",
+        image: c.image || "",
+        stars: getCardStars(c.id),
+        power: getCardPower(c).total
+      }));
+
+    const displayName = user
+      ? user.displayName || (user.email ? user.email.split("@")[0] : "Guest")
+      : "คุณ (Local)";
+
+    return {
+      uid: user ? user.uid : "local",
+      displayName,
+      equippedBadge: state.equippedBadge || "",
+      topTeamPower: teamInfo.totalPower || 0,
+      uniqueCards: ownedCards.length,
+      totalCards,
+      ssrCount,
+      maxStarCount,
+      totalStarUpgrades,
+      loginStreak: streakInfo.streak || 0,
+      highestStage: state.highestClearedStage || 0,
+      showcaseCards,
+      updatedAt: Date.now()
+    };
+  }
+
+  function scheduleLeaderboardSync() {
+    if (leaderboardSyncTimer) clearTimeout(leaderboardSyncTimer);
+    leaderboardSyncTimer = setTimeout(() => {
+      syncLeaderboardNow();
+    }, 1500);
+  }
+
+  async function syncLeaderboardNow() {
+    if (!FB || !FB.db) return;
+    const user = FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!user) return;
+    try {
+      const entry = buildMyLeaderboardEntry(user);
+      await FB.db.ref(`leaderboard/${user.uid}`).set(entry);
+    } catch {
+      // silent if offline or rules not ready
+    }
+  }
+
+  function detachLeaderboardListener() {
+    if (leaderboardRef && leaderboardHandler) {
+      try {
+        leaderboardRef.off("value", leaderboardHandler);
+      } catch {
+        // ignore
+      }
+    }
+    leaderboardRef = null;
+    leaderboardHandler = null;
+  }
+
+  function attachLeaderboardListener(user) {
+    detachLeaderboardListener();
+    if (!FB || !FB.db || !user) {
+      leaderboardEntries = [];
+      return;
+    }
+    syncLeaderboardNow();
+    leaderboardRef = FB.db.ref("leaderboard");
+    leaderboardHandler = (snap) => {
+      const raw = snap.val() || {};
+      leaderboardEntries = Object.values(raw).filter((e) => e && e.uid);
+      if (activeSubtab === "leaderboard" && document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+    };
+    leaderboardRef.on("value", leaderboardHandler);
+  }
+
+  function openPlayerProfileModal(entry) {
+    const modal = document.getElementById("gacha-card-modal");
+    if (!modal || !entry) return;
+
+    const showcaseList = Array.isArray(entry.showcaseCards) ? entry.showcaseCards.slice(0, 3) : [];
+    const showcaseHtml = showcaseList.length
+      ? showcaseList
+          .map(
+            (c, idx) => `
+              <div class="lb-profile-card" data-lb-inspect-card="${idx}" role="button" tabindex="0" title="คลิกเพื่อดูการ์ดใบนี้แบบเต็ม">
+                ${renderCardArtHtml(c, false, true, c.stars || 1)}
+                <div class="lb-profile-card-name">${escapeHtml(c.name)}</div>
+                <div class="quiet-meta">⚡ ${(Number(c.power) || 0).toLocaleString()}</div>
+              </div>
+            `
+          )
+          .join("")
+      : `<div class="quiet-meta" style="padding:16px 0;text-align:center;">ผู้เล่นนี้ยังไม่ได้ตั้งการ์ดเมนโชว์</div>`;
+
+    modal.innerHTML = `
+      <div class="modal-card lb-profile-modal" role="dialog" aria-modal="true" aria-label="โปรไฟล์ของ ${escapeHtml(entry.displayName || "Player")}">
+        <div class="gacha-preview-head" style="margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="card-badge badge-violet">Player Profile</span>
+            ${entry.equippedBadge ? `<span class="count-pill">${escapeHtml(entry.equippedBadge)}</span>` : ""}
+          </div>
+          <button type="button" class="icon-del-btn" id="lb-profile-close" title="ปิด">✕</button>
+        </div>
+
+        <div class="lb-profile-hero">
+          <div class="lb-avatar-circle">${escapeHtml((entry.displayName || "P").slice(0, 2).toUpperCase())}</div>
+          <div>
+            <h3 style="margin:0;font-size:1.2rem;">${escapeHtml(entry.displayName || "Player")}</h3>
+            <div class="quiet-meta">อัปเดตล่าสุด ${entry.updatedAt ? new Date(entry.updatedAt).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }) : "-"}</div>
+          </div>
+        </div>
+
+        <div class="lb-profile-stats">
+          <div class="lb-pstat"><span class="quiet-meta">⚡ พลังทีม</span><strong>${(Number(entry.topTeamPower) || 0).toLocaleString()}</strong></div>
+          <div class="lb-pstat"><span class="quiet-meta">🃏 การ์ดสะสม</span><strong>${Number(entry.uniqueCards) || 0}</strong></div>
+          <div class="lb-pstat"><span class="quiet-meta">✨ SSR</span><strong>${Number(entry.ssrCount) || 0}</strong></div>
+          <div class="lb-pstat"><span class="quiet-meta">👑 การ์ด ★5</span><strong>${Number(entry.maxStarCount) || 0}</strong></div>
+          <div class="lb-pstat"><span class="quiet-meta">🔥 Streak</span><strong>${Number(entry.loginStreak) || 0} วัน</strong></div>
+          <div class="lb-pstat"><span class="quiet-meta">🧭 ด่านสูงสุด</span><strong>ด่าน ${Number(entry.highestStage) || 0}</strong></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="section-mini-title" style="margin-bottom:10px;">★ Bias Showcase (การ์ดเมนโชว์ 3 ใบ)</div>
+          <div class="lb-profile-showcase-grid">${showcaseHtml}</div>
+        </div>
+      </div>
+    `;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    bindHoloTilt(modal);
+
+    const close = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+    modal.querySelector("#lb-profile-close")?.addEventListener("click", close);
+    modal.onclick = (e) => {
+      if (e.target === modal) close();
+    };
+    modal.querySelectorAll("[data-lb-inspect-card]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.lbInspectCard);
+        const cardData = showcaseList[idx];
+        if (cardData) openCardModalByData(cardData);
+      });
+    });
+  }
+
+  function renderLeaderboardPanel() {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    const cat = LEADERBOARD_CATEGORIES.find((c) => c.key === leaderboardSortBy) || LEADERBOARD_CATEGORIES[0];
+
+    let list = [...leaderboardEntries];
+    if (list.length === 0) {
+      list = [buildMyLeaderboardEntry(user)];
+    }
+
+    list.sort((a, b) => {
+      const diff = (Number(b[cat.field]) || 0) - (Number(a[cat.field]) || 0);
+      if (diff !== 0) return diff;
+      return (Number(b.topTeamPower) || 0) - (Number(a.topTeamPower) || 0);
+    });
+
+    const myUid = user ? user.uid : "local";
+    const myRank = list.findIndex((e) => e.uid === myUid) + 1;
+    const myEntry = list.find((e) => e.uid === myUid) || buildMyLeaderboardEntry(user);
+
+    const catPillsHtml = LEADERBOARD_CATEGORIES.map(
+      (c) => `
+        <button type="button" class="pill-chip ${leaderboardSortBy === c.key ? "is-active" : ""}" data-lb-cat="${c.key}">
+          ${c.label}
+        </button>
+      `
+    ).join("");
+
+    const medals = ["🥇", "🥈", "🥉"];
+    const podiumHtml = list
+      .slice(0, 3)
+      .map((entry, idx) => {
+        const val = Number(entry[cat.field]) || 0;
+        const primaryCard = Array.isArray(entry.showcaseCards) ? entry.showcaseCards[0] : null;
+        return `
+          <div class="bento-card lb-podium-card is-rank-${idx + 1}" data-lb-open-uid="${escapeHtml(entry.uid)}" role="button" tabindex="0">
+            <div class="lb-podium-medal">${medals[idx]} อันดับ ${idx + 1}</div>
+            <div class="lb-podium-avatar">${escapeHtml((entry.displayName || "P").slice(0, 2).toUpperCase())}</div>
+            <strong class="lb-podium-name">${escapeHtml(entry.displayName || "Player")}</strong>
+            ${entry.equippedBadge ? `<span class="quiet-meta">${escapeHtml(entry.equippedBadge)}</span>` : ""}
+            <div class="lb-podium-score">${val.toLocaleString()} <span>${cat.unit}</span></div>
+            ${
+              primaryCard
+                ? `<div class="lb-podium-bias">★ เมน: ${escapeHtml(primaryCard.name)}${primaryCard.stars > 1 ? ` (★${primaryCard.stars})` : ""}</div>`
+                : ""
+            }
+          </div>
+        `;
+      })
+      .join("");
+
+    const rowsHtml = list
+      .map((entry, idx) => {
+        const isMe = entry.uid === myUid;
+        const val = Number(entry[cat.field]) || 0;
+        const thumbs = (Array.isArray(entry.showcaseCards) ? entry.showcaseCards : [])
+          .slice(0, 3)
+          .map(
+            (c) =>
+              `<img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" class="lb-mini-thumb rarity-${String(c.rarity || "n").toLowerCase()}" loading="lazy" />`
+          )
+          .join("");
+        return `
+          <div class="lb-row ${isMe ? "is-me" : ""}" data-lb-open-uid="${escapeHtml(entry.uid)}" role="button" tabindex="0">
+            <div class="lb-rank-num">${idx < 3 ? medals[idx] : `#${idx + 1}`}</div>
+            <div class="lb-row-user">
+              <div class="lb-row-name">
+                <strong>${escapeHtml(entry.displayName || "Player")}</strong>
+                ${isMe ? `<span class="admin-chip is-info">คุณ</span>` : ""}
+                ${entry.equippedBadge ? `<span class="quiet-meta">${escapeHtml(entry.equippedBadge)}</span>` : ""}
+              </div>
+              <div class="quiet-meta">⚡ ${(Number(entry.topTeamPower) || 0).toLocaleString()} · 🃏 ${Number(entry.uniqueCards) || 0} ใบ · ✨ ${Number(entry.ssrCount) || 0} SSR · 🔥 ${Number(entry.loginStreak) || 0}d</div>
+            </div>
+            <div class="lb-row-thumbs">${thumbs}</div>
+            <div class="lb-row-score">
+              <strong>${val.toLocaleString()}</strong>
+              <span class="quiet-meta">${cat.unit}</span>
+            </div>
+            <button type="button" class="btn-pill btn-ghost btn-sm" data-lb-open-uid="${escapeHtml(entry.uid)}">ส่องโปรไฟล์</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="lb-wrap">
+        <div class="bento-card lb-my-bar">
+          <div>
+            <div class="quiet-meta">อันดับของคุณในหมวด ${cat.label}</div>
+            <div style="font-size:1.15rem;font-weight:800;margin-top:2px;">
+              ${myRank > 0 ? `อันดับ #${myRank}` : "-"} · ${(Number(myEntry[cat.field]) || 0).toLocaleString()} ${cat.unit}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-pill btn-ghost btn-sm" id="lb-open-my-profile">👤 ดูโปรไฟล์ของฉัน</button>
+            <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="lb-sync-now-btn">↻ อัปเดตคะแนนของฉัน</button>
+          </div>
+        </div>
+
+        <div class="lb-cat-bar">${catPillsHtml}</div>
+
+        <div class="lb-podium-grid">${podiumHtml}</div>
+
+        <article class="bento-card editorial-card" style="margin-top:16px;">
+          <div class="editorial-card-head">
+            <h2 class="editorial-card-title">🏆 ตารางอันดับผู้เล่นทั้งหมด (${list.length} คน)</h2>
+            <span class="quiet-meta">คลิกที่ชื่อเพื่อส่องการ์ดเมน 3 ใบ</span>
+          </div>
+          <div class="editorial-card-body">
+            <div class="lb-list">${rowsHtml}</div>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
   /* ==================== MAIN RENDER & EVENT BINDING ==================== */
   function renderGachaView() {
     const root = document.getElementById("gacha-root");
@@ -5242,11 +5698,13 @@
           ? renderExpeditionPanel()
           : activeSubtab === "trade"
             ? renderTradePanel()
-            : activeSubtab === "quests"
-              ? renderQuestsPanel()
-              : activeSubtab === "manage" && allowAdminManage
-                ? renderManagePanel()
-                : renderPullPanel();
+            : activeSubtab === "leaderboard"
+              ? renderLeaderboardPanel()
+              : activeSubtab === "quests"
+                ? renderQuestsPanel()
+                : activeSubtab === "manage" && allowAdminManage
+                  ? renderManagePanel()
+                  : renderPullPanel();
 
     root.innerHTML = `
       <div class="view-header">
@@ -5274,6 +5732,9 @@
             <button type="button" class="pill-chip ${activeSubtab === "trade" ? "is-active" : ""}" data-gacha-subtab="trade">
               🤝 แลกการ์ด${incomingTrades > 0 ? ` (${incomingTrades})` : ""}
             </button>
+            <button type="button" class="pill-chip ${activeSubtab === "leaderboard" ? "is-active" : ""}" data-gacha-subtab="leaderboard">
+              🏆 อันดับ
+            </button>
             <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
               เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
             </button>
@@ -5299,6 +5760,31 @@
         activeSubtab = btn.dataset.gachaSubtab;
         storage.set(SUBTAB_KEY, activeSubtab);
         renderGachaView();
+      });
+    });
+
+    // Leaderboard interactions
+    root.querySelectorAll("[data-lb-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        leaderboardSortBy = btn.dataset.lbCat;
+        renderGachaView();
+      });
+    });
+    root.querySelector("#lb-sync-now-btn")?.addEventListener("click", async () => {
+      await syncLeaderboardNow();
+      toast("อัปเดตคะแนนและโปรไฟล์ขึ้นตารางอันดับแล้ว 🏆", "success");
+    });
+    root.querySelector("#lb-open-my-profile")?.addEventListener("click", () => {
+      const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+      openPlayerProfileModal(buildMyLeaderboardEntry(user));
+    });
+    root.querySelectorAll("[data-lb-open-uid]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const uid = el.dataset.lbOpenUid;
+        const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+        const found = leaderboardEntries.find((x) => x.uid === uid) || (uid === (user?.uid || "local") ? buildMyLeaderboardEntry(user) : null);
+        if (found) openPlayerProfileModal(found);
       });
     });
 
@@ -5764,6 +6250,8 @@
     speedUpExpedition,
     claimExpeditionReward,
     getCardPower,
+    getCardStars,
+    upgradeCardStar,
     calculateTeamPower,
     syncNow: manualSyncNow,
     getSyncStatus: () => cloudSyncStatus,
@@ -5797,6 +6285,7 @@
   window.addEventListener("beforeunload", () => {
     detachCloudListener();
     detachTradesListener();
+    detachLeaderboardListener();
     if (expeditionTickTimer) clearInterval(expeditionTickTimer);
   });
 
@@ -5816,9 +6305,11 @@
         if (user) {
           attachCloudSync(user);
           attachTradesListener(user);
+          attachLeaderboardListener(user);
         } else {
           detachCloudListener();
           detachTradesListener();
+          detachLeaderboardListener();
           setCloudStatus("local");
         }
       });

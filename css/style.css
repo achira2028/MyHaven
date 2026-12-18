@@ -9366,3 +9366,292 @@ html[data-theme="dark"] .cg-power-meter-nums .is-ai-pwr {
   color: var(--accent-violet, #7c3aed);
   margin-top: 4px;
 }
+
+/* ==================== CARD LIMIT BREAK (★1 → ★5) & SPECIAL FRAMES ==================== */
+.gacha-star-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.gacha-star-badge.is-star-3 {
+  background: linear-gradient(135deg, #64748b, #cbd5e1);
+  color: #0f172a;
+}
+.gacha-star-badge.is-star-4 {
+  background: linear-gradient(135deg, #d97706, #fbbf24);
+  color: #1c1917;
+}
+.gacha-star-badge.is-star-5 {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4, #f59e0b);
+  background-size: 220% 220%;
+  animation: prismFlow 3s ease infinite;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.65);
+}
+
+.gacha-art-frame.star-tier-3 {
+  box-shadow: 0 0 0 2px rgba(203, 213, 225, 0.9), 0 8px 22px rgba(148, 163, 184, 0.35);
+}
+.gacha-art-frame.star-tier-4 {
+  box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.95), 0 10px 26px rgba(245, 158, 11, 0.42);
+}
+.gacha-art-frame.star-tier-5 {
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.95), 0 0 22px rgba(139, 92, 246, 0.55), 0 12px 28px rgba(6, 182, 212, 0.35);
+}
+
+@keyframes prismFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gacha-lb-box {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--surface-subtle, rgba(124, 58, 237, 0.06));
+}
+.gacha-lb-box.is-max {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(139, 92, 246, 0.14), rgba(6, 182, 212, 0.12));
+  border-color: rgba(236, 72, 153, 0.35);
+}
+.gacha-lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.gacha-lb-stars {
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  color: #f59e0b;
+  font-weight: 800;
+}
+.gacha-lb-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== LEADERBOARD & PLAYER PROFILE ==================== */
+.lb-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lb-my-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+}
+.lb-cat-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lb-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 780px) {
+  .lb-podium-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.lb-podium-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lb-podium-card:hover {
+  transform: translateY(-3px);
+}
+.lb-podium-card.is-rank-1 {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.14), transparent 65%);
+}
+.lb-podium-card.is-rank-2 {
+  border-color: rgba(148, 163, 184, 0.45);
+}
+.lb-podium-card.is-rank-3 {
+  border-color: rgba(217, 119, 6, 0.35);
+}
+.lb-podium-medal {
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.lb-podium-avatar,
+.lb-avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.lb-podium-name {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+.lb-podium-score {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+.lb-podium-score span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.lb-podium-bias {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--surface-subtle, rgba(128, 128, 128, 0.04));
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.lb-row:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+}
+.lb-row.is-me {
+  border-color: rgba(124, 58, 237, 0.45);
+  background: rgba(124, 58, 237, 0.08);
+}
+.lb-rank-num {
+  width: 36px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.lb-row-user {
+  flex: 1;
+  min-width: 0;
+}
+.lb-row-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lb-row-thumbs {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.lb-mini-thumb {
+  width: 28px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+.lb-row-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 72px;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .lb-row {
+    flex-wrap: wrap;
+  }
+  .lb-row-thumbs {
+    display: none;
+  }
+}
+
+.lb-profile-modal {
+  max-width: 640px;
+  width: 94vw;
+}
+.lb-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.lb-profile-hero .lb-avatar-circle {
+  margin-bottom: 0;
+}
+.lb-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.lb-pstat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle, rgba(128, 128, 128, 0.06));
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.06));
+}
+.lb-profile-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .lb-profile-stats,
+  .lb-profile-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.lb-profile-card {
+  cursor: pointer;
+  text-align: center;
+}
+.lb-profile-card-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
