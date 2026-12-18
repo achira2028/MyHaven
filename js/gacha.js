@@ -5764,6 +5764,620 @@
     `;
   }
 
+  /* ==================== CARD MARKET (BUY NOW & AUCTION) ==================== */
+  let marketListings = [];
+  let marketPayouts = [];
+  let marketRef = null;
+  let marketHandler = null;
+  let marketPayoutsRef = null;
+  let marketPayoutsHandler = null;
+  let marketFilter = "all";
+  let isMarketCreateOpen = false;
+  let marketCreateMode = "buy";
+
+  const MARKET_SUGGESTED_PRICE = { N: 30, R: 80, SR: 180, SSR: 400 };
+  const MARKET_BID_STEP = 20;
+
+  function detachMarketListeners() {
+    if (marketRef && marketHandler) {
+      try {
+        marketRef.off("value", marketHandler);
+      } catch {
+        // ignore
+      }
+    }
+    if (marketPayoutsRef && marketPayoutsHandler) {
+      try {
+        marketPayoutsRef.off("value", marketPayoutsHandler);
+      } catch {
+        // ignore
+      }
+    }
+    marketRef = null;
+    marketHandler = null;
+    marketPayoutsRef = null;
+    marketPayoutsHandler = null;
+  }
+
+  function attachMarketListeners(user) {
+    detachMarketListeners();
+    if (!FB || !FB.db || !user) {
+      marketListings = [];
+      marketPayouts = [];
+      return;
+    }
+
+    marketRef = FB.db.ref("market");
+    marketHandler = (snap) => {
+      const raw = snap.val() || {};
+      marketListings = Object.values(raw)
+        .filter((x) => x && x.id && x.status)
+        .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      if (activeSubtab === "market" && document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+    };
+    marketRef.on("value", marketHandler);
+
+    marketPayoutsRef = FB.db.ref(`users/${user.uid}/marketPayouts`);
+    marketPayoutsHandler = (snap) => {
+      const raw = snap.val() || {};
+      marketPayouts = Object.values(raw).filter((p) => p && p.id && !p.claimed);
+      if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+    };
+    marketPayoutsRef.on("value", marketPayoutsHandler);
+  }
+
+  function formatMarketCountdown(endsAt) {
+    const diff = Number(endsAt || 0) - Date.now();
+    if (diff <= 0) return "จบประมูลแล้ว";
+    const totalSec = Math.floor(diff / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    if (hrs > 0) return `เหลือ ${hrs} ชม. ${mins} นาที`;
+    if (mins > 0) return `เหลือ ${mins} นาที`;
+    return `เหลือ ${totalSec} วิ`;
+  }
+
+  async function pushMarketPayout(targetUid, payload) {
+    if (!FB || !FB.db || !targetUid) return;
+    const pid = `pay_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    try {
+      await FB.db.ref(`users/${targetUid}/marketPayouts/${pid}`).set({
+        id: pid,
+        claimed: false,
+        createdAt: Date.now(),
+        ...payload
+      });
+    } catch {
+      // ignore
+    }
+  }
+
+  async function createMarketListing({ cardId, mode = "buy", price = 100, durationMin = 60 }) {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user) {
+      toast("กรุณาเข้าสู่ระบบ Firebase ก่อนลงขายการ์ดในตลาด", "warn");
+      return false;
+    }
+    const card = state.cards.find((c) => c.id === cardId);
+    if (!card) {
+      toast("ไม่พบการ์ดที่เลือก", "warn");
+      return false;
+    }
+    const ownedCount = state.owned[cardId] || 0;
+    if (ownedCount < 2) {
+      toast("ต้องมีการ์ดซ้ำอย่างน้อย 2 ใบขึ้นไปจึงจะลงขายได้ (กันการ์ดใบสุดท้ายหาย)", "warn");
+      return false;
+    }
+    const cleanPrice = Math.max(10, Math.min(50000, Math.floor(Number(price) || 0)));
+    const cleanMode = mode === "auction" ? "auction" : "buy";
+    const durMs = Math.max(15, Math.min(1440, Math.floor(Number(durationMin) || 60))) * 60 * 1000;
+    const listingId = `mkt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sellerName = user.displayName || (user.email ? user.email.split("@")[0] : "Player");
+
+    const listing = {
+      id: listingId,
+      sellerUid: user.uid,
+      sellerName,
+      cardId: card.id,
+      cardName: card.name,
+      subtitle: card.subtitle || "",
+      set: card.set || "ธรรมดา",
+      rarity: card.rarity,
+      image: card.image || "",
+      mode: cleanMode,
+      price: cleanPrice,
+      currentBid: cleanPrice,
+      bidCount: 0,
+      bidderUid: "",
+      bidderName: "",
+      endsAt: cleanMode === "auction" ? Date.now() + durMs : 0,
+      status: "open",
+      createdAt: Date.now()
+    };
+
+    try {
+      await FB.db.ref(`market/${listingId}`).set(listing);
+      state.owned[cardId] = ownedCount - 1;
+      saveState();
+      isMarketCreateOpen = false;
+      toast(
+        cleanMode === "auction"
+          ? `🔨 เปิดประมูล "${card.name}" เริ่มต้น ${cleanPrice} ✧ แล้ว!`
+          : `🏷️ ลงขาย "${card.name}" ราคา ${cleanPrice} ✧ เรียบร้อย!`,
+        "success"
+      );
+      renderGachaView();
+      return true;
+    } catch (err) {
+      toast(`ลงขายไม่สำเร็จ: ${err?.message || err}`, "warn");
+      return false;
+    }
+  }
+
+  async function buyMarketListing(listingId) {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user) {
+      toast("กรุณาเข้าสู่ระบบ Firebase ก่อนซื้อการ์ด", "warn");
+      return false;
+    }
+    const target = marketListings.find((x) => x.id === listingId);
+    if (!target || target.status !== "open" || target.mode !== "buy") {
+      toast("รายการนี้ถูกขายหรือยกเลิกไปแล้ว", "warn");
+      return false;
+    }
+    if (target.sellerUid === user.uid) {
+      toast("ไม่สามารถซื้อการ์ดของตัวเองได้", "warn");
+      return false;
+    }
+    if (state.stardust < target.price) {
+      toast(`เศษดาวไม่พอ (ต้องการ ${target.price} ✧ · มีอยู่ ${state.stardust} ✧)`, "warn");
+      return false;
+    }
+
+    const buyerName = user.displayName || (user.email ? user.email.split("@")[0] : "Player");
+    try {
+      const tx = await FB.db.ref(`market/${listingId}`).transaction((cur) => {
+        if (!cur || cur.status !== "open" || cur.mode !== "buy") return;
+        return {
+          ...cur,
+          status: "sold",
+          buyerUid: user.uid,
+          buyerName,
+          soldAt: Date.now()
+        };
+      });
+      if (!tx.committed) {
+        toast("มีคนอื่นซื้อการ์ดใบนี้ตัดหน้าไปแล้วครับ!", "warn");
+        return false;
+      }
+
+      state.stardust -= target.price;
+      receiveGiftCard({
+        cardId: target.cardId,
+        cardName: target.cardName,
+        subtitle: target.subtitle,
+        set: target.set,
+        rarity: target.rarity,
+        image: target.image
+      });
+      await pushMarketPayout(target.sellerUid, {
+        listingId,
+        type: "sale",
+        amount: target.price,
+        cardName: target.cardName,
+        note: `${buyerName} ซื้อการ์ด "${target.cardName}"`
+      });
+      updateTopbarWallet(true);
+      toast(`🛒 ซื้อการ์ด "${target.cardName}" สำเร็จ! (-${target.price} ✧)`, "success");
+      renderGachaView();
+      return true;
+    } catch (err) {
+      toast(`ซื้อไม่สำเร็จ: ${err?.message || err}`, "warn");
+      return false;
+    }
+  }
+
+  async function placeMarketBid(listingId) {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user) {
+      toast("กรุณาเข้าสู่ระบบ Firebase ก่อนร่วมประมูล", "warn");
+      return false;
+    }
+    const target = marketListings.find((x) => x.id === listingId);
+    if (!target || target.status !== "open" || target.mode !== "auction") {
+      toast("รายการประมูลนี้ปิดไปแล้ว", "warn");
+      return false;
+    }
+    if (Date.now() >= Number(target.endsAt || 0)) {
+      toast("หมดเวลาประมูลแล้ว", "warn");
+      return false;
+    }
+    if (target.sellerUid === user.uid) {
+      toast("ไม่สามารถประมูลการ์ดของตัวเองได้", "warn");
+      return false;
+    }
+    if (target.bidderUid === user.uid) {
+      toast("คุณเป็นผู้เสนอราคาสูงสุดอยู่แล้ว!", "warn");
+      return false;
+    }
+
+    const nextBid = target.bidderUid ? Number(target.currentBid || target.price) + MARKET_BID_STEP : Number(target.price);
+    if (state.stardust < nextBid) {
+      toast(`เศษดาวไม่พอเสนอราคา (ต้องการ ${nextBid} ✧ · มีอยู่ ${state.stardust} ✧)`, "warn");
+      return false;
+    }
+
+    const bidderName = user.displayName || (user.email ? user.email.split("@")[0] : "Player");
+    let prevBidderUid = "";
+    let prevBidAmt = 0;
+
+    try {
+      const tx = await FB.db.ref(`market/${listingId}`).transaction((cur) => {
+        if (!cur || cur.status !== "open" || cur.mode !== "auction") return;
+        if (Date.now() >= Number(cur.endsAt || 0)) return;
+        const required = cur.bidderUid ? Number(cur.currentBid || cur.price) + MARKET_BID_STEP : Number(cur.price);
+        if (nextBid < required) return;
+        prevBidderUid = cur.bidderUid || "";
+        prevBidAmt = Number(cur.currentBid || 0);
+        return {
+          ...cur,
+          currentBid: nextBid,
+          bidCount: (Number(cur.bidCount) || 0) + 1,
+          bidderUid: user.uid,
+          bidderName,
+          lastBidAt: Date.now()
+        };
+      });
+
+      if (!tx.committed) {
+        toast("ราคาประมูลถูกอัปเดตโดยคนอื่นแล้ว ลองกดเสนอราคาใหม่อีกครั้ง", "warn");
+        return false;
+      }
+
+      state.stardust -= nextBid;
+      saveState();
+      updateTopbarWallet(true);
+
+      if (prevBidderUid && prevBidAmt > 0 && prevBidderUid !== user.uid) {
+        await pushMarketPayout(prevBidderUid, {
+          listingId,
+          type: "outbid_refund",
+          amount: prevBidAmt,
+          cardName: target.cardName,
+          note: `คืนเศษดาวประมูล "${target.cardName}" (มีผู้เสนอราคาสูงกว่า)`
+        });
+      }
+
+      playGachaSfx("SR");
+      toast(`🔨 เสนอราคา "${target.cardName}" ที่ ${nextBid} ✧ สำเร็จ!`, "success");
+      renderGachaView();
+      return true;
+    } catch (err) {
+      toast(`เสนอราคาไม่สำเร็จ: ${err?.message || err}`, "warn");
+      return false;
+    }
+  }
+
+  async function settleMarketAuction(listingId) {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user) return false;
+    const target = marketListings.find((x) => x.id === listingId);
+    if (!target || target.status !== "open" || target.mode !== "auction") return false;
+    if (Date.now() < Number(target.endsAt || 0)) {
+      toast("ยังไม่หมดเวลาประมูล", "warn");
+      return false;
+    }
+
+    const hasWinner = Boolean(target.bidderUid);
+    if (hasWinner && target.bidderUid !== user.uid) {
+      toast("รอผู้ชนะประมูลกดรับการ์ด (เศษดาวจะเข้ากระเป๋าคุณทันทีเมื่อปิดประมูล)", "warn");
+      return false;
+    }
+    if (!hasWinner && target.sellerUid !== user.uid) {
+      toast("เฉพาะผู้ขายเท่านั้นที่รับการ์ดคืนได้", "warn");
+      return false;
+    }
+
+    try {
+      const tx = await FB.db.ref(`market/${listingId}`).transaction((cur) => {
+        if (!cur || cur.status !== "open") return;
+        return {
+          ...cur,
+          status: cur.bidderUid ? "sold" : "expired",
+          settledAt: Date.now()
+        };
+      });
+      if (!tx.committed) return false;
+
+      if (hasWinner) {
+        receiveGiftCard({
+          cardId: target.cardId,
+          cardName: target.cardName,
+          subtitle: target.subtitle,
+          set: target.set,
+          rarity: target.rarity,
+          image: target.image
+        });
+        await pushMarketPayout(target.sellerUid, {
+          listingId,
+          type: "auction_sale",
+          amount: Number(target.currentBid || target.price),
+          cardName: target.cardName,
+          note: `${target.bidderName || "ผู้ชนะ"} ชนะประมูล "${target.cardName}"`
+        });
+        toast(`🎉 ชนะประมูล! รับการ์ด "${target.cardName}" เข้าสมุดสะสมแล้ว!`, "success");
+      } else {
+        state.owned[target.cardId] = (state.owned[target.cardId] || 0) + 1;
+        saveState();
+        toast(`รับการ์ด "${target.cardName}" คืนเข้าสมุดสะสมแล้ว (ไม่มีผู้ประมูล)`);
+      }
+      renderGachaView();
+      return true;
+    } catch (err) {
+      toast(`ปิดประมูลไม่สำเร็จ: ${err?.message || err}`, "warn");
+      return false;
+    }
+  }
+
+  async function cancelMarketListing(listingId) {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user) return false;
+    const target = marketListings.find((x) => x.id === listingId);
+    if (!target || target.status !== "open") return false;
+    if (target.sellerUid !== user.uid) {
+      toast("ยกเลิกได้เฉพาะรายการของคุณเอง", "warn");
+      return false;
+    }
+    if (target.mode === "auction" && target.bidderUid) {
+      toast("ไม่สามารถยกเลิกการประมูลที่มีคนเสนอราคาแล้วได้", "warn");
+      return false;
+    }
+
+    try {
+      const tx = await FB.db.ref(`market/${listingId}`).transaction((cur) => {
+        if (!cur || cur.status !== "open") return;
+        if (cur.mode === "auction" && cur.bidderUid) return;
+        return { ...cur, status: "cancelled", cancelledAt: Date.now() };
+      });
+      if (!tx.committed) {
+        toast("ไม่สามารถยกเลิกได้ (อาจมีคนซื้อหรือประมูลไปแล้ว)", "warn");
+        return false;
+      }
+      state.owned[target.cardId] = (state.owned[target.cardId] || 0) + 1;
+      saveState();
+      toast(`ยกเลิกรายการและคืนการ์ด "${target.cardName}" เข้าสมุดแล้ว`);
+      renderGachaView();
+      return true;
+    } catch (err) {
+      toast(`ยกเลิกไม่สำเร็จ: ${err?.message || err}`, "warn");
+      return false;
+    }
+  }
+
+  async function claimAllMarketPayouts() {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!FB || !FB.db || !user || marketPayouts.length === 0) return;
+    let totalDust = 0;
+    const updates = {};
+    marketPayouts.forEach((p) => {
+      totalDust += Math.max(0, Math.floor(Number(p.amount) || 0));
+      updates[`${p.id}/claimed`] = true;
+      updates[`${p.id}/claimedAt`] = Date.now();
+    });
+    try {
+      await FB.db.ref(`users/${user.uid}/marketPayouts`).update(updates);
+      state.stardust += totalDust;
+      saveState();
+      updateTopbarWallet(true);
+      playGachaSfx(totalDust >= 300 ? "SSR" : "SR");
+      toast(`✧ รับเศษดาวจากตลาดการ์ดสำเร็จ! +${totalDust.toLocaleString()} ✧`, "success");
+      renderGachaView();
+    } catch (err) {
+      toast(`รับเศษดาวไม่สำเร็จ: ${err?.message || err}`, "warn");
+    }
+  }
+
+  function renderMarketPanel() {
+    const user = FB && FB.getCurrentUser ? FB.getCurrentUser() : null;
+    if (!user) {
+      return `
+        <div class="bento-card admin-empty-box" style="margin-top:12px;">
+          <div style="font-size:2rem;margin-bottom:8px;">🏪</div>
+          <h3>เข้าสู่ระบบเพื่อใช้งานตลาดการ์ด</h3>
+          <p class="view-subtitle" style="margin-top:6px;">ล็อกอิน Firebase ที่ปุ่ม Account มุมขวาบน เพื่อลงขาย ประมูล และซื้อการ์ดจากเพื่อนด้วยเศษดาว (✧)</p>
+        </div>
+      `;
+    }
+
+    const totalPayoutDust = marketPayouts.reduce((s, p) => s + Math.max(0, Number(p.amount) || 0), 0);
+    const payoutBannerHtml =
+      totalPayoutDust > 0
+        ? `
+          <div class="bento-card market-payout-banner">
+            <div>
+              <strong>💰 คุณมีเศษดาวรอรับจากตลาดการ์ด (${marketPayouts.length} รายการ)</strong>
+              <div class="quiet-meta">${escapeHtml(marketPayouts[0]?.note || "รายได้จากการขาย/คืนเงินประมูล")}</div>
+            </div>
+            <button type="button" class="btn-pill btn-gacha-lime btn-sm" id="market-claim-payouts-btn">
+              ✧ รับทั้งหมด +${totalPayoutDust.toLocaleString()} ✧
+            </button>
+          </div>
+        `
+        : "";
+
+    const dupCards = state.cards
+      .filter((c) => (state.owned[c.id] || 0) >= 2)
+      .sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity));
+
+    const createFormHtml = isMarketCreateOpen
+      ? `
+        <article class="bento-card editorial-card" style="margin-bottom:14px;">
+          <div class="editorial-card-head">
+            <h2 class="editorial-card-title">➕ ลงขาย / เปิดประมูลการ์ดซ้ำ</h2>
+            <button type="button" class="text-btn" id="market-close-create-btn">✕ ปิด</button>
+          </div>
+          <div class="editorial-card-body">
+            ${
+              dupCards.length === 0
+                ? `<p class="quiet-meta">คุณยังไม่มีการ์ดซ้ำ (ต้องมีการ์ดใบเดียวกันอย่างน้อย 2 ใบจึงจะลงขายได้)</p>`
+                : `
+                  <form id="market-create-form" class="admin-form-stack">
+                    <div class="admin-form-row">
+                      <div class="field-group" style="flex:2;">
+                        <label class="field-label" for="mkt-card-select">เลือกการ์ดซ้ำที่จะลงตลาด (${dupCards.length} ใบ)</label>
+                        <select id="mkt-card-select" class="field-input">
+                          ${dupCards
+                            .map(
+                              (c) =>
+                                `<option value="${escapeHtml(c.id)}" data-rarity="${escapeHtml(c.rarity)}">[${escapeHtml(c.rarity)}] ${escapeHtml(c.name)} (มี ×${state.owned[c.id]})</option>`
+                            )
+                            .join("")}
+                        </select>
+                      </div>
+                      <div class="field-group" style="flex:1;">
+                        <label class="field-label" for="mkt-mode-select">รูปแบบ</label>
+                        <select id="mkt-mode-select" class="field-input">
+                          <option value="buy" ${marketCreateMode === "buy" ? "selected" : ""}>🏷️ ขายทันที (Buy Now)</option>
+                          <option value="auction" ${marketCreateMode === "auction" ? "selected" : ""}>🔨 ประมูล (Auction)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="admin-form-row">
+                      <div class="field-group" style="flex:1;">
+                        <label class="field-label" for="mkt-price-input">${marketCreateMode === "auction" ? "ราคาเริ่มต้นประมูล (✧ เศษดาว)" : "ราคาขายทันที (✧ เศษดาว)"}</label>
+                        <input type="number" id="mkt-price-input" class="field-input" min="10" max="50000" value="${MARKET_SUGGESTED_PRICE[dupCards[0]?.rarity] || 100}" required />
+                      </div>
+                      ${
+                        marketCreateMode === "auction"
+                          ? `
+                            <div class="field-group" style="flex:1;">
+                              <label class="field-label" for="mkt-duration-select">ระยะเวลาประมูล</label>
+                              <select id="mkt-duration-select" class="field-input">
+                                <option value="15">15 นาที</option>
+                                <option value="60" selected>1 ชั่วโมง</option>
+                                <option value="360">6 ชั่วโมง</option>
+                                <option value="1440">24 ชั่วโมง</option>
+                              </select>
+                            </div>
+                          `
+                          : ""
+                      }
+                    </div>
+                    <button type="submit" class="btn-pill btn-gacha-violet btn-sm">
+                      ${marketCreateMode === "auction" ? "🔨 เปิดประมูลทันที" : "🏷️ ลงขายในตลาดทันที"}
+                    </button>
+                  </form>
+                `
+            }
+          </div>
+        </article>
+      `
+      : "";
+
+    const openList = marketListings.filter((x) => x.status === "open");
+    const filtered = openList.filter((item) => {
+      if (marketFilter === "buy") return item.mode === "buy";
+      if (marketFilter === "auction") return item.mode === "auction";
+      if (marketFilter === "SSR" || marketFilter === "SR") return item.rarity === marketFilter;
+      if (marketFilter === "mine") return item.sellerUid === user.uid || item.bidderUid === user.uid;
+      return true;
+    });
+
+    const gridHtml = filtered.length
+      ? filtered
+          .map((item) => {
+            const isSeller = item.sellerUid === user.uid;
+            const isAuction = item.mode === "auction";
+            const isEnded = isAuction && Date.now() >= Number(item.endsAt || 0);
+            const isLeading = isAuction && item.bidderUid === user.uid;
+            const nextBid = item.bidderUid ? Number(item.currentBid || item.price) + MARKET_BID_STEP : Number(item.price);
+            const cardObj = {
+              id: item.cardId,
+              name: item.cardName,
+              subtitle: item.subtitle,
+              set: item.set,
+              rarity: item.rarity,
+              image: item.image
+            };
+
+            let actionBtnHtml = "";
+            if (!isAuction) {
+              actionBtnHtml = isSeller
+                ? `<button type="button" class="btn-pill btn-ghost btn-sm btn-full" data-mkt-cancel="${escapeHtml(item.id)}">ยกเลิกขาย</button>`
+                : `<button type="button" class="btn-pill btn-gacha-violet btn-sm btn-full" data-mkt-buy="${escapeHtml(item.id)}" ${state.stardust < item.price ? "disabled" : ""}>🛒 ซื้อเลย (-${Number(item.price).toLocaleString()} ✧)</button>`;
+            } else if (isEnded) {
+              if (item.bidderUid === user.uid) {
+                actionBtnHtml = `<button type="button" class="btn-pill btn-gacha-lime btn-sm btn-full" data-mkt-settle="${escapeHtml(item.id)}">🎉 ชนะประมูล! รับการ์ด</button>`;
+              } else if (isSeller && !item.bidderUid) {
+                actionBtnHtml = `<button type="button" class="btn-pill btn-ghost btn-sm btn-full" data-mkt-settle="${escapeHtml(item.id)}">รับการ์ดคืน</button>`;
+              } else {
+                actionBtnHtml = `<span class="quiet-meta" style="text-align:center;display:block;">รอผู้ชนะกดรับการ์ด</span>`;
+              }
+            } else {
+              if (isSeller) {
+                actionBtnHtml = item.bidderUid
+                  ? `<span class="quiet-meta" style="text-align:center;display:block;">กำลังประมูล (${item.bidCount || 1} ครั้ง)</span>`
+                  : `<button type="button" class="btn-pill btn-ghost btn-sm btn-full" data-mkt-cancel="${escapeHtml(item.id)}">ยกเลิกประมูล</button>`;
+              } else if (isLeading) {
+                actionBtnHtml = `<span class="admin-chip is-event" style="justify-content:center;width:100%;">✓ คุณเสนอสูงสุดอยู่</span>`;
+              } else {
+                actionBtnHtml = `<button type="button" class="btn-pill btn-gacha-violet btn-sm btn-full" data-mkt-bid="${escapeHtml(item.id)}" ${state.stardust < nextBid ? "disabled" : ""}>🔨 บิด ${nextBid.toLocaleString()} ✧</button>`;
+              }
+            }
+
+            return `
+              <div class="bento-card market-card">
+                <div class="market-card-top">
+                  <span class="admin-chip ${isAuction ? "is-event" : "is-info"}">${isAuction ? "🔨 ประมูล" : "🏷️ ขายทันที"}</span>
+                  ${isAuction ? `<span class="quiet-meta">${escapeHtml(formatMarketCountdown(item.endsAt))}</span>` : `<span class="quiet-meta">${escapeHtml(item.set || "ธรรมดา")}</span>`}
+                </div>
+                <div class="market-card-art" data-mkt-preview="${escapeHtml(item.id)}" role="button" tabindex="0">
+                  ${renderCardArtHtml(cardObj, false, true, 1)}
+                </div>
+                <div class="market-card-info">
+                  <strong class="market-card-title">${escapeHtml(item.cardName)}</strong>
+                  <div class="quiet-meta">ผู้ขาย: ${escapeHtml(item.sellerName || "Player")}</div>
+                  <div class="market-price-row">
+                    <span>${isAuction ? (item.bidderUid ? `บิดสูงสุด (${escapeHtml(item.bidderName)})` : "ราคาเริ่มต้น") : "ราคา"}</span>
+                    <strong>${Number(isAuction ? item.currentBid || item.price : item.price).toLocaleString()} ✧</strong>
+                  </div>
+                </div>
+                <div class="market-card-cta">${actionBtnHtml}</div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div class="bento-card admin-empty-box"><div style="font-size:1.8rem;margin-bottom:6px;">🏪</div><strong>ยังไม่มีรายการในหมวดนี้</strong><p class="quiet-meta" style="margin-top:4px;">กดปุ่ม "+ ตั้งขาย / เปิดประมูล" เพื่อนำการ์ดซ้ำมาขายด้วยเศษดาวได้เลย!</p></div>`;
+
+    return `
+      <div class="market-wrap">
+        ${payoutBannerHtml}
+
+        <div class="market-toolbar">
+          <div class="lb-cat-bar">
+            <button type="button" class="pill-chip ${marketFilter === "all" ? "is-active" : ""}" data-mkt-filter="all">ทั้งหมด (${openList.length})</button>
+            <button type="button" class="pill-chip ${marketFilter === "buy" ? "is-active" : ""}" data-mkt-filter="buy">🏷️ ขายทันที</button>
+            <button type="button" class="pill-chip ${marketFilter === "auction" ? "is-active" : ""}" data-mkt-filter="auction">🔨 ประมูล</button>
+            <button type="button" class="pill-chip ${marketFilter === "SSR" ? "is-active" : ""}" data-mkt-filter="SSR">✨ SSR</button>
+            <button type="button" class="pill-chip ${marketFilter === "SR" ? "is-active" : ""}" data-mkt-filter="SR">💜 SR</button>
+            <button type="button" class="pill-chip ${marketFilter === "mine" ? "is-active" : ""}" data-mkt-filter="mine">รายการของฉัน</button>
+          </div>
+          <button type="button" class="btn-pill btn-ink btn-sm" id="market-toggle-create-btn">
+            ${isMarketCreateOpen ? "✕ ปิดฟอร์มลงขาย" : "+ ตั้งขาย / เปิดประมูล"}
+          </button>
+        </div>
+
+        ${createFormHtml}
+
+        <div class="market-grid">${gridHtml}</div>
+      </div>
+    `;
+  }
+
   /* ==================== MAIN RENDER & EVENT BINDING ==================== */
   function renderGachaView() {
     const root = document.getElementById("gacha-root");
@@ -5773,6 +6387,7 @@
     const readyExpeditions = (state.activeExpeditions || []).filter((e) => Date.now() >= e.endTime).length;
     const activeExpCount = (state.activeExpeditions || []).length;
     const incomingTrades = getIncomingOpenTradesCount();
+    const marketBadgeCount = marketPayouts.length;
 
     const allowAdminManage = canAccessAdminTools();
     if (activeSubtab === "manage" && !allowAdminManage) {
@@ -5792,8 +6407,10 @@
           ? renderExpeditionPanel()
           : activeSubtab === "trade"
             ? renderTradePanel()
-            : activeSubtab === "leaderboard"
-              ? renderLeaderboardPanel()
+            : activeSubtab === "market"
+              ? renderMarketPanel()
+              : activeSubtab === "leaderboard"
+                ? renderLeaderboardPanel()
               : activeSubtab === "quests"
                 ? renderQuestsPanel()
                 : activeSubtab === "manage" && allowAdminManage
@@ -5826,6 +6443,9 @@
             <button type="button" class="pill-chip ${activeSubtab === "trade" ? "is-active" : ""}" data-gacha-subtab="trade">
               🤝 แลกการ์ด${incomingTrades > 0 ? ` (${incomingTrades})` : ""}
             </button>
+            <button type="button" class="pill-chip ${activeSubtab === "market" ? "is-active" : ""}" data-gacha-subtab="market">
+              🏪 ตลาดการ์ด${marketBadgeCount > 0 ? ` (💰${marketBadgeCount})` : ""}
+            </button>
             <button type="button" class="pill-chip ${activeSubtab === "leaderboard" ? "is-active" : ""}" data-gacha-subtab="leaderboard">
               🏆 อันดับ
             </button>
@@ -5847,6 +6467,70 @@
     bindHoloTilt(root);
     bindPackRipInteraction(root);
     root.querySelector("#gacha-sync-now-btn")?.addEventListener("click", manualSyncNow);
+
+    // Market interactions
+    root.querySelector("#market-claim-payouts-btn")?.addEventListener("click", claimAllMarketPayouts);
+    root.querySelector("#market-toggle-create-btn")?.addEventListener("click", () => {
+      isMarketCreateOpen = !isMarketCreateOpen;
+      renderGachaView();
+    });
+    root.querySelector("#market-close-create-btn")?.addEventListener("click", () => {
+      isMarketCreateOpen = false;
+      renderGachaView();
+    });
+    root.querySelectorAll("[data-mkt-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        marketFilter = btn.dataset.mktFilter;
+        renderGachaView();
+      });
+    });
+    root.querySelector("#mkt-mode-select")?.addEventListener("change", (e) => {
+      marketCreateMode = e.target.value;
+      renderGachaView();
+    });
+    root.querySelector("#mkt-card-select")?.addEventListener("change", (e) => {
+      const opt = e.target.selectedOptions && e.target.selectedOptions[0];
+      const rar = opt ? opt.dataset.rarity : "R";
+      const priceInput = root.querySelector("#mkt-price-input");
+      if (priceInput && MARKET_SUGGESTED_PRICE[rar]) {
+        priceInput.value = String(MARKET_SUGGESTED_PRICE[rar]);
+      }
+    });
+    root.querySelector("#market-create-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cardId = root.querySelector("#mkt-card-select")?.value;
+      const mode = root.querySelector("#mkt-mode-select")?.value || "buy";
+      const price = Number(root.querySelector("#mkt-price-input")?.value) || 100;
+      const durationMin = Number(root.querySelector("#mkt-duration-select")?.value) || 60;
+      createMarketListing({ cardId, mode, price, durationMin });
+    });
+    root.querySelectorAll("[data-mkt-buy]").forEach((btn) => {
+      btn.addEventListener("click", () => buyMarketListing(btn.dataset.mktBuy));
+    });
+    root.querySelectorAll("[data-mkt-bid]").forEach((btn) => {
+      btn.addEventListener("click", () => placeMarketBid(btn.dataset.mktBid));
+    });
+    root.querySelectorAll("[data-mkt-settle]").forEach((btn) => {
+      btn.addEventListener("click", () => settleMarketAuction(btn.dataset.mktSettle));
+    });
+    root.querySelectorAll("[data-mkt-cancel]").forEach((btn) => {
+      btn.addEventListener("click", () => cancelMarketListing(btn.dataset.mktCancel));
+    });
+    root.querySelectorAll("[data-mkt-preview]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const item = marketListings.find((x) => x.id === el.dataset.mktPreview);
+        if (item) {
+          openCardModalByData({
+            id: item.cardId,
+            name: item.cardName,
+            subtitle: item.subtitle,
+            set: item.set,
+            rarity: item.rarity,
+            image: item.image
+          });
+        }
+      });
+    });
 
     // Subtab switcher
     root.querySelectorAll("[data-gacha-subtab]").forEach((btn) => {
@@ -6380,6 +7064,7 @@
     detachCloudListener();
     detachTradesListener();
     detachLeaderboardListener();
+    detachMarketListeners();
     if (expeditionTickTimer) clearInterval(expeditionTickTimer);
   });
 
@@ -6400,10 +7085,12 @@
           attachCloudSync(user);
           attachTradesListener(user);
           attachLeaderboardListener(user);
+          attachMarketListeners(user);
         } else {
           detachCloudListener();
           detachTradesListener();
           detachLeaderboardListener();
+          detachMarketListeners();
           setCloudStatus("local");
         }
       });

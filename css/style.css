@@ -9960,3 +9960,89 @@ a,
     height: 18px;
   }
 }
+
+/* ==================== CARD MARKET (BUY NOW & AUCTION) ==================== */
+.market-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.market-payout-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-color: rgba(132, 204, 22, 0.45);
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.14), rgba(16, 185, 129, 0.08));
+}
+.market-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.market-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+.market-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.market-card-art {
+  cursor: pointer;
+}
+.market-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.market-card-title {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.market-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-soft, rgba(0, 0, 0, 0.1));
+  font-size: 0.82rem;
+}
+.market-price-row strong {
+  color: var(--accent-violet, #7c3aed);
+  font-size: 0.94rem;
+}
+.market-card-cta {
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .market-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .market-card {
+    padding: 10px;
+  }
+}
