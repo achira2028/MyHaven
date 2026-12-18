@@ -69,7 +69,7 @@
       target = "home";
     }
 
-    document.querySelectorAll(".nav-pill[data-tab]").forEach((btn) => {
+    document.querySelectorAll(".nav-pill[data-tab], .mob-nav-item[data-tab]").forEach((btn) => {
       const isMatch = btn.dataset.tab === target;
       btn.classList.toggle("is-active", isMatch);
       btn.setAttribute("aria-selected", String(isMatch));
@@ -110,9 +110,12 @@
   }
 
   function initNavigation() {
-    document.querySelectorAll(".nav-pill[data-tab]").forEach((btn) => {
+    document.querySelectorAll(".nav-pill[data-tab], .mob-nav-item[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchTab(btn.dataset.tab);
+        if (window.innerWidth <= 768) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     });
 

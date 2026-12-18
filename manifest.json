@@ -1,0 +1,18 @@
+{
+  "name": "MyHaven — Cozy Digital Hangout",
+  "short_name": "MyHaven",
+  "description": "Cozy Digital Hangout, Photo Card Gacha, Card Game Arena, Watch Party, Chat & Vault",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "assets/images/meal-dish.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -91,16 +91,15 @@
 
   function notifyAdminChange() {
     const adminFlag = isAdmin();
-    const navBtn = document.querySelector('.nav-pill[data-tab="admin"]');
-    if (navBtn) {
+    document.querySelectorAll('.nav-pill[data-tab="admin"], .mob-nav-item[data-tab="admin"]').forEach((navBtn) => {
       if (adminFlag) {
         navBtn.removeAttribute("hidden");
-        navBtn.style.display = "inline-flex";
+        navBtn.style.display = navBtn.classList.contains("mob-nav-item") ? "flex" : "inline-flex";
       } else {
         navBtn.setAttribute("hidden", "");
         navBtn.style.display = "none";
       }
-    }
+    });
 
     const adminSection = document.getElementById("view-admin");
     if (!adminFlag && adminSection && adminSection.classList.contains("is-active")) {
@@ -1478,11 +1477,13 @@
     notifyAdminChange();
     updateMailboxBadge();
 
-    document.querySelector('.nav-pill[data-tab="admin"]')?.addEventListener("click", () => {
-      renderAdminView();
-      if (activeAdminSubtab === "moderation") {
-        loadModerationData();
-      }
+    document.querySelectorAll('.nav-pill[data-tab="admin"], .mob-nav-item[data-tab="admin"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderAdminView();
+        if (activeAdminSubtab === "moderation") {
+          loadModerationData();
+        }
+      });
     });
 
     if (FB && typeof FB.onAuthStateChanged === "function") {
