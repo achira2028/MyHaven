@@ -3,6 +3,45 @@
     ".read": false,
     ".write": false,
 
+    "admins": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (!root.child('admins').exists() && auth.uid == $uid))"
+      }
+    },
+
+    "adminConfig": {
+      ".read": "auth != null",
+      "announcement": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      },
+      "events": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      },
+      "globalCodes": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        "$codeKey": {
+          "usedCount": {
+            ".write": "auth != null"
+          }
+        }
+      },
+      "codeClaims": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        "$codeKey": {
+          "$uid": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+            ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)"
+          }
+        }
+      }
+    },
+
+    "globalGifts": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+
     "rooms": {
       "$roomId": {
         ".read": "auth != null",
@@ -11,6 +50,7 @@
     },
 
     "watchParties": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$roomId": {
         ".read": "auth != null",
         ".write": "auth != null"
@@ -18,6 +58,7 @@
     },
 
     "chats": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$channelId": {
         "messages": {
           ".read": "auth != null",
@@ -49,8 +90,8 @@
 
     "gacha": {
       "$uid": {
-        ".read": "auth != null && auth.uid == $uid",
-        ".write": "auth != null && auth.uid == $uid"
+        ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)"
       }
     },
 
@@ -63,10 +104,25 @@
     },
 
     "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$uid": {
         "gacha": {
-          ".read": "auth != null && auth.uid == $uid",
-          ".write": "auth != null && auth.uid == $uid"
+          ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)"
+        },
+        "profile": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)"
+        },
+        "gifts": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+          "$giftId": {
+            ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (auth.uid == $uid && data.exists()))"
+          }
+        },
+        "claimedGlobalGifts": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).val() === true)"
         }
       }
     }

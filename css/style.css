@@ -9072,3 +9072,297 @@ html[data-theme="dark"] .cg-power-meter-nums .is-player-pwr {
 html[data-theme="dark"] .cg-power-meter-nums .is-ai-pwr {
   color: #FDBA74;
 }
+
+/* ==================== ADMIN SYSTEM, ANNOUNCEMENT & MAILBOX ==================== */
+.nav-pill-admin {
+  color: #e11d48;
+}
+.nav-pill-admin.is-active {
+  background: linear-gradient(135deg, #e11d48, #9333ea);
+  color: #ffffff;
+}
+
+.mailbox-btn {
+  position: relative;
+}
+.mailbox-btn.has-unread {
+  color: var(--accent-violet, #7c3aed);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+.mailbox-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.45);
+}
+
+.global-announcement-bar {
+  max-width: 1240px;
+  margin: 0 auto 14px;
+  padding: 0 20px;
+}
+.global-announcement-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--surface-card, rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(12px);
+}
+.global-announcement-bar.is-event .global-announcement-inner {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.14), rgba(236, 72, 153, 0.14));
+  border-color: rgba(124, 58, 237, 0.3);
+}
+.global-announcement-bar.is-warn .global-announcement-inner {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.14));
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.global-announcement-text {
+  flex: 1;
+  min-width: 0;
+}
+.global-announcement-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.global-announcement-close:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.admin-event-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+}
+[data-theme="dark"] .admin-event-pill {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.admin-bootstrap-box {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(124, 58, 237, 0.4);
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.admin-stat-card {
+  padding: 18px 20px;
+}
+.admin-stat-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 4px 0;
+  letter-spacing: -0.02em;
+}
+
+.admin-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+.admin-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .admin-two-col,
+  .admin-three-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.admin-form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.admin-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 4px;
+}
+
+.admin-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.admin-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--surface-subtle, rgba(128, 128, 128, 0.05));
+}
+.admin-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-code-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94rem;
+}
+.admin-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(128, 128, 128, 0.14);
+}
+.admin-chip.is-event {
+  background: rgba(124, 58, 237, 0.16);
+  color: #7c3aed;
+}
+[data-theme="dark"] .admin-chip.is-event {
+  color: #c4b5fd;
+}
+.admin-chip.is-info {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0284c7;
+}
+[data-theme="dark"] .admin-chip.is-info {
+  color: #7dd3fc;
+}
+
+.admin-claims-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-claim-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.admin-banner-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-banner-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  cursor: pointer;
+}
+.admin-banner-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #7c3aed;
+}
+
+.admin-empty-box {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.mailbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.mailbox-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--surface-subtle, rgba(128, 128, 128, 0.05));
+}
+.mailbox-item.is-claimed {
+  opacity: 0.65;
+}
+.mailbox-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mailbox-item-msg {
+  font-size: 0.84rem;
+  margin: 4px 0;
+  opacity: 0.85;
+}
+.mailbox-item-reward {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-violet, #7c3aed);
+  margin-top: 4px;
+}

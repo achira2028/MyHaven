@@ -3,7 +3,7 @@
  */
 (function () {
   const ACTIVE_TAB_KEY = "myhaven_active_tab";
-  const VALID_TABS = ["home", "watch-party", "chat", "arcade", "vault", "gacha"];
+  const VALID_TABS = ["home", "watch-party", "chat", "arcade", "vault", "gacha", "admin"];
 
   const storage = {
     get(key, fallback) {
@@ -64,7 +64,10 @@
   }
 
   function switchTab(tabName) {
-    const target = VALID_TABS.includes(tabName) ? tabName : "home";
+    let target = VALID_TABS.includes(tabName) ? tabName : "home";
+    if (target === "admin" && !(window.MyHavenAdmin && window.MyHavenAdmin.isAdmin())) {
+      target = "home";
+    }
 
     document.querySelectorAll(".nav-pill[data-tab]").forEach((btn) => {
       const isMatch = btn.dataset.tab === target;
@@ -314,19 +317,46 @@
 
       if (user) {
         const authorized = FB.isAuthorizedUser(user);
+        const adminApi = window.MyHavenAdmin;
+        const isAdminUser = Boolean(adminApi && adminApi.isAdmin(user));
+        const canBootstrap = Boolean(adminApi && adminApi.canBootstrapAdmin(user));
+
         body.innerHTML = `
           <div class="auth-user-box">
             <div style="font-weight:800;font-size:1rem;">${escapeHtml(user.displayName || user.email || "ผู้ใช้โหมด Guest")}</div>
             <div class="view-subtitle" style="font-size:0.8rem;margin:2px 0 8px;">UID: <code>${escapeHtml(user.uid)}</code></div>
-            <span class="count-pill" style="background:${authorized ? "var(--lime-soft)" : "var(--peach-soft)"};color:${authorized ? "var(--lime)" : "var(--peach)"};">
-              ${authorized ? "✓ ได้รับสิทธิ์เข้าถึงพื้นที่ส่วนตัว" : "⚠️ ไม่อยู่ใน Allowlist"}
-            </span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="count-pill" style="background:${authorized ? "var(--lime-soft)" : "var(--peach-soft)"};color:${authorized ? "var(--lime)" : "var(--peach)"};">
+                ${authorized ? "✓ ได้รับสิทธิ์เข้าถึงพื้นที่ส่วนตัว" : "⚠️ ไม่อยู่ใน Allowlist"}
+              </span>
+              ${isAdminUser ? `<span class="count-pill" style="background:rgba(244,63,94,0.14);color:#e11d48;">🛡️ Admin</span>` : ""}
+            </div>
           </div>
+          ${
+            isAdminUser
+              ? `<div style="margin:12px 0;"><button type="button" class="btn-pill btn-violet btn-full btn-sm" id="auth-open-admin-btn">🛡️ เปิดหน้า Admin Control Center</button></div>`
+              : canBootstrap
+                ? `<div class="admin-bootstrap-box">
+                    <div style="font-weight:700;font-size:0.86rem;margin-bottom:4px;">🛡️ ยังไม่มีแอดมินในระบบ</div>
+                    <p class="helper-hint" style="margin:0 0 10px;">คุณสามารถตั้งค่าบัญชีนี้เป็น Admin คนแรกได้ทันที (หลังตั้งแล้วจะมีเพียงแอดมินที่เพิ่มสิทธิ์ให้คนอื่นได้)</p>
+                    <button type="button" class="btn-pill btn-ink btn-full btn-sm" id="auth-bootstrap-admin-btn">ตั้งบัญชีนี้เป็น Admin คนแรก</button>
+                  </div>`
+                : ""
+          }
           <p class="helper-hint" style="margin:10px 0 14px;">
             คัดลอก UID ด้านบนไปใส่ใน <code>database.rules.json</code> / <code>storage.rules</code> เพื่อล็อกสิทธิ์เฉพาะบัญชีของคุณได้
           </p>
           <button type="button" class="btn-pill btn-ghost btn-full" id="auth-signout-btn">ออกจากระบบ</button>
         `;
+        body.querySelector("#auth-open-admin-btn")?.addEventListener("click", () => {
+          closeModal();
+          switchTab("admin");
+          window.MyHavenAdmin?.render?.();
+        });
+        body.querySelector("#auth-bootstrap-admin-btn")?.addEventListener("click", async () => {
+          const ok = await window.MyHavenAdmin?.bootstrapFirstAdmin?.();
+          if (ok) renderAuthBody(user);
+        });
         body.querySelector("#auth-signout-btn")?.addEventListener("click", async () => {
           await FB.signOut();
           toast("ออกจากระบบแล้ว");
@@ -416,6 +446,11 @@
     if (FB && typeof FB.onAuthStateChanged === "function") {
       FB.onAuthStateChanged((user) => renderAuthBody(user));
     }
+    window.addEventListener("myhaven:adminchange", () => {
+      if (backdrop.classList.contains("is-open")) {
+        renderAuthBody(FB && FB.getCurrentUser ? FB.getCurrentUser() : null);
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

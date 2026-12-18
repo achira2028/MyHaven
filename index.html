@@ -82,6 +82,13 @@
             </svg>
             <span>Gacha</span>
           </button>
+          <button class="nav-pill nav-pill-admin" type="button" role="tab" data-tab="admin" aria-selected="false" hidden style="display:none;">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8 3.5-3.6" />
+            </svg>
+            <span>Admin</span>
+          </button>
         </div>
 
         <div class="topbar-right">
@@ -91,6 +98,14 @@
             <span class="token-pill-sep" aria-hidden="true">·</span>
             <span class="dust-coin-dot" aria-hidden="true">✧</span>
             <span id="topbar-dust-count">0</span>
+          </button>
+          <button class="theme-toggle-btn mailbox-btn" type="button" id="topbar-mailbox-btn" title="กล่องจดหมายของขวัญจากแอดมิน" aria-label="กล่องจดหมายของขวัญ">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="13" rx="2" />
+              <path d="M12 8v13M3 12h18" />
+              <path d="M12 8H8.5a2 2 0 1 1 0-4C10.5 4 12 8 12 8Zm0 0h3.5a2 2 0 1 0 0-4C13.5 4 12 8 12 8Z" />
+            </svg>
+            <span class="mailbox-badge" id="topbar-mailbox-badge" hidden>0</span>
           </button>
           <span class="sync-status-pill" id="sync-status-pill" title="สถานะการเชื่อมต่อ Firebase">
             <span class="sync-dot"></span>
@@ -119,6 +134,9 @@
         </div>
       </nav>
     </header>
+
+    <!-- Global Admin Announcement Banner -->
+    <div id="global-announcement-bar" class="global-announcement-bar" hidden></div>
 
     <!-- Main Views Container -->
     <main class="main-container">
@@ -345,7 +363,26 @@
       <section class="view-section" id="view-gacha" data-view="gacha">
         <div id="gacha-root"></div>
       </section>
+
+      <!-- ==================== ADMIN VIEW ==================== -->
+      <section class="view-section" id="view-admin" data-view="admin">
+        <div id="admin-root"></div>
+      </section>
     </main>
+  </div>
+
+  <!-- Mailbox Gift Modal -->
+  <div class="modal-backdrop" id="mailbox-modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mailbox-modal-title">
+      <div class="card-header" style="margin-bottom:10px;">
+        <div class="card-title-group">
+          <span class="card-badge badge-violet">Mailbox</span>
+          <h2 class="card-title" id="mailbox-modal-title">🎁 กล่องจดหมายของขวัญ</h2>
+        </div>
+        <button type="button" class="icon-del-btn" id="mailbox-close-btn" title="ปิด">✕</button>
+      </div>
+      <div id="mailbox-modal-body"></div>
+    </div>
   </div>
 
   <!-- Auth Modal (Phase 4) -->
@@ -385,6 +422,7 @@
 
   <script src="js/firebase-config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/storage-adapters.js"></script>
   <script src="js/home.js"></script>
   <script src="js/vault.js"></script>

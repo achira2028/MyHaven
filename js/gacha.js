@@ -1490,18 +1490,33 @@
     return f && f.buffType === "pity_boost" ? 9 : 10;
   }
 
+  function getAdminEventConfig() {
+    if (window.MyHavenAdmin && typeof window.MyHavenAdmin.getEventConfig === "function") {
+      return window.MyHavenAdmin.getEventConfig();
+    }
+    return { eventLabel: "", ssrRateBoost: 0, tokenMultiplier: 1, disabledBanners: {} };
+  }
+
+  function canAccessAdminTools() {
+    if (!FB || !FB.isConfigured) return true;
+    return Boolean(window.MyHavenAdmin && typeof window.MyHavenAdmin.isAdmin === "function" && window.MyHavenAdmin.isAdmin());
+  }
+
   function earnToken(reason = "", options = {}) {
     let amount = typeof options.amount === "number" && options.amount > 0 ? options.amount : 1;
     const f = getActiveFortune();
     const hasBoost = Boolean(options.fromTask && f && f.buffType === "token_boost");
     if (hasBoost) amount += 1;
+    const evt = getAdminEventConfig();
+    const mult = Math.max(1, Number(evt.tokenMultiplier) || 1);
+    if (mult > 1) amount = Math.round(amount * mult);
 
     state.tokens += amount;
     saveState();
     updateTopbarWallet(true);
     if (!options.silent) {
       const label = reason ? `${reason} ` : "";
-      const boostNote = hasBoost ? " [บัฟดวง +1!]" : "";
+      const boostNote = `${hasBoost ? " [บัฟดวง +1!]" : ""}${mult > 1 ? ` [อีเวนต์ ×${mult}!]` : ""}`;
       toast(`✦ ${label}ได้รับ +${amount} เหรียญกาชา${boostNote} (คงเหลือ ${state.tokens})`, "success");
     }
     if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
@@ -1510,14 +1525,17 @@
   }
 
   function earnArcadeReward(tokens = 1, dust = 15, label = "Card Memory Flip") {
-    const t = Math.max(0, Math.floor(tokens));
+    const evt = getAdminEventConfig();
+    const mult = Math.max(1, Number(evt.tokenMultiplier) || 1);
+    const t = Math.max(0, Math.floor(tokens * mult));
     const d = Math.max(0, Math.floor(dust));
     state.tokens += t;
     state.stardust += d;
     saveState();
     updateTopbarWallet(true);
     playGachaSfx("SR");
-    toast(`🎮 ชนะ ${label}! รับ +${t} เหรียญ ✦ และ +${d} เศษดาว ✧`, "success");
+    const multNote = mult > 1 ? ` [อีเวนต์ ×${mult}!]` : "";
+    toast(`🎮 ชนะ ${label}! รับ +${t} เหรียญ ✦ และ +${d} เศษดาว ✧${multNote}`, "success");
     if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
       renderGachaView();
     }
@@ -2128,9 +2146,31 @@
 
   /* ==================== REDEEM CODE SYSTEM ==================== */
   function getAllRedeemCodes() {
-    const builtinMap = new Set(BUILTIN_REDEEM_CODES.map((c) => c.code));
-    const customs = (state.customCodes || []).filter((c) => !builtinMap.has(c.code));
-    return [...BUILTIN_REDEEM_CODES, ...customs];
+    const globalCodes =
+      window.MyHavenAdmin && typeof window.MyHavenAdmin.getGlobalCodes === "function"
+        ? window.MyHavenAdmin.getGlobalCodes()
+        : [];
+    const seen = new Set();
+    const merged = [];
+    globalCodes.forEach((c) => {
+      if (c && c.code && !seen.has(c.code)) {
+        seen.add(c.code);
+        merged.push(c);
+      }
+    });
+    BUILTIN_REDEEM_CODES.forEach((c) => {
+      if (c && c.code && !seen.has(c.code)) {
+        seen.add(c.code);
+        merged.push(c);
+      }
+    });
+    (state.customCodes || []).forEach((c) => {
+      if (c && c.code && !seen.has(c.code)) {
+        seen.add(c.code);
+        merged.push(c);
+      }
+    });
+    return merged;
   }
 
   function isCodeExpired(codeObj) {
@@ -2197,6 +2237,10 @@
       toast(`คุณใช้โค้ด "${key}" ครบสิทธิ์แล้ว (${usedCount}/${codeObj.maxUses} ครั้ง)`, "warn");
       return { ok: false, reason: "used" };
     }
+    if (codeObj.isGlobal && codeObj.globalMaxUses > 0 && (codeObj.usedCount || 0) >= codeObj.globalMaxUses) {
+      toast(`โค้ดกิจกรรม "${key}" ถูกใช้ครบโควต้าทั้งห้องแล้ว (${codeObj.usedCount}/${codeObj.globalMaxUses})`, "warn");
+      return { ok: false, reason: "global_exhausted" };
+    }
 
     const grantedParts = [];
     let sfxKind = "SR";
@@ -2262,6 +2306,9 @@
     state.redeemHistory = state.redeemHistory.slice(0, 30);
 
     saveState();
+    if (codeObj.isGlobal && window.MyHavenAdmin && typeof window.MyHavenAdmin.recordGlobalCodeClaim === "function") {
+      window.MyHavenAdmin.recordGlobalCodeClaim(key);
+    }
     updateTopbarWallet(true);
     renderHomeShowcase();
     playGachaSfx(sfxKind);
@@ -2340,15 +2387,30 @@
 
   /* ==================== BANNERS & WEIGHTED PULL ENGINE (WITH PITY) ==================== */
   function getAllBanners() {
-    return [...BUILTIN_BANNERS, ...state.customBanners];
+    const evt = getAdminEventConfig();
+    const disabled = evt.disabledBanners || {};
+    const combined = [...BUILTIN_BANNERS, ...state.customBanners];
+    const enabled = combined.filter((b) => !disabled[b.id]);
+    return enabled.length > 0 ? enabled : [BUILTIN_BANNERS[0]];
   }
 
   function getActiveBanner() {
-    return getAllBanners().find((b) => b.id === state.activeBannerId) || BUILTIN_BANNERS[0];
+    const all = getAllBanners();
+    return all.find((b) => b.id === state.activeBannerId) || all[0] || BUILTIN_BANNERS[0];
   }
 
   function rollSingleCard(banner, forceHighRarity = false) {
-    const rates = banner?.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
+    const baseRates = banner?.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
+    const evt = getAdminEventConfig();
+    const ssrBoost = Math.max(0, Number(evt.ssrRateBoost) || 0);
+    const rates =
+      ssrBoost > 0
+        ? {
+            ...baseRates,
+            SSR: (baseRates.SSR ?? 5) + ssrBoost,
+            N: Math.max(5, (baseRates.N ?? 50) - ssrBoost)
+          }
+        : baseRates;
     const featured = new Set(banner?.featuredIds || []);
     const subFilter = banner?.filterSubtitle ? String(banner.filterSubtitle).toLowerCase() : "";
     const filteredCards = subFilter
@@ -3075,6 +3137,42 @@
     saveState();
     playGachaSfx(target.rarity);
     toast(`🎁 รับการ์ด "${target.name}" (${target.rarity}) เข้าสมุดสะสมแล้ว!`, "success");
+    if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+      renderGachaView();
+    }
+    return true;
+  }
+
+  function grantAdminReward({ tokens = 0, stardust = 0, cardId = "", cardRarity = "", sourceTitle = "ของขวัญจากแอดมิน" } = {}) {
+    const parts = [];
+    let sfxKind = "SR";
+    const t = Math.max(0, Math.floor(Number(tokens) || 0));
+    const d = Math.max(0, Math.floor(Number(stardust) || 0));
+
+    if (t > 0) {
+      state.tokens += t;
+      parts.push(`+${t} เหรียญ ✦`);
+      if (t >= 10) sfxKind = "SSR";
+    }
+    if (d > 0) {
+      state.stardust += d;
+      parts.push(`+${d} เศษดาว ✧`);
+      if (d >= 500) sfxKind = "SSR";
+    }
+    if (cardId || cardRarity) {
+      const card = pickRewardCard({ cardId, cardRarity: cardRarity || "SR" });
+      if (card) {
+        state.owned[card.id] = (state.owned[card.id] || 0) + 1;
+        parts.push(`การ์ด [${card.rarity}] ${card.name}`);
+        if (card.rarity === "SSR") sfxKind = "SSR";
+      }
+    }
+
+    saveState();
+    updateTopbarWallet(true);
+    renderHomeShowcase();
+    playGachaSfx(sfxKind);
+    toast(`🎁 รับ "${sourceTitle}" สำเร็จ! ${parts.join(" · ")}`, "success");
     if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
       renderGachaView();
     }
@@ -3980,13 +4078,20 @@
       `
       : "";
 
+    const allowCodeManage = canAccessAdminTools();
+    const effectiveDrawerHtml = allowCodeManage ? drawerHtml : "";
+
     return `
       <div class="meal-subpanel gacha-redeem-box" style="margin-top:18px;">
         <div class="subpanel-head">
           <h3>🎁 กรอกโค้ดรับรางวัล</h3>
-          <button type="button" class="text-btn" id="gacha-toggle-code-drawer">
-            ${isCodeDrawerOpen ? "✕ ปิดจัดการโค้ด" : "⚙ จัดการโค้ด"}
-          </button>
+          ${
+            allowCodeManage
+              ? `<button type="button" class="text-btn" id="gacha-toggle-code-drawer">
+                  ${isCodeDrawerOpen ? "✕ ปิดจัดการโค้ด" : "⚙ จัดการโค้ด"}
+                </button>`
+              : ""
+          }
         </div>
         <form id="gacha-redeem-form" class="gacha-redeem-form">
           <input
@@ -4005,7 +4110,7 @@
         <div class="gacha-code-chips">
           ${chipsHtml}
         </div>
-        ${drawerHtml}
+        ${effectiveDrawerHtml}
         ${redeemHistHtml}
       </div>
     `;
@@ -5119,6 +5224,17 @@
     const activeExpCount = (state.activeExpeditions || []).length;
     const incomingTrades = getIncomingOpenTradesCount();
 
+    const allowAdminManage = canAccessAdminTools();
+    if (activeSubtab === "manage" && !allowAdminManage) {
+      activeSubtab = "pull";
+    }
+
+    const evtCfg = getAdminEventConfig();
+    const hasActiveEvent = Boolean(evtCfg.eventLabel || evtCfg.ssrRateBoost > 0 || evtCfg.tokenMultiplier > 1);
+    const eventPillHtml = hasActiveEvent
+      ? `<div class="admin-event-pill">⚡ ${escapeHtml(evtCfg.eventLabel || "Event Buff Active")}${evtCfg.ssrRateBoost > 0 ? ` · SSR +${evtCfg.ssrRateBoost}%` : ""}${evtCfg.tokenMultiplier > 1 ? ` · เหรียญ ×${evtCfg.tokenMultiplier}` : ""}</div>`
+      : "";
+
     const panelHtml =
       activeSubtab === "album"
         ? renderAlbumPanel()
@@ -5128,7 +5244,7 @@
             ? renderTradePanel()
             : activeSubtab === "quests"
               ? renderQuestsPanel()
-              : activeSubtab === "manage"
+              : activeSubtab === "manage" && allowAdminManage
                 ? renderManagePanel()
                 : renderPullPanel();
 
@@ -5137,6 +5253,7 @@
         <div>
           <h1 class="view-title">${icon("gacha", "is-lg")}Photo Card Gacha</h1>
           <p class="view-subtitle">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · ส่งการ์ดทำภารกิจ · บันทึก PNG &amp; ซิงก์ข้ามเครื่อง</p>
+          ${eventPillHtml}
         </div>
         <div class="gacha-header-controls">
           <div class="gacha-cloud-bar">
@@ -5160,7 +5277,11 @@
             <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
               เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
             </button>
-            <button type="button" class="pill-chip ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">จัดการตู้</button>
+            ${
+              allowAdminManage
+                ? `<button type="button" class="pill-chip ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">🛡️ จัดการตู้</button>`
+                : ""
+            }
           </div>
         </div>
       </div>
@@ -5654,8 +5775,24 @@
     openCardModalByData,
     exportCardPng,
     receiveGiftCard,
+    grantAdminReward,
+    getBuiltinBanners: () => BUILTIN_BANNERS.map((b) => ({ ...b })),
+    openSubtab(tab) {
+      if (tab === "manage" && !canAccessAdminTools()) return;
+      activeSubtab = tab;
+      storage.set(SUBTAB_KEY, tab);
+      renderGachaView();
+    },
     render: renderGachaView
   };
+
+  window.addEventListener("myhaven:adminchange", () => {
+    renderGachaView();
+  });
+
+  window.addEventListener("myhaven:adminconfig", () => {
+    renderGachaView();
+  });
 
   window.addEventListener("beforeunload", () => {
     detachCloudListener();

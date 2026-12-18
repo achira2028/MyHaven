@@ -21,7 +21,10 @@
   // รายชื่ออีเมลหรือ UID ที่อนุญาตเข้าถึงพื้นที่ส่วนตัว (เว้นว่าง [] = อนุญาตทุกคนที่ล็อกอิน)
   const ACCESS_CONTROL = {
     allowedEmails: [],
-    allowedUids: []
+    allowedUids: [],
+    // รายชื่ออีเมล/UID แอดมินสำรอง (ควรตั้งค่าหลักใน RTDB path admins/{uid}: true ด้วย)
+    adminEmails: [],
+    adminUids: []
   };
 
   function hasRealConfig(cfg) {
@@ -135,6 +138,22 @@
     getVaultRef(subpath = "") {
       if (!db) return null;
       return subpath ? db.ref(`vault/${subpath}`) : db.ref("vault");
+    },
+    getAdminsRef(uid = "") {
+      if (!db) return null;
+      return uid ? db.ref(`admins/${uid}`) : db.ref("admins");
+    },
+    getAdminConfigRef(subpath = "") {
+      if (!db) return null;
+      return subpath ? db.ref(`adminConfig/${subpath}`) : db.ref("adminConfig");
+    },
+    getGlobalGiftsRef(giftId = "") {
+      if (!db) return null;
+      return giftId ? db.ref(`globalGifts/${giftId}`) : db.ref("globalGifts");
+    },
+    getUserRef(uid, subpath = "") {
+      if (!db || !uid) return null;
+      return subpath ? db.ref(`users/${uid}/${subpath}`) : db.ref(`users/${uid}`);
     }
   };
 })();
