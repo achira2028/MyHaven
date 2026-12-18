@@ -30,7 +30,7 @@
       id: "standard",
       name: "ตู้ธรรมดา",
       tag: "NORMAL",
-      desc: "รวมการ์ดทั้งหมด 251 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      desc: "รวมการ์ดทั้งหมด 263 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
       featuredIds: [],
       isBuiltin: true
@@ -43,6 +43,16 @@
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "ชุดว่ายน้ำ",
       featuredIds: ["card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "tpop-swimwear",
+      name: "🇹🇭🏖️ ตู้ชุดว่ายน้ำ T-Pop Summer",
+      tag: "T-POP SWIM",
+      desc: "คอลเลกชันชุดว่ายน้ำเฉพาะ T-Pop ทะเลไทย 12 ใบ! · SSR 12% · SR 30% · R 33% · N 25%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "ชุดว่ายน้ำ T-Pop",
+      featuredIds: ["card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr"],
       isBuiltin: true
     },
     {
@@ -348,10 +358,44 @@
     { id: "card-swim-09-r", name: "Jeju Promenade — Peach Sunhat", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-09-r.jpg", isDefault: true },
     { id: "card-swim-10-r", name: "Hawaii Palms — Tropical Floral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-10-r.jpg", isDefault: true },
     { id: "card-swim-11-n", name: "Rooftop Pool — Cream Lounge", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-11-n.jpg", isDefault: true },
-    { id: "card-swim-12-n", name: "Boardwalk — Pastel Coral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-12-n.jpg", isDefault: true }
+    { id: "card-swim-12-n", name: "Boardwalk — Pastel Coral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-12-n.jpg", isDefault: true },
+
+    // --- 12 T-Pop Summer Swimwear Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
+    { id: "card-tpop-swim-01-ssr", name: "Phuket Sunset — Golden Andaman", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-01-ssr.jpg", isDefault: true },
+    { id: "card-tpop-swim-03-ssr", name: "Koh Samui — Pink Horizon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-03-ssr.jpg", isDefault: true },
+    { id: "card-tpop-swim-04-ssr", name: "Krabi Railay — White Pearl", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-04-ssr.jpg", isDefault: true },
+    { id: "card-tpop-swim-06-ssr", name: "Pattaya Yacht — Golden Sunbeam", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-06-ssr.jpg", isDefault: true },
+    { id: "card-tpop-swim-02-sr", name: "Hua Hin Cabana — Pastel Ribbon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-02-sr.jpg", isDefault: true },
+    { id: "card-tpop-swim-05-sr", name: "Koh Lipe — Floral Lagoon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-05-sr.jpg", isDefault: true },
+    { id: "card-tpop-swim-07-sr", name: "Phi Phi Cove — Ivory Shore", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-07-sr.jpg", isDefault: true },
+    { id: "card-tpop-swim-08-sr", name: "Similan Blue — Ocean Wave", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-08-sr.jpg", isDefault: true },
+    { id: "card-tpop-swim-09-r", name: "Koh Samet — Sunhat Breeze", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-09-r.jpg", isDefault: true },
+    { id: "card-tpop-swim-10-r", name: "Koh Tao — Chic Monokini", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-10-r.jpg", isDefault: true },
+    { id: "card-tpop-swim-11-n", name: "Bangsaen — Scarlet Summer", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-11-n.jpg", isDefault: true },
+    { id: "card-tpop-swim-12-n", name: "Koh Chang — Turquoise Dip", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-12-n.jpg", isDefault: true }
   ];
 
   const SET_QUESTS = [
+    {
+      id: "quest-tpop-swim-ssr",
+      title: "🇹🇭🏖️ ชุดว่ายน้ำ T-Pop SSR (4/4)",
+      desc: "สะสมการ์ดชุดว่ายน้ำ T-Pop ระดับ SSR ครบทั้ง 4 ใบ (Phuket, Samui, Krabi, Pattaya)",
+      badge: "🌴 T-Pop Beach Queen",
+      rewardTokens: 8,
+      requiredIds: ["card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr"]
+    },
+    {
+      id: "quest-tpop-swim-all",
+      title: "🇹🇭👙 ครบเซ็ตชุดว่ายน้ำ T-Pop (12/12)",
+      desc: "สะสมการ์ดคอลเลกชันชุดว่ายน้ำเฉพาะ T-Pop ทะเลไทยครบทุกใบ",
+      badge: "🌺 T-Pop Summer Icon",
+      rewardTokens: 12,
+      requiredIds: [
+        "card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr",
+        "card-tpop-swim-02-sr", "card-tpop-swim-05-sr", "card-tpop-swim-07-sr", "card-tpop-swim-08-sr",
+        "card-tpop-swim-09-r", "card-tpop-swim-10-r", "card-tpop-swim-11-n", "card-tpop-swim-12-n"
+      ]
+    },
     {
       id: "quest-swimwear-ssr",
       title: "🏖️ คอลเลกชันชุดว่ายน้ำ SSR (4/4)",
@@ -762,11 +806,11 @@
 
   function migrateCardImagePath(img) {
     if (typeof img !== "string") return "";
-    if (/assets\/cards\/swim-/i.test(img)) return img;
+    if (/assets\/cards\/(tpop-)?swim-/i.test(img)) return img;
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 5;
+  const CATALOG_VERSION = 6;
 
   function normalizeState(raw) {
     const base = raw && typeof raw === "object" ? raw : {};
