@@ -24,7 +24,7 @@
     allowedUids: [],
     // รายชื่ออีเมล/UID แอดมินสำรอง (ควรตั้งค่าหลักใน RTDB path admins/{uid}: true ด้วย)
     adminEmails: [],
-    adminUids: []
+    adminUids: ["EV3851965YXsafyxur6juJ15Ktx2"]
   };
 
   function hasRealConfig(cfg) {

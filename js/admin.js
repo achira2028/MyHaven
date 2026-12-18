@@ -93,8 +93,13 @@
     const adminFlag = isAdmin();
     const navBtn = document.querySelector('.nav-pill[data-tab="admin"]');
     if (navBtn) {
-      navBtn.hidden = !adminFlag;
-      navBtn.style.display = adminFlag ? "" : "none";
+      if (adminFlag) {
+        navBtn.removeAttribute("hidden");
+        navBtn.style.display = "inline-flex";
+      } else {
+        navBtn.setAttribute("hidden", "");
+        navBtn.style.display = "none";
+      }
     }
 
     const adminSection = document.getElementById("view-admin");
@@ -1353,6 +1358,8 @@
     }
 
     syncUserProfile();
+    // Apply immediately if user is in configured adminUids/adminEmails
+    notifyAdminChange();
 
     // 1. Admins list
     attachListener(FB.getAdminsRef(), "value", (snap) => {
@@ -1377,6 +1384,23 @@
         });
       }
     });
+
+    // If already confirmed admin via config allowlist, attach admin listeners right away
+    if (isAdmin(user) && !adminOnlyListenersAttached) {
+      adminOnlyListenersAttached = true;
+      attachListener(FB.db.ref("users"), "value", (uSnap) => {
+        usersMap = uSnap.val() || {};
+        if (document.getElementById("view-admin")?.classList.contains("is-active")) {
+          renderAdminView();
+        }
+      });
+      attachListener(FB.getAdminConfigRef("codeClaims"), "value", (cSnap) => {
+        codeClaimsMap = cSnap.val() || {};
+        if (document.getElementById("view-admin")?.classList.contains("is-active") && activeAdminSubtab === "codes") {
+          renderAdminView();
+        }
+      });
+    }
 
     // 2. Announcement
     attachListener(FB.getAdminConfigRef("announcement"), "value", (snap) => {
