@@ -18,16 +18,16 @@
 
   /* ==================== FALLBACK PHOTO CARDS ==================== */
   const FALLBACK_CARDS = [
-    { id: "card-jennie-ssr", name: "Jennie — Chic & Aura", subtitle: "Spotlight Icon", set: "Idol", rarity: "SSR", image: "assets/cards/jennie-ssr.jpg", ownedCount: 1 },
-    { id: "card-rose-ssr", name: "Rosé — Golden Muse", subtitle: "Paris Couture Glow", set: "Idol", rarity: "SSR", image: "assets/cards/rose-ssr.jpg", ownedCount: 1 },
-    { id: "card-davika-ssr", name: "Mai Davika — Golden Siren", subtitle: "Thai Couture Queen", set: "Glam", rarity: "SSR", image: "assets/cards/davika-ssr.jpg", ownedCount: 1 },
-    { id: "card-lisa-sr", name: "Lisa — Stage & Street", subtitle: "Electric Presence", set: "Idol", rarity: "SR", image: "assets/cards/lisa-sr.jpg", ownedCount: 1 },
-    { id: "card-ryujin-sr", name: "Ryujin — Cool & Charisma", subtitle: "Effortless Edge", set: "Idol", rarity: "SR", image: "assets/cards/ryujin-sr.jpg", ownedCount: 1 },
-    { id: "card-baifern-sr", name: "Baifern — Velvet Rose", subtitle: "Bangkok Starlight", set: "Glam", rarity: "SR", image: "assets/cards/baifern-sr.jpg", ownedCount: 1 },
-    { id: "card-lia-r", name: "Lia — Sweet & Vocal", subtitle: "Velvet Melody", set: "Idol", rarity: "R", image: "assets/cards/lia-r.jpg", ownedCount: 1 },
-    { id: "card-matcha-r", name: "Matcha Cafe Morning", subtitle: "Slow Morning Brew", set: "Chill", rarity: "R", image: "assets/cards/matcha-r.jpg", ownedCount: 1 },
-    { id: "card-desk-n", name: "Cozy Desk Setup", subtitle: "Focus Corner", set: "Chill", rarity: "N", image: "assets/cards/desk-n.jpg", ownedCount: 1 },
-    { id: "card-sunset-n", name: "Sunset Walk", subtitle: "Golden Hour Stroll", set: "Chill", rarity: "N", image: "assets/cards/sunset-n.jpg", ownedCount: 1 }
+    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", ownedCount: 1 },
+    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/rose-ssr.webp", ownedCount: 1 },
+    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SSR", image: "assets/cards/davika-ssr.webp", ownedCount: 1 },
+    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/lisa-sr.webp", ownedCount: 1 },
+    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/ryujin-sr.webp", ownedCount: 1 },
+    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SR", image: "assets/cards/baifern-sr.webp", ownedCount: 1 },
+    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/lia-r.webp", ownedCount: 1 },
+    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "Chill", rarity: "R", image: "assets/cards/matcha-r.webp", ownedCount: 1 },
+    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/desk-n.webp", ownedCount: 1 },
+    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/sunset-n.webp", ownedCount: 1 }
   ];
 
   /* ==================== WEB AUDIO SYNTH SFX ==================== */
@@ -189,13 +189,57 @@
     return card.name.split("—")[0].trim();
   }
 
+  const PASSIVE_SKILLS = [
+    { id: "first_strike", icon: "👑", name: "First Strike", desc: "รอบแรกพลัง +15%" },
+    { id: "comeback", icon: "🔥", name: "Comeback", desc: "แต้มตามหลัง พลัง +22%" },
+    { id: "crit_master", icon: "⚡", name: "Crit Master", desc: "โอกาส CRIT x1.8" },
+    { id: "iron_guard", icon: "🛡️", name: "Iron Counter", desc: "Guard สวนกลับ +20%" },
+    { id: "aura_surge", icon: "✨", name: "Aura Surge", desc: "เก็บ Aura +20% เพิ่ม" },
+    { id: "final_encore", icon: "🌟", name: "Final Encore", desc: "รอบตัดสินพลัง +18%" }
+  ];
+
+  function getCardPassiveSkill(card) {
+    if (!card) return PASSIVE_SKILLS[0];
+    const h = hashString((card.id || "") + "|" + (card.name || ""));
+    return PASSIVE_SKILLS[h % PASSIVE_SKILLS.length];
+  }
+
+  function getCardGroupTag(card) {
+    const sub = String(card?.subtitle || "");
+    const parts = sub.split("·").map((s) => s.trim()).filter(Boolean);
+    return parts[0] || card?.set || "Idol";
+  }
+
+  function getHandSynergy(hand) {
+    if (!Array.isArray(hand) || hand.length === 0) return { label: "", bonusPct: 0 };
+    const groupCounts = {};
+    let ssrCount = 0;
+    hand.forEach((c) => {
+      if (c.rarity === "SSR") ssrCount++;
+      const g = getCardGroupTag(c);
+      if (g && !g.includes("Solo")) {
+        groupCounts[g] = (groupCounts[g] || 0) + 1;
+      }
+    });
+    const topGroup = Object.entries(groupCounts).sort((a, b) => b[1] - a[1])[0];
+    if (topGroup && topGroup[1] >= 2) {
+      return { label: `✨ ${topGroup[0]} Duo/Squad (+12% พลัง)`, bonusPct: 12 };
+    }
+    if (ssrCount >= 2) {
+      return { label: `👑 All-Star SSR (${ssrCount} ใบ · +10% พลัง)`, bonusPct: 10 };
+    }
+    return { label: `🎵 Idol Harmony (+5% พลัง)`, bonusPct: 5 };
+  }
+
   function renderPhotoCardVisual(card, opts = {}) {
     const {
       compact = false,
       showStats = true,
+      showSkill = false,
       hidden = false,
       selected = false,
       used = false,
+      overdrive = false,
       badgeText = "",
       cornerRank = "",
       cornerSuit = "",
@@ -204,6 +248,7 @@
 
     const rLower = String(card?.rarity || "N").toLowerCase();
     const stats = getCardCombatStats(card, opts.useOwnedLevel !== false);
+    const skill = getCardPassiveSkill(card);
 
     if (hidden) {
       return `
@@ -218,16 +263,20 @@
     }
 
     return `
-      <div class="cg-photo-card rarity-${rLower} ${compact ? "is-compact" : ""} ${selected ? "is-selected" : ""} ${used ? "is-used" : ""}">
+      <div class="cg-photo-card rarity-${rLower} ${compact ? "is-compact" : ""} ${selected ? "is-selected" : ""} ${used ? "is-used" : ""} ${overdrive ? "is-overdrive" : ""}">
         <div class="cg-photo-media">
-          <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy" onerror="this.style.opacity='0.15';" />
+          <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />
           <div class="cg-photo-scrim"></div>
           ${
             cornerRank
               ? `<span class="cg-bj-corner ${isRedSuit ? "is-red" : ""}">${escapeHtml(cornerRank)}<small>${escapeHtml(cornerSuit)}</small></span>`
               : `<span class="cg-rarity-tag rarity-${rLower}">${escapeHtml(card.rarity || "N")}</span>`
           }
-          <span class="cg-elem-tag" title="${escapeHtml(stats.element.label)}">${stats.element.icon}</span>
+          ${
+            showStats
+              ? `<span class="cg-power-pill" title="พลังรวม (Total Power)">⚡ ${stats.power}</span>`
+              : `<span class="cg-elem-tag" title="${escapeHtml(stats.element.label)}">${stats.element.icon}</span>`
+          }
           ${badgeText ? `<span class="cg-float-badge">${escapeHtml(badgeText)}</span>` : ""}
         </div>
         <div class="cg-photo-footer">
@@ -237,9 +286,14 @@
               ? `<div class="cg-stat-row">
                    <span title="Attack">⚔️ ${stats.atk}</span>
                    <span title="Defense">🛡️ ${stats.def}</span>
-                   <span title="Speed">⚡ ${stats.spd}</span>
+                   <span title="Speed / Crit">💨 ${stats.spd}</span>
                  </div>`
               : `<div class="cg-photo-set">${escapeHtml(card.set || "Collection")}</div>`
+          }
+          ${
+            showSkill
+              ? `<div class="cg-skill-tag" title="${escapeHtml(skill.desc)}">${skill.icon} ${escapeHtml(skill.name)}: ${escapeHtml(skill.desc)}</div>`
+              : ""
           }
         </div>
       </div>
@@ -270,8 +324,10 @@
     maxRounds: 3,
     playerScore: 0,
     aiScore: 0,
-    playerAura: 40,
-    aiAura: 40,
+    playerAura: 50,
+    aiAura: 50,
+    overdriveLeft: 1,
+    overdriveArmed: false,
     playerHand: [],
     aiHand: [],
     usedPlayerIds: [],
@@ -334,8 +390,10 @@
       round: 1,
       playerScore: 0,
       aiScore: 0,
-      playerAura: 40,
-      aiAura: 40,
+      playerAura: 50,
+      aiAura: 50,
+      overdriveLeft: 1,
+      overdriveArmed: false,
       playerHand: pHand,
       aiHand: aHand,
       usedPlayerIds: [],
@@ -347,20 +405,21 @@
       lastClash: null,
       finished: false,
       matchResult: null,
-      logs: ["เริ่มแมตช์ดวลการ์ด 3 รอบ! เลือกการ์ดและท่าโจมตีเพื่อชิงแต้ม"]
+      logs: ["เริ่มดวลพลังการ์ด 3 รอบ! แตะเลือกการ์ดแล้วกดท่าปะทะได้เลย (มี Overdrive +25% ให้ใช้ 1 ครั้ง!)"]
     };
     renderClashGame();
   }
 
-  function resolveClashRound() {
+  function resolveClashRound(stanceOverride) {
     if (clashState.resolving || clashState.finished) return;
     const pCard = clashState.playerHand[clashState.selectedCardIdx];
     const aCard = clashState.aiHand[clashState.previewAiIdx];
     if (!pCard || !aCard) return;
 
-    const stance = clashState.selectedStance;
+    const stance = stanceOverride || clashState.selectedStance || "strike";
+    clashState.selectedStance = stance;
     if (stance === "burst" && clashState.playerAura < 100) {
-      toast("เกจออร่ายังไม่เต็ม 100% — ใช้ Strike หรือ Guard ก่อนนะ!", "warn");
+      toast("เกจ Aura ยังไม่เต็ม 100% — ใช้ โจมตี หรือ สวนกลับ เพื่อชาร์จก่อนนะ!", "warn");
       return;
     }
 
@@ -370,9 +429,9 @@
     let aiStance = "strike";
     if (clashState.aiAura >= 100 && Math.random() < 0.72) {
       aiStance = "burst";
-    } else if (clashState.difficulty === "boss" && stance === "strike" && Math.random() < 0.38) {
+    } else if (clashState.difficulty === "boss" && stance === "strike" && Math.random() < 0.36) {
       aiStance = "guard";
-    } else if (Math.random() < 0.34) {
+    } else if (Math.random() < 0.32) {
       aiStance = "guard";
     }
 
@@ -382,31 +441,58 @@
     const aStats = {
       ...aRawStats,
       atk: Math.round(aRawStats.atk * diffMeta.mult),
-      def: Math.round(aRawStats.def * diffMeta.mult)
+      def: Math.round(aRawStats.def * diffMeta.mult),
+      power: Math.round(aRawStats.power * diffMeta.mult)
     };
 
+    const pSkill = getCardPassiveSkill(pCard);
+    const synergy = getHandSynergy(clashState.playerHand);
     const pElemMult = getElementMultiplier(pCard, aCard);
     const aElemMult = getElementMultiplier(aCard, pCard);
 
-    // Compute battle scores with Stance triangle & Crit
-    let pMult = 1.0;
+    let pMult = 1 + (synergy.bonusPct || 0) / 100;
     let aMult = 1.0;
-    let stanceNote = "";
+    const notes = [];
 
+    // Overdrive Boost (+25% one-time)
+    let usedOverdrive = false;
+    if (clashState.overdriveArmed && clashState.overdriveLeft > 0) {
+      pMult *= 1.25;
+      clashState.overdriveLeft -= 1;
+      clashState.overdriveArmed = false;
+      usedOverdrive = true;
+      notes.push("⚡ Overdrive +25% พลัง!");
+    }
+
+    // Passive Skill triggers
+    if (pSkill.id === "first_strike" && clashState.round === 1) {
+      pMult *= 1.15;
+      notes.push("👑 First Strike +15%");
+    } else if (pSkill.id === "comeback" && clashState.playerScore < clashState.aiScore) {
+      pMult *= 1.22;
+      notes.push("🔥 Comeback Spirit +22%");
+    } else if (pSkill.id === "final_encore" && clashState.round >= clashState.maxRounds) {
+      pMult *= 1.18;
+      notes.push("🌟 Final Encore +18%");
+    }
+
+    // Stance effects
     if (stance === "burst") {
-      pMult = 1.55;
+      pMult *= 1.6;
       clashState.playerAura = 0;
+      notes.push("🔥 MAX BURST x1.60!");
     } else if (stance === "guard") {
       if (aiStance === "strike") {
-        pMult = 1.28;
-        aMult = 0.78;
-        stanceNote = "🛡️ เคาน์เตอร์สำเร็จ! สะท้อนดาเมจกลับ!";
+        const guardBoost = pSkill.id === "iron_guard" ? 1.48 : 1.3;
+        pMult *= guardBoost;
+        aMult *= 0.78;
+        notes.push(pSkill.id === "iron_guard" ? "🛡️ Iron Counter สวนกลับสุดแรง!" : "🛡️ สวนกลับสำเร็จ +30%!");
       } else if (aiStance === "burst") {
-        pMult = 0.95;
-        aMult = 0.85;
-        stanceNote = "🛡️ ตั้งการ์ดลดดาเมจ Burst!";
+        pMult *= 0.96;
+        aMult *= 0.85;
+        notes.push("🛡️ ตั้งการ์ดลดดาเมจ Burst!");
       } else {
-        stanceNote = "🛡️ ทั้งสองฝ่ายตั้งการ์ดวัดพลัง DEF!";
+        notes.push("🛡️ ทั้งสองฝ่ายตั้งการ์ดวัดพลัง DEF!");
       }
     }
 
@@ -414,25 +500,31 @@
       aMult *= 1.5;
       clashState.aiAura = 0;
     } else if (aiStance === "guard" && stance === "strike") {
-      aMult *= 1.25;
-      pMult *= 0.8;
-      stanceNote = "⚠️ AI ตั้งการ์ดสวนกลับได้!";
+      aMult *= 1.24;
+      pMult *= 0.82;
+      notes.push("⚠️ AI ตั้งการ์ดสวนกลับได้!");
     }
 
-    const pCrit = Math.random() < Math.min(0.45, pStats.spd / 210);
-    const aCrit = Math.random() < Math.min(0.38, aStats.spd / 240);
+    const baseCritChance = Math.min(0.45, pStats.spd / 200);
+    const finalCritChance = pSkill.id === "crit_master" ? Math.min(0.75, baseCritChance * 1.8) : baseCritChance;
+    const pCrit = stance === "burst" || Math.random() < finalCritChance;
+    const aCrit = Math.random() < Math.min(0.36, aStats.spd / 240);
 
-    const pOffense = stance === "guard" ? pStats.def * 1.15 + pStats.atk * 0.45 : pStats.atk * 1.35 + pStats.spd * 0.5;
-    const aOffense = aiStance === "guard" ? aStats.def * 1.15 + aStats.atk * 0.45 : aStats.atk * 1.35 + aStats.spd * 0.5;
+    const pBasePower = stance === "guard"
+      ? pStats.def * 2.2 + pStats.atk * 1.1 + pStats.spd * 1.5
+      : pStats.power;
+    const aBasePower = aiStance === "guard"
+      ? aStats.def * 2.2 + aStats.atk * 1.1 + aStats.spd * 1.5
+      : aStats.power;
 
-    const pDamage = Math.round(pOffense * pMult * pElemMult * (pCrit ? 1.28 : 1) * (0.94 + Math.random() * 0.12));
-    const aDamage = Math.round(aOffense * aMult * aElemMult * (aCrit ? 1.25 : 1) * (0.94 + Math.random() * 0.12));
+    const pDamage = Math.round(pBasePower * pMult * pElemMult * (pCrit ? 1.25 : 1) * (0.95 + Math.random() * 0.1));
+    const aDamage = Math.round(aBasePower * aMult * aElemMult * (aCrit ? 1.22 : 1) * (0.95 + Math.random() * 0.1));
 
     let roundWinner = "draw";
     if (pDamage > aDamage) {
       roundWinner = "player";
       clashState.playerScore += 1;
-      playSfx(pCrit || stance === "burst" ? "crit" : "hit");
+      playSfx(pCrit || stance === "burst" || usedOverdrive ? "crit" : "hit");
     } else if (aDamage > pDamage) {
       roundWinner = "ai";
       clashState.aiScore += 1;
@@ -443,7 +535,8 @@
 
     // Build Aura for next round
     if (stance !== "burst") {
-      clashState.playerAura = Math.min(100, clashState.playerAura + (stance === "guard" ? 45 : 35));
+      const auraGain = (stance === "guard" ? 50 : 40) + (pSkill.id === "aura_surge" ? 20 : 0);
+      clashState.playerAura = Math.min(100, clashState.playerAura + auraGain);
     }
     if (aiStance !== "burst") {
       clashState.aiAura = Math.min(100, clashState.aiAura + (aiStance === "guard" ? 45 : 35));
@@ -452,7 +545,8 @@
     clashState.usedPlayerIds.push(pCard.id);
     clashState.usedAiIds.push(aCard.id);
 
-    const stanceLabel = { strike: "⚔️ Strike", guard: "🛡️ Guard", burst: "✨ Burst" };
+    const stanceLabel = { strike: "⚔️ โจมตี", guard: "🛡️ สวนกลับ", burst: "🔥 ไม้ตาย" };
+    const stanceNote = notes.join(" · ");
     clashState.lastClash = {
       round: clashState.round,
       pCard,
@@ -532,24 +626,34 @@
 
     const pCard = clashState.playerHand[clashState.selectedCardIdx] || clashState.playerHand[0];
     const aCard = clashState.aiHand[clashState.previewAiIdx] || clashState.aiHand[0];
+    const diffMeta = CLASH_DIFFICULTY[clashState.difficulty] || CLASH_DIFFICULTY.pro;
+    const synergy = getHandSynergy(clashState.playerHand);
+    const pStats = getCardCombatStats(pCard, clashState.deckMode === "owned");
+    const aStats = getCardCombatStats(aCard, false);
     const elemMult = getElementMultiplier(pCard, aCard);
-    const elemHint =
-      elemMult > 1
-        ? `<span class="cg-adv-pill is-good">ธาตุได้เปรียบ +25% 🔥</span>`
-        : elemMult < 1
-        ? `<span class="cg-adv-pill is-bad">ธาตุเสียเปรียบ -15% ⚠️</span>`
-        : `<span class="cg-adv-pill">ธาตุสูสี 1.0×</span>`;
+    const estPlayerPower = Math.round(
+      pStats.power * (1 + synergy.bonusPct / 100) * (clashState.overdriveArmed ? 1.25 : 1) * elemMult
+    );
+    const estAiPower = Math.round(aStats.power * diffMeta.mult);
+    const pBarPct = Math.max(18, Math.min(82, Math.round((estPlayerPower / Math.max(1, estPlayerPower + estAiPower)) * 100)));
+    const powerOutlook =
+      estPlayerPower >= estAiPower * 1.06
+        ? `<span class="cg-adv-pill is-good">⚡ พลังนำ +${estPlayerPower - estAiPower} ได้เปรียบ!</span>`
+        : estPlayerPower <= estAiPower * 0.94
+        ? `<span class="cg-adv-pill is-bad">⚡ ตามอยู่ ${estAiPower - estPlayerPower} — ลอง Guard หรือ Overdrive!</span>`
+        : `<span class="cg-adv-pill">⚡ พลังสูสี! วัดกันที่ท่า &amp; CRIT</span>`;
 
     const last = clashState.lastClash;
-    const diffMeta = CLASH_DIFFICULTY[clashState.difficulty] || CLASH_DIFFICULTY.pro;
+    const lastTotal = last ? Math.max(1, last.pDamage + last.aDamage) : 1;
+    const lastPlayerPct = last ? Math.max(15, Math.min(85, Math.round((last.pDamage / lastTotal) * 100))) : 50;
 
     host.innerHTML = `
       <article class="bento-card cg-arena-card">
         <div class="cg-top-bar">
           <div class="card-title-group">
-            <span class="card-badge badge-violet">PHOTO CARD BATTLE</span>
-            <h2 class="card-title">⚔️ Card Clash 3v3</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">เลือกการ์ดรูปสุดแกร่ง + ท่าโจมตี ดวล 3 รอบ ชิงเหรียญกาชา (🔥&gt;⚡&gt;🌊&gt;🔥 · 💎↔🌙)</p>
+            <span class="card-badge badge-violet">IDOL POWER BATTLE</span>
+            <h2 class="card-title">⚔️ Card Clash — ดวลพลังไอดอล 3 รอบ</h2>
+            <p class="view-subtitle" style="margin:2px 0 0;">เลือกการ์ดพลังสูง + กดท่าปะทะในคลิกเดียว! ชนะ 2 ใน 3 รอบรับเหรียญกาชา</p>
           </div>
           <div class="cg-top-controls">
             <span class="count-pill">🔥 Streak ${clashStats.streak} (Best ${clashStats.bestStreak})</span>
@@ -564,6 +668,7 @@
             <span class="cg-strip-label">เด็ค:</span>
             <button type="button" class="pill-chip ${clashState.deckMode === "draft" ? "is-active" : ""}" data-clash-deck="draft">🎲 สุ่มดราฟต์ 5 ใบ</button>
             <button type="button" class="pill-chip ${clashState.deckMode === "owned" ? "is-active" : ""}" data-clash-deck="owned">💎 การ์ดในคลังฉัน</button>
+            <span class="cg-synergy-pill">${escapeHtml(synergy.label)}</span>
           </div>
           <div class="cg-chip-group">
             <span class="cg-strip-label">ระดับ:</span>
@@ -630,43 +735,72 @@
             <span class="cg-fighter-tag">การ์ดที่คุณส่งลงสนาม</span>
             ${renderPhotoCardVisual(clashState.finished && last ? last.pCard : pCard, {
               useOwnedLevel: clashState.deckMode === "owned",
-              badgeText: last ? `${last.pDamage}${last.pCrit ? " CRIT!" : ""}` : ""
+              showSkill: true,
+              overdrive: !clashState.finished && clashState.overdriveArmed,
+              badgeText: last ? `⚡ ${last.pDamage}${last.pCrit ? " CRIT!" : ""}` : ""
             })}
           </div>
 
           <div class="cg-vs-column">
             <div class="cg-vs-badge">VS</div>
-            ${!clashState.finished ? elemHint : ""}
+
+            ${
+              !clashState.finished
+                ? `<div class="cg-power-meter-box">
+                    <div class="cg-power-meter-nums">
+                      <strong class="is-player-pwr">⚡ ${estPlayerPower}</strong>
+                      <span class="quiet-meta">พลังปะทะ</span>
+                      <strong class="is-ai-pwr">${estAiPower} ⚡</strong>
+                    </div>
+                    <div class="cg-power-meter-track">
+                      <div class="cg-power-meter-fill" style="width:${pBarPct}%;"></div>
+                    </div>
+                    ${powerOutlook}
+                  </div>`
+                : ""
+            }
+
             ${
               last
                 ? `<div class="cg-last-clash-box">
                     <div class="cg-last-clash-nums">
-                      <span class="${last.roundWinner === "player" ? "is-win-num" : ""}">${last.pStance} · ${last.pDamage}</span>
+                      <span class="${last.roundWinner === "player" ? "is-win-num" : ""}">${last.pStance} · ⚡${last.pDamage}${last.pCrit ? " 💥" : ""}</span>
                       <span>vs</span>
-                      <span class="${last.roundWinner === "ai" ? "is-win-num" : ""}">${last.aStance} · ${last.aDamage}</span>
+                      <span class="${last.roundWinner === "ai" ? "is-win-num" : ""}">${last.aStance} · ⚡${last.aDamage}${last.aCrit ? " 💥" : ""}</span>
+                    </div>
+                    <div class="cg-power-meter-track is-result">
+                      <div class="cg-power-meter-fill ${last.roundWinner === "player" ? "is-win" : "is-lose"}" style="width:${lastPlayerPct}%;"></div>
                     </div>
                     ${last.stanceNote ? `<div class="cg-stance-note">${escapeHtml(last.stanceNote)}</div>` : ""}
                   </div>`
-                : `<div class="cg-last-clash-box">เลือกการ์ดด้านล่าง + ท่าต่อสู้ แล้วกดปุ่มปะทะเลย!</div>`
+                : `<div class="cg-last-clash-box">แตะเลือกการ์ดด้านล่าง แล้วกดปุ่มท่าเพื่อปะทะทันที!</div>`
             }
 
             ${
               !clashState.finished
-                ? `<div class="cg-stance-picker">
-                    <button type="button" class="cg-stance-btn ${clashState.selectedStance === "strike" ? "is-active" : ""}" data-clash-stance="strike">
-                      <span>⚔️ Strike</span>
-                      <small>โจมตีเต็มแรง</small>
+                ? `<div class="cg-quick-moves">
+                    <button type="button" class="cg-move-btn is-strike" data-clash-move="strike">
+                      <span>⚔️ โจมตี</span>
+                      <small>วัดพลังตรงๆ (+40% Aura)</small>
                     </button>
-                    <button type="button" class="cg-stance-btn ${clashState.selectedStance === "guard" ? "is-active" : ""}" data-clash-stance="guard">
-                      <span>🛡️ Guard</span>
-                      <small>สวนกลับ Strike</small>
+                    <button type="button" class="cg-move-btn is-guard" data-clash-move="guard">
+                      <span>🛡️ สวนกลับ</span>
+                      <small>ชนะทางโจมตี +30% (+50% Aura)</small>
                     </button>
-                    <button type="button" class="cg-stance-btn is-burst ${clashState.selectedStance === "burst" ? "is-active" : ""}" data-clash-stance="burst" ${clashState.playerAura < 100 ? "disabled" : ""}>
-                      <span>✨ Burst</span>
-                      <small>${clashState.playerAura >= 100 ? "1.55× พร้อมใช้!" : `ออร่า ${clashState.playerAura}%`}</small>
+                    <button type="button" class="cg-move-btn is-burst" data-clash-move="burst" ${clashState.playerAura < 100 ? "disabled" : ""}>
+                      <span>🔥 ไม้ตาย MAX BURST</span>
+                      <small>${clashState.playerAura >= 100 ? "พลัง x1.60 + การันตี CRIT!" : `สะสม Aura ${clashState.playerAura}/100%`}</small>
                     </button>
                   </div>
-                  <button type="button" class="btn-pill btn-violet cg-fight-cta" id="cg-clash-fight-btn">⚔️ ปะทะเลย! (CLASH)</button>`
+                  <button type="button" class="btn-pill ${clashState.overdriveArmed ? "btn-gacha-gold" : "btn-ghost"} btn-sm cg-overdrive-btn" id="cg-overdrive-btn" ${clashState.overdriveLeft <= 0 ? "disabled" : ""}>
+                    ${
+                      clashState.overdriveLeft <= 0
+                        ? "⚡ ใช้ Overdrive ในเกมนี้แล้ว"
+                        : clashState.overdriveArmed
+                        ? "⚡ Overdrive เปิดอยู่! (+25% พลังรอบนี้ — กดยกเลิก)"
+                        : "⚡ เปิด Overdrive (+25% พลัง · ใช้ได้ 1 ครั้ง/เกม)"
+                    }
+                  </button>`
                 : ""
             }
           </div>
@@ -675,7 +809,8 @@
             <span class="cg-fighter-tag is-ai-tag">คู่แข่งรอบนี้ (AI)</span>
             ${renderPhotoCardVisual(clashState.finished && last ? last.aCard : aCard, {
               useOwnedLevel: false,
-              badgeText: last ? `${last.aDamage}${last.aCrit ? " CRIT!" : ""}` : ""
+              showSkill: false,
+              badgeText: last ? `⚡ ${last.aDamage}${last.aCrit ? " CRIT!" : ""}` : ""
             })}
           </div>
         </div>
@@ -715,7 +850,19 @@
     });
     host.querySelector("#cg-clash-new-btn")?.addEventListener("click", startNewClashMatch);
     host.querySelector("#cg-clash-rematch-btn")?.addEventListener("click", startNewClashMatch);
-    host.querySelector("#cg-clash-fight-btn")?.addEventListener("click", resolveClashRound);
+    host.querySelector("#cg-overdrive-btn")?.addEventListener("click", () => {
+      if (clashState.overdriveLeft <= 0) return;
+      clashState.overdriveArmed = !clashState.overdriveArmed;
+      playSfx(clashState.overdriveArmed ? "crit" : "flip");
+      renderClashGame();
+    });
+
+    host.querySelectorAll("[data-clash-move]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        resolveClashRound(btn.dataset.clashMove);
+      });
+    });
 
     host.querySelectorAll("[data-clash-deck]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -918,7 +1065,7 @@
             <span class="cg-fighter-tag is-ai-tag">ผู้ท้าชิงใบใหม่</span>
             <div class="cg-photo-card ${isRevealed || hiloState.hintRevealed ? `rarity-${rRightLower}` : "rarity-mystery"}">
               <div class="cg-photo-media">
-                <img src="${escapeHtml(hiloState.rightCard.image)}" alt="${escapeHtml(hiloState.rightCard.name)}" onerror="this.style.opacity='0.15';" />
+                <img src="${escapeHtml(hiloState.rightCard.image)}" alt="${escapeHtml(hiloState.rightCard.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />
                 <div class="cg-photo-scrim"></div>
                 <span class="cg-rarity-tag ${isRevealed || hiloState.hintRevealed ? `rarity-${rRightLower}` : "rarity-mystery"}">
                   ${isRevealed || hiloState.hintRevealed ? escapeHtml(hiloState.rightCard.rarity) : "???"}
@@ -1395,7 +1542,7 @@
                       <small>MYHAVEN</small>
                     </div>
                     <div class="memory-face memory-front rarity-${rLower}">
-                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none';" />
+                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
                       <span class="memory-front-label">${escapeHtml(item.name.split("—")[0].trim())}</span>
                     </div>
                   </div>

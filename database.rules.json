@@ -54,6 +54,14 @@
       }
     },
 
+    "trades": {
+      ".read": "auth != null",
+      "$tradeId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['id', 'fromUid', 'fromName', 'offerCardId', 'wantCardId', 'status', 'createdAt'])"
+      }
+    },
+
     "users": {
       "$uid": {
         "gacha": {

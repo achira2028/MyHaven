@@ -8488,3 +8488,587 @@ html[data-theme="dark"] .gacha-daily-broken-note {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== CARD TRADING SYSTEM ==================== */
+.gacha-trade-alert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.95), rgba(236, 252, 203, 0.95));
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gacha-trade-alert-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+}
+
+.gacha-trade-empty-card {
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gacha-trade-empty-ico {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.gacha-trade-error-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(251, 146, 60, 0.14);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  color: #C2410C;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.gacha-trade-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.gacha-trade-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gacha-trade-preview-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 12px;
+}
+
+.gacha-trade-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gacha-trade-slot-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.gacha-trade-slot strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gacha-trade-slot small {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.gacha-trade-arrow {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #8B5CF6;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.gacha-trade-submit-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.gacha-trade-submit-row .text-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.gacha-trade-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gacha-trade-picker-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gacha-trade-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+
+.gacha-trade-search-input {
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+  max-width: 170px;
+}
+
+.gacha-trade-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+.gacha-trade-pick-btn {
+  padding: 4px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: var(--bg-card);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gacha-trade-pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.gacha-trade-pick-btn.is-picked {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.28);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.gacha-trade-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gacha-trade-mini-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.gacha-trade-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gacha-trade-mini-thumb .gacha-rarity-chip {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.58rem;
+  padding: 1px 5px;
+}
+
+.gacha-trade-qty-chip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(24, 24, 27, 0.78);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.gacha-trade-mini-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gacha-trade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gacha-trade-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gacha-trade-item.is-accepted {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.gacha-trade-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gacha-trade-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.gacha-trade-status-pill {
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--ink-muted);
+}
+
+.gacha-trade-status-pill.is-open {
+  background: rgba(245, 158, 11, 0.16);
+  color: #B45309;
+}
+
+.gacha-trade-status-pill.is-accepted {
+  background: rgba(34, 197, 94, 0.16);
+  color: #15803D;
+}
+
+.gacha-trade-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.gacha-trade-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gacha-trade-side-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.gacha-trade-own-tag {
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.gacha-trade-own-tag.has-card {
+  background: rgba(34, 197, 94, 0.16);
+  color: #15803D;
+}
+
+.gacha-trade-own-tag.no-card {
+  background: rgba(239, 68, 68, 0.14);
+  color: #B91C1C;
+}
+
+.gacha-trade-note {
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: var(--bg-card);
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+}
+
+.gacha-trade-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Dark Mode Overrides for Card Trading */
+html[data-theme="dark"] .gacha-trade-alert-pill {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(132, 204, 22, 0.2));
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #A7F3D0;
+}
+
+html[data-theme="dark"] .gacha-trade-error-banner {
+  background: rgba(251, 146, 60, 0.16);
+  color: #FDBA74;
+}
+
+html[data-theme="dark"] .gacha-trade-pick-btn.is-picked {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: #A78BFA;
+}
+
+html[data-theme="dark"] .gacha-trade-status-pill.is-open {
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+html[data-theme="dark"] .gacha-trade-status-pill.is-accepted,
+html[data-theme="dark"] .gacha-trade-own-tag.has-card {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86EFAC;
+}
+
+html[data-theme="dark"] .gacha-trade-own-tag.no-card {
+  background: rgba(239, 68, 68, 0.22);
+  color: #FCA5A5;
+}
+
+@media (max-width: 960px) {
+  .gacha-trade-layout,
+  .gacha-trade-pickers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .gacha-trade-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================== IDOL POWER BATTLE UPGRADES ==================== */
+.cg-power-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(4px);
+}
+
+.cg-photo-card.is-overdrive {
+  box-shadow: 0 0 0 3px #F59E0B, 0 0 26px rgba(245, 158, 11, 0.55) !important;
+  transform: translateY(-3px) scale(1.02);
+}
+
+.cg-skill-tag {
+  margin-top: 5px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  color: #6D28D9;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cg-synergy-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.14));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #6D28D9;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cg-power-meter-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cg-power-meter-nums {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.cg-power-meter-nums .is-player-pwr {
+  color: #7C3AED;
+  font-weight: 800;
+}
+
+.cg-power-meter-nums .is-ai-pwr {
+  color: #EA580C;
+  font-weight: 800;
+}
+
+.cg-power-meter-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.3), rgba(239, 68, 68, 0.45));
+  overflow: hidden;
+}
+
+.cg-power-meter-track.is-result {
+  height: 7px;
+  margin-top: 6px;
+}
+
+.cg-power-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #8B5CF6, #A855F7);
+  transition: width 0.28s ease;
+}
+
+.cg-power-meter-fill.is-win {
+  background: linear-gradient(90deg, #22C55E, #84CC16);
+}
+
+.cg-power-meter-fill.is-lose {
+  background: linear-gradient(90deg, #F97316, #EF4444);
+}
+
+.cg-quick-moves {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cg-move-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 11px 10px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.cg-move-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+.cg-move-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.cg-move-btn span {
+  font-size: 0.88rem;
+}
+
+.cg-move-btn small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.cg-move-btn.is-strike {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+}
+
+.cg-move-btn.is-guard {
+  background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+}
+
+.cg-move-btn.is-burst {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+}
+
+.cg-move-btn.is-burst:disabled {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  border-color: var(--border-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.cg-overdrive-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+html[data-theme="dark"] .cg-skill-tag {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .cg-synergy-pill {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(245, 158, 11, 0.18));
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #DDD6FE;
+}
+
+html[data-theme="dark"] .cg-power-meter-nums .is-player-pwr {
+  color: #C4B5FD;
+}
+
+html[data-theme="dark"] .cg-power-meter-nums .is-ai-pwr {
+  color: #FDBA74;
+}

@@ -115,263 +115,263 @@
 
   const DEFAULT_CARDS = [
     // --- Original 8 Starter Cards ---
-    { id: "card-jennie-ssr", name: "Jennie — Chic & Aura", subtitle: "Spotlight Icon", set: "Idol", rarity: "SSR", image: "assets/cards/jennie-ssr.jpg", isDefault: true },
-    { id: "card-lisa-sr", name: "Lisa — Stage & Street", subtitle: "Electric Presence", set: "Idol", rarity: "SR", image: "assets/cards/lisa-sr.jpg", isDefault: true },
-    { id: "card-ryujin-sr", name: "Ryujin — Cool & Charisma", subtitle: "Effortless Edge", set: "Idol", rarity: "SR", image: "assets/cards/ryujin-sr.jpg", isDefault: true },
-    { id: "card-lia-r", name: "Lia — Sweet & Vocal", subtitle: "Velvet Melody", set: "Idol", rarity: "R", image: "assets/cards/lia-r.jpg", isDefault: true },
-    { id: "card-matcha-r", name: "Matcha Cafe Morning", subtitle: "Slow Morning Brew", set: "Chill", rarity: "R", image: "assets/cards/matcha-r.jpg", isDefault: true },
-    { id: "card-desk-n", name: "Cozy Desk Setup", subtitle: "Focus Corner", set: "Chill", rarity: "N", image: "assets/cards/desk-n.jpg", isDefault: true },
-    { id: "card-sunset-n", name: "Sunset Walk", subtitle: "Golden Hour Stroll", set: "Chill", rarity: "N", image: "assets/cards/sunset-n.jpg", isDefault: true },
-    { id: "card-lofi-n", name: "Midnight Lo-Fi", subtitle: "Late Night Beats", set: "Chill", rarity: "N", image: "assets/cards/lofi-n.jpg", isDefault: true },
+    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", isDefault: true },
+    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/lisa-sr.webp", isDefault: true },
+    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/ryujin-sr.webp", isDefault: true },
+    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/lia-r.webp", isDefault: true },
+    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "Chill", rarity: "R", image: "assets/cards/matcha-r.webp", isDefault: true },
+    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/desk-n.webp", isDefault: true },
+    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "Chill", rarity: "N", image: "assets/cards/sunset-n.webp", isDefault: true },
+    { id: "card-lofi-n", name: "Pun — Daily Snap", subtitle: "BNK48 · T-Pop", set: "Chill", rarity: "N", image: "assets/cards/lofi-n.webp", isDefault: true },
 
     // --- K-Pop & Asian Glam Icons (Idol Set) ---
-    { id: "card-rose-ssr", name: "Rosé — Golden Muse", subtitle: "Paris Couture Glow", set: "Idol", rarity: "SSR", image: "assets/cards/rose-ssr.jpg", isDefault: true },
-    { id: "card-jisoo-ssr", name: "Jisoo — Velvet Allure", subtitle: "Dior Muse Elegance", set: "Idol", rarity: "SSR", image: "assets/cards/jisoo-ssr.jpg", isDefault: true },
-    { id: "card-karina-ssr", name: "Karina — Cyber Siren", subtitle: "Runway Aura", set: "Idol", rarity: "SSR", image: "assets/cards/karina-ssr.jpg", isDefault: true },
-    { id: "card-wonyoung-ssr", name: "Wonyoung — Angelic Glam", subtitle: "Spotlight Princess", set: "Idol", rarity: "SSR", image: "assets/cards/wonyoung-ssr.jpg", isDefault: true },
-    { id: "card-winter-sr", name: "Winter — Frost Chic", subtitle: "Stage Shimmer", set: "Idol", rarity: "SR", image: "assets/cards/winter-sr.jpg", isDefault: true },
-    { id: "card-yujin-sr", name: "An Yujin — Starlit Grace", subtitle: "Red Carpet Poise", set: "Idol", rarity: "SR", image: "assets/cards/yujin-sr.jpg", isDefault: true },
-    { id: "card-sana-sr", name: "Sana — Radiant Charm", subtitle: "Velvet Smile", set: "Idol", rarity: "SR", image: "assets/cards/sana-sr.jpg", isDefault: true },
-    { id: "card-momo-sr", name: "Momo — Midnight Groove", subtitle: "Dance Queen Aura", set: "Idol", rarity: "SR", image: "assets/cards/momo-sr.jpg", isDefault: true },
-    { id: "card-tzuyu-sr", name: "Tzuyu — Evening Elegance", subtitle: "Couture Silhouette", set: "Idol", rarity: "SR", image: "assets/cards/tzuyu-sr.jpg", isDefault: true },
-    { id: "card-nayeon-r", name: "Nayeon — Pop Sparkle", subtitle: "Summer Glow", set: "Idol", rarity: "R", image: "assets/cards/nayeon-r.jpg", isDefault: true },
-    { id: "card-mina-r", name: "Mina — Swan Allure", subtitle: "Ballet Chic", set: "Idol", rarity: "R", image: "assets/cards/mina-r.jpg", isDefault: true },
-    { id: "card-chaewon-sr", name: "Chaewon — Fierce Chic", subtitle: "Stage Spotlight", set: "Idol", rarity: "SR", image: "assets/cards/chaewon-sr.jpg", isDefault: true },
-    { id: "card-kazuha-r", name: "Kazuha — Graceful Poise", subtitle: "Minimalist Muse", set: "Idol", rarity: "R", image: "assets/cards/kazuha-r.jpg", isDefault: true },
-    { id: "card-yunjin-r", name: "Huh Yunjin — Hot Girl Vibe", subtitle: "Rockstar Glam", set: "Idol", rarity: "R", image: "assets/cards/yunjin-r.jpg", isDefault: true },
-    { id: "card-miyeon-r", name: "Miyeon — Royal Rose", subtitle: "Velvet Gaze", set: "Idol", rarity: "R", image: "assets/cards/miyeon-r.jpg", isDefault: true },
-    { id: "card-minnie-sr", name: "Minnie — Dreamy Siren", subtitle: "Thai-KPop Icon", set: "Idol", rarity: "SR", image: "assets/cards/minnie-sr.jpg", isDefault: true },
-    { id: "card-yuqi-r", name: "Yuqi — Crimson Spark", subtitle: "Bold Charisma", set: "Idol", rarity: "R", image: "assets/cards/yuqi-r.jpg", isDefault: true },
-    { id: "card-shuhua-n", name: "Shuhua — Pure Allure", subtitle: "Soft Spotlight", set: "Idol", rarity: "N", image: "assets/cards/shuhua-n.jpg", isDefault: true },
-    { id: "card-yeji-sr", name: "Yeji — Feline Fierce", subtitle: "Cat-Eye Charisma", set: "Idol", rarity: "SR", image: "assets/cards/yeji-sr.jpg", isDefault: true },
-    { id: "card-yuna-r", name: "Yuna — Sunset Stunner", subtitle: "Runway Energy", set: "Idol", rarity: "R", image: "assets/cards/yuna-r.jpg", isDefault: true },
-    { id: "card-ningning-r", name: "Ningning — Neon Glamour", subtitle: "Vocal Diva", set: "Idol", rarity: "R", image: "assets/cards/ningning-r.jpg", isDefault: true },
-    { id: "card-giselle-n", name: "Giselle — Tokyo Luxe", subtitle: "Effortless Cool", set: "Idol", rarity: "N", image: "assets/cards/giselle-n.jpg", isDefault: true },
-    { id: "card-hwasa-sr", name: "Hwasa — Sultry Queen", subtitle: "Bold Stage Diva", set: "Idol", rarity: "SR", image: "assets/cards/hwasa-sr.jpg", isDefault: true },
-    { id: "card-sunmi-r", name: "Sunmi — Siren Night", subtitle: "Neon Pop Icon", set: "Idol", rarity: "R", image: "assets/cards/sunmi-r.jpg", isDefault: true },
-    { id: "card-somi-r", name: "Jeon Somi — Golden Blonde", subtitle: "California Glam", set: "Idol", rarity: "R", image: "assets/cards/somi-r.jpg", isDefault: true },
-    { id: "card-iu-sr", name: "IU — Velvet Starlight", subtitle: "Timeless Muse", set: "Idol", rarity: "SR", image: "assets/cards/iu-sr.jpg", isDefault: true },
-    { id: "card-suzy-r", name: "Bae Suzy — Classic Allure", subtitle: "Cinematic Grace", set: "Idol", rarity: "R", image: "assets/cards/suzy-r.jpg", isDefault: true },
-    { id: "card-taeyeon-r", name: "Taeyeon — Silver Siren", subtitle: "Vocal Legend", set: "Idol", rarity: "R", image: "assets/cards/taeyeon-r.jpg", isDefault: true },
-    { id: "card-seulgi-n", name: "Seulgi — Velvet Edge", subtitle: "Artistic Chic", set: "Idol", rarity: "N", image: "assets/cards/seulgi-n.jpg", isDefault: true },
-    { id: "card-joy-r", name: "Joy — Cherry Glamour", subtitle: "Radiant Diva", set: "Idol", rarity: "R", image: "assets/cards/joy-r.jpg", isDefault: true },
-    { id: "card-irene-sr", name: "Irene — Crimson Muse", subtitle: "Visual Perfection", set: "Idol", rarity: "SR", image: "assets/cards/irene-sr.jpg", isDefault: true },
+    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/rose-ssr.webp", isDefault: true },
+    { id: "card-jisoo-ssr", name: "Sana — Spotlight Queen", subtitle: "TWICE · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/jisoo-ssr.webp", isDefault: true },
+    { id: "card-karina-ssr", name: "Momo — Spotlight Queen", subtitle: "TWICE · K-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/karina-ssr.webp", isDefault: true },
+    { id: "card-wonyoung-ssr", name: "Jennis — Spotlight Queen", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "SSR", image: "assets/cards/wonyoung-ssr.webp", isDefault: true },
+    { id: "card-winter-sr", name: "Mina — Stage Shimmer", subtitle: "TWICE · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/winter-sr.webp", isDefault: true },
+    { id: "card-yujin-sr", name: "Jihyo — Stage Shimmer", subtitle: "TWICE · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/yujin-sr.webp", isDefault: true },
+    { id: "card-sana-sr", name: "Kim Chaewon — Stage Shimmer", subtitle: "LE SSERAFIM · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/sana-sr.webp", isDefault: true },
+    { id: "card-momo-sr", name: "Mobile — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "SR", image: "assets/cards/momo-sr.webp", isDefault: true },
+    { id: "card-tzuyu-sr", name: "Sakura — Stage Shimmer", subtitle: "LE SSERAFIM · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/tzuyu-sr.webp", isDefault: true },
+    { id: "card-nayeon-r", name: "Huh Yunjin — Sweet Melody", subtitle: "LE SSERAFIM · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/nayeon-r.webp", isDefault: true },
+    { id: "card-mina-r", name: "Yeji — Sweet Melody", subtitle: "ITZY · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/mina-r.webp", isDefault: true },
+    { id: "card-chaewon-sr", name: "Music — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "SR", image: "assets/cards/chaewon-sr.webp", isDefault: true },
+    { id: "card-kazuha-r", name: "Ryujin — Sweet Melody", subtitle: "ITZY · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/kazuha-r.webp", isDefault: true },
+    { id: "card-yunjin-r", name: "Yuna — Sweet Melody", subtitle: "ITZY · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/yunjin-r.webp", isDefault: true },
+    { id: "card-miyeon-r", name: "Chaeryeong — Sweet Melody", subtitle: "ITZY · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/miyeon-r.webp", isDefault: true },
+    { id: "card-minnie-sr", name: "Orn — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "SR", image: "assets/cards/minnie-sr.webp", isDefault: true },
+    { id: "card-yuqi-r", name: "Miyeon — Sweet Melody", subtitle: "(G)I-DLE · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/yuqi-r.webp", isDefault: true },
+    { id: "card-shuhua-n", name: "Soyeon — Daily Snap", subtitle: "(G)I-DLE · K-Pop", set: "Idol", rarity: "N", image: "assets/cards/shuhua-n.webp", isDefault: true },
+    { id: "card-yeji-sr", name: "Yuqi — Stage Shimmer", subtitle: "(G)I-DLE · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/yeji-sr.webp", isDefault: true },
+    { id: "card-yuna-r", name: "Namneung — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/yuna-r.webp", isDefault: true },
+    { id: "card-ningning-r", name: "Shuhua — Sweet Melody", subtitle: "(G)I-DLE · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/ningning-r.webp", isDefault: true },
+    { id: "card-giselle-n", name: "Chungha — Daily Snap", subtitle: "K-Pop Solo", set: "Idol", rarity: "N", image: "assets/cards/giselle-n.webp", isDefault: true },
+    { id: "card-hwasa-sr", name: "Sunmi — Stage Shimmer", subtitle: "K-Pop Solo", set: "Idol", rarity: "SR", image: "assets/cards/hwasa-sr.webp", isDefault: true },
+    { id: "card-sunmi-r", name: "Tarwaan — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/sunmi-r.webp", isDefault: true },
+    { id: "card-somi-r", name: "Moonbyul — Sweet Melody", subtitle: "MAMAMOO · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/somi-r.webp", isDefault: true },
+    { id: "card-iu-sr", name: "Wheein — Stage Shimmer", subtitle: "MAMAMOO · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/iu-sr.webp", isDefault: true },
+    { id: "card-suzy-r", name: "Jennie — Starry Smile #2", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/suzy-r.webp", isDefault: true },
+    { id: "card-taeyeon-r", name: "Pupe — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Idol", rarity: "R", image: "assets/cards/taeyeon-r.webp", isDefault: true },
+    { id: "card-seulgi-n", name: "Jisoo — Backstage Glow #2", subtitle: "BLACKPINK · K-Pop", set: "Idol", rarity: "N", image: "assets/cards/seulgi-n.webp", isDefault: true },
+    { id: "card-joy-r", name: "Winter — Starry Smile #2", subtitle: "aespa · K-Pop", set: "Idol", rarity: "R", image: "assets/cards/joy-r.webp", isDefault: true },
+    { id: "card-irene-sr", name: "Ningning — Chic Encore #2", subtitle: "aespa · K-Pop", set: "Idol", rarity: "SR", image: "assets/cards/irene-sr.webp", isDefault: true },
 
     // --- Thai & Global Red-Carpet / Fashion Glam Icons (Glam Set) ---
-    { id: "card-hansohee-ssr", name: "Han So-hee — Noir Allure", subtitle: "Editorial Icon", set: "Glam", rarity: "SSR", image: "assets/cards/hansohee-ssr.jpg", isDefault: true },
-    { id: "card-davika-ssr", name: "Mai Davika — Golden Siren", subtitle: "Thai Couture Queen", set: "Glam", rarity: "SSR", image: "assets/cards/davika-ssr.jpg", isDefault: true },
-    { id: "card-baifern-sr", name: "Baifern — Velvet Rose", subtitle: "Bangkok Starlight", set: "Glam", rarity: "SR", image: "assets/cards/baifern-sr.jpg", isDefault: true },
-    { id: "card-yaya-r", name: "Yaya Urassaya — Parisian Chic", subtitle: "Luxury Muse", set: "Glam", rarity: "R", image: "assets/cards/yaya-r.jpg", isDefault: true },
-    { id: "card-bella-r", name: "Bella Ranee — Royal Glow", subtitle: "Timeless Grace", set: "Glam", rarity: "R", image: "assets/cards/bella-r.jpg", isDefault: true },
-    { id: "card-chompoo-r", name: "Chompoo Araya — Cannes Diva", subtitle: "Red Carpet Legend", set: "Glam", rarity: "R", image: "assets/cards/chompoo-r.jpg", isDefault: true },
-    { id: "card-songhyekyo-r", name: "Song Hye-kyo — Silk Elegance", subtitle: "K-Drama Muse", set: "Glam", rarity: "R", image: "assets/cards/songhyekyo-r.jpg", isDefault: true },
-    { id: "card-margot-ssr", name: "Margot Robbie — Hollywood Glow", subtitle: "Silver Screen Icon", set: "Glam", rarity: "SSR", image: "assets/cards/margot-ssr.jpg", isDefault: true },
-    { id: "card-zendaya-ssr", name: "Zendaya — Met Gala Muse", subtitle: "High Fashion Aura", set: "Glam", rarity: "SSR", image: "assets/cards/zendaya-ssr.jpg", isDefault: true },
-    { id: "card-dualipa-sr", name: "Dua Lipa — Disco Siren", subtitle: "Future Nostalgia Glam", set: "Glam", rarity: "SR", image: "assets/cards/dualipa-sr.jpg", isDefault: true },
-    { id: "card-sydney-sr", name: "Sydney Sweeney — Golden Hour", subtitle: "Cinema Bombshell", set: "Glam", rarity: "SR", image: "assets/cards/sydney-sr.jpg", isDefault: true },
-    { id: "card-anadearmas-r", name: "Ana de Armas — Havana Allure", subtitle: "Noir Glamour", set: "Glam", rarity: "R", image: "assets/cards/anadearmas-r.jpg", isDefault: true },
-    { id: "card-scarlett-r", name: "Scarlett Johansson — Scarlet Silk", subtitle: "Classic Bombshell", set: "Glam", rarity: "R", image: "assets/cards/scarlett-r.jpg", isDefault: true },
-    { id: "card-galgadot-r", name: "Gal Gadot — Amber Goddess", subtitle: "Red Carpet Radiance", set: "Glam", rarity: "R", image: "assets/cards/galgadot-r.jpg", isDefault: true },
-    { id: "card-sabrina-r", name: "Sabrina Carpenter — Espresso Glam", subtitle: "Pop Sweetheart", set: "Glam", rarity: "R", image: "assets/cards/sabrina-r.jpg", isDefault: true },
-    { id: "card-madison-n", name: "Madison Beer — Midnight Velvet", subtitle: "Dreamy Pop Muse", set: "Glam", rarity: "N", image: "assets/cards/madison-n.jpg", isDefault: true },
-    { id: "card-taylor-n", name: "Taylor Swift — Bejeweled Night", subtitle: "Stadium Sparkle", set: "Glam", rarity: "N", image: "assets/cards/taylor-n.jpg", isDefault: true },
-    { id: "card-ariana-n", name: "Ariana Grande — Moonlight Diva", subtitle: "Glamour Pop", set: "Glam", rarity: "N", image: "assets/cards/ariana-n.jpg", isDefault: true },
-    { id: "card-selena-n", name: "Selena Gomez — Rare Beauty", subtitle: "Soft Glam Glow", set: "Glam", rarity: "N", image: "assets/cards/selena-n.jpg", isDefault: true },
-    { id: "card-kendall-n", name: "Kendall Jenner — Runway Chic", subtitle: "Supermodel Poise", set: "Glam", rarity: "N", image: "assets/cards/kendall-n.jpg", isDefault: true },
-    { id: "card-bellahadid-n", name: "Bella Hadid — Cannes Noir", subtitle: "Editorial Siren", set: "Glam", rarity: "N", image: "assets/cards/bellahadid-n.jpg", isDefault: true },
-    { id: "card-gigihadid-n", name: "Gigi Hadid — Golden Runway", subtitle: "Sunlit Supermodel", set: "Glam", rarity: "N", image: "assets/cards/gigihadid-n.jpg", isDefault: true },
-    { id: "card-emily-n", name: "Emily Ratajkowski — Vogue Edge", subtitle: "Runway Confidence", set: "Glam", rarity: "N", image: "assets/cards/emily-n.jpg", isDefault: true },
-    { id: "card-megantheestallion-n", name: "Megan — Hot Girl Aura", subtitle: "Stage Fire", set: "Glam", rarity: "N", image: "assets/cards/megantheestallion-n.jpg", isDefault: true },
-    { id: "card-olivia-n", name: "Olivia Rodrigo — Violet Punk", subtitle: "Guts Glam", set: "Glam", rarity: "N", image: "assets/cards/olivia-n.jpg", isDefault: true },
+    { id: "card-hansohee-ssr", name: "Fond — Spotlight Queen", subtitle: "BNK48 · T-Pop", set: "Glam", rarity: "SSR", image: "assets/cards/hansohee-ssr.webp", isDefault: true },
+    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SSR", image: "assets/cards/davika-ssr.webp", isDefault: true },
+    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "Glam", rarity: "SR", image: "assets/cards/baifern-sr.webp", isDefault: true },
+    { id: "card-yaya-r", name: "Sana — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/yaya-r.webp", isDefault: true },
+    { id: "card-bella-r", name: "Wee — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "Glam", rarity: "R", image: "assets/cards/bella-r.webp", isDefault: true },
+    { id: "card-chompoo-r", name: "Momo — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/chompoo-r.webp", isDefault: true },
+    { id: "card-songhyekyo-r", name: "Mina — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/songhyekyo-r.webp", isDefault: true },
+    { id: "card-margot-ssr", name: "Jihyo — Golden Aura #2", subtitle: "TWICE · K-Pop", set: "Glam", rarity: "SSR", image: "assets/cards/margot-ssr.webp", isDefault: true },
+    { id: "card-zendaya-ssr", name: "Ink Waruntorn — Spotlight Queen", subtitle: "T-Pop Solo", set: "Glam", rarity: "SSR", image: "assets/cards/zendaya-ssr.webp", isDefault: true },
+    { id: "card-dualipa-sr", name: "Sakura — Chic Encore #2", subtitle: "LE SSERAFIM · K-Pop", set: "Glam", rarity: "SR", image: "assets/cards/dualipa-sr.webp", isDefault: true },
+    { id: "card-sydney-sr", name: "Huh Yunjin — Chic Encore #2", subtitle: "LE SSERAFIM · K-Pop", set: "Glam", rarity: "SR", image: "assets/cards/sydney-sr.webp", isDefault: true },
+    { id: "card-anadearmas-r", name: "Yeji — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/anadearmas-r.webp", isDefault: true },
+    { id: "card-scarlett-r", name: "MILLI — Sweet Melody", subtitle: "T-Pop Solo", set: "Glam", rarity: "R", image: "assets/cards/scarlett-r.webp", isDefault: true },
+    { id: "card-galgadot-r", name: "Yuna — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/galgadot-r.webp", isDefault: true },
+    { id: "card-sabrina-r", name: "Chaeryeong — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "Glam", rarity: "R", image: "assets/cards/sabrina-r.webp", isDefault: true },
+    { id: "card-madison-n", name: "Miyeon — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "Glam", rarity: "N", image: "assets/cards/madison-n.webp", isDefault: true },
+    { id: "card-taylor-n", name: "Zom Marie — Daily Snap", subtitle: "T-Pop Solo", set: "Glam", rarity: "N", image: "assets/cards/taylor-n.webp", isDefault: true },
+    { id: "card-ariana-n", name: "Soyeon — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "Glam", rarity: "N", image: "assets/cards/ariana-n.webp", isDefault: true },
+    { id: "card-selena-n", name: "Yuqi — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "Glam", rarity: "N", image: "assets/cards/selena-n.webp", isDefault: true },
+    { id: "card-kendall-n", name: "Shuhua — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "Glam", rarity: "N", image: "assets/cards/kendall-n.webp", isDefault: true },
+    { id: "card-bellahadid-n", name: "BNK48 Stage — Daily Snap", subtitle: "BNK48 · T-Pop", set: "Glam", rarity: "N", image: "assets/cards/bellahadid-n.webp", isDefault: true },
+    { id: "card-gigihadid-n", name: "Chungha — Backstage Glow #2", subtitle: "K-Pop Solo", set: "Glam", rarity: "N", image: "assets/cards/gigihadid-n.webp", isDefault: true },
+    { id: "card-emily-n", name: "Sunmi — Backstage Glow #2", subtitle: "K-Pop Solo", set: "Glam", rarity: "N", image: "assets/cards/emily-n.webp", isDefault: true },
+    { id: "card-megantheestallion-n", name: "Moonbyul — Backstage Glow #2", subtitle: "MAMAMOO · K-Pop", set: "Glam", rarity: "N", image: "assets/cards/megantheestallion-n.webp", isDefault: true },
+    { id: "card-olivia-n", name: "Cherprang — Backstage Glow #2", subtitle: "BNK48 · T-Pop", set: "Glam", rarity: "N", image: "assets/cards/olivia-n.webp", isDefault: true },
 
     // --- 24 High-Rarity Summer Swimwear / Resort Editorial Cards (10 SSR + 14 SR) ---
-    { id: "card-summer-01-ssr", name: "Malibu Sunset — Golden Swim", subtitle: "Beach Resort Couture", set: "Summer", rarity: "SSR", image: "assets/cards/summer-01-ssr.jpg", isDefault: true },
-    { id: "card-summer-02-ssr", name: "Santorini Pool — Pearl Wave", subtitle: "Mediterranean Glow", set: "Summer", rarity: "SSR", image: "assets/cards/summer-02-ssr.jpg", isDefault: true },
-    { id: "card-summer-03-ssr", name: "Miami Swim Week — Runway Gold", subtitle: "Resort Fashion Show", set: "Summer", rarity: "SSR", image: "assets/cards/summer-03-ssr.jpg", isDefault: true },
-    { id: "card-summer-04-ssr", name: "Phuket Horizon — Tropical Muse", subtitle: "Andaman Breeze", set: "Summer", rarity: "SSR", image: "assets/cards/summer-04-ssr.jpg", isDefault: true },
-    { id: "card-summer-05-ssr", name: "Capri Riviera — Sunlit Silk", subtitle: "Italian Summer", set: "Summer", rarity: "SSR", image: "assets/cards/summer-05-ssr.jpg", isDefault: true },
-    { id: "card-summer-06-ssr", name: "Bali Infinity — Poolside Aura", subtitle: "Resort Editorial", set: "Summer", rarity: "SSR", image: "assets/cards/summer-06-ssr.jpg", isDefault: true },
-    { id: "card-summer-07-ssr", name: "Bondi Wave — Ocean Siren", subtitle: "Coastal Glamour", set: "Summer", rarity: "SSR", image: "assets/cards/summer-07-ssr.jpg", isDefault: true },
-    { id: "card-summer-08-ssr", name: "Cote d'Azur — Riviera Chic", subtitle: "French Summer", set: "Summer", rarity: "SSR", image: "assets/cards/summer-08-ssr.jpg", isDefault: true },
-    { id: "card-summer-09-ssr", name: "Okinawa Pearl — Coral Breeze", subtitle: "Island Radiance", set: "Summer", rarity: "SSR", image: "assets/cards/summer-09-ssr.jpg", isDefault: true },
-    { id: "card-summer-10-ssr", name: "Hawaii Aloha — Sunset Glow", subtitle: "Golden Coast", set: "Summer", rarity: "SSR", image: "assets/cards/summer-10-ssr.jpg", isDefault: true },
+    { id: "card-summer-01-ssr", name: "Wheein — Golden Aura #2", subtitle: "MAMAMOO · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-01-ssr.webp", isDefault: true },
+    { id: "card-summer-02-ssr", name: "Jennie — Starlight Muse #3", subtitle: "BLACKPINK · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-02-ssr.webp", isDefault: true },
+    { id: "card-summer-03-ssr", name: "Jisoo — Starlight Muse #3", subtitle: "BLACKPINK · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-03-ssr.webp", isDefault: true },
+    { id: "card-summer-04-ssr", name: "Pun — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-04-ssr.webp", isDefault: true },
+    { id: "card-summer-05-ssr", name: "Winter — Starlight Muse #3", subtitle: "aespa · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-05-ssr.webp", isDefault: true },
+    { id: "card-summer-06-ssr", name: "Ningning — Starlight Muse #3", subtitle: "aespa · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-06-ssr.webp", isDefault: true },
+    { id: "card-summer-07-ssr", name: "Jang Wonyoung — Starlight Muse #3", subtitle: "IVE · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-07-ssr.webp", isDefault: true },
+    { id: "card-summer-08-ssr", name: "Jennis — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-08-ssr.webp", isDefault: true },
+    { id: "card-summer-09-ssr", name: "An Yujin — Starlight Muse #3", subtitle: "IVE · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-09-ssr.webp", isDefault: true },
+    { id: "card-summer-10-ssr", name: "Sana — Starlight Muse #3", subtitle: "TWICE · K-Pop", set: "Summer", rarity: "SSR", image: "assets/cards/summer-10-ssr.webp", isDefault: true },
 
-    { id: "card-summer-11-sr", name: "Poolside Mojito — Lime Spark", subtitle: "Summer Lounge", set: "Summer", rarity: "SR", image: "assets/cards/summer-11-sr.jpg", isDefault: true },
-    { id: "card-summer-12-sr", name: "Palm Springs — Pastel Cabana", subtitle: "Retro Resort", set: "Summer", rarity: "SR", image: "assets/cards/summer-12-sr.jpg", isDefault: true },
-    { id: "card-summer-13-sr", name: "Lagoon Breeze — Azure Wave", subtitle: "Crystal Coast", set: "Summer", rarity: "SR", image: "assets/cards/summer-13-sr.jpg", isDefault: true },
-    { id: "card-summer-14-sr", name: "Yacht Club — Summer Deck", subtitle: "Sea Horizon", set: "Summer", rarity: "SR", image: "assets/cards/summer-14-sr.jpg", isDefault: true },
-    { id: "card-summer-15-sr", name: "Copacabana — Samba Sun", subtitle: "Rio Beach Vibes", set: "Summer", rarity: "SR", image: "assets/cards/summer-15-sr.jpg", isDefault: true },
-    { id: "card-summer-16-sr", name: "Ibiza Glow — Sunset Beach", subtitle: "Island Energy", set: "Summer", rarity: "SR", image: "assets/cards/summer-16-sr.jpg", isDefault: true },
-    { id: "card-summer-17-sr", name: "Waikiki Surf — Wave Rider", subtitle: "Aloha Spirit", set: "Summer", rarity: "SR", image: "assets/cards/summer-17-sr.jpg", isDefault: true },
-    { id: "card-summer-18-sr", name: "Maldives Blue — Coral Deck", subtitle: "Overwater Villa", set: "Summer", rarity: "SR", image: "assets/cards/summer-18-sr.jpg", isDefault: true },
-    { id: "card-summer-19-sr", name: "Amalfi Lemon — Coast Chic", subtitle: "Sunny Escape", set: "Summer", rarity: "SR", image: "assets/cards/summer-19-sr.jpg", isDefault: true },
-    { id: "card-summer-20-sr", name: "Jeju Breeze — Ocean Walk", subtitle: "Island Summer", set: "Summer", rarity: "SR", image: "assets/cards/summer-20-sr.jpg", isDefault: true },
-    { id: "card-summer-21-sr", name: "Sanya Bay — Golden Sand", subtitle: "Tropical Sun", set: "Summer", rarity: "SR", image: "assets/cards/summer-21-sr.jpg", isDefault: true },
-    { id: "card-summer-22-sr", name: "Gold Coast — Sunburst", subtitle: "Aussie Summer", set: "Summer", rarity: "SR", image: "assets/cards/summer-22-sr.jpg", isDefault: true },
-    { id: "card-summer-23-sr", name: "Cancun Wave — Turquoise Aura", subtitle: "Caribbean Glow", set: "Summer", rarity: "SR", image: "assets/cards/summer-23-sr.jpg", isDefault: true },
-    { id: "card-summer-24-sr", name: "Hua Hin Dawn — Peach Horizon", subtitle: "Thai Coast Vibes", set: "Summer", rarity: "SR", image: "assets/cards/summer-24-sr.jpg", isDefault: true },
+    { id: "card-summer-11-sr", name: "Momo — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-11-sr.webp", isDefault: true },
+    { id: "card-summer-12-sr", name: "Mobile — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-12-sr.webp", isDefault: true },
+    { id: "card-summer-13-sr", name: "Mina — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-13-sr.webp", isDefault: true },
+    { id: "card-summer-14-sr", name: "Jihyo — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-14-sr.webp", isDefault: true },
+    { id: "card-summer-15-sr", name: "Sakura — Velvet Charm #3", subtitle: "LE SSERAFIM · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-15-sr.webp", isDefault: true },
+    { id: "card-summer-16-sr", name: "Music — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-16-sr.webp", isDefault: true },
+    { id: "card-summer-17-sr", name: "Huh Yunjin — Velvet Charm #3", subtitle: "LE SSERAFIM · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-17-sr.webp", isDefault: true },
+    { id: "card-summer-18-sr", name: "Yeji — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-18-sr.webp", isDefault: true },
+    { id: "card-summer-19-sr", name: "Yuna — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-19-sr.webp", isDefault: true },
+    { id: "card-summer-20-sr", name: "Namneung — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-20-sr.webp", isDefault: true },
+    { id: "card-summer-21-sr", name: "Chaeryeong — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-21-sr.webp", isDefault: true },
+    { id: "card-summer-22-sr", name: "Miyeon — Velvet Charm #3", subtitle: "(G)I-DLE · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-22-sr.webp", isDefault: true },
+    { id: "card-summer-23-sr", name: "Soyeon — Velvet Charm #3", subtitle: "(G)I-DLE · K-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-23-sr.webp", isDefault: true },
+    { id: "card-summer-24-sr", name: "Fond — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "Summer", rarity: "SR", image: "assets/cards/summer-24-sr.webp", isDefault: true },
 
     // --- 12 High-Rarity Luxe Couture / Runway Collection Cards (6 SSR + 6 SR) ---
-    { id: "card-luxe-01-ssr", name: "Angel Runway — Pearl Wings", subtitle: "Haute Couture Show", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-01-ssr.jpg", isDefault: true },
-    { id: "card-luxe-02-ssr", name: "Paris Atelier — Velvet Lace", subtitle: "Midnight Runway", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-02-ssr.jpg", isDefault: true },
-    { id: "card-luxe-03-ssr", name: "Chantilly Noir — Rose Silk", subtitle: "Editorial Glamour", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-03-ssr.jpg", isDefault: true },
-    { id: "card-luxe-04-ssr", name: "Golden Corset — Spotlight", subtitle: "Runway Muse", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-04-ssr.jpg", isDefault: true },
-    { id: "card-luxe-05-ssr", name: "Champagne Satin — Evening Glow", subtitle: "Silk Lounge Couture", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-05-ssr.jpg", isDefault: true },
-    { id: "card-luxe-06-ssr", name: "Ivory Couture — Crystal Aura", subtitle: "Grand Finale", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-06-ssr.jpg", isDefault: true },
-    { id: "card-luxe-07-sr", name: "Blush Ribbon — Soft Lace", subtitle: "Pastel Boudoir Chic", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-07-sr.jpg", isDefault: true },
-    { id: "card-luxe-08-sr", name: "Milan Catwalk — Sheer Elegance", subtitle: "Fashion Week Star", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-08-sr.jpg", isDefault: true },
-    { id: "card-luxe-09-sr", name: "Studio Velvet — Warm Glow", subtitle: "Portrait Muse", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-09-sr.jpg", isDefault: true },
-    { id: "card-luxe-10-sr", name: "Ruby Corset — Velvet Night", subtitle: "Bold Silhouette", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-10-sr.jpg", isDefault: true },
-    { id: "card-luxe-11-sr", name: "Pearl Silk — Morning Lounge", subtitle: "Luxury Editorial", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-11-sr.jpg", isDefault: true },
-    { id: "card-luxe-12-sr", name: "Parisian Muse — Couture Finale", subtitle: "Runway Radiance", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-12-sr.jpg", isDefault: true },
+    { id: "card-luxe-01-ssr", name: "Yuqi — Starlight Muse #3", subtitle: "(G)I-DLE · K-Pop", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-01-ssr.webp", isDefault: true },
+    { id: "card-luxe-02-ssr", name: "Shuhua — Starlight Muse #3", subtitle: "(G)I-DLE · K-Pop", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-02-ssr.webp", isDefault: true },
+    { id: "card-luxe-03-ssr", name: "Chungha — Starlight Muse #3", subtitle: "K-Pop Solo", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-03-ssr.webp", isDefault: true },
+    { id: "card-luxe-04-ssr", name: "Wee — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-04-ssr.webp", isDefault: true },
+    { id: "card-luxe-05-ssr", name: "Sunmi — Starlight Muse #3", subtitle: "K-Pop Solo", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-05-ssr.webp", isDefault: true },
+    { id: "card-luxe-06-ssr", name: "Moonbyul — Starlight Muse #3", subtitle: "MAMAMOO · K-Pop", set: "Luxe", rarity: "SSR", image: "assets/cards/luxe-06-ssr.webp", isDefault: true },
+    { id: "card-luxe-07-sr", name: "Wheein — Velvet Charm #3", subtitle: "MAMAMOO · K-Pop", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-07-sr.webp", isDefault: true },
+    { id: "card-luxe-08-sr", name: "Ink Waruntorn — Chic Encore #2", subtitle: "T-Pop Solo", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-08-sr.webp", isDefault: true },
+    { id: "card-luxe-09-sr", name: "Jennie — Neon Spark #4", subtitle: "BLACKPINK · K-Pop", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-09-sr.webp", isDefault: true },
+    { id: "card-luxe-10-sr", name: "Jisoo — Neon Spark #4", subtitle: "BLACKPINK · K-Pop", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-10-sr.webp", isDefault: true },
+    { id: "card-luxe-11-sr", name: "Winter — Neon Spark #4", subtitle: "aespa · K-Pop", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-11-sr.webp", isDefault: true },
+    { id: "card-luxe-12-sr", name: "Zom Marie — Chic Encore #2", subtitle: "T-Pop Solo", set: "Luxe", rarity: "SR", image: "assets/cards/luxe-12-sr.webp", isDefault: true },
 
     // --- 24 High-Rarity Celebrity & Supermodel Angel Runway Cards (10 SSR + 14 SR) ---
-    { id: "card-angel-01-ssr", name: "Adriana Lima — Angel Wing", subtitle: "Runway Legend", set: "Angel", rarity: "SSR", image: "assets/cards/angel-01-ssr.jpg", isDefault: true },
-    { id: "card-angel-02-ssr", name: "Alessandra Ambrosio — Golden Lace", subtitle: "Couture Icon", set: "Angel", rarity: "SSR", image: "assets/cards/angel-02-ssr.jpg", isDefault: true },
-    { id: "card-angel-03-ssr", name: "Candice Swanepoel — Pearl Aura", subtitle: "Sunlit Angel", set: "Angel", rarity: "SSR", image: "assets/cards/angel-03-ssr.jpg", isDefault: true },
-    { id: "card-angel-04-ssr", name: "Miranda Kerr — Silk Radiance", subtitle: "Runway Darling", set: "Angel", rarity: "SSR", image: "assets/cards/angel-04-ssr.jpg", isDefault: true },
-    { id: "card-angel-05-ssr", name: "Barbara Palvin — Velvet Rose", subtitle: "Budapest Siren", set: "Angel", rarity: "SSR", image: "assets/cards/angel-05-ssr.jpg", isDefault: true },
-    { id: "card-angel-06-ssr", name: "Elsa Hosk — Nordic Couture", subtitle: "Runway Muse", set: "Angel", rarity: "SSR", image: "assets/cards/angel-06-ssr.jpg", isDefault: true },
-    { id: "card-angel-07-ssr", name: "Taylor Hill — Midnight Star", subtitle: "Editorial Angel", set: "Angel", rarity: "SSR", image: "assets/cards/angel-07-ssr.jpg", isDefault: true },
-    { id: "card-angel-08-ssr", name: "Irina Shayk — Scarlet Silk", subtitle: "High Fashion Diva", set: "Angel", rarity: "SSR", image: "assets/cards/angel-08-ssr.jpg", isDefault: true },
-    { id: "card-angel-09-ssr", name: "Rosie Huntington — Champagne Glow", subtitle: "British Couture", set: "Angel", rarity: "SSR", image: "assets/cards/angel-09-ssr.jpg", isDefault: true },
-    { id: "card-angel-10-ssr", name: "Gisele Bündchen — Golden Runway", subtitle: "Supermodel Legend", set: "Angel", rarity: "SSR", image: "assets/cards/angel-10-ssr.jpg", isDefault: true },
+    { id: "card-angel-01-ssr", name: "Ningning — Velvet Icon #4", subtitle: "aespa · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-01-ssr.webp", isDefault: true },
+    { id: "card-angel-02-ssr", name: "Jang Wonyoung — Velvet Icon #4", subtitle: "IVE · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-02-ssr.webp", isDefault: true },
+    { id: "card-angel-03-ssr", name: "An Yujin — Velvet Icon #4", subtitle: "IVE · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-03-ssr.webp", isDefault: true },
+    { id: "card-angel-04-ssr", name: "BNK48 Stage — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-04-ssr.webp", isDefault: true },
+    { id: "card-angel-05-ssr", name: "Sana — Velvet Icon #4", subtitle: "TWICE · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-05-ssr.webp", isDefault: true },
+    { id: "card-angel-06-ssr", name: "Momo — Velvet Icon #4", subtitle: "TWICE · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-06-ssr.webp", isDefault: true },
+    { id: "card-angel-07-ssr", name: "Sakura — Velvet Icon #4", subtitle: "LE SSERAFIM · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-07-ssr.webp", isDefault: true },
+    { id: "card-angel-08-ssr", name: "Cherprang — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-08-ssr.webp", isDefault: true },
+    { id: "card-angel-09-ssr", name: "Huh Yunjin — Velvet Icon #4", subtitle: "LE SSERAFIM · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-09-ssr.webp", isDefault: true },
+    { id: "card-angel-10-ssr", name: "Yeji — Velvet Icon #4", subtitle: "ITZY · K-Pop", set: "Angel", rarity: "SSR", image: "assets/cards/angel-10-ssr.webp", isDefault: true },
 
-    { id: "card-angel-11-sr", name: "Sara Sampaio — Velvet Allure", subtitle: "Lisbon Glamour", set: "Angel", rarity: "SR", image: "assets/cards/angel-11-sr.jpg", isDefault: true },
-    { id: "card-angel-12-sr", name: "Josephine Skriver — Crystal Chic", subtitle: "Runway Spark", set: "Angel", rarity: "SR", image: "assets/cards/angel-12-sr.jpg", isDefault: true },
-    { id: "card-angel-13-sr", name: "Romee Strijd — Pastel Dream", subtitle: "Dutch Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-13-sr.jpg", isDefault: true },
-    { id: "card-angel-14-sr", name: "Jasmine Tookes — Fantasy Glow", subtitle: "Diamond Runway", set: "Angel", rarity: "SR", image: "assets/cards/angel-14-sr.jpg", isDefault: true },
-    { id: "card-angel-15-sr", name: "Lais Ribeiro — Golden Horizon", subtitle: "Rio Couture", set: "Angel", rarity: "SR", image: "assets/cards/angel-15-sr.jpg", isDefault: true },
-    { id: "card-angel-16-sr", name: "Martha Hunt — Satin Spotlight", subtitle: "Catwalk Poise", set: "Angel", rarity: "SR", image: "assets/cards/angel-16-sr.jpg", isDefault: true },
-    { id: "card-angel-17-sr", name: "Stella Maxwell — Neon Glamour", subtitle: "Editorial Edge", set: "Angel", rarity: "SR", image: "assets/cards/angel-17-sr.jpg", isDefault: true },
-    { id: "card-angel-18-sr", name: "Heidi Klum — Starlit Couture", subtitle: "Runway Queen", set: "Angel", rarity: "SR", image: "assets/cards/angel-18-sr.jpg", isDefault: true },
-    { id: "card-angel-19-sr", name: "Karlie Kloss — Parisian Grace", subtitle: "Haute Couture", set: "Angel", rarity: "SR", image: "assets/cards/angel-19-sr.jpg", isDefault: true },
-    { id: "card-angel-20-sr", name: "Behati Prinsloo — Rock Angel", subtitle: "Effortless Chic", set: "Angel", rarity: "SR", image: "assets/cards/angel-20-sr.jpg", isDefault: true },
-    { id: "card-angel-21-sr", name: "Doutzen Kroes — Ivory Satin", subtitle: "Classic Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-21-sr.jpg", isDefault: true },
-    { id: "card-angel-22-sr", name: "Lily Aldridge — Velvet Spark", subtitle: "Runway Muse", set: "Angel", rarity: "SR", image: "assets/cards/angel-22-sr.jpg", isDefault: true },
-    { id: "card-angel-23-sr", name: "Shanina Shaik — Bronze Glow", subtitle: "Resort Glamour", set: "Angel", rarity: "SR", image: "assets/cards/angel-23-sr.jpg", isDefault: true },
-    { id: "card-angel-24-sr", name: "Grace Elizabeth — Pearl Silk", subtitle: "Next-Gen Angel", set: "Angel", rarity: "SR", image: "assets/cards/angel-24-sr.jpg", isDefault: true },
+    { id: "card-angel-11-sr", name: "Yuna — Neon Spark #4", subtitle: "ITZY · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-11-sr.webp", isDefault: true },
+    { id: "card-angel-12-sr", name: "Pun — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-12-sr.webp", isDefault: true },
+    { id: "card-angel-13-sr", name: "Chaeryeong — Neon Spark #4", subtitle: "ITZY · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-13-sr.webp", isDefault: true },
+    { id: "card-angel-14-sr", name: "Miyeon — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-14-sr.webp", isDefault: true },
+    { id: "card-angel-15-sr", name: "Soyeon — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-15-sr.webp", isDefault: true },
+    { id: "card-angel-16-sr", name: "Mobile — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-16-sr.webp", isDefault: true },
+    { id: "card-angel-17-sr", name: "Yuqi — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-17-sr.webp", isDefault: true },
+    { id: "card-angel-18-sr", name: "Shuhua — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-18-sr.webp", isDefault: true },
+    { id: "card-angel-19-sr", name: "Chungha — Neon Spark #4", subtitle: "K-Pop Solo", set: "Angel", rarity: "SR", image: "assets/cards/angel-19-sr.webp", isDefault: true },
+    { id: "card-angel-20-sr", name: "Music — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-20-sr.webp", isDefault: true },
+    { id: "card-angel-21-sr", name: "Sunmi — Neon Spark #4", subtitle: "K-Pop Solo", set: "Angel", rarity: "SR", image: "assets/cards/angel-21-sr.webp", isDefault: true },
+    { id: "card-angel-22-sr", name: "Moonbyul — Neon Spark #4", subtitle: "MAMAMOO · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-22-sr.webp", isDefault: true },
+    { id: "card-angel-23-sr", name: "Wheein — Neon Spark #4", subtitle: "MAMAMOO · K-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-23-sr.webp", isDefault: true },
+    { id: "card-angel-24-sr", name: "Fond — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "Angel", rarity: "SR", image: "assets/cards/angel-24-sr.webp", isDefault: true },
 
     // --- 15 High-Rarity Velvet Noir / After-Dark Red-Carpet Couture Cards (8 SSR + 7 SR) ---
-    { id: "card-noir-01-ssr", name: "Monica Bellucci — Velvet Noir", subtitle: "Italian Cinema Icon", set: "Noir", rarity: "SSR", image: "assets/cards/noir-01-ssr.jpg", isDefault: true },
-    { id: "card-noir-02-ssr", name: "Megan Fox — Midnight Glamour", subtitle: "Red Carpet Siren", set: "Noir", rarity: "SSR", image: "assets/cards/noir-02-ssr.jpg", isDefault: true },
-    { id: "card-noir-03-ssr", name: "Salma Hayek — Crimson Evening", subtitle: "Cannes Couture", set: "Noir", rarity: "SSR", image: "assets/cards/noir-03-ssr.jpg", isDefault: true },
-    { id: "card-noir-04-ssr", name: "Eiza González — Noir Silk", subtitle: "Hollywood Allure", set: "Noir", rarity: "SSR", image: "assets/cards/noir-04-ssr.jpg", isDefault: true },
-    { id: "card-noir-05-ssr", name: "Alexandra Daddario — Sapphire Gaze", subtitle: "Evening Glamour", set: "Noir", rarity: "SSR", image: "assets/cards/noir-05-ssr.jpg", isDefault: true },
-    { id: "card-noir-06-ssr", name: "Dua Lipa — Met Gala Noir", subtitle: "High Fashion Edge", set: "Noir", rarity: "SSR", image: "assets/cards/noir-06-ssr.jpg", isDefault: true },
-    { id: "card-noir-07-ssr", name: "Rihanna — Diamond Couture", subtitle: "Met Gala Legend", set: "Noir", rarity: "SSR", image: "assets/cards/noir-07-ssr.jpg", isDefault: true },
-    { id: "card-noir-08-ssr", name: "Beyoncé — Golden Spotlight", subtitle: "Stage Diva Icon", set: "Noir", rarity: "SSR", image: "assets/cards/noir-08-ssr.jpg", isDefault: true },
-    { id: "card-noir-09-sr", name: "Priyanka Chopra — Cannes Velvet", subtitle: "Global Glamour", set: "Noir", rarity: "SR", image: "assets/cards/noir-09-sr.jpg", isDefault: true },
-    { id: "card-noir-10-sr", name: "Deepika Padukone — Emerald Gown", subtitle: "Cannes Couture", set: "Noir", rarity: "SR", image: "assets/cards/noir-10-sr.jpg", isDefault: true },
-    { id: "card-noir-11-sr", name: "Aishwarya Rai — Royal Noir", subtitle: "Red Carpet Queen", set: "Noir", rarity: "SR", image: "assets/cards/noir-11-sr.jpg", isDefault: true },
-    { id: "card-noir-12-sr", name: "Eva Green — Gothic Velvet", subtitle: "Cinematic Allure", set: "Noir", rarity: "SR", image: "assets/cards/noir-12-sr.jpg", isDefault: true },
-    { id: "card-noir-13-sr", name: "Charlize Theron — Liquid Gold", subtitle: "Couture Icon", set: "Noir", rarity: "SR", image: "assets/cards/noir-13-sr.jpg", isDefault: true },
-    { id: "card-noir-14-sr", name: "Angelina Jolie — Noir Elegance", subtitle: "Timeless Siren", set: "Noir", rarity: "SR", image: "assets/cards/noir-14-sr.jpg", isDefault: true },
-    { id: "card-noir-15-sr", name: "Penélope Cruz — Scarlet Silk", subtitle: "Madrid Glamour", set: "Noir", rarity: "SR", image: "assets/cards/noir-15-sr.jpg", isDefault: true },
+    { id: "card-noir-01-ssr", name: "Jennie — Crown Edition #5", subtitle: "BLACKPINK · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-01-ssr.webp", isDefault: true },
+    { id: "card-noir-02-ssr", name: "Jisoo — Crown Edition #5", subtitle: "BLACKPINK · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-02-ssr.webp", isDefault: true },
+    { id: "card-noir-03-ssr", name: "Winter — Crown Edition #5", subtitle: "aespa · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-03-ssr.webp", isDefault: true },
+    { id: "card-noir-04-ssr", name: "Wee — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-04-ssr.webp", isDefault: true },
+    { id: "card-noir-05-ssr", name: "Ningning — Crown Edition #5", subtitle: "aespa · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-05-ssr.webp", isDefault: true },
+    { id: "card-noir-06-ssr", name: "Jang Wonyoung — Crown Edition #5", subtitle: "IVE · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-06-ssr.webp", isDefault: true },
+    { id: "card-noir-07-ssr", name: "An Yujin — Crown Edition #5", subtitle: "IVE · K-Pop", set: "Noir", rarity: "SSR", image: "assets/cards/noir-07-ssr.webp", isDefault: true },
+    { id: "card-noir-08-ssr", name: "Ink Waruntorn — Starlight Muse #3", subtitle: "T-Pop Solo", set: "Noir", rarity: "SSR", image: "assets/cards/noir-08-ssr.webp", isDefault: true },
+    { id: "card-noir-09-sr", name: "Sana — Dreamy Poise #5", subtitle: "TWICE · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-09-sr.webp", isDefault: true },
+    { id: "card-noir-10-sr", name: "Momo — Dreamy Poise #5", subtitle: "TWICE · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-10-sr.webp", isDefault: true },
+    { id: "card-noir-11-sr", name: "Sakura — Dreamy Poise #5", subtitle: "LE SSERAFIM · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-11-sr.webp", isDefault: true },
+    { id: "card-noir-12-sr", name: "Zom Marie — Velvet Charm #3", subtitle: "T-Pop Solo", set: "Noir", rarity: "SR", image: "assets/cards/noir-12-sr.webp", isDefault: true },
+    { id: "card-noir-13-sr", name: "Yuna — Dreamy Poise #5", subtitle: "ITZY · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-13-sr.webp", isDefault: true },
+    { id: "card-noir-14-sr", name: "Chaeryeong — Dreamy Poise #5", subtitle: "ITZY · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-14-sr.webp", isDefault: true },
+    { id: "card-noir-15-sr", name: "Miyeon — Dreamy Poise #5", subtitle: "(G)I-DLE · K-Pop", set: "Noir", rarity: "SR", image: "assets/cards/noir-15-sr.webp", isDefault: true },
 
     // --- 50 Thai & Global Glamorous Sirens Cards (15 SSR + 20 SR + 10 R + 5 N) ---
-    { id: "card-siren-01-ssr", name: "Ploy Chermarn — Velvet Allure", subtitle: "Thai Cinema Diva", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-01-ssr.jpg", isDefault: true },
-    { id: "card-siren-02-ssr", name: "Kimberley Anne — Rose Couture", subtitle: "Bangkok Glamour", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-02-ssr.jpg", isDefault: true },
-    { id: "card-siren-03-ssr", name: "Taew Natapohn — Silk Radiance", subtitle: "Thai Elegance", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-03-ssr.jpg", isDefault: true },
-    { id: "card-siren-04-ssr", name: "Aum Patcharapa — Queen of Glam", subtitle: "Thai Icon", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-04-ssr.jpg", isDefault: true },
-    { id: "card-siren-05-ssr", name: "Mew Nittha — Pearl Glow", subtitle: "Couture Muse", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-05-ssr.jpg", isDefault: true },
-    { id: "card-siren-06-ssr", name: "Punpun Sutatta — Velvet Spark", subtitle: "Bangkok Icon", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-06-ssr.jpg", isDefault: true },
-    { id: "card-siren-07-ssr", name: "Violette Wautier — Indie Siren", subtitle: "Stage Glamour", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-07-ssr.jpg", isDefault: true },
-    { id: "card-siren-08-ssr", name: "Mint Chalida — Satin Grace", subtitle: "Editorial Muse", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-08-ssr.jpg", isDefault: true },
-    { id: "card-siren-09-ssr", name: "Bow Maylada — Golden Smile", subtitle: "Thai Starlight", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-09-ssr.jpg", isDefault: true },
-    { id: "card-siren-10-ssr", name: "Toey Jarinporn — Sweet Chic", subtitle: "Bangkok Muse", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-10-ssr.jpg", isDefault: true },
-    { id: "card-siren-11-ssr", name: "Poo Praya — Cannes Siren", subtitle: "Global Thai Diva", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-11-ssr.jpg", isDefault: true },
-    { id: "card-siren-12-ssr", name: "Nune Woranuch — Royal Silk", subtitle: "Timeless Thai Icon", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-12-ssr.jpg", isDefault: true },
-    { id: "card-siren-13-ssr", name: "Cris Horwang — Vogue Edge", subtitle: "Fashion Icon", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-13-ssr.jpg", isDefault: true },
-    { id: "card-siren-14-ssr", name: "Engfa Waraha — Crown Glamour", subtitle: "Miss Grand Star", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-14-ssr.jpg", isDefault: true },
-    { id: "card-siren-15-ssr", name: "Amanda Obdam — Island Queen", subtitle: "Pageant Siren", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-15-ssr.jpg", isDefault: true },
-    { id: "card-siren-16-sr", name: "Kao Supassara — Sunset Chic", subtitle: "Thai Rising Star", set: "Sirens", rarity: "SR", image: "assets/cards/siren-16-sr.jpg", isDefault: true },
-    { id: "card-siren-17-sr", name: "Anntonia Porsild — Golden Crown", subtitle: "Universe Glamour", set: "Sirens", rarity: "SR", image: "assets/cards/siren-17-sr.jpg", isDefault: true },
-    { id: "card-siren-18-sr", name: "Yoghurt Nattasha — Runway Edge", subtitle: "Thai Supermodel", set: "Sirens", rarity: "SR", image: "assets/cards/siren-18-sr.jpg", isDefault: true },
-    { id: "card-siren-19-sr", name: "Pancake Khemanit — Catwalk Diva", subtitle: "Thai Couture", set: "Sirens", rarity: "SR", image: "assets/cards/siren-19-sr.jpg", isDefault: true },
-    { id: "card-siren-20-sr", name: "Aff Taksaorn — Pearl Elegance", subtitle: "Classic Grace", set: "Sirens", rarity: "SR", image: "assets/cards/siren-20-sr.jpg", isDefault: true },
-    { id: "card-siren-21-sr", name: "Matt Peeranee — Nordic Chic", subtitle: "Thai Actress", set: "Sirens", rarity: "SR", image: "assets/cards/siren-21-sr.jpg", isDefault: true },
-    { id: "card-siren-22-sr", name: "Bella — Golden Gala", subtitle: "Evening Couture", set: "Sirens", rarity: "SR", image: "assets/cards/siren-22-sr.jpg", isDefault: true },
-    { id: "card-siren-23-sr", name: "Jessica Alba — Sunlit Allure", subtitle: "Hollywood Glow", set: "Sirens", rarity: "SR", image: "assets/cards/siren-23-sr.jpg", isDefault: true },
-    { id: "card-siren-24-sr", name: "Sofía Vergara — Latin Fire", subtitle: "Red Carpet Diva", set: "Sirens", rarity: "SR", image: "assets/cards/siren-24-sr.jpg", isDefault: true },
-    { id: "card-siren-25-sr", name: "Saiparn Apinya — Noir Edge", subtitle: "Cinema Muse", set: "Sirens", rarity: "SR", image: "assets/cards/siren-25-sr.jpg", isDefault: true },
-    { id: "card-siren-26-sr", name: "Anne Hathaway — Velvet Noir", subtitle: "Cinema Elegance", set: "Sirens", rarity: "SR", image: "assets/cards/siren-26-sr.jpg", isDefault: true },
-    { id: "card-siren-27-sr", name: "Blake Lively — Met Gala Gold", subtitle: "Couture Queen", set: "Sirens", rarity: "SR", image: "assets/cards/siren-27-sr.jpg", isDefault: true },
-    { id: "card-siren-28-sr", name: "Jennifer Lopez — Golden Diva", subtitle: "Stage Legend", set: "Sirens", rarity: "SR", image: "assets/cards/siren-28-sr.jpg", isDefault: true },
-    { id: "card-siren-29-sr", name: "Kate Upton — Beach Bombshell", subtitle: "Swimsuit Icon", set: "Sirens", rarity: "SR", image: "assets/cards/siren-29-sr.jpg", isDefault: true },
-    { id: "card-siren-30-sr", name: "Natalie Portman — Swan Couture", subtitle: "Parisian Icon", set: "Sirens", rarity: "SR", image: "assets/cards/siren-30-sr.jpg", isDefault: true },
-    { id: "card-siren-31-sr", name: "Anya Taylor-Joy — Golden Gaze", subtitle: "Runway Siren", set: "Sirens", rarity: "SR", image: "assets/cards/siren-31-sr.jpg", isDefault: true },
-    { id: "card-siren-32-sr", name: "Jenna Ortega — Midnight Chic", subtitle: "Gothic Glamour", set: "Sirens", rarity: "SR", image: "assets/cards/siren-32-sr.jpg", isDefault: true },
-    { id: "card-siren-33-sr", name: "Florence Pugh — Bold Couture", subtitle: "Editorial Star", set: "Sirens", rarity: "SR", image: "assets/cards/siren-33-sr.jpg", isDefault: true },
-    { id: "card-siren-34-sr", name: "Lily Collins — Paris Glamour", subtitle: "Chic Couture", set: "Sirens", rarity: "SR", image: "assets/cards/siren-34-sr.jpg", isDefault: true },
-    { id: "card-siren-35-sr", name: "Hailee Steinfeld — Starlit Pop", subtitle: "Red Carpet Chic", set: "Sirens", rarity: "SR", image: "assets/cards/siren-35-sr.jpg", isDefault: true },
-    { id: "card-siren-36-r", name: "Sophie Turner — Crimson Poise", subtitle: "British Glamour", set: "Sirens", rarity: "R", image: "assets/cards/siren-36-r.jpg", isDefault: true },
-    { id: "card-siren-37-r", name: "Elizabeth Olsen — Scarlet Glow", subtitle: "Hollywood Muse", set: "Sirens", rarity: "R", image: "assets/cards/siren-37-r.jpg", isDefault: true },
-    { id: "card-siren-38-r", name: "Camila Cabello — Havana Night", subtitle: "Pop Glamour", set: "Sirens", rarity: "R", image: "assets/cards/siren-38-r.jpg", isDefault: true },
-    { id: "card-siren-39-r", name: "Shakira — Golden Rhythm", subtitle: "Latin Legend", set: "Sirens", rarity: "R", image: "assets/cards/siren-39-r.jpg", isDefault: true },
-    { id: "card-siren-40-r", name: "Kylie Jenner — Velvet Luxe", subtitle: "Fashion Mogul", set: "Sirens", rarity: "R", image: "assets/cards/siren-40-r.jpg", isDefault: true },
-    { id: "card-siren-41-r", name: "Kim Kardashian — Diamond Glam", subtitle: "Couture Icon", set: "Sirens", rarity: "R", image: "assets/cards/siren-41-r.jpg", isDefault: true },
-    { id: "card-siren-42-r", name: "Vanessa Hudgens — Boho Siren", subtitle: "Festival Glam", set: "Sirens", rarity: "R", image: "assets/cards/siren-42-r.jpg", isDefault: true },
-    { id: "card-siren-43-r", name: "Hailey Bieber — Glazed Chic", subtitle: "Model Off-Duty", set: "Sirens", rarity: "R", image: "assets/cards/siren-43-r.jpg", isDefault: true },
-    { id: "card-siren-44-r", name: "Kaia Gerber — Runway Noir", subtitle: "Supermodel Chic", set: "Sirens", rarity: "R", image: "assets/cards/siren-44-r.jpg", isDefault: true },
-    { id: "card-siren-45-r", name: "Nina Agdal — Coast Siren", subtitle: "Swimsuit Model", set: "Sirens", rarity: "R", image: "assets/cards/siren-45-r.jpg", isDefault: true },
-    { id: "card-siren-46-n", name: "Olivia Culpo — Crown Allure", subtitle: "Glamour Muse", set: "Sirens", rarity: "N", image: "assets/cards/siren-46-n.jpg", isDefault: true },
-    { id: "card-siren-47-n", name: "Mila Kunis — Velvet Gaze", subtitle: "Hollywood Star", set: "Sirens", rarity: "N", image: "assets/cards/siren-47-n.jpg", isDefault: true },
-    { id: "card-siren-48-n", name: "Amanda Seyfried — Pearl Glow", subtitle: "Cinema Siren", set: "Sirens", rarity: "N", image: "assets/cards/siren-48-n.jpg", isDefault: true },
-    { id: "card-siren-49-n", name: "Rachel McAdams — Rose Silk", subtitle: "Timeless Glow", set: "Sirens", rarity: "N", image: "assets/cards/siren-49-n.jpg", isDefault: true },
-    { id: "card-siren-50-n", name: "Charli XCX — Neon Brat", subtitle: "After-Dark Pop", set: "Sirens", rarity: "N", image: "assets/cards/siren-50-n.jpg", isDefault: true },
+    { id: "card-siren-01-ssr", name: "BNK48 Stage — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-01-ssr.webp", isDefault: true },
+    { id: "card-siren-02-ssr", name: "Soyeon — Crown Edition #5", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-02-ssr.webp", isDefault: true },
+    { id: "card-siren-03-ssr", name: "Shuhua — Crown Edition #5", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-03-ssr.webp", isDefault: true },
+    { id: "card-siren-04-ssr", name: "Chungha — Crown Edition #5", subtitle: "K-Pop Solo", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-04-ssr.webp", isDefault: true },
+    { id: "card-siren-05-ssr", name: "Cherprang — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-05-ssr.webp", isDefault: true },
+    { id: "card-siren-06-ssr", name: "Sunmi — Crown Edition #5", subtitle: "K-Pop Solo", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-06-ssr.webp", isDefault: true },
+    { id: "card-siren-07-ssr", name: "Moonbyul — Crown Edition #5", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-07-ssr.webp", isDefault: true },
+    { id: "card-siren-08-ssr", name: "Wheein — Crown Edition #5", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-08-ssr.webp", isDefault: true },
+    { id: "card-siren-09-ssr", name: "Mobile — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-09-ssr.webp", isDefault: true },
+    { id: "card-siren-10-ssr", name: "Jennie — Runway Prism #6", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-10-ssr.webp", isDefault: true },
+    { id: "card-siren-11-ssr", name: "Jisoo — Runway Prism #6", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-11-ssr.webp", isDefault: true },
+    { id: "card-siren-12-ssr", name: "Winter — Runway Prism #6", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-12-ssr.webp", isDefault: true },
+    { id: "card-siren-13-ssr", name: "Music — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-13-ssr.webp", isDefault: true },
+    { id: "card-siren-14-ssr", name: "Ningning — Runway Prism #6", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-14-ssr.webp", isDefault: true },
+    { id: "card-siren-15-ssr", name: "Jang Wonyoung — Runway Prism #6", subtitle: "IVE · K-Pop", set: "Sirens", rarity: "SSR", image: "assets/cards/siren-15-ssr.webp", isDefault: true },
+    { id: "card-siren-16-sr", name: "An Yujin — Prism Allure #6", subtitle: "IVE · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-16-sr.webp", isDefault: true },
+    { id: "card-siren-17-sr", name: "Fond — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-17-sr.webp", isDefault: true },
+    { id: "card-siren-18-sr", name: "Sakura — Prism Allure #6", subtitle: "LE SSERAFIM · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-18-sr.webp", isDefault: true },
+    { id: "card-siren-19-sr", name: "Yuna — Prism Allure #6", subtitle: "ITZY · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-19-sr.webp", isDefault: true },
+    { id: "card-siren-20-sr", name: "Chaeryeong — Prism Allure #6", subtitle: "ITZY · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-20-sr.webp", isDefault: true },
+    { id: "card-siren-21-sr", name: "Wee — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-21-sr.webp", isDefault: true },
+    { id: "card-siren-22-sr", name: "Miyeon — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-22-sr.webp", isDefault: true },
+    { id: "card-siren-23-sr", name: "Soyeon — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-23-sr.webp", isDefault: true },
+    { id: "card-siren-24-sr", name: "Shuhua — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-24-sr.webp", isDefault: true },
+    { id: "card-siren-25-sr", name: "Ink Waruntorn — Neon Spark #4", subtitle: "T-Pop Solo", set: "Sirens", rarity: "SR", image: "assets/cards/siren-25-sr.webp", isDefault: true },
+    { id: "card-siren-26-sr", name: "Sunmi — Prism Allure #6", subtitle: "K-Pop Solo", set: "Sirens", rarity: "SR", image: "assets/cards/siren-26-sr.webp", isDefault: true },
+    { id: "card-siren-27-sr", name: "Moonbyul — Prism Allure #6", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-27-sr.webp", isDefault: true },
+    { id: "card-siren-28-sr", name: "Wheein — Prism Allure #6", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-28-sr.webp", isDefault: true },
+    { id: "card-siren-29-sr", name: "Zom Marie — Neon Spark #4", subtitle: "T-Pop Solo", set: "Sirens", rarity: "SR", image: "assets/cards/siren-29-sr.webp", isDefault: true },
+    { id: "card-siren-30-sr", name: "Jennie — Midnight Glow #7", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-30-sr.webp", isDefault: true },
+    { id: "card-siren-31-sr", name: "Jisoo — Midnight Glow #7", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-31-sr.webp", isDefault: true },
+    { id: "card-siren-32-sr", name: "Winter — Midnight Glow #7", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-32-sr.webp", isDefault: true },
+    { id: "card-siren-33-sr", name: "BNK48 Stage — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-33-sr.webp", isDefault: true },
+    { id: "card-siren-34-sr", name: "Ningning — Midnight Glow #7", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-34-sr.webp", isDefault: true },
+    { id: "card-siren-35-sr", name: "Jang Wonyoung — Midnight Glow #7", subtitle: "IVE · K-Pop", set: "Sirens", rarity: "SR", image: "assets/cards/siren-35-sr.webp", isDefault: true },
+    { id: "card-siren-36-r", name: "Sakura — Fresh Beat #7", subtitle: "LE SSERAFIM · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-36-r.webp", isDefault: true },
+    { id: "card-siren-37-r", name: "Cherprang — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-37-r.webp", isDefault: true },
+    { id: "card-siren-38-r", name: "Yuna — Fresh Beat #7", subtitle: "ITZY · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-38-r.webp", isDefault: true },
+    { id: "card-siren-39-r", name: "Miyeon — Fresh Beat #7", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-39-r.webp", isDefault: true },
+    { id: "card-siren-40-r", name: "Shuhua — Fresh Beat #7", subtitle: "(G)I-DLE · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-40-r.webp", isDefault: true },
+    { id: "card-siren-41-r", name: "Music — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-41-r.webp", isDefault: true },
+    { id: "card-siren-42-r", name: "Sunmi — Fresh Beat #7", subtitle: "K-Pop Solo", set: "Sirens", rarity: "R", image: "assets/cards/siren-42-r.webp", isDefault: true },
+    { id: "card-siren-43-r", name: "Moonbyul — Fresh Beat #7", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-43-r.webp", isDefault: true },
+    { id: "card-siren-44-r", name: "Wheein — Fresh Beat #7", subtitle: "MAMAMOO · K-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-44-r.webp", isDefault: true },
+    { id: "card-siren-45-r", name: "Fond — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "Sirens", rarity: "R", image: "assets/cards/siren-45-r.webp", isDefault: true },
+    { id: "card-siren-46-n", name: "Jennie — Morning Vibe #8", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "N", image: "assets/cards/siren-46-n.webp", isDefault: true },
+    { id: "card-siren-47-n", name: "Jisoo — Morning Vibe #8", subtitle: "BLACKPINK · K-Pop", set: "Sirens", rarity: "N", image: "assets/cards/siren-47-n.webp", isDefault: true },
+    { id: "card-siren-48-n", name: "Winter — Morning Vibe #8", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "N", image: "assets/cards/siren-48-n.webp", isDefault: true },
+    { id: "card-siren-49-n", name: "Ink Waruntorn — Off-Stage Cute #5", subtitle: "T-Pop Solo", set: "Sirens", rarity: "N", image: "assets/cards/siren-49-n.webp", isDefault: true },
+    { id: "card-siren-50-n", name: "Ningning — Morning Vibe #8", subtitle: "aespa · K-Pop", set: "Sirens", rarity: "N", image: "assets/cards/siren-50-n.webp", isDefault: true },
 
     // --- 50 Resort & Swimwear Beach Editorial Cards (15 SSR + 20 SR + 10 R + 5 N) ---
-    { id: "card-beach-01-ssr", name: "Malibu Gold — Sunset Bikini", subtitle: "California Coast", set: "Beach", rarity: "SSR", image: "assets/cards/beach-01-ssr.jpg", isDefault: true },
-    { id: "card-beach-02-ssr", name: "Miami Runway — Neon Swim", subtitle: "Swim Week Show", set: "Beach", rarity: "SSR", image: "assets/cards/beach-02-ssr.jpg", isDefault: true },
-    { id: "card-beach-03-ssr", name: "Phuket Pearl — Andaman Wave", subtitle: "Thai Island Glam", set: "Beach", rarity: "SSR", image: "assets/cards/beach-03-ssr.jpg", isDefault: true },
-    { id: "card-beach-04-ssr", name: "Samui Breeze — Silk Bikini", subtitle: "Tropical Resort", set: "Beach", rarity: "SSR", image: "assets/cards/beach-04-ssr.jpg", isDefault: true },
-    { id: "card-beach-05-ssr", name: "Krabi Horizon — Emerald Sea", subtitle: "Andaman Siren", set: "Beach", rarity: "SSR", image: "assets/cards/beach-05-ssr.jpg", isDefault: true },
-    { id: "card-beach-06-ssr", name: "Pattaya Yacht — Golden Deck", subtitle: "Sunset Cruise", set: "Beach", rarity: "SSR", image: "assets/cards/beach-06-ssr.jpg", isDefault: true },
-    { id: "card-beach-07-ssr", name: "Hua Hin Chic — Pastel Swim", subtitle: "Thai Riviera", set: "Beach", rarity: "SSR", image: "assets/cards/beach-07-ssr.jpg", isDefault: true },
-    { id: "card-beach-08-ssr", name: "Santorini White — Azure Pool", subtitle: "Aegean Glamour", set: "Beach", rarity: "SSR", image: "assets/cards/beach-08-ssr.jpg", isDefault: true },
-    { id: "card-beach-09-ssr", name: "Mykonos Glow — Club Cabana", subtitle: "Greek Summer", set: "Beach", rarity: "SSR", image: "assets/cards/beach-09-ssr.jpg", isDefault: true },
-    { id: "card-beach-10-ssr", name: "Ibiza Sunset — Beach Muse", subtitle: "Balearic Vibes", set: "Beach", rarity: "SSR", image: "assets/cards/beach-10-ssr.jpg", isDefault: true },
-    { id: "card-beach-11-ssr", name: "Capri Coast — Lemon Swim", subtitle: "Italian Riviera", set: "Beach", rarity: "SSR", image: "assets/cards/beach-11-ssr.jpg", isDefault: true },
-    { id: "card-beach-12-ssr", name: "Amalfi Sun — Golden Wave", subtitle: "Coastal Couture", set: "Beach", rarity: "SSR", image: "assets/cards/beach-12-ssr.jpg", isDefault: true },
-    { id: "card-beach-13-ssr", name: "Nice Promenade — French Swim", subtitle: "Cote d'Azur", set: "Beach", rarity: "SSR", image: "assets/cards/beach-13-ssr.jpg", isDefault: true },
-    { id: "card-beach-14-ssr", name: "St. Tropez — Yacht Glamour", subtitle: "Riviera Icon", set: "Beach", rarity: "SSR", image: "assets/cards/beach-14-ssr.jpg", isDefault: true },
-    { id: "card-beach-15-ssr", name: "Copacabana — Rio Bikini", subtitle: "Brazilian Sun", set: "Beach", rarity: "SSR", image: "assets/cards/beach-15-ssr.jpg", isDefault: true },
-    { id: "card-beach-16-sr", name: "Ipanema Wave — Bronze Glow", subtitle: "Samba Summer", set: "Beach", rarity: "SR", image: "assets/cards/beach-16-sr.jpg", isDefault: true },
-    { id: "card-beach-17-sr", name: "Cancun Pearl — Turquoise Sea", subtitle: "Caribbean Glam", set: "Beach", rarity: "SR", image: "assets/cards/beach-17-sr.jpg", isDefault: true },
-    { id: "card-beach-18-sr", name: "Tulum Breeze — Boho Swim", subtitle: "Riviera Maya", set: "Beach", rarity: "SR", image: "assets/cards/beach-18-sr.jpg", isDefault: true },
-    { id: "card-beach-19-sr", name: "Maui Horizon — Aloha Bikini", subtitle: "Island Paradise", set: "Beach", rarity: "SR", image: "assets/cards/beach-19-sr.jpg", isDefault: true },
-    { id: "card-beach-20-sr", name: "Waikiki Gold — Surf Muse", subtitle: "Pacific Glow", set: "Beach", rarity: "SR", image: "assets/cards/beach-20-sr.jpg", isDefault: true },
-    { id: "card-beach-21-sr", name: "Bondi Sun — Coastal Chic", subtitle: "Sydney Beach", set: "Beach", rarity: "SR", image: "assets/cards/beach-21-sr.jpg", isDefault: true },
-    { id: "card-beach-22-sr", name: "Byron Bay — Ocean Breeze", subtitle: "Aussie Summer", set: "Beach", rarity: "SR", image: "assets/cards/beach-22-sr.jpg", isDefault: true },
-    { id: "card-beach-23-sr", name: "Bali Cliff — Infinity Pool", subtitle: "Uluwatu Glam", set: "Beach", rarity: "SR", image: "assets/cards/beach-23-sr.jpg", isDefault: true },
-    { id: "card-beach-24-sr", name: "Maldives Silk — Lagoon Deck", subtitle: "Overwater Muse", set: "Beach", rarity: "SR", image: "assets/cards/beach-24-sr.jpg", isDefault: true },
-    { id: "card-beach-25-sr", name: "Bora Bora — Coral Horizon", subtitle: "South Pacific", set: "Beach", rarity: "SR", image: "assets/cards/beach-25-sr.jpg", isDefault: true },
-    { id: "card-beach-26-sr", name: "Fiji Pearl — Island Aura", subtitle: "Tropical Wave", set: "Beach", rarity: "SR", image: "assets/cards/beach-26-sr.jpg", isDefault: true },
-    { id: "card-beach-27-sr", name: "Seychelles — Granite Cove", subtitle: "Indian Ocean", set: "Beach", rarity: "SR", image: "assets/cards/beach-27-sr.jpg", isDefault: true },
-    { id: "card-beach-28-sr", name: "Bahamas Pink — Sand Glow", subtitle: "Island Escape", set: "Beach", rarity: "SR", image: "assets/cards/beach-28-sr.jpg", isDefault: true },
-    { id: "card-beach-29-sr", name: "Barbados Sun — Golden Coast", subtitle: "Caribbean Breeze", set: "Beach", rarity: "SR", image: "assets/cards/beach-29-sr.jpg", isDefault: true },
-    { id: "card-beach-30-sr", name: "Cabo Yacht — Pacific Sunset", subtitle: "Baja Glamour", set: "Beach", rarity: "SR", image: "assets/cards/beach-30-sr.jpg", isDefault: true },
-    { id: "card-beach-31-sr", name: "Palm Beach — Resort Runway", subtitle: "Florida Chic", set: "Beach", rarity: "SR", image: "assets/cards/beach-31-sr.jpg", isDefault: true },
-    { id: "card-beach-32-sr", name: "Key West — Coral Sunset", subtitle: "Tropical Luxe", set: "Beach", rarity: "SR", image: "assets/cards/beach-32-sr.jpg", isDefault: true },
-    { id: "card-beach-33-sr", name: "Okinawa Blue — Crystal Wave", subtitle: "Island Summer", set: "Beach", rarity: "SR", image: "assets/cards/beach-33-sr.jpg", isDefault: true },
-    { id: "card-beach-34-sr", name: "Jeju Coast — Breezy Swim", subtitle: "Korean Riviera", set: "Beach", rarity: "SR", image: "assets/cards/beach-34-sr.jpg", isDefault: true },
-    { id: "card-beach-35-sr", name: "Boracay White — Sunset Walk", subtitle: "Island Glow", set: "Beach", rarity: "SR", image: "assets/cards/beach-35-sr.jpg", isDefault: true },
-    { id: "card-beach-36-r", name: "Palawan Lagoon — Emerald Swim", subtitle: "Tropical Siren", set: "Beach", rarity: "R", image: "assets/cards/beach-36-r.jpg", isDefault: true },
-    { id: "card-beach-37-r", name: "Sanya Pearl — Golden Bay", subtitle: "Resort Couture", set: "Beach", rarity: "R", image: "assets/cards/beach-37-r.jpg", isDefault: true },
-    { id: "card-beach-38-r", name: "Langkawi — Andaman Sunset", subtitle: "Island Chic", set: "Beach", rarity: "R", image: "assets/cards/beach-38-r.jpg", isDefault: true },
-    { id: "card-beach-39-r", name: "Koh Lipe — Turquoise Wave", subtitle: "Thai Paradise", set: "Beach", rarity: "R", image: "assets/cards/beach-39-r.jpg", isDefault: true },
-    { id: "card-beach-40-r", name: "Koh Tao — Coral Cabana", subtitle: "Island Breeze", set: "Beach", rarity: "R", image: "assets/cards/beach-40-r.jpg", isDefault: true },
-    { id: "card-beach-41-r", name: "Similan Blue — Ocean Muse", subtitle: "Crystal Sea", set: "Beach", rarity: "R", image: "assets/cards/beach-41-r.jpg", isDefault: true },
-    { id: "card-beach-42-r", name: "Phi Phi Glow — Cliff Horizon", subtitle: "Tropical Icon", set: "Beach", rarity: "R", image: "assets/cards/beach-42-r.jpg", isDefault: true },
-    { id: "card-beach-43-r", name: "Marbella Club — Poolside Chic", subtitle: "Spanish Sun", set: "Beach", rarity: "R", image: "assets/cards/beach-43-r.jpg", isDefault: true },
-    { id: "card-beach-44-r", name: "Mallorca Cove — Azure Swim", subtitle: "Mediterranean", set: "Beach", rarity: "R", image: "assets/cards/beach-44-r.jpg", isDefault: true },
-    { id: "card-beach-45-r", name: "Sardinia Pearl — Emerald Bay", subtitle: "Italian Coast", set: "Beach", rarity: "R", image: "assets/cards/beach-45-r.jpg", isDefault: true },
-    { id: "card-beach-46-n", name: "Monaco Yacht — Riviera Deck", subtitle: "Luxury Summer", set: "Beach", rarity: "N", image: "assets/cards/beach-46-n.jpg", isDefault: true },
-    { id: "card-beach-47-n", name: "Dubai Marina — Golden Pool", subtitle: "Desert Coast", set: "Beach", rarity: "N", image: "assets/cards/beach-47-n.jpg", isDefault: true },
-    { id: "card-beach-48-n", name: "Zanzibar — Coral Horizon", subtitle: "Tropical Glow", set: "Beach", rarity: "N", image: "assets/cards/beach-48-n.jpg", isDefault: true },
-    { id: "card-beach-49-n", name: "Tenerife — Sunset Lagoon", subtitle: "Canary Vibes", set: "Beach", rarity: "N", image: "assets/cards/beach-49-n.jpg", isDefault: true },
-    { id: "card-beach-50-n", name: "Laguna Beach — Golden Hour", subtitle: "Pacific Siren", set: "Beach", rarity: "N", image: "assets/cards/beach-50-n.jpg", isDefault: true }
+    { id: "card-beach-01-ssr", name: "Jang Wonyoung — Stage Sovereign #8", subtitle: "IVE · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-01-ssr.webp", isDefault: true },
+    { id: "card-beach-02-ssr", name: "Sakura — Stage Sovereign #8", subtitle: "LE SSERAFIM · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-02-ssr.webp", isDefault: true },
+    { id: "card-beach-03-ssr", name: "BNK48 Stage — Crown Edition #5", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-03-ssr.webp", isDefault: true },
+    { id: "card-beach-04-ssr", name: "Yuna — Stage Sovereign #8", subtitle: "ITZY · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-04-ssr.webp", isDefault: true },
+    { id: "card-beach-05-ssr", name: "Miyeon — Stage Sovereign #8", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-05-ssr.webp", isDefault: true },
+    { id: "card-beach-06-ssr", name: "Shuhua — Stage Sovereign #8", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-06-ssr.webp", isDefault: true },
+    { id: "card-beach-07-ssr", name: "Cherprang — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-07-ssr.webp", isDefault: true },
+    { id: "card-beach-08-ssr", name: "Sunmi — Stage Sovereign #8", subtitle: "K-Pop Solo", set: "Beach", rarity: "SSR", image: "assets/cards/beach-08-ssr.webp", isDefault: true },
+    { id: "card-beach-09-ssr", name: "Moonbyul — Stage Sovereign #8", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-09-ssr.webp", isDefault: true },
+    { id: "card-beach-10-ssr", name: "Wheein — Stage Sovereign #8", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-10-ssr.webp", isDefault: true },
+    { id: "card-beach-11-ssr", name: "Music — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-11-ssr.webp", isDefault: true },
+    { id: "card-beach-12-ssr", name: "Jennie — Spotlight Queen #9", subtitle: "BLACKPINK · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-12-ssr.webp", isDefault: true },
+    { id: "card-beach-13-ssr", name: "Jisoo — Spotlight Queen #9", subtitle: "BLACKPINK · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-13-ssr.webp", isDefault: true },
+    { id: "card-beach-14-ssr", name: "Winter — Spotlight Queen #9", subtitle: "aespa · K-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-14-ssr.webp", isDefault: true },
+    { id: "card-beach-15-ssr", name: "Fond — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SSR", image: "assets/cards/beach-15-ssr.webp", isDefault: true },
+    { id: "card-beach-16-sr", name: "Ningning — Stage Shimmer #9", subtitle: "aespa · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-16-sr.webp", isDefault: true },
+    { id: "card-beach-17-sr", name: "Jang Wonyoung — Stage Shimmer #9", subtitle: "IVE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-17-sr.webp", isDefault: true },
+    { id: "card-beach-18-sr", name: "Miyeon — Stage Shimmer #9", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-18-sr.webp", isDefault: true },
+    { id: "card-beach-19-sr", name: "Ink Waruntorn — Prism Allure #6", subtitle: "T-Pop Solo", set: "Beach", rarity: "SR", image: "assets/cards/beach-19-sr.webp", isDefault: true },
+    { id: "card-beach-20-sr", name: "Shuhua — Stage Shimmer #9", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-20-sr.webp", isDefault: true },
+    { id: "card-beach-21-sr", name: "Moonbyul — Stage Shimmer #9", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-21-sr.webp", isDefault: true },
+    { id: "card-beach-22-sr", name: "Wheein — Stage Shimmer #9", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-22-sr.webp", isDefault: true },
+    { id: "card-beach-23-sr", name: "BNK48 Stage — Prism Allure #6", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-23-sr.webp", isDefault: true },
+    { id: "card-beach-24-sr", name: "Jennie — Chic Encore #10", subtitle: "BLACKPINK · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-24-sr.webp", isDefault: true },
+    { id: "card-beach-25-sr", name: "Jisoo — Chic Encore #10", subtitle: "BLACKPINK · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-25-sr.webp", isDefault: true },
+    { id: "card-beach-26-sr", name: "Winter — Chic Encore #10", subtitle: "aespa · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-26-sr.webp", isDefault: true },
+    { id: "card-beach-27-sr", name: "Cherprang — Midnight Glow #7", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-27-sr.webp", isDefault: true },
+    { id: "card-beach-28-sr", name: "Ningning — Chic Encore #10", subtitle: "aespa · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-28-sr.webp", isDefault: true },
+    { id: "card-beach-29-sr", name: "Jang Wonyoung — Chic Encore #10", subtitle: "IVE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-29-sr.webp", isDefault: true },
+    { id: "card-beach-30-sr", name: "Miyeon — Chic Encore #10", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-30-sr.webp", isDefault: true },
+    { id: "card-beach-31-sr", name: "Music — Midnight Glow #7", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-31-sr.webp", isDefault: true },
+    { id: "card-beach-32-sr", name: "Shuhua — Chic Encore #10", subtitle: "(G)I-DLE · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-32-sr.webp", isDefault: true },
+    { id: "card-beach-33-sr", name: "Moonbyul — Chic Encore #10", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-33-sr.webp", isDefault: true },
+    { id: "card-beach-34-sr", name: "Wheein — Chic Encore #10", subtitle: "MAMAMOO · K-Pop", set: "Beach", rarity: "SR", image: "assets/cards/beach-34-sr.webp", isDefault: true },
+    { id: "card-beach-35-sr", name: "Ink Waruntorn — Midnight Glow #7", subtitle: "T-Pop Solo", set: "Beach", rarity: "SR", image: "assets/cards/beach-35-sr.webp", isDefault: true },
+    { id: "card-beach-36-r", name: "Chorong — Sweet Melody", subtitle: "Apink · K-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-36-r.webp", isDefault: true },
+    { id: "card-beach-37-r", name: "Bomi — Sweet Melody", subtitle: "Apink · K-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-37-r.webp", isDefault: true },
+    { id: "card-beach-38-r", name: "Eunji — Sweet Melody", subtitle: "Apink · K-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-38-r.webp", isDefault: true },
+    { id: "card-beach-39-r", name: "BNK48 Stage — Fresh Beat #7", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-39-r.webp", isDefault: true },
+    { id: "card-beach-40-r", name: "Hayoung — Sweet Melody", subtitle: "Apink · K-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-40-r.webp", isDefault: true },
+    { id: "card-beach-41-r", name: "Sieun — Sweet Melody", subtitle: "STAYC · K-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-41-r.webp", isDefault: true },
+    { id: "card-beach-42-r", name: "Kwon Eunbi — Sweet Melody", subtitle: "K-Pop Solo", set: "Beach", rarity: "R", image: "assets/cards/beach-42-r.webp", isDefault: true },
+    { id: "card-beach-43-r", name: "Cherprang — Pure Charm #8", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "R", image: "assets/cards/beach-43-r.webp", isDefault: true },
+    { id: "card-beach-44-r", name: "Choi Yena — Sweet Melody", subtitle: "K-Pop Solo", set: "Beach", rarity: "R", image: "assets/cards/beach-44-r.webp", isDefault: true },
+    { id: "card-beach-45-r", name: "Jo Yuri — Sweet Melody", subtitle: "K-Pop Solo", set: "Beach", rarity: "R", image: "assets/cards/beach-45-r.webp", isDefault: true },
+    { id: "card-beach-46-n", name: "Nagyung — Daily Snap", subtitle: "fromis_9 · K-Pop", set: "Beach", rarity: "N", image: "assets/cards/beach-46-n.webp", isDefault: true },
+    { id: "card-beach-47-n", name: "Music — Morning Vibe #8", subtitle: "BNK48 · T-Pop", set: "Beach", rarity: "N", image: "assets/cards/beach-47-n.webp", isDefault: true },
+    { id: "card-beach-48-n", name: "Chorong — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "Beach", rarity: "N", image: "assets/cards/beach-48-n.webp", isDefault: true },
+    { id: "card-beach-49-n", name: "Bomi — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "Beach", rarity: "N", image: "assets/cards/beach-49-n.webp", isDefault: true },
+    { id: "card-beach-50-n", name: "Eunji — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "Beach", rarity: "N", image: "assets/cards/beach-50-n.webp", isDefault: true }
   ];
 
   const SET_QUESTS = [
@@ -763,18 +763,38 @@
     return String(raw || "").trim().toUpperCase();
   }
 
+  function migrateCardImagePath(img) {
+    if (typeof img !== "string") return "";
+    return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
+  }
+
+  const CATALOG_VERSION = 3;
+
   function normalizeState(raw) {
     const base = raw && typeof raw === "object" ? raw : {};
     const defaultById = Object.fromEntries(DEFAULT_CARDS.map((c) => [c.id, c]));
+    const needsCatalogRefresh = (base.catalogVersion || 0) < CATALOG_VERSION;
 
     let cards = Array.isArray(base.cards) && base.cards.length > 0
       ? base.cards
           .filter((c) => c && c.id && c.name && RARITY_META[c.rarity])
-          .map((c) => ({
-            ...c,
-            set: c.set || defaultById[c.id]?.set || "Custom",
-            image: c.image || defaultById[c.id]?.image || "assets/cards/jennie-ssr.jpg"
-          }))
+          .map((c) => {
+            const def = defaultById[c.id];
+            if (def && needsCatalogRefresh && c.isDefault !== false) {
+              return {
+                ...c,
+                name: def.name,
+                subtitle: def.subtitle,
+                set: def.set,
+                image: def.image
+              };
+            }
+            return {
+              ...c,
+              set: c.set || def?.set || "Custom",
+              image: migrateCardImagePath(c.image || def?.image || "assets/cards/jennie-ssr.webp")
+            };
+          })
       : cloneDefaults();
 
     // Auto-merge any newly added default cards into existing saved pools
@@ -883,14 +903,25 @@
 
     const dailyStreak = normalizeDailyStreak(base.dailyStreak, base.lastDailyClaim);
 
+    const settledTrades = {};
+    if (base.settledTrades && typeof base.settledTrades === "object") {
+      Object.keys(base.settledTrades).forEach((tid) => {
+        if (base.settledTrades[tid]) settledTrades[tid] = true;
+      });
+    }
+
     return {
       tokens: typeof base.tokens === "number" && base.tokens >= 0 ? Math.floor(base.tokens) : 15,
       stardust: typeof base.stardust === "number" && base.stardust >= 0 ? Math.floor(base.stardust) : 0,
       pityCount: typeof base.pityCount === "number" && base.pityCount >= 0 ? Math.min(9, Math.floor(base.pityCount)) : 0,
-      dailyFortune: base.dailyFortune && typeof base.dailyFortune === "object" ? base.dailyFortune : null,
+      dailyFortune: base.dailyFortune && typeof base.dailyFortune === "object"
+        ? { ...base.dailyFortune, cardImage: migrateCardImagePath(base.dailyFortune.cardImage || "") }
+        : null,
       fortuneTintEnabled: typeof base.fortuneTintEnabled === "boolean" ? base.fortuneTintEnabled : true,
       lastDailyClaim: dailyStreak.lastCheckIn || (typeof base.lastDailyClaim === "string" ? base.lastDailyClaim : null),
       dailyStreak,
+      settledTrades,
+      catalogVersion: CATALOG_VERSION,
       activeBannerId,
       customBanners,
       cards,
@@ -926,7 +957,17 @@
 
   let state = loadInitialState();
   let activeSubtab = storage.get(SUBTAB_KEY, "pull");
-  if (!["pull", "album", "expedition", "quests", "manage"].includes(activeSubtab)) activeSubtab = "pull";
+  if (!["pull", "album", "expedition", "trade", "quests", "manage"].includes(activeSubtab)) activeSubtab = "pull";
+
+  let liveTrades = [];
+  let tradesRef = null;
+  let tradesCb = null;
+  let tradesSyncError = "";
+  let tradeOfferCardId = "";
+  let tradeWantCardId = "";
+  let tradeWantSearch = "";
+  let tradeOfferOnlyDupes = false;
+  let tradeBusyId = "";
 
   let albumFilter = "ALL";
   let albumSetFilter = "ALL";
@@ -1137,6 +1178,7 @@
       fortuneTintEnabled: state.fortuneTintEnabled,
       lastDailyClaim: state.lastDailyClaim || "",
       dailyStreak: state.dailyStreak || normalizeDailyStreak(null, state.lastDailyClaim),
+      settledTrades: state.settledTrades || {},
       activeBannerId: state.activeBannerId,
       customBanners: state.customBanners,
       claimedQuests: state.claimedQuests,
@@ -1182,6 +1224,7 @@
       fortuneTintEnabled: remote.fortuneTintEnabled,
       lastDailyClaim: remote.lastDailyClaim || null,
       dailyStreak: remote.dailyStreak || null,
+      settledTrades: remote.settledTrades || {},
       activeBannerId: remote.activeBannerId,
       customBanners: remote.customBanners,
       cards,
@@ -1268,6 +1311,8 @@
       claimedMilestones: Array.from(new Set([...(pStreak.claimedMilestones || []), ...(sStreak.claimedMilestones || [])]))
     }, mergedLastCheckIn);
 
+    const mergedSettledTrades = { ...(secondary.settledTrades || {}), ...(primary.settledTrades || {}) };
+
     return normalizeState({
       ...primary,
       cards: Array.from(cardMap.values()),
@@ -1280,6 +1325,7 @@
       stageClearStats: mergedStageStats,
       dailyStreak: mergedDailyStreak,
       lastDailyClaim: mergedDailyStreak.lastCheckIn || primary.lastDailyClaim,
+      settledTrades: mergedSettledTrades,
       updatedAt: Math.max(remoteState.updatedAt || 0, localState.updatedAt || 0)
     });
   }
@@ -1801,6 +1847,330 @@
     modal.onclick = (e) => {
       if (e.target === modal) close();
     };
+  }
+
+  /* ==================== CARD TRADING SYSTEM (FIREBASE RTDB) ==================== */
+  function getTradeUser() {
+    const user = canUseCloudSync();
+    if (!user) return null;
+    const displayName =
+      user.displayName ||
+      (user.email ? user.email.split("@")[0] : "") ||
+      `Player-${String(user.uid || "").slice(0, 5)}`;
+    return { uid: user.uid, name: displayName };
+  }
+
+  function getIncomingOpenTradesCount() {
+    const me = getTradeUser();
+    if (!me) return 0;
+    return liveTrades.filter((t) => t.status === "open" && t.fromUid !== me.uid).length;
+  }
+
+  function detachTradesListener() {
+    if (tradesRef && tradesCb) {
+      tradesRef.off("value", tradesCb);
+    }
+    tradesRef = null;
+    tradesCb = null;
+    liveTrades = [];
+    tradesSyncError = "";
+  }
+
+  function settleCompletedTrades(user) {
+    if (!user || !user.uid) return;
+    let changed = false;
+    const notifications = [];
+
+    liveTrades.forEach((t) => {
+      if (!t || !t.id || t.fromUid !== user.uid) return;
+      if (state.settledTrades && state.settledTrades[t.id]) return;
+
+      if (t.status === "accepted") {
+        state.owned[t.wantCardId] = (state.owned[t.wantCardId] || 0) + 1;
+        state.settledTrades[t.id] = true;
+        changed = true;
+        notifications.push({
+          type: "success",
+          sfx: t.wantCardRarity === "SSR" ? "SSR" : "SR",
+          msg: `🤝 ${t.acceptedByName || "เพื่อน"} ยอมรับแลกการ์ดแล้ว! ได้รับ "${t.wantCardName}" เข้าสมุดเรียบร้อย`
+        });
+      } else if (t.status === "rejected") {
+        state.owned[t.offerCardId] = (state.owned[t.offerCardId] || 0) + 1;
+        state.settledTrades[t.id] = true;
+        changed = true;
+        notifications.push({
+          type: "info",
+          sfx: "R",
+          msg: `↩️ คำขอแลก "${t.offerCardName}" ถูกปฏิเสธ — คืนการ์ดเข้าสมุดแล้ว`
+        });
+      }
+    });
+
+    if (changed) {
+      saveState();
+      notifications.forEach((n) => {
+        playGachaSfx(n.sfx);
+        toast(n.msg, n.type === "success" ? "success" : undefined);
+      });
+    }
+  }
+
+  function attachTradesListener(user) {
+    detachTradesListener();
+    const validUser = canUseCloudSync(user);
+    if (!validUser) return;
+
+    tradesSyncError = "";
+    const ref = FB.db.ref("trades");
+    const cb = (snap) => {
+      const raw = snap.val() || {};
+      liveTrades = Object.values(raw)
+        .filter((t) => t && t.id && t.fromUid && t.offerCardId && t.wantCardId)
+        .map((t) => ({
+          ...t,
+          offerCardImage: migrateCardImagePath(t.offerCardImage || ""),
+          wantCardImage: migrateCardImagePath(t.wantCardImage || "")
+        }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .slice(0, 60);
+
+      tradesSyncError = "";
+      settleCompletedTrades(validUser);
+      renderHomeShowcase();
+      if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+    };
+    const errCb = (err) => {
+      tradesSyncError = (err && (err.code || err.message)) || "PERMISSION_DENIED";
+      if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+        renderGachaView();
+      }
+    };
+
+    tradesRef = ref;
+    tradesCb = cb;
+    ref.on("value", cb, errCb);
+  }
+
+  async function createTradeOffer(offerCardId, wantCardId, noteText = "") {
+    const me = getTradeUser();
+    if (!me) {
+      toast("กรุณาล็อกอินที่ปุ่ม Account ด้านบนก่อนใช้งานระบบแลกการ์ด", "warn");
+      return { ok: false };
+    }
+    if (!offerCardId || !wantCardId) {
+      toast("กรุณาเลือกทั้งการ์ดที่จะให้ และการ์ดที่อยากได้", "warn");
+      return { ok: false };
+    }
+    if (offerCardId === wantCardId) {
+      toast("เลือกการ์ดคนละใบกันนะ!", "warn");
+      return { ok: false };
+    }
+
+    const ownedQty = state.owned[offerCardId] || 0;
+    if (ownedQty < 1) {
+      toast("คุณไม่มีการ์ดใบนี้ในสมุดแล้ว", "warn");
+      return { ok: false };
+    }
+
+    const offerCard = state.cards.find((c) => c.id === offerCardId);
+    const wantCard = state.cards.find((c) => c.id === wantCardId);
+    if (!offerCard || !wantCard) {
+      toast("ไม่พบข้อมูลการ์ดที่เลือก", "warn");
+      return { ok: false };
+    }
+
+    const tradeId = `tr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const payload = {
+      id: tradeId,
+      fromUid: me.uid,
+      fromName: me.name,
+      offerCardId: offerCard.id,
+      offerCardName: offerCard.name,
+      offerCardRarity: offerCard.rarity,
+      offerCardImage: migrateCardImagePath(offerCard.image || ""),
+      offerCardSet: offerCard.set || "Custom",
+      wantCardId: wantCard.id,
+      wantCardName: wantCard.name,
+      wantCardRarity: wantCard.rarity,
+      wantCardImage: migrateCardImagePath(wantCard.image || ""),
+      wantCardSet: wantCard.set || "Custom",
+      note: String(noteText || "").trim().slice(0, 100),
+      status: "open",
+      acceptedByUid: "",
+      acceptedByName: "",
+      createdAt: Date.now(),
+      resolvedAt: 0
+    };
+
+    // Escrow deduct 1 copy immediately; refund if Firebase write fails
+    state.owned[offerCardId] = ownedQty - 1;
+    if (state.owned[offerCardId] <= 0) {
+      delete state.owned[offerCardId];
+      state.showcase = state.showcase.filter((id) => id !== offerCardId);
+    }
+
+    try {
+      await FB.db.ref(`trades/${tradeId}`).set(payload);
+      saveState();
+      playGachaSfx("R");
+      toast(`📨 ส่งข้อเสนอแลก "${offerCard.name}" → "${wantCard.name}" แล้ว!`, "success");
+      tradeOfferCardId = "";
+      tradeWantCardId = "";
+      renderGachaView();
+      return { ok: true, id: tradeId };
+    } catch (err) {
+      // Rollback escrow on error
+      state.owned[offerCardId] = (state.owned[offerCardId] || 0) + 1;
+      const msg = (err && (err.code || err.message)) || "Firebase write failed";
+      toast(`สร้างข้อเสนอไม่สำเร็จ: ${msg} (ตรวจสอบ Database Rules สำหรับ /trades)`, "warn");
+      renderGachaView();
+      return { ok: false };
+    }
+  }
+
+  async function acceptTradeOffer(tradeId) {
+    const me = getTradeUser();
+    if (!me) {
+      toast("กรุณาล็อกอินก่อนยอมรับการแลกการ์ด", "warn");
+      return { ok: false };
+    }
+    const trade = liveTrades.find((t) => t.id === tradeId);
+    if (!trade || trade.status !== "open") {
+      toast("ข้อเสนอนี้ปิดไปแล้ว", "warn");
+      return { ok: false };
+    }
+    if (trade.fromUid === me.uid) {
+      toast("ไม่สามารถยอมรับข้อเสนอของตัวเองได้", "warn");
+      return { ok: false };
+    }
+
+    const wantOwnedQty = state.owned[trade.wantCardId] || 0;
+    if (wantOwnedQty < 1) {
+      toast(`คุณยังไม่มี "${trade.wantCardName}" สำหรับแลก`, "warn");
+      return { ok: false };
+    }
+
+    tradeBusyId = tradeId;
+    renderGachaView();
+
+    try {
+      const ref = FB.db.ref(`trades/${tradeId}`);
+      const tx = await ref.transaction((current) => {
+        if (!current || current.status !== "open" || current.fromUid === me.uid) {
+          return; // abort
+        }
+        return {
+          ...current,
+          status: "accepted",
+          acceptedByUid: me.uid,
+          acceptedByName: me.name,
+          resolvedAt: Date.now()
+        };
+      });
+
+      tradeBusyId = "";
+      if (!tx.committed) {
+        toast("ข้อเสนอนี้ถูกแลกหรือยกเลิกไปแล้ว", "warn");
+        renderGachaView();
+        return { ok: false };
+      }
+
+      // Deduct wantCard & receive offerCard
+      state.owned[trade.wantCardId] = wantOwnedQty - 1;
+      if (state.owned[trade.wantCardId] <= 0) {
+        delete state.owned[trade.wantCardId];
+        state.showcase = state.showcase.filter((id) => id !== trade.wantCardId);
+      }
+      state.owned[trade.offerCardId] = (state.owned[trade.offerCardId] || 0) + 1;
+      state.settledTrades[tradeId] = true;
+
+      saveState();
+      playGachaSfx(trade.offerCardRarity === "SSR" ? "SSR" : "SR");
+      toast(`🤝 แลกการ์ดสำเร็จ! คุณได้รับ "${trade.offerCardName}" แล้ว`, "success");
+      renderGachaView();
+      return { ok: true };
+    } catch (err) {
+      tradeBusyId = "";
+      toast(`แลกการ์ดไม่สำเร็จ: ${(err && (err.code || err.message)) || "error"}`, "warn");
+      renderGachaView();
+      return { ok: false };
+    }
+  }
+
+  async function rejectTradeOffer(tradeId) {
+    const me = getTradeUser();
+    if (!me) return { ok: false };
+    const trade = liveTrades.find((t) => t.id === tradeId);
+    if (!trade || trade.status !== "open" || trade.fromUid === me.uid) return { ok: false };
+
+    tradeBusyId = tradeId;
+    renderGachaView();
+    try {
+      const tx = await FB.db.ref(`trades/${tradeId}`).transaction((current) => {
+        if (!current || current.status !== "open" || current.fromUid === me.uid) return;
+        return {
+          ...current,
+          status: "rejected",
+          acceptedByUid: me.uid,
+          acceptedByName: me.name,
+          resolvedAt: Date.now()
+        };
+      });
+      tradeBusyId = "";
+      if (tx.committed) {
+        toast("ปฏิเสธข้อเสนอแลกการ์ดแล้ว (ระบบจะคืนการ์ดให้ผู้ส่งอัตโนมัติ)");
+      }
+      renderGachaView();
+      return { ok: !!tx.committed };
+    } catch (err) {
+      tradeBusyId = "";
+      toast(`ปฏิเสธไม่สำเร็จ: ${(err && (err.code || err.message)) || "error"}`, "warn");
+      renderGachaView();
+      return { ok: false };
+    }
+  }
+
+  async function cancelTradeOffer(tradeId) {
+    const me = getTradeUser();
+    if (!me) return { ok: false };
+    const trade = liveTrades.find((t) => t.id === tradeId);
+    if (!trade || trade.status !== "open" || trade.fromUid !== me.uid) {
+      toast("ไม่สามารถยกเลิกข้อเสนอนี้ได้แล้ว", "warn");
+      return { ok: false };
+    }
+
+    tradeBusyId = tradeId;
+    renderGachaView();
+    try {
+      const tx = await FB.db.ref(`trades/${tradeId}`).transaction((current) => {
+        if (!current || current.status !== "open" || current.fromUid !== me.uid) return;
+        return {
+          ...current,
+          status: "cancelled",
+          resolvedAt: Date.now()
+        };
+      });
+      tradeBusyId = "";
+      if (!tx.committed) {
+        toast("ข้อเสนอนี้ถูกดำเนินการไปแล้ว", "warn");
+        renderGachaView();
+        return { ok: false };
+      }
+      // Refund escrowed card
+      state.owned[trade.offerCardId] = (state.owned[trade.offerCardId] || 0) + 1;
+      state.settledTrades[tradeId] = true;
+      saveState();
+      toast(`↩️ ยกเลิกข้อเสนอและคืน "${trade.offerCardName}" เข้าสมุดแล้ว`);
+      renderGachaView();
+      return { ok: true };
+    } catch (err) {
+      tradeBusyId = "";
+      toast(`ยกเลิกไม่สำเร็จ: ${(err && (err.code || err.message)) || "error"}`, "warn");
+      renderGachaView();
+      return { ok: false };
+    }
   }
 
   /* ==================== REDEEM CODE SYSTEM ==================== */
@@ -2860,6 +3230,7 @@
                 alt="${safeName}"
                 class="gacha-card-img"
                 loading="lazy"
+                decoding="async"
                 onerror="this.classList.add('is-broken');this.parentElement.classList.add('is-fallback');"
               />`
             : ""
@@ -3018,6 +3389,7 @@
     const fortune = getActiveFortune();
     const streakInfo = getDailyStreakInfo();
     const streakReady = !streakInfo.checkedInToday;
+    const incomingTrades = getIncomingOpenTradesCount();
 
     const slotsHtml = [0, 1, 2]
       .map((idx) => {
@@ -3033,7 +3405,7 @@
         const rLower = card.rarity.toLowerCase();
         return `
           <button type="button" class="home-bias-slot is-filled rarity-${rLower}" data-home-preview="${escapeHtml(card.id)}" title="${escapeHtml(card.name)}">
-            <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" onerror="this.style.display='none';" />
+            <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
             <span class="home-bias-tag rarity-${rLower}">${escapeHtml(card.rarity)}</span>
           </button>
         `;
@@ -3048,6 +3420,7 @@
             <button type="button" class="gacha-streak-pill ${streakReady ? "is-ready" : ""}" id="home-streak-pill-btn" title="ดูตารางเช็กอินรายวัน 7 วัน">
               🔥 ${streakInfo.activeStreak > 0 ? `Streak ${streakInfo.activeStreak} วัน` : "เริ่ม Streak"}
             </button>
+            ${incomingTrades > 0 ? `<button type="button" class="gacha-trade-alert-pill" id="home-trade-alert-btn" title="มีข้อเสนอแลกการ์ดรออยู่">🤝 รอแลก ${incomingTrades}</button>` : ""}
             ${state.equippedBadge ? `<span class="gacha-badge-pill">${escapeHtml(state.equippedBadge)}</span>` : ""}
             ${fortune ? `<span class="gacha-fortune-pill" title="${escapeHtml(fortune.buffLabel)}">🔮 ${escapeHtml(fortune.buffShort)}</span>` : ""}
           </div>
@@ -3068,6 +3441,12 @@
 
     mount.querySelector("#home-open-gacha-btn")?.addEventListener("click", () => switchTab("gacha"));
     mount.querySelector("#home-streak-pill-btn")?.addEventListener("click", openDailyCheckInModal);
+    mount.querySelector("#home-trade-alert-btn")?.addEventListener("click", () => {
+      activeSubtab = "trade";
+      storage.set(SUBTAB_KEY, "trade");
+      renderGachaView();
+      switchTab("gacha");
+    });
     mount.querySelector("#home-daily-checkin-btn")?.addEventListener("click", () => {
       claimDailyBonus();
       openDailyCheckInModal();
@@ -3332,7 +3711,7 @@
       ? `
         <div class="gacha-fortune-active">
           <div class="gacha-fortune-mini-row">
-            <img src="${escapeHtml(fortune.cardImage || "")}" alt="${escapeHtml(fortune.cardName)}" class="gacha-fortune-thumb" onerror="this.style.display='none';" />
+            <img src="${escapeHtml(fortune.cardImage || "")}" alt="${escapeHtml(fortune.cardName)}" class="gacha-fortune-thumb" loading="lazy" decoding="async" onerror="this.style.display='none';" />
             <div style="min-width:0;flex:1;">
               <div class="quiet-meta">🔮 การ์ดดวงวันนี้</div>
               <strong style="font-size:0.84rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(fortune.cardName)}</strong>
@@ -3891,7 +4270,7 @@
                 if (!c) return "";
                 return `
                   <div class="gacha-exp-team-chip rarity-${c.rarity.toLowerCase()}">
-                    <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" onerror="this.style.display='none';" />
+                    <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
                     <span>${escapeHtml(c.name.split("—")[0].trim())}</span>
                     <span class="gacha-rarity-chip rarity-${c.rarity.toLowerCase()}">${escapeHtml(c.rarity)}</span>
                   </div>
@@ -4014,7 +4393,7 @@
                 ${isBusy ? "disabled" : ""}
               >
                 <div class="gacha-exp-pick-thumb">
-                  <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" onerror="this.style.display='none';" />
+                  <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
                   <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(card.rarity)}</span>
                   <span class="gacha-power-badge">⚡${cp.total}</span>
                   ${isPicked ? `<span class="gacha-exp-picked-check">✓</span>` : ""}
@@ -4500,6 +4879,285 @@
     seam.addEventListener("pointercancel", endDrag);
   }
 
+  function formatRelativeTime(ts) {
+    const diffSec = Math.max(0, Math.floor((Date.now() - (ts || 0)) / 1000));
+    if (diffSec < 60) return "เมื่อสักครู่";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} นาทีที่แล้ว`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} ชม.ที่แล้ว`;
+    return `${Math.floor(diffSec / 86400)} วันที่แล้ว`;
+  }
+
+  function renderTradeCardMini(name, rarity, image, badgeText = "") {
+    const rLower = String(rarity || "N").toLowerCase();
+    return `
+      <div class="gacha-trade-mini-card rarity-${rLower}">
+        <div class="gacha-trade-mini-thumb">
+          <img src="${escapeHtml(migrateCardImagePath(image || ""))}" alt="${escapeHtml(name || "")}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+          <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(rarity || "N")}</span>
+          ${badgeText ? `<span class="gacha-trade-qty-chip">${escapeHtml(badgeText)}</span>` : ""}
+        </div>
+        <div class="gacha-trade-mini-name" title="${escapeHtml(name || "")}">${escapeHtml(name || "Card")}</div>
+      </div>
+    `;
+  }
+
+  function renderTradePanel() {
+    const me = getTradeUser();
+    if (!me) {
+      return `
+        <article class="bento-card gacha-trade-empty-card">
+          <div class="gacha-trade-empty-ico">🤝</div>
+          <h3>ระบบแลกการ์ดแบบเรียลไทม์ (Firebase)</h3>
+          <p class="quiet-meta">
+            กรุณาล็อกอินที่ปุ่ม <strong>Account</strong> มุมขวาบนก่อน เพื่อส่งข้อเสนอแลกการ์ดซ้ำและรับการ์ดจากเพื่อนแบบเรียลไทม์
+          </p>
+        </article>
+      `;
+    }
+
+    const incomingOpen = liveTrades.filter((t) => t.status === "open" && t.fromUid !== me.uid);
+    const myOpen = liveTrades.filter((t) => t.status === "open" && t.fromUid === me.uid);
+    const recentHistory = liveTrades
+      .filter((t) => t.status !== "open" && (t.fromUid === me.uid || t.acceptedByUid === me.uid))
+      .slice(0, 10);
+
+    // Owned cards available to offer (sort duplicates first, then rarity)
+    const rarityRank = { SSR: 4, SR: 3, R: 2, N: 1 };
+    const ownedList = state.cards
+      .filter((c) => {
+        const qty = state.owned[c.id] || 0;
+        return tradeOfferOnlyDupes ? qty >= 2 : qty >= 1;
+      })
+      .sort((a, b) => {
+        const qa = state.owned[a.id] || 0;
+        const qb = state.owned[b.id] || 0;
+        if ((qb >= 2) !== (qa >= 2)) return qb >= 2 ? 1 : -1;
+        return (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0);
+      });
+
+    // Cards available to request (prioritize missing cards, filter by search)
+    const q = tradeWantSearch.trim().toLowerCase();
+    const wantList = state.cards
+      .filter((c) => c.id !== tradeOfferCardId)
+      .filter((c) => {
+        if (!q) return true;
+        return (
+          (c.name || "").toLowerCase().includes(q) ||
+          (c.set || "").toLowerCase().includes(q) ||
+          (c.rarity || "").toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => {
+        const ma = (state.owned[a.id] || 0) === 0 ? 1 : 0;
+        const mb = (state.owned[b.id] || 0) === 0 ? 1 : 0;
+        if (mb !== ma) return mb - ma;
+        return (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0);
+      })
+      .slice(0, 48);
+
+    const selectedOffer = state.cards.find((c) => c.id === tradeOfferCardId) || null;
+    const selectedWant = state.cards.find((c) => c.id === tradeWantCardId) || null;
+    const canSubmitTrade = !!(selectedOffer && selectedWant && (state.owned[selectedOffer.id] || 0) >= 1);
+
+    const renderTradeRow = (t, mode) => {
+      const isBusy = tradeBusyId === t.id;
+      const myWantQty = state.owned[t.wantCardId] || 0;
+      const canAccept = mode === "incoming" && myWantQty >= 1 && !isBusy;
+
+      const statusLabel =
+        t.status === "accepted"
+          ? `✓ แลกสำเร็จกับ ${escapeHtml(t.fromUid === me.uid ? t.acceptedByName || "เพื่อน" : t.fromName)}`
+          : t.status === "rejected"
+            ? "✕ ถูกปฏิเสธ"
+            : t.status === "cancelled"
+              ? "↩️ ยกเลิกแล้ว"
+              : "⏳ รอตอบรับ";
+
+      return `
+        <div class="gacha-trade-item is-${escapeHtml(t.status)}">
+          <div class="gacha-trade-item-head">
+            <div class="gacha-trade-who">
+              <strong>${escapeHtml(t.fromUid === me.uid ? "คุณ" : t.fromName)}</strong>
+              <span class="quiet-meta">· ${formatRelativeTime(t.createdAt)}</span>
+            </div>
+            <span class="gacha-trade-status-pill is-${escapeHtml(t.status)}">${statusLabel}</span>
+          </div>
+
+          <div class="gacha-trade-pair">
+            <div class="gacha-trade-side">
+              <div class="gacha-trade-side-label">${t.fromUid === me.uid ? "คุณให้" : "เขาให้คุณ"}</div>
+              ${renderTradeCardMini(t.offerCardName, t.offerCardRarity, t.offerCardImage)}
+            </div>
+            <div class="gacha-trade-arrow" aria-hidden="true">⇄</div>
+            <div class="gacha-trade-side">
+              <div class="gacha-trade-side-label">
+                ${t.fromUid === me.uid ? "คุณขอรับ" : "เขาขอจากคุณ"}
+                ${mode === "incoming" ? `<span class="gacha-trade-own-tag ${myWantQty > 0 ? "has-card" : "no-card"}">${myWantQty > 0 ? `มี x${myWantQty}` : "ยังไม่มี"}</span>` : ""}
+              </div>
+              ${renderTradeCardMini(t.wantCardName, t.wantCardRarity, t.wantCardImage)}
+            </div>
+          </div>
+
+          ${t.note ? `<div class="gacha-trade-note">💬 "${escapeHtml(t.note)}"</div>` : ""}
+
+          ${mode === "incoming" ? `
+            <div class="gacha-trade-item-actions">
+              <button type="button" class="btn-pill btn-gacha-lime btn-sm" data-trade-accept="${escapeHtml(t.id)}" ${canAccept ? "" : "disabled"}>
+                ${isBusy ? "กำลังแลก..." : myWantQty > 0 ? "🤝 ยอมรับแลกการ์ด" : "ยังไม่มีการ์ดที่เขาขอ"}
+              </button>
+              <button type="button" class="btn-pill btn-ghost btn-sm" data-trade-reject="${escapeHtml(t.id)}" ${isBusy ? "disabled" : ""}>
+                ✕ ปฏิเสธ
+              </button>
+            </div>
+          ` : mode === "mine" ? `
+            <div class="gacha-trade-item-actions">
+              <button type="button" class="btn-pill btn-ghost btn-sm" data-trade-cancel="${escapeHtml(t.id)}" ${isBusy ? "disabled" : ""}>
+                ${isBusy ? "กำลังยกเลิก..." : "↩️ ยกเลิก & คืนการ์ด"}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    };
+
+    return `
+      ${tradesSyncError ? `
+        <div class="gacha-trade-error-banner">
+          ⚠️ ยังเชื่อมต่อห้องแลกการ์ดไม่ได้ (<code>${escapeHtml(tradesSyncError)}</code>) — กรุณาอัปเดตกฎใน Firebase Console จากไฟล์ <code>database.rules.json</code> (เพิ่มโหนด <code>trades</code>)
+        </div>
+      ` : ""}
+
+      <div class="gacha-trade-layout">
+        <article class="bento-card gacha-trade-builder">
+          <div class="card-header" style="margin-bottom:12px;">
+            <div class="card-title-group">
+              <span class="card-badge badge-violet">CREATE TRADE OFFER</span>
+              <h2 class="card-title">🤝 สร้างข้อเสนอแลกการ์ด</h2>
+            </div>
+            <button type="button" class="pill-chip ${tradeOfferOnlyDupes ? "is-active" : ""}" id="gacha-trade-dupes-toggle">
+              ${tradeOfferOnlyDupes ? "✓ เฉพาะการ์ดซ้ำ (x2+)" : "เฉพาะการ์ดซ้ำ (x2+)"}
+            </button>
+          </div>
+
+          <div class="gacha-trade-preview-bar">
+            <div class="gacha-trade-slot ${selectedOffer ? "is-filled" : ""}">
+              <span class="gacha-trade-slot-label">1. การ์ดที่คุณจะให้</span>
+              ${selectedOffer
+                ? `<strong>${escapeHtml(selectedOffer.name)}</strong><small>${escapeHtml(selectedOffer.rarity)} · มี x${state.owned[selectedOffer.id] || 0}</small>`
+                : `<span class="quiet-meta">เลือกจากการ์ดของคุณด้านล่าง</span>`
+              }
+            </div>
+            <div class="gacha-trade-arrow" aria-hidden="true">⇄</div>
+            <div class="gacha-trade-slot ${selectedWant ? "is-filled" : ""}">
+              <span class="gacha-trade-slot-label">2. การ์ดที่คุณอยากได้</span>
+              ${selectedWant
+                ? `<strong>${escapeHtml(selectedWant.name)}</strong><small>${escapeHtml(selectedWant.rarity)} · ${(state.owned[selectedWant.id] || 0) === 0 ? "ยังไม่มี" : `มี x${state.owned[selectedWant.id]}`}</small>`
+                : `<span class="quiet-meta">เลือกการ์ดเป้าหมายด้านล่าง</span>`
+              }
+            </div>
+          </div>
+
+          <form id="gacha-trade-form" class="gacha-trade-submit-row">
+            <input type="text" id="gacha-trade-note" class="text-input" maxlength="100" placeholder="ข้อความถึงเพื่อน (ไม่บังคับ) เช่น ขอแลกใบนี้หน่อยน้า" />
+            <button type="submit" class="btn-pill btn-gacha-violet" ${canSubmitTrade ? "" : "disabled"}>
+              📨 ส่งข้อเสนอแลกการ์ด
+            </button>
+          </form>
+
+          <div class="gacha-trade-pickers">
+            <div class="gacha-trade-picker-col">
+              <div class="gacha-trade-picker-head">
+                <strong>การ์ดของคุณ (${ownedList.length})</strong>
+                <span class="quiet-meta">คลิกเพื่อเลือกส่งให้</span>
+              </div>
+              <div class="gacha-trade-picker-grid">
+                ${ownedList.length === 0
+                  ? `<div class="quiet-meta" style="grid-column:1/-1;padding:16px;text-align:center;">${tradeOfferOnlyDupes ? "ยังไม่มีการ์ดซ้ำ (x2+) ลองปิดตัวกรองเพื่อดูการ์ดทั้งหมด" : "ยังไม่มีการ์ดในสมุด"}</div>`
+                  : ownedList.map((c) => {
+                      const qty = state.owned[c.id] || 0;
+                      const picked = tradeOfferCardId === c.id;
+                      return `
+                        <button type="button" class="gacha-trade-pick-btn ${picked ? "is-picked" : ""}" data-trade-pick-offer="${escapeHtml(c.id)}">
+                          ${renderTradeCardMini(c.name, c.rarity, c.image, `x${qty}`)}
+                        </button>
+                      `;
+                    }).join("")
+                }
+              </div>
+            </div>
+
+            <div class="gacha-trade-picker-col">
+              <div class="gacha-trade-picker-head">
+                <strong>การ์ดที่อยากได้</strong>
+                <input type="search" id="gacha-trade-want-search" class="text-input gacha-trade-search-input" value="${escapeHtml(tradeWantSearch)}" placeholder="ค้นหาชื่อ / เซ็ต / SSR..." />
+              </div>
+              <div class="gacha-trade-picker-grid">
+                ${wantList.length === 0
+                  ? `<div class="quiet-meta" style="grid-column:1/-1;padding:16px;text-align:center;">ไม่พบการ์ดที่ค้นหา</div>`
+                  : wantList.map((c) => {
+                      const qty = state.owned[c.id] || 0;
+                      const picked = tradeWantCardId === c.id;
+                      return `
+                        <button type="button" class="gacha-trade-pick-btn ${picked ? "is-picked" : ""}" data-trade-pick-want="${escapeHtml(c.id)}">
+                          ${renderTradeCardMini(c.name, c.rarity, c.image, qty === 0 ? "ยังไม่มี" : `x${qty}`)}
+                        </button>
+                      `;
+                    }).join("")
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="gacha-trade-sidebar">
+          <article class="bento-card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div class="card-title-group">
+                <span class="card-badge badge-lime">INCOMING OFFERS</span>
+                <h2 class="card-title">ข้อเสนอจากเพื่อน (${incomingOpen.length})</h2>
+              </div>
+            </div>
+            <div class="gacha-trade-list">
+              ${incomingOpen.length === 0
+                ? `<div class="quiet-meta" style="padding:14px 0;text-align:center;">ยังไม่มีข้อเสนอแลกการ์ดจากเพื่อนในตอนนี้</div>`
+                : incomingOpen.map((t) => renderTradeRow(t, "incoming")).join("")
+              }
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div class="card-title-group">
+                <span class="card-badge badge-peach">MY ACTIVE OFFERS</span>
+                <h2 class="card-title">ข้อเสนอของคุณ (${myOpen.length})</h2>
+              </div>
+            </div>
+            <div class="gacha-trade-list">
+              ${myOpen.length === 0
+                ? `<div class="quiet-meta" style="padding:12px 0;text-align:center;">ยังไม่มีข้อเสนอที่รอตอบรับ</div>`
+                : myOpen.map((t) => renderTradeRow(t, "mine")).join("")
+              }
+            </div>
+          </article>
+
+          ${recentHistory.length > 0 ? `
+            <article class="bento-card">
+              <div class="card-header" style="margin-bottom:10px;">
+                <div class="card-title-group">
+                  <span class="card-badge badge-sky">HISTORY</span>
+                  <h2 class="card-title">ประวัติแลกการ์ดล่าสุด</h2>
+                </div>
+              </div>
+              <div class="gacha-trade-list">
+                ${recentHistory.map((t) => renderTradeRow(t, "history")).join("")}
+              </div>
+            </article>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }
+
   /* ==================== MAIN RENDER & EVENT BINDING ==================== */
   function renderGachaView() {
     const root = document.getElementById("gacha-root");
@@ -4508,17 +5166,20 @@
     const claimableQuests = SET_QUESTS.filter((q) => isQuestCompleted(q) && !state.claimedQuests.includes(q.id)).length;
     const readyExpeditions = (state.activeExpeditions || []).filter((e) => Date.now() >= e.endTime).length;
     const activeExpCount = (state.activeExpeditions || []).length;
+    const incomingTrades = getIncomingOpenTradesCount();
 
     const panelHtml =
       activeSubtab === "album"
         ? renderAlbumPanel()
         : activeSubtab === "expedition"
           ? renderExpeditionPanel()
-          : activeSubtab === "quests"
-            ? renderQuestsPanel()
-            : activeSubtab === "manage"
-              ? renderManagePanel()
-              : renderPullPanel();
+          : activeSubtab === "trade"
+            ? renderTradePanel()
+            : activeSubtab === "quests"
+              ? renderQuestsPanel()
+              : activeSubtab === "manage"
+                ? renderManagePanel()
+                : renderPullPanel();
 
     root.innerHTML = `
       <div class="view-header">
@@ -4542,6 +5203,9 @@
             <button type="button" class="pill-chip ${activeSubtab === "expedition" ? "is-active" : ""}" data-gacha-subtab="expedition">
               🧭 ส่งภารกิจ${readyExpeditions > 0 ? ` (รับได้ ${readyExpeditions}!)` : activeExpCount > 0 ? ` (${activeExpCount})` : ""}
             </button>
+            <button type="button" class="pill-chip ${activeSubtab === "trade" ? "is-active" : ""}" data-gacha-subtab="trade">
+              🤝 แลกการ์ด${incomingTrades > 0 ? ` (${incomingTrades})` : ""}
+            </button>
             <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
               เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
             </button>
@@ -4564,6 +5228,51 @@
         storage.set(SUBTAB_KEY, activeSubtab);
         renderGachaView();
       });
+    });
+
+    // Card Trading events
+    root.querySelector("#gacha-trade-dupes-toggle")?.addEventListener("click", () => {
+      tradeOfferOnlyDupes = !tradeOfferOnlyDupes;
+      renderGachaView();
+    });
+    root.querySelector("#gacha-trade-want-search")?.addEventListener("input", (e) => {
+      tradeWantSearch = e.target.value || "";
+      const pos = e.target.selectionStart;
+      renderGachaView();
+      const input = root.querySelector("#gacha-trade-want-search");
+      if (input) {
+        input.focus();
+        if (typeof pos === "number") input.setSelectionRange(pos, pos);
+      }
+    });
+    root.querySelectorAll("[data-trade-pick-offer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tradePickOffer;
+        tradeOfferCardId = tradeOfferCardId === id ? "" : id;
+        if (tradeWantCardId === tradeOfferCardId) tradeWantCardId = "";
+        renderGachaView();
+      });
+    });
+    root.querySelectorAll("[data-trade-pick-want]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tradePickWant;
+        tradeWantCardId = tradeWantCardId === id ? "" : id;
+        renderGachaView();
+      });
+    });
+    root.querySelector("#gacha-trade-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const noteEl = root.querySelector("#gacha-trade-note");
+      createTradeOffer(tradeOfferCardId, tradeWantCardId, noteEl ? noteEl.value : "");
+    });
+    root.querySelectorAll("[data-trade-accept]").forEach((btn) => {
+      btn.addEventListener("click", () => acceptTradeOffer(btn.dataset.tradeAccept));
+    });
+    root.querySelectorAll("[data-trade-reject]").forEach((btn) => {
+      btn.addEventListener("click", () => rejectTradeOffer(btn.dataset.tradeReject));
+    });
+    root.querySelectorAll("[data-trade-cancel]").forEach((btn) => {
+      btn.addEventListener("click", () => cancelTradeOffer(btn.dataset.tradeCancel));
     });
 
     // Expedition Board & Stage Progression events
@@ -4974,6 +5683,9 @@
     claimDailyBonus,
     getDailyStreakInfo,
     openDailyCheckInModal,
+    createTradeOffer,
+    acceptTradeOffer,
+    cancelTradeOffer,
     redeemCode,
     startExpedition,
     startStageExpedition,
@@ -4996,6 +5708,7 @@
 
   window.addEventListener("beforeunload", () => {
     detachCloudListener();
+    detachTradesListener();
     if (expeditionTickTimer) clearInterval(expeditionTickTimer);
   });
 
@@ -5014,8 +5727,10 @@
       FB.onAuthStateChanged((user) => {
         if (user) {
           attachCloudSync(user);
+          attachTradesListener(user);
         } else {
           detachCloudListener();
+          detachTradesListener();
           setCloudStatus("local");
         }
       });
