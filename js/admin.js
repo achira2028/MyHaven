@@ -15,6 +15,38 @@
   const DISMISSED_ANN_KEY = "myhaven_dismissed_announcement_ts";
   const LOCAL_CLAIMED_GLOBAL_GIFTS_KEY = "myhaven_claimed_global_gifts_v1";
   const ADMIN_SUBTAB_KEY = "myhaven_admin_subtab";
+  const SITE_THEME_KEY = "myhaven_site_theme_v1";
+
+  const SITE_THEMES = [
+    { id: "doomsday", label: "💚 Avengers: Doomsday (Default)" },
+    { id: "classic", label: "✨ MyHaven Classic" },
+    { id: "cyber", label: "🌌 Cyber Neon 2099" },
+    { id: "sakura", label: "🌸 Sakura Shrine" }
+  ];
+
+  let activeSiteTheme = storage.get(SITE_THEME_KEY, "doomsday") || "doomsday";
+
+  function applySiteTheme(themeId) {
+    const valid = SITE_THEMES.some((t) => t.id === themeId) ? themeId : "doomsday";
+    activeSiteTheme = valid;
+    storage.set(SITE_THEME_KEY, valid);
+    document.documentElement.setAttribute("data-site-theme", valid);
+  }
+
+  applySiteTheme(activeSiteTheme);
+  if (FB && FB.isConfigured && typeof FB.getAdminConfigRef === "function") {
+    try {
+      FB.getAdminConfigRef("siteTheme").on("value", (snap) => {
+        const val = snap.val();
+        if (typeof val === "string" && val) {
+          applySiteTheme(val);
+          document.querySelectorAll("[data-admin-site-theme]").forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.adminSiteTheme === activeSiteTheme)
+          );
+        }
+      });
+    } catch {}
+  }
 
   const DEFAULT_EVENT_CONFIG = {
     eventLabel: "",
@@ -1472,6 +1504,37 @@
         window.MyHavenGacha.openSubtab("manage");
       }
     });
+
+    // Inject Admin-Only Global Site Theme Switcher Bar at top of Admin panel
+    if (isAdmin() && !root.querySelector("#admin-theme-switcher-card")) {
+      const card = document.createElement("div");
+      card.id = "admin-theme-switcher-card";
+      card.className = "bento-card";
+      card.style.cssText = "padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid rgba(34,197,94,0.45);";
+      card.innerHTML = `
+        <div>
+          <strong style="font-size:0.9rem;">🎨 ธีมเว็บไซต์หลัก (เปลี่ยนได้เฉพาะ Admin เท่านั้น)</strong>
+          <div class="quiet-meta" style="font-size:0.76rem;">เปลี่ยนแล้วมีผลทั้งเว็บและซิงค์ให้ทุกคนทันที</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${SITE_THEMES.map(
+            (t) => `<button type="button" class="pill-chip ${activeSiteTheme === t.id ? "is-active" : ""}" data-admin-site-theme="${t.id}">${t.label}</button>`
+          ).join("")}
+        </div>
+      `;
+      root.prepend(card);
+      card.querySelectorAll("[data-admin-site-theme]").forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          const next = btn.dataset.adminSiteTheme;
+          applySiteTheme(next);
+          card.querySelectorAll("[data-admin-site-theme]").forEach((b) => b.classList.toggle("is-active", b.dataset.adminSiteTheme === next));
+          try {
+            if (FB && FB.isConfigured) await FB.getAdminConfigRef("siteTheme").set(next);
+          } catch {}
+          toast(`🎨 เปลี่ยนธีมเว็บไซต์เป็น ${SITE_THEMES.find((x) => x.id === next)?.label || next} แล้ว!`, "success");
+        })
+      );
+    }
 
     // Overview: Announcement form
     root.querySelector("#admin-announcement-form")?.addEventListener("submit", async (e) => {

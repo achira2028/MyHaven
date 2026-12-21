@@ -26,10 +26,13 @@
           theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.setAttribute("data-theme", theme);
+        var siteTheme = saved ? null : null;
+        try { siteTheme = JSON.parse(localStorage.getItem("myhaven_site_theme_v1") || "null"); } catch (e2) {}
+        document.documentElement.setAttribute("data-site-theme", siteTheme || "doomsday");
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=doomasc1" />
+  <link rel="stylesheet" href="css/style.css?v=doomsdaytheme1" />
 </head>
 <body>
   <div class="app-shell">
@@ -278,7 +281,7 @@
   <script src="js/firebase-config.js?v=pin2"></script>
   <script src="js/app.js?v=noisland1"></script>
   <script src="js/pin-auth.js?v=pin1"></script>
-  <script src="js/admin.js?v=collab1"></script>
+  <script src="js/admin.js?v=doomsdaytheme1"></script>
   <script src="js/storage-adapters.js"></script>
   <script src="js/home.js"></script>
   <script src="js/hangout.js"></script>
