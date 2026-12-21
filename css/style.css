@@ -15740,3 +15740,188 @@ body.is-pin-locked {
   70% { opacity: 1; transform: scale(1) translateY(-16px); }
   100% { opacity: 0; transform: scale(0.95) translateY(-44px); }
 }
+
+/* ==================== REALISTIC UFO CATCHER CLAW MACHINE ==================== */
+.ic-claw-cabinet.is-realistic {
+  height: 295px;
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-arm {
+  transition: left 0.14s linear;
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-arm.is-carrying {
+  transition: left 0.72s cubic-bezier(0.32, 0.08, 0.25, 1);
+}
+
+.ic-claw-trolley {
+  width: 34px;
+  height: 12px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e2e8f0, #64748b);
+  border: 1.5px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -4px;
+}
+
+.ic-trolley-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.ic-claw-arm.is-dropping .ic-trolley-led,
+.ic-claw-arm.is-carrying .ic-trolley-led {
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+}
+
+.ic-claw-aim-laser {
+  position: absolute;
+  top: 12px;
+  width: 2px;
+  height: 230px;
+  background: repeating-linear-gradient(180deg, rgba(239, 68, 68, 0.55) 0 6px, transparent 6px 12px);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.ic-claw-arm.is-dropping .ic-claw-aim-laser,
+.ic-claw-arm.is-lifting .ic-claw-aim-laser,
+.ic-claw-arm.is-carrying .ic-claw-aim-laser {
+  opacity: 0;
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-cable {
+  width: 3px;
+  height: 20px;
+  background: repeating-linear-gradient(180deg, #94a3b8 0 3px, #334155 3px 6px);
+  transition: height 0.65s cubic-bezier(0.35, 0.05, 0.25, 1);
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-arm.is-dropping .ic-claw-cable {
+  height: 148px;
+}
+
+.ic-claw-pendulum {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: top center;
+  transform: rotate(var(--sway, 0deg));
+  transition: transform 0.22s ease-out;
+}
+
+.ic-mech-claw-svg {
+  width: 56px;
+  height: 46px;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.35));
+}
+
+.ic-prong-left {
+  transform-origin: 31px 16px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ic-prong-right {
+  transform-origin: 49px 16px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ic-claw-arm.is-opening .ic-prong-left {
+  transform: rotate(28deg);
+}
+
+.ic-claw-arm.is-opening .ic-prong-right {
+  transform: rotate(-28deg);
+}
+
+.ic-claw-arm.is-clamping .ic-prong-left {
+  transform: rotate(-10deg);
+}
+
+.ic-claw-arm.is-clamping .ic-prong-right {
+  transform: rotate(10deg);
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-prize {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.95rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.ic-claw-prize.is-chute-drop {
+  animation: icChuteFall 0.45s cubic-bezier(0.55, 0.05, 0.85, 0.3) forwards;
+}
+
+.ic-prize-chute {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 20%;
+  height: 76px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.92));
+  border-top: 3px solid #fde047;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fde047;
+  font-weight: 800;
+  z-index: 2;
+}
+
+.ic-prize-chute small {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.ic-chute-wall {
+  position: absolute;
+  left: 20%;
+  bottom: 0;
+  width: 4px;
+  height: 82px;
+  background: linear-gradient(180deg, #f8fafc, #94a3b8);
+  z-index: 3;
+}
+
+.ic-claw-pile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.25));
+  z-index: 2;
+}
+
+.ic-claw-pile .ic-claw-doll {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 2.05rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+
+.ic-claw-pile .ic-claw-doll:hover {
+  transform: translateX(-50%) scale(1.18);
+}
+
+.ic-claw-pile .ic-claw-doll.is-lifted {
+  opacity: 0.12;
+  transform: translateX(-50%) scale(0.8);
+}
+
+@keyframes icChuteFall {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, 175px) scale(0.85) rotate(-18deg); opacity: 0; }
+}

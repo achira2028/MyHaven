@@ -509,16 +509,45 @@
     }, 3650);
   }
 
-  /* ==================== CLAW MACHINE LOGIC ==================== */
+  /* ==================== REALISTIC UFO CATCHER CLAW MACHINE LOGIC ==================== */
+  const CLAW_DOLL_SLOTS = CLAW_PLUSHIES.map((p, idx) => ({
+    ...p,
+    slotX: Math.round(25 + idx * 9.7), // 25%..93% (left 0..20% is the Prize Chute!)
+    layerY: idx % 2 === 0 ? 0 : 12
+  }));
+
+  let clawMoveInterval = null;
+
   function moveClawLive(nextX) {
     if (clawDropping) return;
-    clawX = Math.max(8, Math.min(92, nextX));
+    const prevX = clawX;
+    clawX = Math.max(22, Math.min(93, nextX));
     const arm = document.getElementById("ic-claw-arm");
-    if (arm) arm.style.left = `${clawX}%`;
+    if (arm) {
+      arm.style.left = `${clawX}%`;
+      const tilt = clawX > prevX ? -9 : clawX < prevX ? 9 : 0;
+      arm.style.setProperty("--sway", `${tilt}deg`);
+      clearTimeout(arm._swayT);
+      arm._swayT = setTimeout(() => arm.style.setProperty("--sway", "0deg"), 180);
+    }
+  }
+
+  function startHoldMove(dir) {
+    stopHoldMove();
+    moveClawLive(clawX + dir * 4);
+    clawMoveInterval = setInterval(() => moveClawLive(clawX + dir * 3.5), 55);
+  }
+
+  function stopHoldMove() {
+    if (clawMoveInterval) {
+      clearInterval(clawMoveInterval);
+      clawMoveInterval = null;
+    }
   }
 
   function dropClaw() {
     if (clawDropping) return;
+    stopHoldMove();
     const useTicket = (state.clawTickets || 0) > 0;
     if (useTicket) {
       state.clawTickets -= 1;
@@ -533,7 +562,7 @@
     playIslandSfx("claw");
     clawDropping = true;
     clawGrabbedIcon = "";
-    lastClawMsg = isSuperGrip ? "⚡ SUPER GRIP!! กำลังหย่อนขาคีบพลังสูงสุด!" : "⬇️ กำลังหย่อนขาคีบ...";
+    lastClawMsg = isSuperGrip ? "⚡ SUPER GRIP!! กำลังหย่อนขาคีบพลังสูงสุด!" : "⬇️ กำลังหย่อนขาคีบลง...";
 
     const arm = document.getElementById("ic-claw-arm");
     const cabinet = document.getElementById("ic-claw-cabinet");
@@ -541,75 +570,123 @@
     const dropBtn = document.getElementById("ic-claw-drop");
     if (dropBtn) {
       dropBtn.disabled = true;
-      dropBtn.textContent = "🪝 กำลังหย่อนขาคีบ...";
+      dropBtn.textContent = "🪝 กำลังคีบตุ๊กตา...";
     }
-    if (prizeSlot) prizeSlot.textContent = "";
+    if (prizeSlot) {
+      prizeSlot.textContent = "";
+      prizeSlot.classList.remove("is-slipping", "is-chute-drop");
+    }
 
-    // Stage 1: Smoothly lower cable & open claw
+    // Find the EXACT plushie closest to clawX!
+    let nearest = CLAW_DOLL_SLOTS[0];
+    let bestDist = 999;
+    CLAW_DOLL_SLOTS.forEach((slot) => {
+      const d = Math.abs(slot.slotX - clawX);
+      if (d < bestDist) {
+        bestDist = d;
+        nearest = slot;
+      }
+    });
+
+    // Dead-center aim gives high success chance (up to 84%); off-center is harder!
+    const aimBonus = bestDist <= 4 ? 0.84 : bestDist <= 8 ? 0.68 : 0.45;
+    const success = isSuperGrip || Math.random() < aimBonus;
+    const targetDollBtn = cabinet?.querySelector(`[data-ic-doll-id="${nearest.id}"]`);
+
+    // Stage 1 (0ms): Open steel prongs & lower cable to pile
     if (arm) {
-      arm.classList.remove("is-clamping", "is-lifting");
-      arm.classList.add("is-dropping");
+      arm.classList.remove("is-clamping", "is-lifting", "is-carrying", "is-releasing");
+      arm.classList.add("is-opening", "is-dropping");
     }
 
-    const success = isSuperGrip || Math.random() < 0.76;
-    const idx = Math.min(CLAW_PLUSHIES.length - 1, Math.floor((clawX / 100) * CLAW_PLUSHIES.length));
-    const rarePool = CLAW_PLUSHIES.filter((p) => p.rarity === "SSR" || p.rarity === "SR");
-    const plush =
-      isSuperGrip && Math.random() < 0.55
-        ? rarePool[Math.floor(Math.random() * rarePool.length)]
-        : Math.random() < 0.72
-        ? CLAW_PLUSHIES[idx]
-        : CLAW_PLUSHIES[Math.floor(Math.random() * CLAW_PLUSHIES.length)];
-
-    // Stage 2: Clamp at bottom (620ms)
+    // Stage 2 (680ms): Clamp prongs shut around the targeted plushie!
     setTimeout(() => {
       playIslandSfx("tick");
-      if (arm) arm.classList.add("is-clamping");
-      if (prizeSlot) prizeSlot.textContent = plush.icon;
+      if (arm) {
+        arm.classList.remove("is-opening");
+        arm.classList.add("is-clamping");
+      }
+      if (targetDollBtn) targetDollBtn.classList.add("is-lifted");
+      if (prizeSlot) prizeSlot.textContent = nearest.icon;
       if (cabinet) triggerIslandBurstFx(cabinet, false);
-    }, 620);
+    }, 680);
 
-    // Stage 3: Lift back up (960ms)
+    // Stage 3 (1050ms): Lift cable smoothly back UP
     setTimeout(() => {
       if (arm) {
         arm.classList.remove("is-dropping");
         arm.classList.add("is-lifting");
       }
       if (!success && prizeSlot) {
-        // Slips out partway up!
         setTimeout(() => {
           prizeSlot.classList.add("is-slipping");
-        }, 220);
+          if (targetDollBtn) targetDollBtn.classList.remove("is-lifted");
+        }, 280);
       }
-    }, 960);
+    }, 1050);
 
-    // Stage 4: Resolve & celebrate (1650ms)
+    // Stage 4 (1720ms): If grabbed, carry horizontally to Prize Chute on the left (x = 11%)!
     setTimeout(() => {
-      if (arm) arm.classList.remove("is-dropping", "is-clamping", "is-lifting");
-      if (prizeSlot) prizeSlot.classList.remove("is-slipping");
-
-      if (success) {
-        clawGrabbedIcon = plush.icon;
-        state.plushiesOwned[plush.id] = (state.plushiesOwned[plush.id] || 0) + 1;
-        saveState();
-        playIslandSfx(plush.rarity === "SSR" ? "jackpot" : "catch");
-        if (cabinet) triggerIslandBurstFx(cabinet, plush.rarity === "SSR" || isSuperGrip);
-        rewardPlayer({
-          dust: plush.dust || 0,
-          tokens: plush.tokens || 0,
-          exp: 30,
-          reason: `🕹️ คีบได้ ${plush.name}!`
-        });
-        lastClawMsg = `🎉 คีบติดแล้ว!! ได้ ${plush.icon} ${plush.name} (+${plush.dust || 0} ✧${plush.tokens ? ` · +${plush.tokens} ✦` : ""})!`;
-        toast(lastClawMsg, "success");
-      } else {
+      if (!success) {
+        if (arm) arm.classList.remove("is-clamping", "is-lifting");
+        if (prizeSlot) {
+          prizeSlot.textContent = "";
+          prizeSlot.classList.remove("is-slipping");
+        }
         clawGrabbedIcon = "";
         rewardPlayer({ dust: 12, reason: "🕹️ โบนัสปลอบใจตู้คีบ" });
-        lastClawMsg = "😅 หลุดมือนิดเดียว! รับโบนัสปลอบใจ +12 ✧ (อีกไม่กี่ครั้งติด SUPER GRIP 100%!)";
+        lastClawMsg = `😅 ${nearest.icon} ${nearest.name} หลุดมือตอนยก! ลองเล็งให้ตรงกลางเป๊ะๆ นะ (+12 ✧ ปลอบใจ)`;
+        clawDropping = false;
+        setTimeout(() => renderIslandView(), 400);
+        return;
       }
+
+      if (arm) {
+        arm.classList.add("is-carrying");
+        arm.style.left = "11%";
+        arm.style.setProperty("--sway", "8deg");
+      }
+    }, 1720);
+
+    // Stage 5 (2450ms): Open prongs over Prize Chute & drop plushie into chute!
+    setTimeout(() => {
+      if (!success) return;
+      if (arm) {
+        arm.style.setProperty("--sway", "0deg");
+        arm.classList.remove("is-clamping");
+        arm.classList.add("is-opening", "is-releasing");
+      }
+      if (prizeSlot) prizeSlot.classList.add("is-chute-drop");
+      playIslandSfx(nearest.rarity === "SSR" ? "jackpot" : "catch");
+    }, 2450);
+
+    // Stage 6 (2950ms): Celebrate & award prize!
+    setTimeout(() => {
+      if (!success) return;
+      if (arm) {
+        arm.classList.remove("is-opening", "is-lifting", "is-carrying", "is-releasing");
+        arm.style.left = `${clawX}%`;
+      }
+      if (targetDollBtn) targetDollBtn.classList.remove("is-lifted");
+      if (prizeSlot) {
+        prizeSlot.textContent = "";
+        prizeSlot.classList.remove("is-chute-drop");
+      }
+
+      state.plushiesOwned[nearest.id] = (state.plushiesOwned[nearest.id] || 0) + 1;
+      saveState();
+      if (cabinet) triggerIslandBurstFx(cabinet, nearest.rarity === "SSR" || isSuperGrip);
+      rewardPlayer({
+        dust: nearest.dust || 0,
+        tokens: nearest.tokens || 0,
+        exp: 30,
+        reason: `🕹️ คีบได้ ${nearest.name}!`
+      });
+      lastClawMsg = `🎉 ลงช่องรับรางวัลแล้ว!! ได้ ${nearest.icon} ${nearest.name} (+${nearest.dust || 0} ✧${nearest.tokens ? ` · +${nearest.tokens} ✦` : ""})!`;
+      toast(lastClawMsg, "success");
       clawDropping = false;
-      setTimeout(() => renderIslandView(), 500);
-    }, 1650);
+      setTimeout(() => renderIslandView(), 550);
+    }, 2950);
   }
 
   /* ==================== SCRATCH CARD LOGIC ==================== */
@@ -956,18 +1033,48 @@
             </div>
           </div>
 
-          <div class="ic-claw-cabinet" id="ic-claw-cabinet">
-            <div class="ic-claw-marquee">★ MYHAVEN CLAW ARCADE ★</div>
+          <div class="ic-claw-cabinet is-realistic" id="ic-claw-cabinet">
+            <div class="ic-claw-marquee">★ UFO CATCHER · MYHAVEN ARCADE ★</div>
             <div class="ic-claw-glass-sheen" aria-hidden="true"></div>
             <div class="ic-claw-rail"></div>
-            <div class="ic-claw-arm ${clawDropping ? "is-dropping" : ""}" id="ic-claw-arm" style="left:${clawX}%;">
+
+            <!-- Articulated Steel Mechanical Claw Trolley -->
+            <div class="ic-claw-arm ${clawDropping ? "is-dropping" : ""}" id="ic-claw-arm" style="left:${Math.max(22, clawX)}%;--sway:0deg;">
+              <div class="ic-claw-trolley"><span class="ic-trolley-led"></span></div>
+              <div class="ic-claw-aim-laser" aria-hidden="true"></div>
               <div class="ic-claw-cable"></div>
-              <div class="ic-claw-head">🪝<span class="ic-claw-prize" id="ic-claw-prize-slot">${clawGrabbedIcon}</span></div>
+              <div class="ic-claw-pendulum">
+                <svg class="ic-mech-claw-svg" viewBox="0 0 80 64" aria-hidden="true">
+                  <!-- Center Gear Housing -->
+                  <rect x="28" y="2" width="24" height="16" rx="5" fill="#94a3b8" stroke="#334155" stroke-width="2.4" />
+                  <circle cx="40" cy="10" r="4" fill="#fde047" />
+                  <!-- Left Articulated Steel Prong -->
+                  <g class="ic-prong-left">
+                    <path d="M31 15 L12 34 L22 54 L27 51 L20 35 L35 19 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+                  </g>
+                  <!-- Right Articulated Steel Prong -->
+                  <g class="ic-prong-right">
+                    <path d="M49 15 L68 34 L58 54 L53 51 L60 35 L45 19 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+                  </g>
+                  <!-- Center Back Prong -->
+                  <path d="M38 17 L40 48 L42 17 Z" fill="#64748b" opacity="0.65" />
+                </svg>
+                <span class="ic-claw-prize" id="ic-claw-prize-slot">${clawGrabbedIcon}</span>
+              </div>
             </div>
-            <div class="ic-claw-floor">
-              ${CLAW_PLUSHIES.map(
-                (p, idx) =>
-                  `<button type="button" class="ic-claw-doll" data-ic-claw-pos="${Math.round(9 + idx * 11.7)}" title="คลิกเพื่อเลื่อนขาคีบมาตรง ${escapeHtml(p.name)}">${p.icon}</button>`
+
+            <!-- Realistic Prize Drop Chute (Left Side) -->
+            <div class="ic-prize-chute">
+              <span>🎁</span>
+              <small>DROP</small>
+            </div>
+            <div class="ic-chute-wall" aria-hidden="true"></div>
+
+            <!-- Layered Plushie Pile -->
+            <div class="ic-claw-pile">
+              ${CLAW_DOLL_SLOTS.map(
+                (p) =>
+                  `<button type="button" class="ic-claw-doll" data-ic-doll-id="${p.id}" data-ic-claw-pos="${p.slotX}" style="left:${p.slotX}%;bottom:${10 + p.layerY}px;" title="เล็งไปที่ ${escapeHtml(p.name)} (${p.dust} ✧)">${p.icon}</button>`
               ).join("")}
             </div>
           </div>
@@ -975,13 +1082,13 @@
           ${lastClawMsg ? `<div class="pet-speech-bubble" style="margin-top:10px;">${escapeHtml(lastClawMsg)}</div>` : ""}
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-left" ${clawDropping ? "disabled" : ""}>⬅️ ซ้าย</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-left" ${clawDropping ? "disabled" : ""}>⬅️ กดค้างซ้าย</button>
             <button type="button" class="btn-pill btn-gacha-gold ${superGrip ? "pet-evo-pulse" : ""}" id="ic-claw-drop" ${clawDropping || (tickets === 0 && bal < 25) ? "disabled" : ""}>
               ${clawDropping ? "🪝 กำลังคีบ..." : tickets > 0 ? "⬇️ หย่อนขาคีบ (ใช้ 🎟️ ฟรี!)" : "⬇️ หย่อนขาคีบ (-25 ✧)"}
             </button>
-            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-right" ${clawDropping ? "disabled" : ""}>ขวา ➡️</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-right" ${clawDropping ? "disabled" : ""}>กดค้างขวา ➡️</button>
           </div>
-          <div class="quiet-meta" style="text-align:center;margin-top:6px;">💡 คลิกที่ตุ๊กตาโดยตรง หรือใช้ปุ่มลูกศร ⬅️ ➡️ + Spacebar ได้เลย!</div>
+          <div class="quiet-meta" style="text-align:center;margin-top:6px;">💡 กดค้างปุ่มซ้าย/ขวา หรือคลิกตัวตุ๊กตาเพื่อเล็งเส้นเลเซอร์ให้ตรงกลางเป๊ะ!</div>
         </article>
 
         <article class="bento-card ic-glass-card">
@@ -1168,9 +1275,15 @@
     // Wheel bindings
     root.querySelector("#ic-wheel-spin-btn")?.addEventListener("click", spinLuckyWheel);
 
-    // Claw bindings
-    root.querySelector("#ic-claw-left")?.addEventListener("click", () => moveClawLive(clawX - 11));
-    root.querySelector("#ic-claw-right")?.addEventListener("click", () => moveClawLive(clawX + 11));
+    // Claw bindings (hold-to-glide + click plushie)
+    const leftBtn = root.querySelector("#ic-claw-left");
+    const rightBtn = root.querySelector("#ic-claw-right");
+    leftBtn?.addEventListener("pointerdown", () => startHoldMove(-1));
+    rightBtn?.addEventListener("pointerdown", () => startHoldMove(1));
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => {
+      leftBtn?.addEventListener(ev, stopHoldMove);
+      rightBtn?.addEventListener(ev, stopHoldMove);
+    });
     root.querySelectorAll("[data-ic-claw-pos]").forEach((b) =>
       b.addEventListener("click", () => moveClawLive(Number(b.dataset.icClawPos) || 50))
     );
