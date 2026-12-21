@@ -294,6 +294,7 @@
       shinyUnlocked: {},
       shinyActive: {},
       divinePity: 0,
+      secretPity: 0,
       screenBuddyEnabled: false,
       hunt: null
     };
@@ -304,8 +305,13 @@
   if (!state.shinyUnlocked || typeof state.shinyUnlocked !== "object") state.shinyUnlocked = {};
   if (!state.shinyActive || typeof state.shinyActive !== "object") state.shinyActive = {};
   if (typeof state.divinePity !== "number") state.divinePity = 0;
+  if (typeof state.secretPity !== "number") state.secretPity = 0;
   let evolvingNow = false;
   let lastDivineResults = [];
+  let lastSecretResults = [];
+  let featuredSecretPetId = "mochi-cat";
+
+  const SECRET_FORM_IDS = ["mochi-cat", "boba-shiba", "star-fox", "sky-dragon"];
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
@@ -929,6 +935,121 @@
     renderPetRoom();
   }
 
+  function triggerMythicSummonOverlay(petId, formName, formTitle) {
+    let ov = document.getElementById("pet-mythic-fx-overlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "pet-mythic-fx-overlay";
+      ov.className = "pet-mythic-fx-overlay";
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = `
+      <div class="pet-mythic-fx-burst">
+        <div class="pet-mythic-rays" aria-hidden="true"></div>
+        <span class="pet-mythic-kicker">🌌 SECRET MYTHIC FORM UNLOCKED!!</span>
+        <div class="pet-mythic-art">${window.MyHavenPetSvg?.renderPetSvg(petId, "none", 5, false) || ""}</div>
+        <h2 class="pet-mythic-name">${escapeHtml(formName)}</h2>
+        <p class="pet-mythic-sub">${escapeHtml(formTitle)}</p>
+        <button type="button" class="btn-pill btn-gacha-gold" id="pet-mythic-fx-close">✨ รับร่างพิเศษเข้าทีม!</button>
+      </div>
+    `;
+    ov.classList.add("is-open");
+    ov.querySelector("#pet-mythic-fx-close")?.addEventListener("click", () => {
+      ov.classList.remove("is-open");
+    });
+    ov.addEventListener(
+      "click",
+      (e) => {
+        if (e.target === ov) ov.classList.remove("is-open");
+      },
+      { once: true }
+    );
+  }
+
+  function rollSecretFormGacha(count = 1) {
+    const cost = count === 5 ? 400 : 90;
+    if (!spendDust(cost, `🌌 สุ่มตู้กาชาร่างพิเศษ ×${count}`)) return;
+
+    const results = [];
+    let wonSecret = null;
+
+    for (let i = 0; i < count; i++) {
+      state.secretPity = (state.secretPity || 0) + 1;
+      const hitSecret = state.secretPity >= 10 || Math.random() < 0.12;
+
+      if (hitSecret) {
+        state.secretPity = 0;
+        const missing = SECRET_FORM_IDS.filter((id) => getPetEvoStage(id) < 5);
+        const pickedId = missing.length > 0
+          ? missing[Math.floor(Math.random() * missing.length)]
+          : SECRET_FORM_IDS[Math.floor(Math.random() * SECRET_FORM_IDS.length)];
+
+        if (!state.unlockedPets.includes(pickedId)) state.unlockedPets.push(pickedId);
+        const line = window.MyHavenPetSvg?.getEvoLine?.(pickedId) || [];
+        const f5 = line[4] || { name: "Secret Form", title: "🌌 ร่างลับมิธิค" };
+
+        if (getPetEvoStage(pickedId) < 5) {
+          state.petEvoStages[pickedId] = 5;
+          state.mode = "pet";
+          state.activePetId = pickedId;
+          wonSecret = { petId: pickedId, name: f5.name, title: f5.title };
+          results.push({ rarity: "SECRET", icon: "🌌", label: `ร่างพิเศษ ${f5.name} (NEW!)` });
+        } else if (!state.shinyUnlocked[pickedId]) {
+          state.shinyUnlocked[pickedId] = true;
+          state.shinyActive[pickedId] = true;
+          results.push({ rarity: "SECRET", icon: "✨", label: `✨ SHINY ${f5.name}!` });
+        } else {
+          gainExp(200);
+          addDust(70, "", false);
+          results.push({ rarity: "SECRET", icon: "🌌", label: `${f5.name} (ซ้ำ → +200 EXP · +70✧)` });
+        }
+        continue;
+      }
+
+      const roll = Math.random();
+      if (roll < 0.35) {
+        // Instant +1 Evolution Crystal for active pet (up to Stage 4)
+        const curId = state.activePetId;
+        const curStage = getPetEvoStage(curId);
+        if (curStage < 4) {
+          state.petEvoStages[curId] = curStage + 1;
+          results.push({ rarity: "SSR", icon: "💎", label: `คริสตัลวิวัฒนาการ! อัปเป็น Stage ${curStage + 1}` });
+        } else {
+          gainExp(100);
+          addDust(45, "", false);
+          results.push({ rarity: "SSR", icon: "💎", label: "คริสตัลพลัง (+100 EXP · +45✧)" });
+        }
+      } else if (roll < 0.65) {
+        // Shiny Essence
+        const nonShiny = state.unlockedPets.filter((id) => !state.shinyUnlocked[id]);
+        if (nonShiny.length > 0) {
+          const tid = nonShiny[Math.floor(Math.random() * nonShiny.length)];
+          state.shinyUnlocked[tid] = true;
+          state.shinyActive[tid] = true;
+          results.push({ rarity: "SR", icon: "✨", label: `ปลดล็อก Shiny ให้ ${tid}!` });
+        } else {
+          addDust(50, "", false);
+          gainExp(60);
+          results.push({ rarity: "SR", icon: "✨", label: "ผงออร่า Shiny (+60 EXP · +50✧)" });
+        }
+      } else {
+        gainExp(80);
+        addDust(40, "", false);
+        results.push({ rarity: "R", icon: "🍬", label: "Super Mythic Candy (+80 EXP · +40✧)" });
+      }
+    }
+
+    lastSecretResults = results;
+    saveState();
+    playSfx(wonSecret ? "win" : "streak");
+    if (wonSecret) {
+      speechText = `🌌✨ สุ่มติดร่างลับพิเศษ "${wonSecret.name}"!! เอฟเฟกต์อลังการสุดๆ!!`;
+      triggerMythicSummonOverlay(wonSecret.petId, wonSecret.name, wonSecret.title);
+    }
+    syncScreenBuddyDom();
+    renderPetRoom();
+  }
+
   function rollDivinePetGacha(count = 1) {
     const cost = count === 5 ? 270 : 60;
     if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
@@ -1337,6 +1458,56 @@
               : ""
           }
 
+          <!-- Secret Mythic Form Gacha Banner (Decorated Showcase!) -->
+          <article class="bento-card pet-secret-banner-card">
+            <div class="pet-secret-banner-head">
+              <div>
+                <span class="pet-secret-pill">🌌 LIMITED MYTHIC FORM GACHA</span>
+                <h3 class="pet-secret-title">ตู้กาชาร่างลับพิเศษ — เอฟเฟกต์อลังการ!</h3>
+                <p class="pet-secret-sub">สุ่มปลดล็อก <strong>4 ร่างลับมิธิค (Stage 5)</strong> พร้อมเอฟเฟกต์แสงออร่าหมุนรอบตัว + สเตตัสโหดสุดในเกม!</p>
+              </div>
+              <span class="count-pill" style="background:rgba(251,191,36,0.22);color:#fde047;">Pity การันตี ${state.secretPity || 0}/10</span>
+            </div>
+
+            <!-- Live Decorated Showcase of the 4 Secret Forms -->
+            <div class="pet-secret-showcase-grid">
+              ${SECRET_FORM_IDS.map((pid) => {
+                const line = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+                const f5 = line[4] || { name: "Secret", title: "🌌 ร่างลับ" };
+                const owned = getPetEvoStage(pid) >= 5;
+                const selected = featuredSecretPetId === pid;
+                return `
+                  <button type="button" class="pet-secret-show-card ${selected ? "is-featured" : ""} ${owned ? "is-owned" : ""}" data-secret-preview="${pid}">
+                    <div class="pet-secret-show-rays" aria-hidden="true"></div>
+                    <div class="pet-secret-show-svg">
+                      ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(pid, "none", 5, false) : ""}
+                    </div>
+                    <strong>${escapeHtml(f5.name)}</strong>
+                    <small>${owned ? "✅ ปลดล็อกแล้ว" : escapeHtml(f5.title)}</small>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="pet-secret-cta-row">
+              <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-secret-roll1" ${bal < 90 ? "disabled" : ""}>🌌 สุ่มร่างพิเศษ 1× (-90 ✧)</button>
+              <button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-secret-roll5" ${bal < 400 ? "disabled" : ""}>👑 สุ่มร่างพิเศษ 5× (-400 ✧ · การันตีไว!)</button>
+            </div>
+
+            ${
+              lastSecretResults.length
+                ? `<div class="pet-divine-results">
+                    ${lastSecretResults
+                      .map(
+                        (r) =>
+                          `<div class="pet-divine-drop is-${String(r.rarity).toLowerCase()}"><span>${r.icon}</span><strong>${escapeHtml(r.label)}</strong><small>${escapeHtml(r.rarity)}</small></div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </article>
+
           <!-- Divine Deity Pet & Accessories Gacha Banner -->
           <article class="bento-card pet-divine-gacha-card">
             <div class="rm-panel-head">
@@ -1543,6 +1714,15 @@
     host.querySelector("#pet-hunt-claim-btn")?.addEventListener("click", claimTreasureHunt);
     host.querySelector("#pet-hunt-speed-btn")?.addEventListener("click", speedUpHunt);
 
+    host.querySelector("#pet-secret-roll1")?.addEventListener("click", () => rollSecretFormGacha(1));
+    host.querySelector("#pet-secret-roll5")?.addEventListener("click", () => rollSecretFormGacha(5));
+    host.querySelectorAll("[data-secret-preview]").forEach((b) =>
+      b.addEventListener("click", () => {
+        featuredSecretPetId = b.dataset.secretPreview;
+        playSfx("flip");
+        renderPetRoom();
+      })
+    );
     host.querySelector("#pet-divine-roll1")?.addEventListener("click", () => rollDivinePetGacha(1));
     host.querySelector("#pet-divine-roll5")?.addEventListener("click", () => rollDivinePetGacha(5));
     host.querySelector("#pet-hatch-egg-btn")?.addEventListener("click", hatchPetEgg);

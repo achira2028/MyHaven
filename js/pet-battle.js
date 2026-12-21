@@ -844,14 +844,14 @@
 
           <div class="pb-fighters-row">
             <div class="pb-fighter-slot is-player-side" id="pb-player-slot">
-              <div class="pb-pet-figure">
+              <div class="pb-pet-figure ${p.evoStage >= 5 ? "is-secret-form" : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(p.petId, p.acc, p.evoStage, p.isShiny) || ""}
               </div>
               <div class="pb-platform"></div>
             </div>
 
             <div class="pb-fighter-slot is-enemy-side" id="pb-enemy-slot">
-              <div class="pb-pet-figure is-facing-left">
+              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? "is-secret-form" : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(e.petId, e.acc, e.evoStage, e.isShiny) || ""}
               </div>
               <div class="pb-platform is-enemy-plat"></div>
