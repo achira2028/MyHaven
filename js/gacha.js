@@ -107,12 +107,72 @@
       isBuiltin: true
     },
     {
+      id: "summer-beach",
+      name: "🌊 ตู้คอลเลกชัน Summer Beach Party",
+      tag: "SUMMER",
+      desc: "คอลเลกชันสัตว์เลี้ยงเที่ยวทะเลซัมเมอร์ 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Summer Beach",
+      featuredIds: ["petcard-beach-01-ssr", "petcard-beach-02-ssr", "petcard-beach-03-ssr", "petcard-beach-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "cyber-neon",
+      name: "🌃 ตู้คอลเลกชัน Cyberpunk Neon 2099",
+      tag: "CYBER 2099",
+      desc: "คอลเลกชันสัตว์เลี้ยงโลกไซเบอร์นีออน 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Cyberpunk Neon",
+      featuredIds: ["petcard-cyber-01-ssr", "petcard-cyber-02-ssr", "petcard-cyber-03-ssr", "petcard-cyber-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "royal-edo",
+      name: "👘 ตู้คอลเลกชัน Royal Edo Dynasty",
+      tag: "EDO ROYAL",
+      desc: "คอลเลกชันสัตว์เลี้ยงยุคเอโดะซามูไร & ศาลเจ้า 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Royal Edo",
+      featuredIds: ["petcard-edo-01-ssr", "petcard-edo-02-ssr", "petcard-edo-03-ssr", "petcard-edo-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "cosmic-galaxy",
+      name: "🌌 ตู้คอลเลกชัน Cosmic Galaxy",
+      tag: "COSMIC",
+      desc: "คอลเลกชันสัตว์เลี้ยงท่องจักรวาลและเนบิวลา 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Cosmic Galaxy",
+      featuredIds: ["petcard-cosmic-01-ssr", "petcard-cosmic-02-ssr", "petcard-cosmic-03-ssr", "petcard-cosmic-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "spooky-halloween",
+      name: "🎃 ตู้คอลเลกชัน Spooky Halloween",
+      tag: "HALLOWEEN",
+      desc: "คอลเลกชันสัตว์เลี้ยงคืนฮาโลวีน 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Spooky Halloween",
+      featuredIds: ["petcard-spooky-01-ssr", "petcard-spooky-02-ssr", "petcard-spooky-03-ssr", "petcard-spooky-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "winter-wonderland",
+      name: "❄️ ตู้คอลเลกชัน Winter Wonderland",
+      tag: "WINTER",
+      desc: "คอลเลกชันสัตว์เลี้ยงเทศกาลหิมะและคริสต์มาส 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Winter Wonderland",
+      featuredIds: ["petcard-winter-01-ssr", "petcard-winter-02-ssr", "petcard-winter-03-ssr", "petcard-winter-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
       name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
-      tag: "ALL 96 CARDS",
-      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 96 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      tag: "ALL 168 CARDS",
+      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 168 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: ["petcard-deity2-01-ssr", "petcard-deity2-04-ssr", "petcard-wood-01-ssr", "petcard-av-01-ssr"],
+      featuredIds: ["petcard-deity2-01-ssr", "petcard-cosmic-01-ssr", "petcard-cyber-01-ssr", "petcard-edo-01-ssr"],
       isBuiltin: true
     }
   ];
@@ -231,6 +291,85 @@
     { id: "petcard-deity2-12-n", name: "Crimson Kitsune — Ruby Kit", subtitle: "Mythic Deities II · Stage 1", set: "Mythic Deities II", rarity: "N", petId: "crimson-kitsune", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#fca5a5)", isDefault: true }
   ];
 
+  // ==================== 6 EXTRA THEMATIC COLLECTIONS (+72 UNIQUE CARDS -> 168 TOTAL!) ====================
+  const EXTRA_THEMES = [
+    {
+      prefix: "beach", set: "Summer Beach", acc: "shades",
+      bgs: ["linear-gradient(135deg,#0284c7,#38bdf8,#fde047)", "linear-gradient(135deg,#f97316,#fb7185,#fef08a)", "linear-gradient(135deg,#06b6d4,#34d399,#fef9c3)"],
+      pets: [
+        ["mochi-cat", "Mochi Cat — Coconut Surfer"], ["boba-shiba", "Boba Shiba — Lifeguard"], ["pikachu", "Pikachu — Surfing Volt"], ["luffy", "Luffy — Pirate Beach King"],
+        ["coral-turtle", "Coral Turtle — Lagoon Dive"], ["frost-penguin", "Frost Penguin — Ice Cone"], ["moon-bunny", "Moon Bunny — Sunhat"], ["sakura-deer", "Sakura Deer — Tropical"],
+        ["cloud-sheep", "Cloud Sheep — Pool Float"], ["crystal-whale", "Crystal Whale — Wave Rider"], ["star-fox", "Star Fox — Sunset Volley"], ["zen-panda", "Zen Panda — Hammock Chill"]
+      ]
+    },
+    {
+      prefix: "cyber", set: "Cyberpunk Neon", acc: "db_scouter",
+      bgs: ["linear-gradient(135deg,#0f172a,#06b6d4,#e879f9)", "linear-gradient(135deg,#1e1b4b,#ec4899,#22d3ee)", "linear-gradient(135deg,#090d24,#6366f1,#f43f5e)"],
+      pets: [
+        ["iron-man", "Iron Man — Neon Mk.2099"], ["star-fox", "Star Fox — Netrunner"], ["thunder-tiger", "Thunder Tiger — Cyber Fang"], ["mewtwo", "Mewtwo — Holo Mind"],
+        ["arcane-owl", "Arcane Owl — Data Hacker"], ["goku", "Goku — Cyber Ki"], ["spider-man", "Spider-Man — 2099 Web"], ["chrono-dragon", "Chrono Dragon — Glitch Time"],
+        ["cosmic-slime", "Cosmic Slime — Pixel Core"], ["thor", "Thor — Plasma Grid"], ["doctor-doom", "Doctor Doom — Cyber Lord"], ["ember-fox", "Ember Fox — Laser Tail"]
+      ]
+    },
+    {
+      prefix: "edo", set: "Royal Edo", acc: "crown",
+      bgs: ["linear-gradient(135deg,#991b1b,#f59e0b,#fef3c7)", "linear-gradient(135deg,#be185d,#f472b6,#fde047)", "linear-gradient(135deg,#451a03,#dc2626,#fbbf24)"],
+      pets: [
+        ["crimson-kitsune", "Crimson Kitsune — Shrine Empress"], ["boba-shiba", "Boba Shiba — Grand Shogun"], ["naruto", "Naruto — Hokage Robe"], ["celestial-qilin", "Celestial Qilin — Imperial"],
+        ["sakura-deer", "Sakura Deer — Kyoto Spirit"], ["sun-lion", "Sun Lion — Golden Daimyo"], ["zen-panda", "Zen Panda — Tea Master"], ["rayquaza", "Rayquaza — Jade Dragon"],
+        ["mochi-cat", "Mochi Cat — Lucky Maneki"], ["emerald-griffin", "Emerald Griffin — Wind Ronin"], ["ember-fox", "Ember Fox — Lantern Fox"], ["moon-bunny", "Moon Bunny — Mochi Moon"]
+      ]
+    },
+    {
+      prefix: "cosmic", set: "Cosmic Galaxy", acc: "halo",
+      bgs: ["linear-gradient(135deg,#020617,#4c1d95,#38bdf8)", "linear-gradient(135deg,#0f172a,#7c3aed,#f472b6)", "linear-gradient(135deg,#1e1b4b,#2563eb,#fde047)"],
+      pets: [
+        ["astral-leviathan", "Astral Leviathan — Milky Way"], ["void-seraph", "Void Seraph — Starlight"], ["solar-phoenix", "Solar Phoenix — Quasar"], ["star-unicorn", "Star Unicorn — Nebula"],
+        ["cosmic-slime", "Cosmic Slime — Black Hole"], ["sky-dragon", "Sky Dragon — Comet Wing"], ["crystal-whale", "Crystal Whale — Supernova"], ["storm-pegasus", "Storm Pegasus — Meteor"],
+        ["goku", "Goku — Universe 7"], ["mewtwo", "Mewtwo — Galaxy Mind"], ["abyssal-fenrir", "Abyssal Fenrir — Dark Moon"], ["arcane-owl", "Arcane Owl — Astrologer"]
+      ]
+    },
+    {
+      prefix: "spooky", set: "Spooky Halloween", acc: "cape",
+      bgs: ["linear-gradient(135deg,#1e1b4b,#ea580c,#fde047)", "linear-gradient(135deg,#0f172a,#6d28d9,#f97316)", "linear-gradient(135deg,#3b0764,#be123c,#fb923c)"],
+      pets: [
+        ["gengar", "Gengar — Pumpkin King"], ["abyssal-fenrir", "Abyssal Fenrir — Werewolf"], ["doctor-doom", "Doctor Doom — Phantom"], ["void-seraph", "Void Seraph — Midnight"],
+        ["charizard", "Charizard — Jack-o-Flame"], ["mochi-cat", "Mochi Cat — Witch Hat"], ["moon-bunny", "Moon Bunny — Vampire"], ["ember-fox", "Ember Fox — Will-o-Wisp"],
+        ["spider-man", "Spider-Man — Web Ghoul"], ["thunder-tiger", "Thunder Tiger — Shadow"], ["cosmic-slime", "Cosmic Slime — Potion"], ["arcane-owl", "Arcane Owl — Haunted"]
+      ]
+    },
+    {
+      prefix: "winter", set: "Winter Wonderland", acc: "scarf",
+      bgs: ["linear-gradient(135deg,#0369a1,#bae6fd,#ffffff)", "linear-gradient(135deg,#065f46,#ef4444,#fef08a)", "linear-gradient(135deg,#1e3a8a,#7dd3fc,#e0f2fe)"],
+      pets: [
+        ["frost-penguin", "Frost Penguin — Santa King"], ["cloud-sheep", "Cloud Sheep — Snowball"], ["storm-pegasus", "Storm Pegasus — Reindeer"], ["chrono-dragon", "Chrono Dragon — New Year"],
+        ["sakura-deer", "Sakura Deer — Rudolph"], ["crystal-whale", "Crystal Whale — Glacier"], ["pikachu", "Pikachu — Winter Scarf"], ["star-unicorn", "Star Unicorn — Aurora"],
+        ["boba-shiba", "Boba Shiba — Hot Cocoa"], ["zen-panda", "Zen Panda — Snowman"], ["coral-turtle", "Coral Turtle — Ice Skate"], ["emerald-griffin", "Emerald Griffin — Pine"]
+      ]
+    }
+  ];
+
+  EXTRA_THEMES.forEach((th) => {
+    th.pets.forEach(([petId, name], idx) => {
+      const rarity = idx < 4 ? "SSR" : idx < 8 ? "SR" : idx < 10 ? "R" : "N";
+      const stage = rarity === "SSR" ? 5 : rarity === "SR" ? 4 : rarity === "R" ? 2 : 1;
+      const num = String(idx + 1).padStart(2, "0");
+      DEFAULT_CARDS.push({
+        id: `petcard-${th.prefix}-${num}-${rarity.toLowerCase()}`,
+        name,
+        subtitle: `${th.set} · Stage ${stage}${rarity === "SSR" ? " Shiny" : ""}`,
+        set: th.set,
+        rarity,
+        petId,
+        stage,
+        isShiny: rarity === "SSR",
+        acc: th.acc,
+        bg: th.bgs[idx % th.bgs.length],
+        isDefault: true
+      });
+    });
+  });
+
   const SET_QUESTS = [
     {
       id: "quest-cozy-all",
@@ -295,7 +434,15 @@
       badge: "🌌 Mythic Sovereign",
       rewardTokens: 15,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Mythic Deities II").map((c) => c.id)
-    }
+    },
+    ...EXTRA_THEMES.map((th) => ({
+      id: `quest-${th.prefix}-all`,
+      title: `✨ ครบคอลเลกชัน ${th.set} (12/12)`,
+      desc: `สะสมการ์ดคอลเลกชัน ${th.set} ครบทั้ง 12 ใบ`,
+      badge: `🏆 ${th.set} Master`,
+      rewardTokens: 12,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === th.set).map((c) => c.id)
+    }))
   ];
 
   const BUILTIN_REDEEM_CODES = [
@@ -610,7 +757,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 9;
+  const CATALOG_VERSION = 10;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;
