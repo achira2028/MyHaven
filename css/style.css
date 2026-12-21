@@ -17957,3 +17957,180 @@ html[data-site-theme="sakura"] body {
   background: radial-gradient(circle at 18% 12%, rgba(244, 114, 182, 0.24), transparent 45%),
     radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.16), transparent 45%), var(--bg-page) !important;
 }
+
+/* ==================== AVENGERS: DOOMSDAY CINEMATIC HOME STAGE ==================== */
+.hh-doomsday-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 24px 20px 22px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(34, 197, 94, 0.34), rgba(5, 46, 22, 0.92) 55%, #040b07 100%);
+  border: 2px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(34, 197, 94, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.hh-doom-bg-rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.08) 0deg 10deg, transparent 10deg 28deg);
+  pointer-events: none;
+  animation: hhSpinSlow 36s linear infinite;
+}
+
+.hh-doom-mandala {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  opacity: 0.32;
+  pointer-events: none;
+  animation: hhSpinSlow 24s linear infinite reverse;
+}
+
+@keyframes hhSpinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.hh-doom-badge-row {
+  position: relative;
+  z-index: 2;
+}
+
+.hh-doom-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(5, 46, 22, 0.85);
+  border: 1.5px solid #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+}
+
+.hh-ensemble-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 780px;
+  padding: 6px 0 4px;
+}
+
+.hh-member {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.22s ease;
+}
+
+.hh-member:hover {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.hh-member svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hh-member small {
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #bbf7d0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  margin-top: 2px;
+}
+
+.hh-member.is-far-left,
+.hh-member.is-far-right {
+  width: 92px;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+}
+
+.hh-member.is-near-left,
+.hh-member.is-near-right {
+  width: 122px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+}
+
+.hh-member.is-center-doom {
+  width: 210px;
+  z-index: 3;
+  margin: 0 -8px;
+  filter: drop-shadow(0 0 28px rgba(34, 197, 94, 0.7)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75));
+}
+
+.hh-doom-center-glow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.45), rgba(34, 197, 94, 0.25), transparent 72%);
+  pointer-events: none;
+}
+
+.hh-doom-crown-label {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #15803d, #ca8a04);
+  border: 1.5px solid #fef08a;
+  color: #fef9c3;
+  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.45);
+}
+
+.hh-doom-headline {
+  position: relative;
+  z-index: 2;
+}
+
+.hh-doom-headline h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #fef9c3, #fde047 45%, #4ade80 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
+}
+
+.hh-doom-headline p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: #d1fae5;
+  max-width: 560px;
+}
+
+.hh-doom-stats {
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+}
+
+@media (max-width: 680px) {
+  .hh-member.is-far-left,
+  .hh-member.is-far-right { display: none; }
+  .hh-member.is-near-left,
+  .hh-member.is-near-right { width: 96px; }
+  .hh-member.is-center-doom { width: 162px; }
+  .hh-doom-headline h1 { font-size: 1.45rem; }
+}
