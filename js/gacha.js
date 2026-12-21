@@ -546,31 +546,32 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 7;
+  const CATALOG_VERSION = 8;
+
+  function isLegacyIdolCard(c) {
+    if (!c) return true;
+    if (typeof c.id === "string" && c.id.startsWith("card-")) return true;
+    if (typeof c.image === "string" && /assets\/cards\//i.test(c.image)) return true;
+    return false;
+  }
 
   function normalizeState(raw) {
     const base = raw && typeof raw === "object" ? raw : {};
     const defaultById = Object.fromEntries(DEFAULT_CARDS.map((c) => [c.id, c]));
-    const needsCatalogRefresh = (base.catalogVersion || 0) < CATALOG_VERSION;
 
+    // Keep only valid Pet Default Cards + non-idol user-created custom cards
     let cards = Array.isArray(base.cards) && base.cards.length > 0
       ? base.cards
-          .filter((c) => c && c.id && c.name && RARITY_META[c.rarity])
+          .filter((c) => c && c.id && c.name && RARITY_META[c.rarity] && !isLegacyIdolCard(c))
           .map((c) => {
             const def = defaultById[c.id];
-            if (def && needsCatalogRefresh && c.isDefault !== false) {
-              return {
-                ...c,
-                name: def.name,
-                subtitle: def.subtitle,
-                set: def.set,
-                image: def.image
-              };
+            if (def) {
+              return { ...def };
             }
             return {
               ...c,
-              set: c.set || def?.set || "Custom",
-              image: migrateCardImagePath(c.image || def?.image || "assets/cards/jennie-ssr.webp")
+              set: c.set || "Custom",
+              image: migrateCardImagePath(c.image || "")
             };
           })
       : cloneDefaults();
@@ -583,23 +584,30 @@
       }
     });
 
+    const validCardIds = new Set(cards.map((c) => c.id));
+
     const customBanners = Array.isArray(base.customBanners)
       ? base.customBanners.filter((b) => b && b.id && b.name)
       : [];
 
     const validBannerIds = [...BUILTIN_BANNERS.map((b) => b.id), ...customBanners.map((b) => b.id)];
-    const activeBannerId = validBannerIds.includes(base.activeBannerId) ? base.activeBannerId : "standard";
+    const activeBannerId = validBannerIds.includes(base.activeBannerId) ? base.activeBannerId : "cozy-classic";
 
-    const owned = base.owned && typeof base.owned === "object" ? { ...base.owned } : {};
+    const owned = {};
+    if (base.owned && typeof base.owned === "object") {
+      Object.entries(base.owned).forEach(([cid, cnt]) => {
+        if (validCardIds.has(cid) && Number(cnt) > 0) owned[cid] = Math.floor(Number(cnt));
+      });
+    }
     const cardStars = {};
     if (base.cardStars && typeof base.cardStars === "object") {
       Object.entries(base.cardStars).forEach(([cid, st]) => {
         const n = Math.floor(Number(st) || 1);
-        if (n >= 2 && n <= 5) cardStars[cid] = n;
+        if (validCardIds.has(cid) && n >= 2 && n <= 5) cardStars[cid] = n;
       });
     }
     const showcase = Array.isArray(base.showcase)
-      ? base.showcase.filter((id) => (owned[id] || 0) > 0 && cards.some((c) => c.id === id)).slice(0, 3)
+      ? base.showcase.filter((id) => (owned[id] || 0) > 0 && validCardIds.has(id)).slice(0, 3)
       : [];
 
     const claimedQuests = Array.isArray(base.claimedQuests) ? base.claimedQuests : [];
@@ -3493,11 +3501,28 @@
       ? `<span class="holo-foil-pill is-${foilMeta.id}" title="${escapeHtml(foilMeta.desc)}">${foilMeta.id === "gold" ? "👑 GOLD" : "✨ HOLO"}</span>`
       : "";
 
+    const PET_POSES = ["pose-hero", "pose-fly", "pose-action", "pose-tilt-l", "pose-tilt-r", "pose-flip", "pose-zoom", "pose-dash"];
+    const PET_MOODS = ["🔥 POWER!", "✨ SPARKLE", "⚡ CHARGE!", "😎 COOL", "💖 HAPPY", "👑 ROYAL", "🌙 MYSTIC", "💥 ULTIMATE", "🎵 VIBE", "🛡️ GUARD", "🌟 SHINE", "🐾 PLAYFUL"];
+    const PET_PATTERNS = ["pat-rays", "pat-stars", "pat-grid", "pat-speed", "pat-rings", "pat-dots"];
+    const PET_ACCS = [
+      "crown", "shades", "halo", "wings", "cape", "scarf",
+      "poke_cap", "poke_thunder", "db_scouter", "op_strawhat",
+      "nr_headband", "av_mjolnir", "av_cap_shield", "charizard_flames", "rayquaza_delta", "none"
+    ];
+    let cardHash = 0;
+    const cidStr = String(card.id || "");
+    for (let i = 0; i < cidStr.length; i++) cardHash = (cardHash * 31 + cidStr.charCodeAt(i)) >>> 0;
+    const poseCls = PET_POSES[cardHash % PET_POSES.length];
+    const moodTxt = PET_MOODS[(cardHash >> 3) % PET_MOODS.length];
+    const patCls = PET_PATTERNS[(cardHash >> 5) % PET_PATTERNS.length];
+    const accId = card.acc || (card.rarity === "N" ? "none" : PET_ACCS[(cardHash >> 2) % PET_ACCS.length]);
+
     const hasPetArt = Boolean(card.petId && window.MyHavenPetSvg?.renderPetSvg);
     const petArtHtml = hasPetArt
-      ? `<div class="gacha-pet-card-art" style="background:${escapeHtml(card.bg || "linear-gradient(135deg,#6366f1,#a855f7)")};">
+      ? `<div class="gacha-pet-card-art ${patCls}" style="background:${escapeHtml(card.bg || "linear-gradient(135deg,#6366f1,#a855f7)")};">
           <div class="gacha-pet-card-glow"></div>
-          <div class="gacha-pet-card-svg">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>
+          <div class="gacha-pet-card-svg ${poseCls}">${window.MyHavenPetSvg.renderPetSvg(card.petId, accId, card.stage || 1, Boolean(card.isShiny))}</div>
+          <span class="gacha-pet-mood-tag">${moodTxt}</span>
           ${card.isShiny ? `<span class="gacha-pet-shiny-tag">✨ SHINY</span>` : ""}
         </div>`
       : "";

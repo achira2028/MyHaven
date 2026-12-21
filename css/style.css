@@ -16722,3 +16722,81 @@ body.is-pin-locked {
 .gacha-art-frame.is-locked .gacha-pet-card-art {
   filter: blur(8px) grayscale(0.85) brightness(0.65);
 }
+
+/* Unique Pet Card Poses, Moods & Dynamic Backdrops */
+.gacha-pet-mood-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.03em;
+}
+
+.gacha-pet-card-svg.pose-hero { transform: scale(1.06) translateY(-3px); }
+.gacha-pet-card-svg.pose-fly { transform: translateY(-9px) rotate(-6deg) scale(1.04); }
+.gacha-pet-card-svg.pose-action { transform: scale(1.12) rotate(7deg) translateX(3px); }
+.gacha-pet-card-svg.pose-tilt-l { transform: rotate(-10deg) scale(1.02); }
+.gacha-pet-card-svg.pose-tilt-r { transform: rotate(10deg) scale(1.02); }
+.gacha-pet-card-svg.pose-flip { transform: scaleX(-1) scale(1.06) rotate(-4deg); }
+.gacha-pet-card-svg.pose-zoom { transform: scale(1.22) translateY(5px); }
+.gacha-pet-card-svg.pose-dash { transform: skewX(-6deg) translateX(4px) scale(1.05); }
+
+.gacha-pet-card-art.pat-rays::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.12) 0deg 15deg, transparent 15deg 30deg);
+  pointer-events: none;
+}
+
+.gacha-pet-card-art.pat-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.gacha-pet-card-art.pat-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.22) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.gacha-pet-card-art.pat-rings::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.14) 0 2px, transparent 2px 16px);
+  pointer-events: none;
+}
+
+.gacha-pet-card-art.pat-speed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-35deg, rgba(255,255,255,0.12) 0 3px, transparent 3px 14px);
+  pointer-events: none;
+}
+
+.gacha-pet-card-art.pat-stars::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.55) 1.5px, transparent 2px),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.5) 2px, transparent 2.5px),
+    radial-gradient(circle at 30% 75%, rgba(255,255,255,0.45) 1.5px, transparent 2px),
+    radial-gradient(circle at 75% 78%, rgba(255,255,255,0.5) 2px, transparent 2.5px);
+  pointer-events: none;
+}
