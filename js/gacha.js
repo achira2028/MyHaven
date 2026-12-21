@@ -177,12 +177,22 @@
       isBuiltin: true
     },
     {
+      id: "apex-bosses",
+      name: "👑 ตู้คอลเลกชัน Bosses & APEX Legends",
+      tag: "APEX & BOSS",
+      desc: "คอลเลกชัน God Emperor Doom · Madara 3 ร่าง · Thanos · Frieza · Kaido 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Bosses & APEX",
+      featuredIds: ["petcard-apex-01-ssr", "petcard-apex-02-ssr", "petcard-apex-03-ssr", "petcard-apex-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
       name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
-      tag: "ALL 180 CARDS",
-      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 180 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      tag: "ALL 192 CARDS",
+      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 192 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: ["petcard-endgame-01-ssr", "petcard-endgame-02-ssr", "petcard-deity2-01-ssr", "petcard-cosmic-01-ssr"],
+      featuredIds: ["petcard-apex-01-ssr", "petcard-apex-02-ssr", "petcard-endgame-01-ssr", "petcard-deity2-01-ssr"],
       isBuiltin: true
     }
   ];
@@ -364,6 +374,15 @@
         ["iron-man", "Iron Man — I Am Iron Man (Snap)"], ["thor", "Thor — Worthy Mjolnir & Stormbreaker"], ["spider-man", "Spider-Man — Instant Kill Endgame"], ["thanos", "Thanos — I Am Inevitable"],
         ["iron-man", "Iron Man — Quantum Time Suit"], ["thor", "Thor — King of New Asgard"], ["spider-man", "Spider-Man — Gauntlet Runner"], ["doctor-doom", "Doctor Doom — Portal Sorcerer"],
         ["iron-man", "Iron Man — Rescue Mark 85"], ["thor", "Thor — Bifrost Arrival"], ["spider-man", "Spider-Man — Hey Queens!"], ["thanos", "Thanos — Sanctuary II Warlord"]
+      ]
+    },
+    {
+      prefix: "apex", set: "Bosses & APEX", acc: "none",
+      bgs: ["linear-gradient(135deg,#052e16,#16a34a,#fde047)", "linear-gradient(135deg,#18181b,#991b1b,#38bdf8)", "linear-gradient(135deg,#3b0764,#7e22ce,#facc15)"],
+      pets: [
+        ["god-emperor-doom", "God Emperor Doom — Reality Erasure"], ["madara-uchiha", "Madara Uchiha — Ten-Tails Six Paths"], ["thanos", "Thanos — Mad Titan Supreme"], ["kaido", "Kaido — Flame Bagua Dragon"],
+        ["god-emperor-doom", "Sorcerer Supreme Doom — Eldritch"], ["madara-uchiha", "Madara Uchiha — Perfect Susanoo"], ["frieza", "Black Frieza — Galactic Emperor"], ["madara", "Madara — Rinnegan Legend"],
+        ["frieza", "Golden Frieza — Death Beam"], ["kaido", "Kaido — Thunder Bagua"], ["madara-uchiha", "Madara — Warring States Gunbai"], ["thanos", "Thanos — Infinity Warlord"]
       ]
     }
   ];
@@ -776,7 +795,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 11;
+  const CATALOG_VERSION = 12;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;
