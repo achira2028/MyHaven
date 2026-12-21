@@ -264,6 +264,34 @@
       { stage: 3, name: "Crimson Kitsune", title: "🦊 จิ้งจอกเก้าหางเทพ", reqLevel: 10 },
       { stage: 4, name: "Mega Amaterasu Fox", title: "🧬 เมก้าจิ้งจอกสุริยเทพ", reqLevel: 15, isMega: true },
       { stage: 5, name: "Divine Nine-Tail God", title: "👑🦊 มหาเทพเก้าหาง", reqLevel: 20, isSupreme: true }
+    ],
+    "thanos": [
+      { stage: 1, name: "Thanos", title: "🟣 บอสธานอส", reqLevel: 1 },
+      { stage: 2, name: "Warlord Thanos", title: "🟣 ธานอสจอมทัพ", reqLevel: 5 },
+      { stage: 3, name: "Titan Thanos", title: "🟣 ไททันธานอส", reqLevel: 10 },
+      { stage: 4, name: "Infinity Thanos", title: "🧬 ธานอสถุงมืออินฟินิตี้", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Mad Titan Supreme", title: "👑🟣 ธานอสสูงสุด", reqLevel: 20, isSupreme: true }
+    ],
+    "frieza": [
+      { stage: 1, name: "Frieza", title: "❄️ บอสฟรีสเซอร์", reqLevel: 1 },
+      { stage: 2, name: "Final Form Frieza", title: "❄️ ฟรีสเซอร์ร่างสมบูรณ์", reqLevel: 5 },
+      { stage: 3, name: "Golden Frieza", title: "💛 โกลเด้นฟรีสเซอร์", reqLevel: 10 },
+      { stage: 4, name: "Black Frieza", title: "🧬 แบล็คฟรีสเซอร์", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Emperor Frieza", title: "👑❄️ จักรพรรดิฟรีสเซอร์", reqLevel: 20, isSupreme: true }
+    ],
+    "kaido": [
+      { stage: 1, name: "Kaido", title: "🐉 บอสไคโด", reqLevel: 1 },
+      { stage: 2, name: "Beast Kaido", title: "🐉 ไคโดร้อยอสูร", reqLevel: 5 },
+      { stage: 3, name: "Hybrid Kaido", title: "🐉 ไคโดร่างไฮบริด", reqLevel: 10 },
+      { stage: 4, name: "Azure Dragon Kaido", title: "🧬 ไคโดมังกรฟ้า", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Flame Bagua Kaido", title: "👑🐉 ไคโดเพลิงมังกรสูงสุด", reqLevel: 20, isSupreme: true }
+    ],
+    "madara": [
+      { stage: 1, name: "Madara", title: "🔥 บอสมาดาระ", reqLevel: 1 },
+      { stage: 2, name: "Sharingan Madara", title: "🔥 มาดาระเนตรวงแหวน", reqLevel: 5 },
+      { stage: 3, name: "Rinnegan Madara", title: "🟣 มาดาระเนตรสังสาระ", reqLevel: 10 },
+      { stage: 4, name: "Susanoo Madara", title: "🧬 มาดาระซูซาโนะโอะ", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Six Paths Madara", title: "👑🔥 มาดาระเซียนหกวิถี", reqLevel: 20, isSupreme: true }
     ]
   };
 
@@ -1979,7 +2007,11 @@
     "chrono-dragon":   { body: "#0f172a", stroke: "#38bdf8", belly: "#fde047", ear: "#f59e0b", aura: "#38bdf8", badge: "⏳", horns: "deity-dragon", isDeity: true },
     "void-seraph":     { body: "#312e81", stroke: "#e879f9", belly: "#f5d0fe", ear: "#c084fc", aura: "#e879f9", badge: "🪽", horns: "deity-wings", isDeity: true },
     "storm-pegasus":   { body: "#e0f2fe", stroke: "#0284c7", belly: "#fef08a", ear: "#38bdf8", aura: "#fde047", badge: "🌩️", horns: "deity-pegasus", isDeity: true },
-    "crimson-kitsune": { body: "#dc2626", stroke: "#fef08a", belly: "#fffbeb", ear: "#f59e0b", aura: "#fb923c", badge: "🦊", horns: "deity-tails", isDeity: true }
+    "crimson-kitsune": { body: "#dc2626", stroke: "#fef08a", belly: "#fffbeb", ear: "#f59e0b", aura: "#fb923c", badge: "🦊", horns: "deity-tails", isDeity: true },
+    "thanos":          { body: "#7e22ce", stroke: "#facc15", belly: "#eab308", ear: "#6b21a8", aura: "#facc15", badge: "🧤", horns: "deity-wings", isDeity: true },
+    "frieza":          { body: "#f8fafc", stroke: "#9333ea", belly: "#c084fc", ear: "#7e22ce", aura: "#fde047", badge: "❄️", horns: "deity-tails", isDeity: true },
+    "kaido":           { body: "#0284c7", stroke: "#f97316", belly: "#38bdf8", ear: "#1e293b", aura: "#ef4444", badge: "🐉", horns: "deity-dragon", isDeity: true },
+    "madara":          { body: "#991b1b", stroke: "#18181b", belly: "#dc2626", ear: "#18181b", aura: "#38bdf8", badge: "👁️", horns: "deity-wings", isDeity: true }
   };
 
   function renderNewCollectionPet(petId, accId, evoStage = 1) {

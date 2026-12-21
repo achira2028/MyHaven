@@ -417,6 +417,46 @@
         { id: "shrine", name: "Divine Fox Blessing", icon: "✨", healPct: 0.46, buffAtk: true, spGain: 24, vfx: "heal", desc: "พรจิ้งจอกเทพ ฮีล 46% + ATK+" },
         { id: "ult", name: "Crimson Sunburst", icon: "☀️", power: 2.82, status: "burn", statusChance: 0.95, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายเทพ: สุริยันเก้าหาง!" }
       ]
+    },
+    "thanos": {
+      typeKey: "void",
+      type: "🟣 Boss Titan",
+      moves: [
+        { id: "punch", name: "Power Stone Smash", icon: "🟣", power: 1.2, spGain: 36, vfx: "void", desc: "หมัดมณีพลัง (+36 SP)" },
+        { id: "reality", name: "Reality Warp", icon: "🔴", power: 1.56, status: "stun", statusChance: 0.48, spGain: 26, vfx: "beam", desc: "บิดเบือนความจริง (48% ⚡Stun)" },
+        { id: "time", name: "Time Stone Heal", icon: "💚", healPct: 0.46, buffDef: true, spGain: 24, vfx: "heal", desc: "มณีเวลา ฮีล 46% + เกราะ!" },
+        { id: "ult", name: "Infinity Snap", icon: "🧤", power: 2.88, status: "stun", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ดีดนิ้วอินฟินิตี้!!" }
+      ]
+    },
+    "frieza": {
+      typeKey: "cyber",
+      type: "❄️ Boss Emperor",
+      moves: [
+        { id: "beam", name: "Death Beam", icon: "🟣", power: 1.18, critBonus: 0.25, spGain: 36, vfx: "beam", desc: "ลำแสงมรณะ CRIT สูง!" },
+        { id: "saucer", name: "Death Saucer", icon: "💿", power: 1.54, status: "burn", statusChance: 0.45, spGain: 26, vfx: "slash", desc: "กงจักรสังหาร (45% 🔥Burn)" },
+        { id: "gold", name: "Golden Evolution", icon: "💛", healPct: 0.42, buffAtk: true, spGain: 26, vfx: "heal", desc: "ร่างทอง ฮีล 42% + ATK+30%" },
+        { id: "ult", name: "Supernova", icon: "☀️", power: 2.86, status: "burn", statusChance: 0.9, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ซูเปอร์โนวาทำลายดาว!!" }
+      ]
+    },
+    "kaido": {
+      typeKey: "dragon",
+      type: "🐉 Boss Yonko",
+      moves: [
+        { id: "bagua", name: "Thunder Bagua", icon: "⚡", power: 1.2, status: "stun", statusChance: 0.35, spGain: 35, vfx: "slash", desc: "อัสนีแปดทิศ (35% ⚡Stun)" },
+        { id: "bolo", name: "Bolo Breath", icon: "🔥", power: 1.56, status: "burn", statusChance: 0.55, spGain: 26, vfx: "beam", desc: "ลมหายใจมังกรเพลิง (55% 🔥Burn)" },
+        { id: "scale", name: "Dragon Scales", icon: "🛡️", healPct: 0.44, buffDef: true, buffAtk: true, spGain: 24, vfx: "heal", desc: "เกล็ดมังกร ฮีล 44% + บัฟคู่!" },
+        { id: "ult", name: "Flame Bagua", icon: "🐉", power: 2.88, status: "burn", statusChance: 0.9, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: มังกรเพลิงถล่มเกาะ!!" }
+      ]
+    },
+    "madara": {
+      typeKey: "shogun",
+      type: "🔥 Boss Uchiha",
+      moves: [
+        { id: "fire", name: "Majestic Destroyer Flame", icon: "🔥", power: 1.18, status: "burn", statusChance: 0.45, spGain: 36, vfx: "beam", desc: "คาถาเพลิงมหาประลัย (+36 SP)" },
+        { id: "susa", name: "Perfect Susanoo", icon: "⚔️", power: 1.56, critBonus: 0.25, spGain: 26, vfx: "slash", desc: "ดาบซูซาโนะโอะ CRIT สูง!" },
+        { id: "rinne", name: "Six Paths Regen", icon: "🟣", healPct: 0.46, buffDef: true, spGain: 24, vfx: "heal", desc: "ฟื้นฟูหกวิถี ฮีล 46% + เกราะ!" },
+        { id: "ult", name: "Tengai Shinsei", icon: "☄️", power: 2.88, status: "stun", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: อุกกาบาตคู่ถล่มฟ้า!!" }
+      ]
     }
   };
 
@@ -425,10 +465,10 @@
     { id: "gengar", name: "Gengar", title: "👻 เก็งการ์", arena: "starlight", stage: 3, levelOffset: 3, mult: 1.32, dust: 150, tokens: 1 },
     { id: "mewtwo", name: "Mewtwo", title: "🟣 มิวทู", arena: "cyber", stage: 4, levelOffset: 4, mult: 1.42, dust: 220, tokens: 2 },
     { id: "rayquaza", name: "Rayquaza", title: "🐉 เร็คควอซา", arena: "sakura", stage: 4, levelOffset: 5, mult: 1.52, dust: 300, tokens: 2 },
-    { id: "doctor-doom", name: "Doctor Doom", title: "💚 ด็อกเตอร์ดูม", arena: "cyber", stage: 5, levelOffset: 6, mult: 1.6, dust: 350, tokens: 3 },
-    { id: "goku", name: "Goku UI", title: "🥋 โกคูอัตนิยม", arena: "starlight", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
-    { id: "luffy", name: "Luffy Gear 5", title: "☀️ ลูฟี่เกียร์ 5", arena: "sunset", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
-    { id: "naruto", name: "Naruto Baryon", title: "🦊 นารูโตะแบริออน", arena: "sakura", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 }
+    { id: "thanos", name: "Thanos", title: "🟣 ธานอส", arena: "cyber", stage: 5, levelOffset: 6, mult: 1.6, dust: 350, tokens: 3 },
+    { id: "frieza", name: "Frieza", title: "❄️ ฟรีสเซอร์", arena: "starlight", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
+    { id: "kaido", name: "Kaido", title: "🐉 ไคโด", arena: "sunset", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
+    { id: "madara", name: "Madara", title: "🔥 มาดาระ", arena: "sakura", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 }
   ];
 
   const BATTLE_ITEMS = [

@@ -527,6 +527,54 @@
       isDeity: true,
       passive: "👑🦊 เทพจิ้งจอกเก้าหาง: สเตตัส +32% & เพลิงสุริยเทพ!",
       lines: ["เปลวเพลิงเก้าหางจะแผดเผาทุกอุปสรรค! 🦊🔥", "ขอพรจากข้าสิ แล้วข้าจะบันดาลให้~ ✨"]
+    },
+    {
+      id: "thanos",
+      name: "Thanos",
+      icon: "🟣",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Exclusive: ถุงมืออินฟินิตี้ สเตตัส +34%!",
+      lines: ["I am inevitable! 🟣🧤", "ดีดนิ้วทีเดียวศัตรูหายครึ่งสนาม!"]
+    },
+    {
+      id: "frieza",
+      name: "Frieza",
+      icon: "❄️",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Exclusive: จักรพรรดิจักรวาล สเตตัส +34%!",
+      lines: ["โฮะๆ ๆ จงคุกเข่าต่อหน้าจักรพรรดิฟรีสเซอร์! ❄️💛", "นี่แค่ร่าง Golden เท่านั้นนะ!"]
+    },
+    {
+      id: "kaido",
+      name: "Kaido",
+      icon: "🐉",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Exclusive: สิ่งมีชีวิตที่แกร่งที่สุดในโลก สเตตัส +34%!",
+      lines: ["โวโรโรโร่!! อัสนีแปดทิศ!! 🐉⚡", "ในศึกตัวต่อตัว จงพนันข้างไคโดเสมอ!"]
+    },
+    {
+      id: "madara",
+      name: "Madara",
+      icon: "🔥",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Exclusive: ตำนานอุจิวะ ซูซาโนะโอะ สเตตัส +34%!",
+      lines: ["เจ้าอยากเต้นรำกับข้ามั้ย? 🔥👁️", "รับอุกกาบาตลูกที่สองไปซะ! ☄️"]
     }
   ];
 
