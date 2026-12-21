@@ -462,6 +462,16 @@
         { id: "rinne", name: "Six Paths Regen", icon: "🟣", healPct: 0.46, buffDef: true, spGain: 24, vfx: "heal", desc: "ฟื้นฟูหกวิถี ฮีล 46% + เกราะ!" },
         { id: "ult", name: "Tengai Shinsei", icon: "☄️", power: 2.88, status: "stun", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: อุกกาบาตคู่ถล่มฟ้า!!" }
       ]
+    },
+    "madara-uchiha": {
+      typeKey: "void",
+      type: "👑👁️ Mythic Madara",
+      moves: [
+        { id: "gunbai", name: "Gunbai Uchiha Return", icon: "🔥", power: 1.28, critBonus: 0.22, spGain: 38, vfx: "slash", desc: "สะท้อนพัดกุนไบ (+38 SP · CRIT สูง!)" },
+        { id: "susaslash", name: "Perfect Susanoo Slash", icon: "💙", power: 1.68, status: "burn", statusChance: 0.55, spGain: 28, vfx: "beam", desc: "ดาบซูซาโนะโอะผ่าภูเขา (55% 🔥Burn)" },
+        { id: "tsukuyomi", name: "Infinite Tsukuyomi", icon: "🌕", healPct: 0.55, buffAtk: true, buffDef: true, spGain: 25, vfx: "heal", desc: "อ่านจันทรานิรันดร์ ฮีล 55% + บัฟคู่!" },
+        { id: "ult", name: "Ten-Tails Limbo Cataclysm", icon: "☄️", power: 3.15, status: "stun", statusChance: 0.95, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุด: สิบหางลิมโบถล่มโลก!!" }
+      ]
     }
   };
 
@@ -623,7 +633,7 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
-    const bossBonus = petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar"].includes(petId) ? 1.22 : 1.0;
+    const bossBonus = petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;

@@ -292,6 +292,11 @@
       { stage: 3, name: "Rinnegan Madara", title: "🟣 มาดาระเนตรสังสาระ", reqLevel: 10 },
       { stage: 4, name: "Susanoo Madara", title: "🧬 มาดาระซูซาโนะโอะ", reqLevel: 15, isMega: true },
       { stage: 5, name: "Six Paths Madara", title: "👑🔥 มาดาระเซียนหกวิถี", reqLevel: 20, isSupreme: true }
+    ],
+    "madara-uchiha": [
+      { stage: 1, name: "Madara (Warring States)", title: "🔥 ร่าง 1: เกราะแดงอุจิวะ & พัดกุนไบ", reqLevel: 1 },
+      { stage: 2, name: "Perfect Susanoo Madara", title: "💙 ร่าง 2: ซูซาโนะโอะยักษ์สีฟ้าสมบูรณ์", reqLevel: 8, isMega: true },
+      { stage: 3, name: "Ten-Tails Six Paths Madara", title: "👑🤍 ร่าง 3: เซียนหกวิถีสิบหาง (แกร่งที่สุด!)", reqLevel: 15, isSupreme: true }
     ]
   };
 
@@ -2291,10 +2296,119 @@
     `;
   }
 
+  /* ==================== SPECIAL BANNER: MADARA UCHIHA (3 RADICALLY DIFFERENT FORMS!) ==================== */
+  function renderMadaraSpecial(accId, evoStage = 1) {
+    const s = Math.max(1, Math.min(3, Number(evoStage) || 1));
+
+    // STAGE 3: TEN-TAILS SIX PATHS MADARA (White Hair + White Cloak + 6 Magatama + 3rd Eye + 9 Truth-Seeking Orbs + Staff!)
+    if (s >= 3) {
+      return `
+        <svg class="pet-live-svg evo-form-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle class="pet-mega-aura-ring" cx="100" cy="100" r="88" fill="none" stroke="#e2e8f0" stroke-width="3.6" stroke-dasharray="16 6" opacity="0.92" />
+          <!-- 9 Orbiting Black Truth-Seeking Orbs -->
+          <g class="pet-orbit-stars" fill="#09090b" stroke="#38bdf8" stroke-width="1.6">
+            <circle cx="28" cy="72" r="7" /><circle cx="172" cy="72" r="7" />
+            <circle cx="22" cy="112" r="7" /><circle cx="178" cy="112" r="7" />
+            <circle cx="42" cy="44" r="6.5" /><circle cx="158" cy="44" r="6.5" />
+            <circle cx="68" cy="24" r="6" /><circle cx="132" cy="24" r="6" />
+            <circle cx="100" cy="16" r="6.5" />
+          </g>
+          <!-- Six Paths Black Staff -->
+          <line x1="158" y1="30" x2="150" y2="178" stroke="#09090b" stroke-width="5.5" stroke-linecap="round" />
+          <circle cx="158" cy="30" r="9" fill="none" stroke="#fde047" stroke-width="3" />
+          <!-- Pure White Otsutsuki Cloak + 6 Black Magatama Collar -->
+          <path d="M56 112 Q100 104 144 112 L154 176 Q100 184 46 176 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.6" />
+          <g fill="#09090b">
+            <circle cx="76" cy="120" r="3.4" /><circle cx="86" cy="124" r="3.4" /><circle cx="96" cy="126" r="3.4" />
+            <circle cx="104" cy="126" r="3.4" /><circle cx="114" cy="124" r="3.4" /><circle cx="124" cy="120" r="3.4" />
+          </g>
+          <g class="pet-part-head">
+            <!-- Flowing White Ten-Tails Hair + White Headband Horn -->
+            <path d="M46 118 L36 78 L58 48 L100 32 L142 48 L164 78 L154 118 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="100" cy="82" rx="33" ry="31" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2" />
+            <!-- Forehead Horn & 3rd Red Rinne-Sharingan Eye! -->
+            <path d="M68 62 Q100 44 132 62" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="100" cy="60" rx="8" ry="5.5" fill="#ef4444" stroke="#09090b" stroke-width="1.6" />
+            <circle cx="100" cy="60" r="2.2" fill="#09090b" />
+            <!-- Purple Rinnegan Eyes -->
+            <circle cx="84" cy="84" r="6" fill="#c084fc" stroke="#09090b" stroke-width="1.6" />
+            <circle cx="84" cy="84" r="2" fill="#09090b" />
+            <circle cx="116" cy="84" r="6" fill="#c084fc" stroke="#09090b" stroke-width="1.6" />
+            <circle cx="116" cy="84" r="2" fill="#09090b" />
+            <path d="M90 100 Q100 104 110 98" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
+            ${renderAccessorySvg(accId, -12)}
+          </g>
+        </svg>
+      `;
+    }
+
+    // STAGE 2: PERFECT SUSANOO MADARA (Giant Neon-Blue Armored Tengu Spirit + Energy Wings + Twin Chakra Katanas!)
+    if (s === 2) {
+      return `
+        <svg class="pet-live-svg evo-form-4" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Giant Glowing Blue Susanoo Energy Wings -->
+          <g class="pet-mega-wings">
+            <path d="M66 116 L4 44 L18 118 L48 134 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.6" opacity="0.92" />
+            <path d="M134 116 L196 44 L182 118 L152 134 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.6" opacity="0.92" />
+          </g>
+          <!-- Twin Blue Chakra Katanas -->
+          <line x1="22" y1="168" x2="54" y2="96" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="178" y1="168" x2="146" y2="96" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" />
+          <!-- Giant Armored Susanoo Torso -->
+          <path d="M54 106 L100 94 L146 106 L138 172 L62 172 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="3" />
+          <path d="M72 116 L128 116 M76 134 L124 134 M80 152 L120 152" stroke="#7dd3fc" stroke-width="2.6" />
+          <g class="pet-part-head">
+            <!-- Iconic Tengu Samurai Helmet + Long Nose Mask + Glowing Yellow Eyes -->
+            <path d="M62 82 L50 38 L84 54 L100 24 L116 54 L150 38 L138 82 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="2.6" />
+            <ellipse cx="100" cy="80" rx="34" ry="28" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2.6" />
+            <!-- Glowing Tengu Eyes -->
+            <path d="M74 74 L94 80 L76 84 Z" fill="#fde047" />
+            <path d="M126 74 L106 80 L124 84 Z" fill="#fde047" />
+            <!-- Tengu Forehead Crystal (Where Madara stands inside!) -->
+            <polygon points="100,48 106,60 100,68 94,60" fill="#f43f5e" stroke="#fde047" stroke-width="1.6" />
+            ${renderAccessorySvg(accId, -12)}
+          </g>
+        </svg>
+      `;
+    }
+
+    // STAGE 1: WARRING STATES MADARA (Jet-Black Wild Hair + Crimson Armor + Gunbai War Fan + Red Sharingan!)
+    return `
+      <svg class="pet-live-svg evo-form-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Iconic Gunbai War Fan behind back -->
+        <g transform="translate(132,74) rotate(14)">
+          <ellipse cx="22" cy="30" rx="22" ry="30" fill="#fef3c7" stroke="#991b1b" stroke-width="3" />
+          <circle cx="14" cy="24" r="4" fill="#dc2626" /><circle cx="30" cy="24" r="4" fill="#dc2626" />
+          <rect x="19" y="58" width="6" height="28" rx="3" fill="#78350f" />
+        </g>
+        <!-- Wild Spiky Uchiha Black Hair -->
+        <path d="M40 124 L26 84 L50 56 L78 32 L100 44 L122 32 L150 56 L174 84 L160 124 Z" fill="#09090b" />
+        <g class="pet-paw-left"><ellipse cx="80" cy="170" rx="13" ry="9" fill="#18181b" /></g>
+        <g class="pet-paw-right"><ellipse cx="120" cy="170" rx="13" ry="9" fill="#18181b" /></g>
+        <!-- Crimson Uchiha Samurai Plate Armor -->
+        <path d="M62 114 Q100 106 138 114 L142 164 Q100 172 58 164 Z" fill="#b91c1c" stroke="#18181b" stroke-width="2.8" />
+        <line x1="64" y1="130" x2="136" y2="130" stroke="#18181b" stroke-width="2.4" />
+        <line x1="62" y1="146" x2="138" y2="146" stroke="#18181b" stroke-width="2.4" />
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="82" rx="33" ry="31" fill="#fde6d2" stroke="#18181b" stroke-width="2.4" />
+          <path d="M68 72 L86 58 L98 76 L112 58 L132 72 L124 50 L76 50 Z" fill="#09090b" />
+          <!-- Eternal Mangekyo Sharingan -->
+          <circle cx="84" cy="84" r="6.5" fill="#ef4444" stroke="#09090b" stroke-width="1.8" />
+          <circle cx="84" cy="84" r="2.2" fill="#09090b" />
+          <circle cx="116" cy="84" r="6.5" fill="#ef4444" stroke="#09090b" stroke-width="1.8" />
+          <circle cx="116" cy="84" r="2.2" fill="#09090b" />
+          <path d="M90 100 Q100 104 110 98" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (petId === "thanos") svg = renderThanos(accId, s);
+    if (petId === "madara-uchiha") svg = renderMadaraSpecial(accId, s);
+    else if (petId === "thanos") svg = renderThanos(accId, s);
     else if (petId === "frieza") svg = renderFrieza(accId, s);
     else if (petId === "kaido") svg = renderKaido(accId, s);
     else if (petId === "madara") svg = renderMadara(accId, s);

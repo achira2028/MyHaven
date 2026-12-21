@@ -575,6 +575,22 @@
       isDeity: true,
       passive: "👹 Boss Exclusive: ตำนานอุจิวะ ซูซาโนะโอะ สเตตัส +34%!",
       lines: ["เจ้าอยากเต้นรำกับข้ามั้ย? 🔥👁️", "รับอุกกาบาตลูกที่สองไปซะ! ☄️"]
+    },
+    {
+      id: "madara-uchiha",
+      name: "Madara Uchiha (Mythic)",
+      icon: "👁️",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "madara",
+      isDeity: true,
+      passive: "👑👁️ ตู้พิเศษ Madara (3 ร่างเทพ): สเตตัส +55% แกร่งกว่าบอสทุกตัว!",
+      lines: [
+        "ข้าคือ อุจิวะ มาดาระ ผู้พิชิตทุกสนามรบ! 🔥👁️",
+        "จงชมพลังของซูซาโนะโอะสมบูรณ์และเซียนหกวิถีสิบหาง! 💙🤍",
+        "ไม่มีใครต้านทานพลังของข้าได้หรอก!"
+      ]
     }
   ];
 
@@ -615,6 +631,19 @@
   ];
 
   const ANIME_BANNERS = [
+    {
+      id: "madara",
+      badge: "👁️ MYTHIC SOLO BANNER · MADARA UCHIHA",
+      title: "ตู้พิเศษ Madara Uchiha (1 ตัว · 3 ร่างเทพ!)",
+      petIds: ["madara-uchiha"],
+      petId: "madara-uchiha",
+      desc: "สุ่มลุ้น Madara Uchiha ร่างพิเศษ 3 ขั้น (เกราะแดงอุจิวะ → ซูซาโนะโอะสมบูรณ์ → เซียนหกวิถีสิบหาง) สเตตัส +55% แกร่งกว่าบอสทุกตัว!",
+      cost1: 100,
+      cost5: 450,
+      pityMax: 10,
+      heroBg: "linear-gradient(135deg, #18181b 0%, #7f1d1d 45%, #0284c7 100%)",
+      accent: "#ef4444"
+    },
     {
       id: "doomsday",
       badge: "🛡️ MARVEL · AVENGERS: DOOMSDAY COLLAB",
