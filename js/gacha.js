@@ -1577,6 +1577,11 @@
       void pillBtn.offsetWidth;
       pillBtn.classList.add("is-popping");
     }
+    window.dispatchEvent(
+      new CustomEvent("myhaven:walletchange", {
+        detail: { tokens: state.tokens, stardust: state.stardust }
+      })
+    );
   }
 
   /* ==================== DAILY FORTUNE CARD & BUFF ==================== */
@@ -1682,6 +1687,45 @@
     if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
       renderGachaView();
     }
+  }
+
+  function spendStardust(amount, reason = "", options = {}) {
+    const cost = Math.max(0, Math.floor(Number(amount) || 0));
+    if (cost <= 0) return true;
+    if (state.stardust < cost) {
+      if (!options.silent) {
+        toast(`✧ เศษดาวไม่พอ (ต้องการ ${cost.toLocaleString()} ✧ · มีอยู่ ${state.stardust.toLocaleString()} ✧)`, "warn");
+      }
+      return false;
+    }
+    state.stardust -= cost;
+    saveState();
+    updateTopbarWallet(true);
+    if (!options.silent && reason) {
+      toast(`✧ ${reason}: ใช้ -${cost.toLocaleString()} เศษดาว (คงเหลือ ${state.stardust.toLocaleString()} ✧)`, "info");
+    }
+    if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+      renderGachaView();
+    }
+    return true;
+  }
+
+  function addStardust(amount, reason = "", options = {}) {
+    const gain = Math.max(0, Math.floor(Number(amount) || 0));
+    if (gain <= 0) return false;
+    state.stardust += gain;
+    saveState();
+    updateTopbarWallet(true);
+    if (options.sfx) {
+      playGachaSfx(options.sfx === true ? "SR" : options.sfx);
+    }
+    if (!options.silent && reason) {
+      toast(`✧ ${reason}: รับ +${gain.toLocaleString()} เศษดาว (คงเหลือ ${state.stardust.toLocaleString()} ✧)`, "success");
+    }
+    if (document.getElementById("view-gacha")?.classList.contains("is-active")) {
+      renderGachaView();
+    }
+    return true;
   }
 
   function canClaimDailyBonus() {
@@ -7060,6 +7104,8 @@
   window.MyHavenGacha = {
     earnToken,
     earnArcadeReward,
+    spendStardust,
+    addStardust,
     claimDailyBonus,
     getDailyStreakInfo,
     openDailyCheckInModal,

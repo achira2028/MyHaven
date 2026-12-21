@@ -10046,3 +10046,141 @@ a,
     padding: 10px;
   }
 }
+
+/* ==================== STARDUST BETTING (CARD GAMES) ==================== */
+.cg-bet-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cg-bet-strip.is-wager-active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(139, 92, 246, 0.1));
+  border-color: rgba(245, 158, 11, 0.42);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.08);
+}
+
+.cg-bet-strip-left,
+.cg-bet-strip-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cg-bet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+[data-theme="dark"] .cg-bet-badge {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.cg-bet-chip.is-active {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.32);
+}
+
+.cg-bet-payout-note {
+  font-size: 0.82rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.cg-bet-payout-note strong {
+  color: #d97706;
+}
+
+[data-theme="dark"] .cg-bet-payout-note strong {
+  color: #fbbf24;
+}
+
+.cg-dust-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #92400e;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .cg-dust-wallet-pill {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.cg-dust-net-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
+  color: var(--text-muted, #6b7280);
+}
+
+.cg-dust-net-pill.is-profit {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+
+.cg-dust-net-pill.is-loss {
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+}
+
+[data-theme="dark"] .cg-dust-net-pill.is-profit {
+  color: #34d399;
+}
+
+[data-theme="dark"] .cg-dust-net-pill.is-loss {
+  color: #f87171;
+}
+
+.cg-cashout-btn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
+
+.cg-cashout-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .cg-bet-strip {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .cg-bet-strip-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

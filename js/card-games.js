@@ -14,7 +14,65 @@
   const HILO_STATS_KEY = "myhaven_card_hilo_stats_v1";
   const BJ_STATS_KEY = "myhaven_card_bj_stats_v1";
   const MEMORY_STATS_KEY = "myhaven_arcade_memory_stats";
+  const WAGER_STATS_KEY = "myhaven_stardust_wager_stats_v1";
   const SFX_MUTE_KEY = "myhaven_card_sfx_muted";
+
+  /* ==================== STARDUST WAGER WALLET BRIDGE ==================== */
+  let wagerStats = storage.get(WAGER_STATS_KEY, {
+    totalWagered: 0,
+    totalReturned: 0,
+    wins: 0,
+    losses: 0,
+    biggestWin: 0
+  });
+
+  function getStardustBalance() {
+    return Math.max(0, Math.floor(Number(window.MyHavenGacha?.getStardust?.() ?? 0)));
+  }
+
+  function spendStardust(amount, reason = "", options = {}) {
+    if (!window.MyHavenGacha?.spendStardust) {
+      toast("ระบบกระเป๋า Stardust ยังไม่พร้อมใช้งาน", "warn");
+      return false;
+    }
+    return window.MyHavenGacha.spendStardust(amount, reason, options);
+  }
+
+  function addStardust(amount, reason = "", options = {}) {
+    if (!window.MyHavenGacha?.addStardust) return false;
+    return window.MyHavenGacha.addStardust(amount, reason, options);
+  }
+
+  function recordWagerResult(stake, payout) {
+    const s = Math.max(0, Math.floor(Number(stake) || 0));
+    const p = Math.max(0, Math.floor(Number(payout) || 0));
+    if (s <= 0) return;
+    wagerStats.totalWagered += s;
+    wagerStats.totalReturned += p;
+    const net = p - s;
+    if (net > 0) {
+      wagerStats.wins += 1;
+      wagerStats.biggestWin = Math.max(wagerStats.biggestWin, net);
+    } else if (net < 0) {
+      wagerStats.losses += 1;
+    }
+    storage.set(WAGER_STATS_KEY, wagerStats);
+  }
+
+  function renderWagerWalletSummary() {
+    const bal = getStardustBalance();
+    const net = (wagerStats.totalReturned || 0) - (wagerStats.totalWagered || 0);
+    const netClass = net > 0 ? "is-profit" : net < 0 ? "is-loss" : "";
+    const netLabel = net > 0 ? `+${net.toLocaleString()} ✧` : `${net.toLocaleString()} ✧`;
+    return `
+      <span class="cg-dust-wallet-pill" title="เศษดาวในกระเป๋าปัจจุบัน">✧ ${bal.toLocaleString()}</span>
+      ${
+        wagerStats.totalWagered > 0
+          ? `<span class="cg-dust-net-pill ${netClass}" title="กำไร/ขาดทุนสุทธิจากการเดิมพันทั้งหมด">สุทธิ ${netLabel}</span>`
+          : ""
+      }
+    `;
+  }
 
   /* ==================== FALLBACK PHOTO CARDS ==================== */
   const FALLBACK_CARDS = [
@@ -312,14 +370,19 @@
   });
 
   const CLASH_DIFFICULTY = {
-    chill: { label: "โหมดชิล", mult: 0.88, rewardTokens: 1, rewardDust: 20 },
-    pro: { label: "โหมดโปร", mult: 1.0, rewardTokens: 1, rewardDust: 30 },
-    boss: { label: "โหมดบอส 🔥", mult: 1.12, rewardTokens: 2, rewardDust: 45 }
+    chill: { label: "โหมดชิล", mult: 0.88, rewardTokens: 1, rewardDust: 20, payoutMult: 1.7 },
+    pro: { label: "โหมดโปร", mult: 1.0, rewardTokens: 1, rewardDust: 30, payoutMult: 2.0 },
+    boss: { label: "โหมดบอส 🔥", mult: 1.12, rewardTokens: 2, rewardDust: 45, payoutMult: 2.6 }
   };
+
+  const CLASH_BET_PRESETS = [0, 20, 50, 100, 250];
 
   let clashState = {
     deckMode: "draft", // draft | owned
     difficulty: "pro", // chill | pro | boss
+    betAmount: 0,
+    betLocked: false,
+    betPayout: 0,
     round: 1,
     maxRounds: 3,
     playerScore: 0,
@@ -371,7 +434,15 @@
     return shuffleArray(hand);
   }
 
-  function startNewClashMatch() {
+  function startNewClashMatch(force = false) {
+    if (!force && clashState.betLocked && !clashState.finished && clashState.betAmount > 0) {
+      const ok = window.confirm(
+        `คุณวางเดิมพันไว้ ${clashState.betAmount.toLocaleString()} ✧ ในแมตช์นี้ หากเริ่มใหม่กลางคันจะเสียเงินเดิมพันทันที ยืนยันหรือไม่?`
+      );
+      if (!ok) return;
+      recordWagerResult(clashState.betAmount, 0);
+    }
+
     const pool = getCardPool();
     const useOwned = clashState.deckMode === "owned";
     const ownedCount = pool.filter((c) => (c.ownedCount || 0) > 0).length;
@@ -385,8 +456,13 @@
     const aiPool = pool.filter((c) => !pHand.some((p) => p.id === c.id));
     const aHand = pickBalancedHand(aiPool.length >= 5 ? aiPool : pool, 5, false);
 
+    const safeBet = getStardustBalance() >= clashState.betAmount ? clashState.betAmount : 0;
+
     clashState = {
       ...clashState,
+      betAmount: safeBet,
+      betLocked: false,
+      betPayout: 0,
       round: 1,
       playerScore: 0,
       aiScore: 0,
@@ -421,6 +497,14 @@
     if (stance === "burst" && clashState.playerAura < 100) {
       toast("เกจ Aura ยังไม่เต็ม 100% — ใช้ โจมตี หรือ สวนกลับ เพื่อชาร์จก่อนนะ!", "warn");
       return;
+    }
+
+    // Lock Stardust stake on first round
+    if (!clashState.betLocked && clashState.betAmount > 0) {
+      if (!spendStardust(clashState.betAmount, "เดิมพัน Card Clash 3v3", { silent: true })) {
+        return;
+      }
+      clashState.betLocked = true;
     }
 
     clashState.resolving = true;
@@ -577,6 +661,7 @@
 
     if (isOver) {
       clashState.finished = true;
+      const stake = clashState.betLocked ? clashState.betAmount : 0;
       if (clashState.playerScore > clashState.aiScore) {
         clashState.matchResult = "win";
         clashStats.wins += 1;
@@ -588,16 +673,32 @@
           diffMeta.rewardDust + streakBonusDust,
           `Card Clash 3v3 (${diffMeta.label})`
         );
+        if (stake > 0) {
+          const payout = Math.round(stake * (diffMeta.payoutMult || 2));
+          clashState.betPayout = payout;
+          addStardust(payout, `ชนะเดิมพัน Card Clash (${diffMeta.label})`, { sfx: "SSR" });
+          recordWagerResult(stake, payout);
+        }
         setTimeout(() => playSfx("win"), 260);
       } else if (clashState.aiScore > clashState.playerScore) {
         clashState.matchResult = "lose";
         clashStats.losses += 1;
         clashStats.streak = 0;
+        if (stake > 0) {
+          clashState.betPayout = 0;
+          recordWagerResult(stake, 0);
+          toast(`💸 เสียเดิมพัน -${stake.toLocaleString()} ✧ ใน Card Clash`, "warn");
+        }
         setTimeout(() => playSfx("lose"), 260);
       } else {
         clashState.matchResult = "draw";
         clashStats.draws += 1;
         window.MyHavenGacha?.earnArcadeReward?.(0, 10, "Card Clash 3v3 (เสมอ)");
+        if (stake > 0) {
+          clashState.betPayout = stake;
+          addStardust(stake, "คืนเดิมพัน Card Clash (เสมอ)", { silent: false });
+          recordWagerResult(stake, stake);
+        }
       }
       storage.set(CLASH_STATS_KEY, clashStats);
     } else {
@@ -675,9 +776,33 @@
             ${Object.entries(CLASH_DIFFICULTY)
               .map(
                 ([k, meta]) =>
-                  `<button type="button" class="pill-chip ${clashState.difficulty === k ? "is-active" : ""}" data-clash-diff="${k}">${meta.label}</button>`
+                  `<button type="button" class="pill-chip ${clashState.difficulty === k ? "is-active" : ""}" data-clash-diff="${k}" ${clashState.betLocked && !clashState.finished ? "disabled" : ""}>${meta.label}</button>`
               )
               .join("")}
+          </div>
+        </div>
+
+        <!-- Stardust Betting Strip -->
+        <div class="cg-bet-strip ${clashState.betAmount > 0 ? "is-wager-active" : ""}">
+          <div class="cg-bet-strip-left">
+            <span class="cg-bet-badge">✧ เดิมพัน Stardust</span>
+            <div class="cg-chip-group">
+              ${CLASH_BET_PRESETS.map((amt) => {
+                const cantAfford = amt > 0 && !clashState.betLocked && getStardustBalance() < amt;
+                const locked = clashState.betLocked && !clashState.finished;
+                return `<button type="button" class="pill-chip cg-bet-chip ${clashState.betAmount === amt ? "is-active" : ""}" data-clash-bet="${amt}" ${locked || cantAfford ? "disabled" : ""}>${amt === 0 ? "เล่นฟรี" : `${amt} ✧`}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="cg-bet-strip-right">
+            ${
+              clashState.betAmount > 0
+                ? `<span class="cg-bet-payout-note">${
+                    clashState.betLocked && !clashState.finished ? "🔒 วางเดิมพันแล้ว" : "ชนะรับ"
+                  } <strong>${Math.round(clashState.betAmount * (diffMeta.payoutMult || 2)).toLocaleString()} ✧</strong> (×${diffMeta.payoutMult})</span>`
+                : `<span class="cg-bet-payout-note">เลือกเดิมพันเพื่อลุ้นรับสูงสุด ×${diffMeta.payoutMult} ✧</span>`
+            }
+            ${renderWagerWalletSummary()}
           </div>
         </div>
 
@@ -718,10 +843,22 @@
                 <div>
                   <strong>${
                     clashState.matchResult === "win"
-                      ? `🏆 ชัยชนะ! คุณคว้าชัย ${clashState.playerScore}–${clashState.aiScore} (Win Streak ${clashStats.streak})`
+                      ? `🏆 ชัยชนะ! คุณคว้าชัย ${clashState.playerScore}–${clashState.aiScore} (Win Streak ${clashStats.streak})${
+                          clashState.betLocked && clashState.betAmount > 0
+                            ? ` · ✧ ชนะเดิมพันรับ +${clashState.betPayout.toLocaleString()} ✧ (กำไร +${(clashState.betPayout - clashState.betAmount).toLocaleString()} ✧)`
+                            : ""
+                        }`
                       : clashState.matchResult === "lose"
-                      ? `💥 พ่ายแพ้ ${clashState.playerScore}–${clashState.aiScore} — ลองจัดการ์ดแก้ทางธาตุใหม่!`
-                      : `🤝 เสมอกัน ${clashState.playerScore}–${clashState.aiScore}! รับปลอบใจ +10 ✧`
+                      ? `💥 พ่ายแพ้ ${clashState.playerScore}–${clashState.aiScore}${
+                          clashState.betLocked && clashState.betAmount > 0
+                            ? ` · 💸 เสียเดิมพัน -${clashState.betAmount.toLocaleString()} ✧`
+                            : " — ลองจัดการ์ดแก้ทางธาตุใหม่!"
+                        }`
+                      : `🤝 เสมอกัน ${clashState.playerScore}–${clashState.aiScore}! รับปลอบใจ +10 ✧${
+                          clashState.betLocked && clashState.betAmount > 0
+                            ? ` · คืนเดิมพัน ${clashState.betAmount.toLocaleString()} ✧`
+                            : ""
+                        }`
                   }</strong>
                 </div>
                 <button type="button" class="btn-pill btn-ink btn-sm" id="cg-clash-rematch-btn">⚔️ ดวลรอบต่อไป</button>
@@ -848,8 +985,22 @@
       storage.set(SFX_MUTE_KEY, sfxMuted);
       renderClashGame();
     });
-    host.querySelector("#cg-clash-new-btn")?.addEventListener("click", startNewClashMatch);
-    host.querySelector("#cg-clash-rematch-btn")?.addEventListener("click", startNewClashMatch);
+    host.querySelector("#cg-clash-new-btn")?.addEventListener("click", () => startNewClashMatch(false));
+    host.querySelector("#cg-clash-rematch-btn")?.addEventListener("click", () => startNewClashMatch(true));
+    host.querySelectorAll("[data-clash-bet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        if (clashState.betLocked && !clashState.finished) return;
+        const amt = Number(btn.dataset.clashBet) || 0;
+        if (amt > 0 && getStardustBalance() < amt) {
+          toast(`✧ เศษดาวไม่พอสำหรับเดิมพัน ${amt} ✧`, "warn");
+          return;
+        }
+        clashState.betAmount = amt;
+        playSfx("flip");
+        renderClashGame();
+      });
+    });
     host.querySelector("#cg-overdrive-btn")?.addEventListener("click", () => {
       if (clashState.overdriveLeft <= 0) return;
       clashState.overdriveArmed = !clashState.overdriveArmed;
@@ -866,15 +1017,20 @@
 
     host.querySelectorAll("[data-clash-deck]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (clashState.betLocked && !clashState.finished) {
+          toast("ไม่สามารถเปลี่ยนเด็คระหว่างวางเดิมพันได้", "warn");
+          return;
+        }
         clashState.deckMode = btn.dataset.clashDeck;
-        startNewClashMatch();
+        startNewClashMatch(true);
       });
     });
 
     host.querySelectorAll("[data-clash-diff]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (clashState.betLocked && !clashState.finished) return;
         clashState.difficulty = btn.dataset.clashDiff;
-        startNewClashMatch();
+        startNewClashMatch(true);
       });
     });
 
@@ -906,11 +1062,24 @@
     gamesPlayed: 0
   });
 
+  const HILO_BET_PRESETS = [0, 15, 30, 75, 150];
+
+  function getHiloMultiplier(streak) {
+    if (streak <= 0) return 1.0;
+    const table = [1.0, 1.35, 1.8, 2.4, 3.2];
+    if (streak < table.length) return table[streak];
+    return Math.min(10, Number((3.2 + (streak - 4) * 1.0).toFixed(2)));
+  }
+
   let hiloState = {
     leftCard: null,
     rightCard: null,
     streak: 0,
     lives: 3,
+    betAmount: 0,
+    betLocked: false,
+    cashedOut: false,
+    payout: 0,
     hintUsed: false,
     hintRevealed: false,
     phase: "guess", // guess | revealed | gameover
@@ -925,14 +1094,27 @@
     return list[Math.floor(Math.random() * list.length)];
   }
 
-  function startNewHiloRun() {
+  function startNewHiloRun(force = false) {
+    if (!force && hiloState.betLocked && hiloState.phase !== "gameover" && hiloState.betAmount > 0) {
+      const pot = hiloState.streak > 0 ? Math.round(hiloState.betAmount * getHiloMultiplier(hiloState.streak)) : 0;
+      const msg = pot > 0
+        ? `คุณมีเงินกองกลางอยู่ ${pot.toLocaleString()} ✧ แนะนำกด "ถอนกำไร" ก่อน! หากเริ่มใหม่เลยจะเสียเงินเดิมพัน ยืนยันหรือไม่?`
+        : `คุณวางเดิมพันไว้ ${hiloState.betAmount.toLocaleString()} ✧ หากเริ่มใหม่เลยจะเสียเดิมพัน ยืนยันหรือไม่?`;
+      if (!window.confirm(msg)) return;
+      recordWagerResult(hiloState.betAmount, 0);
+    }
     const first = pickNextHiloCard([]);
     const second = pickNextHiloCard([first.id]);
+    const safeBet = getStardustBalance() >= hiloState.betAmount ? hiloState.betAmount : 0;
     hiloState = {
       leftCard: first,
       rightCard: second,
       streak: 0,
-      lives: 3,
+      lives: safeBet > 0 ? 1 : 3,
+      betAmount: safeBet,
+      betLocked: false,
+      cashedOut: false,
+      payout: 0,
       hintUsed: false,
       hintRevealed: false,
       phase: "guess",
@@ -942,8 +1124,32 @@
     renderHiloGame();
   }
 
+  function cashOutHilo() {
+    if (!hiloState.betLocked || hiloState.betAmount <= 0 || hiloState.streak <= 0 || hiloState.phase === "gameover") return;
+    const pot = Math.round(hiloState.betAmount * getHiloMultiplier(hiloState.streak));
+    hiloState.cashedOut = true;
+    hiloState.payout = pot;
+    hiloState.phase = "gameover";
+    hiloStats.gamesPlayed += 1;
+    storage.set(HILO_STATS_KEY, hiloStats);
+    addStardust(pot, `ถอนกำไร Higher/Lower (${hiloState.streak} Streak)`, { sfx: "SSR" });
+    recordWagerResult(hiloState.betAmount, pot);
+    playSfx("win");
+    renderHiloGame();
+  }
+
   function handleHiloGuess(direction) {
     if (hiloState.phase !== "guess") return;
+
+    // Lock Stardust stake on first guess
+    if (!hiloState.betLocked && hiloState.betAmount > 0) {
+      if (!spendStardust(hiloState.betAmount, "เดิมพัน Higher or Lower", { silent: true })) {
+        return;
+      }
+      hiloState.betLocked = true;
+      hiloState.lives = 1;
+    }
+
     const leftPwr = getCardCombatStats(hiloState.leftCard, false).power;
     const rightPwr = getCardCombatStats(hiloState.rightCard, false).power;
 
@@ -973,7 +1179,10 @@
       if (hiloState.lives <= 0) {
         hiloState.phase = "gameover";
         hiloStats.gamesPlayed += 1;
-        if (hiloState.streak >= 3) {
+        if (hiloState.betLocked && hiloState.betAmount > 0) {
+          recordWagerResult(hiloState.betAmount, 0);
+          toast(`💸 ทายพลาด! เสียเดิมพัน -${hiloState.betAmount.toLocaleString()} ✧`, "warn");
+        } else if (hiloState.streak >= 3) {
           window.MyHavenGacha?.earnArcadeReward?.(0, hiloState.streak * 3, `Higher/Lower (${hiloState.streak} Streak)`);
         }
       }
@@ -1009,6 +1218,12 @@
     const rightStats = getCardCombatStats(hiloState.rightCard, false);
     const isRevealed = hiloState.phase === "revealed" || hiloState.phase === "gameover";
     const rRightLower = String(hiloState.rightCard.rarity || "N").toLowerCase();
+    const isBetMode = hiloState.betAmount > 0;
+    const maxLives = isBetMode ? 1 : 3;
+    const curMult = getHiloMultiplier(hiloState.streak);
+    const nextMult = getHiloMultiplier(hiloState.streak + 1);
+    const curPot = isBetMode && hiloState.streak > 0 ? Math.round(hiloState.betAmount * curMult) : 0;
+    const nextPot = isBetMode ? Math.round(hiloState.betAmount * nextMult) : 0;
 
     host.innerHTML = `
       <article class="bento-card cg-arena-card">
@@ -1016,13 +1231,39 @@
           <div class="card-title-group">
             <span class="card-badge badge-peach">STREAK RUSH</span>
             <h2 class="card-title">🔥 Higher or Lower — ทายพลังการ์ด</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">ทายว่าการ์ดฝั่งขวามีพลัง (PWR) สูงกว่าหรือต่ำกว่าฝั่งซ้าย! ทุกๆ 5 Streak รับ <strong>+1 ✦ &amp; +20 ✧</strong></p>
+            <p class="view-subtitle" style="margin:2px 0 0;">ทายพลังการ์ดฝั่งขวา! โหมดเดิมพัน ✧ ตัวคูณพุ่งทุกครั้งที่ทายถูก กด <strong>ถอนกำไร</strong> ได้ตลอดเวลา</p>
           </div>
           <div class="cg-top-controls">
             <span class="count-pill">🔥 Streak ${hiloState.streak}</span>
             <span class="count-pill">🏆 Best ${hiloStats.bestStreak}</span>
-            <span class="count-pill">${"❤️".repeat(Math.max(0, hiloState.lives))}${"🖤".repeat(Math.max(0, 3 - hiloState.lives))}</span>
+            <span class="count-pill">${"❤️".repeat(Math.max(0, hiloState.lives))}${"🖤".repeat(Math.max(0, maxLives - hiloState.lives))}</span>
             <button type="button" class="btn-pill btn-outline btn-sm" id="cg-hilo-restart">🔄 เริ่มใหม่</button>
+          </div>
+        </div>
+
+        <!-- Stardust Bet & Cash Out Strip -->
+        <div class="cg-bet-strip ${isBetMode ? "is-wager-active" : ""}">
+          <div class="cg-bet-strip-left">
+            <span class="cg-bet-badge">✧ เดิมพัน Stardust</span>
+            <div class="cg-chip-group">
+              ${HILO_BET_PRESETS.map((amt) => {
+                const locked = hiloState.betLocked && hiloState.phase !== "gameover";
+                const cantAfford = amt > 0 && !hiloState.betLocked && getStardustBalance() < amt;
+                return `<button type="button" class="pill-chip cg-bet-chip ${hiloState.betAmount === amt ? "is-active" : ""}" data-hilo-bet="${amt}" ${locked || cantAfford ? "disabled" : ""}>${amt === 0 ? "ฟรี (3 ❤️)" : `${amt} ✧`}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="cg-bet-strip-right">
+            ${
+              isBetMode
+                ? `<span class="cg-bet-payout-note">${
+                    hiloState.streak > 0
+                      ? `💰 กองกลาง <strong>${curPot.toLocaleString()} ✧</strong> (×${curMult}) · ถัดไป ×${nextMult}`
+                      : `โหมดวัดใจ 1 ❤️ · ทายถูกใบแรกได้ <strong>${nextPot.toLocaleString()} ✧</strong> (×${nextMult})`
+                  }</span>`
+                : `<span class="cg-bet-payout-note">เลือกเดิมพัน ✧ เพื่อเปิดโหมดทวีคูณ &amp; ถอนกำไรได้ทุกตา!</span>`
+            }
+            ${renderWagerWalletSummary()}
           </div>
         </div>
 
@@ -1043,6 +1284,11 @@
                 ? `<div class="cg-hilo-actions">
                     <button type="button" class="btn-pill cg-hilo-btn is-up" id="cg-hilo-higher">⬆️ สูงกว่า (Higher)</button>
                     <button type="button" class="btn-pill cg-hilo-btn is-down" id="cg-hilo-lower">⬇️ ต่ำกว่า (Lower)</button>
+                    ${
+                      isBetMode && hiloState.betLocked && hiloState.streak > 0
+                        ? `<button type="button" class="btn-pill cg-cashout-btn" id="cg-hilo-cashout">💸 ถอนกำไร +${curPot.toLocaleString()} ✧ (×${curMult})</button>`
+                        : ""
+                    }
                     <button type="button" class="pill-chip" id="cg-hilo-hint" ${hiloState.hintUsed ? "disabled" : ""}>
                       ${hiloState.hintUsed ? "💡 ใช้ตัวช่วยไปแล้ว" : "💡 แอบดูระดับ Rarity (1 ครั้ง)"}
                     </button>
@@ -1050,10 +1296,25 @@
                 : hiloState.phase === "revealed"
                 ? `<div class="cg-hilo-feedback ${hiloState.lastOutcome === "correct" ? "is-ok" : "is-no"}">
                     <strong>${hiloState.lastOutcome === "correct" ? "✅ ทายถูก! +1 Streak 🔥" : "❌ พลาดไปนิดเดียว! เสีย 1 หัวใจ"}</strong>
-                    <button type="button" class="btn-pill btn-violet" id="cg-hilo-next">การ์ดใบต่อไป →</button>
+                    ${
+                      isBetMode && hiloState.betLocked && hiloState.streak > 0
+                        ? `<button type="button" class="btn-pill cg-cashout-btn" id="cg-hilo-cashout">💸 ถอนกำไร +${curPot.toLocaleString()} ✧ (×${curMult})</button>`
+                        : ""
+                    }
+                    <button type="button" class="btn-pill btn-violet" id="cg-hilo-next">${
+                      isBetMode && hiloState.streak > 0 ? `🔥 ลุยต่อ (ลุ้น ×${nextMult} = ${nextPot.toLocaleString()} ✧) →` : "การ์ดใบต่อไป →"
+                    }</button>
+                  </div>`
+                : hiloState.cashedOut
+                ? `<div class="cg-hilo-feedback is-ok">
+                    <strong>💸 ถอนกำไรสำเร็จ! รับ +${hiloState.payout.toLocaleString()} ✧</strong>
+                    <small>ทำได้ ${hiloState.streak} Streak · กำไรสุทธิ +${(hiloState.payout - hiloState.betAmount).toLocaleString()} ✧</small>
+                    <button type="button" class="btn-pill btn-ink" id="cg-hilo-playagain">🔥 เล่นรอบใหม่</button>
                   </div>`
                 : `<div class="cg-hilo-feedback is-no">
-                    <strong>💀 จบรอบ! ทำได้ ${hiloState.streak} Streak</strong>
+                    <strong>💀 จบรอบ! ทำได้ ${hiloState.streak} Streak${
+                      isBetMode && hiloState.betLocked ? ` · เสียเดิมพัน -${hiloState.betAmount.toLocaleString()} ✧` : ""
+                    }</strong>
                     <small>${hiloState.streak >= hiloStats.bestStreak && hiloState.streak > 0 ? "🎉 สถิติสูงสุดใหม่!" : `สถิติสูงสุดของคุณคือ ${hiloStats.bestStreak}`}</small>
                     <button type="button" class="btn-pill btn-ink" id="cg-hilo-playagain">🔥 เล่นรอบใหม่</button>
                   </div>`
@@ -1091,9 +1352,25 @@
 
     host.querySelector("#cg-hilo-higher")?.addEventListener("click", () => handleHiloGuess("higher"));
     host.querySelector("#cg-hilo-lower")?.addEventListener("click", () => handleHiloGuess("lower"));
+    host.querySelector("#cg-hilo-cashout")?.addEventListener("click", cashOutHilo);
     host.querySelector("#cg-hilo-next")?.addEventListener("click", advanceHiloRound);
-    host.querySelector("#cg-hilo-restart")?.addEventListener("click", startNewHiloRun);
-    host.querySelector("#cg-hilo-playagain")?.addEventListener("click", startNewHiloRun);
+    host.querySelector("#cg-hilo-restart")?.addEventListener("click", () => startNewHiloRun(false));
+    host.querySelector("#cg-hilo-playagain")?.addEventListener("click", () => startNewHiloRun(true));
+    host.querySelectorAll("[data-hilo-bet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        if (hiloState.betLocked && hiloState.phase !== "gameover") return;
+        const amt = Number(btn.dataset.hiloBet) || 0;
+        if (amt > 0 && getStardustBalance() < amt) {
+          toast(`✧ เศษดาวไม่พอสำหรับเดิมพัน ${amt} ✧`, "warn");
+          return;
+        }
+        hiloState.betAmount = amt;
+        hiloState.lives = amt > 0 ? 1 : 3;
+        playSfx("flip");
+        renderHiloGame();
+      });
+    });
     host.querySelector("#cg-hilo-hint")?.addEventListener("click", () => {
       if (hiloState.hintUsed || hiloState.phase !== "guess") return;
       hiloState.hintUsed = true;
@@ -1121,13 +1398,18 @@
     N: ["5", "4", "3", "2"]
   };
 
+  const BJ_DUST_PRESETS = [10, 25, 50, 100, 250];
+
   let bjState = {
     phase: "bet", // bet | play | done
+    currency: "stardust", // stardust | chips
     bet: 50,
+    dustBet: 25,
+    activeBet: 0,
     playerCards: [],
     dealerCards: [],
     outcome: "", // win | blackjack | lose | push
-    message: "เลือกเดิมพันชิปแล้วกดแจกการ์ดรูปได้เลย!"
+    message: "เลือกโหมดเดิมพัน (✧ เศษดาว หรือ 🪙 ชิปฟรี) แล้วกดแจกการ์ดได้เลย!"
   };
 
   function drawBjPhotoCard(excludeIds = []) {
@@ -1166,13 +1448,28 @@
   }
 
   function dealBlackjack() {
-    if (bjStats.chips < 25) {
-      bjStats.chips = 250;
-      toast("เติมชิปฟรี +250 ชิปให้แล้ว! เล่นต่อได้เลย 🃏", "success");
+    const isDust = bjState.currency === "stardust";
+    if (isDust) {
+      const bal = getStardustBalance();
+      if (bal < 10) {
+        toast("✧ เศษดาวมีไม่ถึง 10 ✧ — สลับไปโหมดชิปฟรีหรือหาเศษดาวจาก Gacha ก่อนนะ!", "warn");
+        return;
+      }
+      const bet = Math.min(bjState.dustBet, bal);
+      if (!spendStardust(bet, "เดิมพัน Card Blackjack 21", { silent: true })) {
+        return;
+      }
+      bjState.activeBet = bet;
+    } else {
+      if (bjStats.chips < 25) {
+        bjStats.chips = 250;
+        toast("เติมชิปฟรี +250 ชิปให้แล้ว! เล่นต่อได้เลย 🃏", "success");
+      }
+      const bet = Math.min(bjState.bet, bjStats.chips);
+      bjState.bet = bet;
+      bjState.activeBet = bet;
+      bjStats.chips -= bet;
     }
-    const bet = Math.min(bjState.bet, bjStats.chips);
-    bjState.bet = bet;
-    bjStats.chips -= bet;
 
     const used = [];
     const draw = () => {
@@ -1185,7 +1482,9 @@
     bjState.dealerCards = [draw(), draw()];
     bjState.phase = "play";
     bjState.outcome = "";
-    bjState.message = "เลือก จั่วการ์ด (Hit), อยู่ (Stand), หรือ เบิ้ล x2!";
+    bjState.message = isDust
+      ? `วางเดิมพัน ${bjState.activeBet.toLocaleString()} ✧ แล้ว! เลือก จั่วการ์ด (Hit), อยู่ (Stand), หรือ เบิ้ล x2!`
+      : "เลือก จั่วการ์ด (Hit), อยู่ (Stand), หรือ เบิ้ล x2!";
     playSfx("flip");
 
     if (calcBjHand(bjState.playerCards) === 21) {
@@ -1216,12 +1515,22 @@
 
   function doubleBlackjack() {
     if (bjState.phase !== "play" || bjState.playerCards.length !== 2) return;
-    if (bjStats.chips < bjState.bet) {
-      toast("ชิปไม่พอสำหรับ Double Down", "warn");
-      return;
+    const isDust = bjState.currency === "stardust";
+    if (isDust) {
+      if (getStardustBalance() < bjState.activeBet) {
+        toast("✧ เศษดาวไม่พอสำหรับ Double Down", "warn");
+        return;
+      }
+      if (!spendStardust(bjState.activeBet, "Double Down Blackjack 21", { silent: true })) return;
+      bjState.activeBet *= 2;
+    } else {
+      if (bjStats.chips < bjState.activeBet) {
+        toast("ชิปไม่พอสำหรับ Double Down", "warn");
+        return;
+      }
+      bjStats.chips -= bjState.activeBet;
+      bjState.activeBet *= 2;
     }
-    bjStats.chips -= bjState.bet;
-    bjState.bet *= 2;
     const used = [...bjState.playerCards, ...bjState.dealerCards].map((c) => c.id);
     bjState.playerCards.push(drawBjPhotoCard(used));
     playSfx("flip");
@@ -1246,39 +1555,67 @@
   function finishBlackjack(mode) {
     const pTotal = calcBjHand(bjState.playerCards);
     const dTotal = calcBjHand(bjState.dealerCards);
+    const isDust = bjState.currency === "stardust";
+    const stake = bjState.activeBet || (isDust ? bjState.dustBet : bjState.bet);
+    const unit = isDust ? "✧" : "ชิป";
     bjState.phase = "done";
 
     if (mode === "blackjack" && dTotal !== 21) {
-      const payout = Math.round(bjState.bet * 2.5);
-      bjStats.chips += payout;
+      const payout = Math.round(stake * 2.5);
+      if (isDust) {
+        addStardust(payout, "BLACKJACK 21!", { sfx: "SSR" });
+        recordWagerResult(stake, payout);
+      } else {
+        bjStats.chips += payout;
+      }
       bjStats.wins += 1;
       bjStats.blackjacks += 1;
       bjState.outcome = "blackjack";
-      bjState.message = `✨ BLACKJACK 21! รับ +${payout} ชิป และ +1 เหรียญกาชา ✦ +20 ✧!`;
+      bjState.message = `✨ BLACKJACK 21! รับ +${payout.toLocaleString()} ${unit} และโบนัส +1 ✦ +20 ✧!`;
       window.MyHavenGacha?.earnArcadeReward?.(1, 20, "Card 21 Blackjack!");
       playSfx("win");
     } else if (mode === "bust") {
       bjState.outcome = "lose";
-      bjState.message = `💥 แต้มเกิน 21 (${pTotal}) — ลองแก้มือรอบหน้า!`;
+      if (isDust) {
+        recordWagerResult(stake, 0);
+        bjState.message = `💥 แต้มเกิน 21 (${pTotal}) — เสียเดิมพัน -${stake.toLocaleString()} ✧`;
+      } else {
+        bjState.message = `💥 แต้มเกิน 21 (${pTotal}) — ลองแก้มือรอบหน้า!`;
+      }
       playSfx("lose");
     } else if (dTotal > 21 || pTotal > dTotal) {
-      const payout = bjState.bet * 2;
-      bjStats.chips += payout;
+      const payout = stake * 2;
+      if (isDust) {
+        addStardust(payout, "ชนะ Card Blackjack 21", { sfx: "SR" });
+        recordWagerResult(stake, payout);
+      } else {
+        bjStats.chips += payout;
+      }
       bjStats.wins += 1;
       bjState.outcome = "win";
-      bjState.message = `🎉 ชนะเจ้ามือ! (${pTotal} vs ${dTotal}) รับ +${payout} ชิป!`;
+      bjState.message = `🎉 ชนะเจ้ามือ! (${pTotal} vs ${dTotal}) รับ +${payout.toLocaleString()} ${unit}!`;
       if (bjStats.wins % 2 === 0) {
         window.MyHavenGacha?.earnArcadeReward?.(1, 15, "Card Blackjack 21");
       }
       playSfx("win");
     } else if (pTotal === dTotal) {
-      bjStats.chips += bjState.bet;
+      if (isDust) {
+        addStardust(stake, "คืนเดิมพัน Blackjack 21 (เสมอ)", { silent: true });
+        recordWagerResult(stake, stake);
+      } else {
+        bjStats.chips += stake;
+      }
       bjState.outcome = "push";
-      bjState.message = `🤝 เสมอกันที่ ${pTotal} — คืนชิป ${bjState.bet}!`;
+      bjState.message = `🤝 เสมอกันที่ ${pTotal} — คืนเดิมพัน ${stake.toLocaleString()} ${unit}!`;
       playSfx("guard");
     } else {
       bjState.outcome = "lose";
-      bjState.message = `😅 เจ้ามือชนะ (${dTotal} vs ${pTotal}) — ลองรอบใหม่!`;
+      if (isDust) {
+        recordWagerResult(stake, 0);
+        bjState.message = `😅 เจ้ามือชนะ (${dTotal} vs ${pTotal}) — เสียเดิมพัน -${stake.toLocaleString()} ✧`;
+      } else {
+        bjState.message = `😅 เจ้ามือชนะ (${dTotal} vs ${pTotal}) — ลองรอบใหม่!`;
+      }
       playSfx("lose");
     }
 
@@ -1296,6 +1633,12 @@
       bjState.phase === "play" && bjState.dealerCards.length > 0
         ? calcBjHand([bjState.dealerCards[0]])
         : calcBjHand(bjState.dealerCards);
+    const isDust = bjState.currency === "stardust";
+    const dustBal = getStardustBalance();
+    const canDouble =
+      bjState.playerCards.length === 2 &&
+      (isDust ? dustBal >= bjState.activeBet : bjStats.chips >= bjState.activeBet);
+    const allInAmt = Math.min(500, dustBal);
 
     host.innerHTML = `
       <article class="bento-card cg-arena-card">
@@ -1303,12 +1646,29 @@
           <div class="card-title-group">
             <span class="card-badge badge-lime">PHOTO CARD 21</span>
             <h2 class="card-title">🃏 Card Blackjack 21</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">แบล็คแจ็คการ์ดรูป (SSR = A/K/Q · SR = 9/10/J · R = 6–8 · N = 2–5) ชนะทุก 2 รอบหรือติด Blackjack รับ <strong>+1 ✦</strong></p>
+            <p class="view-subtitle" style="margin:2px 0 0;">แบล็คแจ็คการ์ดรูป (SSR = A/K/Q · SR = 9/10/J · R = 6–8 · N = 2–5) · เดิมพันได้ทั้ง <strong>✧ เศษดาวจริง</strong> และ <strong>🪙 ชิปฟรี</strong></p>
           </div>
           <div class="cg-top-controls">
-            <span class="count-pill">🪙 ชิป ${bjStats.chips.toLocaleString()}</span>
+            ${isDust ? renderWagerWalletSummary() : `<span class="count-pill">🪙 ชิป ${bjStats.chips.toLocaleString()}</span>`}
             <span class="count-pill">🏆 ชนะ ${bjStats.wins} (BJ ${bjStats.blackjacks})</span>
-            <span class="count-pill">💎 สูงสุด ${bjStats.bestChips.toLocaleString()}</span>
+          </div>
+        </div>
+
+        <!-- Currency Mode Toggle Strip -->
+        <div class="cg-bet-strip ${isDust ? "is-wager-active" : ""}">
+          <div class="cg-bet-strip-left">
+            <span class="cg-bet-badge">โหมดเดิมพัน</span>
+            <div class="cg-chip-group">
+              <button type="button" class="pill-chip cg-bet-chip ${isDust ? "is-active" : ""}" data-bj-currency="stardust" ${bjState.phase === "play" ? "disabled" : ""}>✧ เดิมพัน Stardust</button>
+              <button type="button" class="pill-chip ${!isDust ? "is-active" : ""}" data-bj-currency="chips" ${bjState.phase === "play" ? "disabled" : ""}>🪙 ชิปฟรี (${bjStats.chips.toLocaleString()})</button>
+            </div>
+          </div>
+          <div class="cg-bet-strip-right">
+            <span class="cg-bet-payout-note">${
+              isDust
+                ? "ชนะจ่าย <strong>×2.0 ✧</strong> · Blackjack <strong>×2.5 ✧</strong> · เสมอคืนเต็ม"
+                : "โหมดซ้อมมือด้วยชิปฟรี (ชนะทุก 2 รอบยังได้ +1 ✦!)"
+            }</span>
           </div>
         </div>
 
@@ -1370,7 +1730,21 @@
             bjState.phase === "play"
               ? `<button type="button" class="btn-pill btn-violet" id="cg-bj-hit">🃏 จั่วการ์ด (Hit)</button>
                  <button type="button" class="btn-pill btn-ink" id="cg-bj-stand">✋ อยู่ (Stand)</button>
-                 <button type="button" class="btn-pill btn-outline" id="cg-bj-double" ${bjState.playerCards.length !== 2 || bjStats.chips < bjState.bet ? "disabled" : ""}>⚡ เบิ้ล x2 (Double)</button>`
+                 <button type="button" class="btn-pill btn-outline" id="cg-bj-double" ${!canDouble ? "disabled" : ""}>⚡ เบิ้ล x2 (${bjState.activeBet.toLocaleString()} ${isDust ? "✧" : "ชิป"})</button>`
+              : isDust
+              ? `<div class="cg-chip-group">
+                   <span class="cg-strip-label">แทง ✧:</span>
+                   ${BJ_DUST_PRESETS.map(
+                     (amt) =>
+                       `<button type="button" class="pill-chip cg-bet-chip ${bjState.dustBet === amt ? "is-active" : ""}" data-bj-dust-bet="${amt}" ${dustBal < amt ? "disabled" : ""}>✧ ${amt}</button>`
+                   ).join("")}
+                   ${
+                     allInAmt >= 10
+                       ? `<button type="button" class="pill-chip cg-bet-chip ${bjState.dustBet === allInAmt && !BJ_DUST_PRESETS.includes(allInAmt) ? "is-active" : ""}" data-bj-dust-bet="${allInAmt}">🔥 All-in (${allInAmt} ✧)</button>`
+                       : ""
+                   }
+                 </div>
+                 <button type="button" class="btn-pill btn-gacha-gold" id="cg-bj-deal" ${dustBal < 10 ? "disabled" : ""}>🃏 แจกการ์ด (${Math.min(bjState.dustBet, dustBal).toLocaleString()} ✧)</button>`
               : `<div class="cg-chip-group">
                    <span class="cg-strip-label">เดิมพัน:</span>
                    ${[25, 50, 100, 200]
@@ -1386,6 +1760,21 @@
       </article>
     `;
 
+    host.querySelectorAll("[data-bj-currency]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (bjState.phase === "play") return;
+        bjState.currency = btn.dataset.bjCurrency;
+        playSfx("flip");
+        renderBlackjackGame();
+      });
+    });
+    host.querySelectorAll("[data-bj-dust-bet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        bjState.dustBet = Number(btn.dataset.bjDustBet);
+        renderBlackjackGame();
+      });
+    });
     host.querySelectorAll("[data-bj-bet]").forEach((btn) => {
       btn.addEventListener("click", () => {
         bjState.bet = Number(btn.dataset.bjBet);
@@ -1569,6 +1958,14 @@
       btn.addEventListener("click", () => handleMemoryFlip(Number(btn.dataset.memoryIdx)));
     });
   }
+
+  /* ==================== LIVE WALLET SYNC ==================== */
+  window.addEventListener("myhaven:walletchange", () => {
+    if (!document.getElementById("view-arcade")?.classList.contains("is-active")) return;
+    if (document.getElementById("cg-clash-root")) renderClashGame();
+    if (document.getElementById("cg-hilo-root")) renderHiloGame();
+    if (document.getElementById("cg-bj-root")) renderBlackjackGame();
+  });
 
   /* ==================== EXPORT PUBLIC API ==================== */
   window.MyHavenCardGames = {
