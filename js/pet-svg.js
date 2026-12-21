@@ -301,6 +301,10 @@
     "god-emperor-doom": [
       { stage: 1, name: "Sorcerer Supreme Doom", title: "💚✨ ร่าง 1: จอมเวทสูงสุดแห่งแลตเวอเรีย", reqLevel: 1, isMega: true },
       { stage: 2, name: "God Emperor Doom", title: "👑🤍⚡ ร่าง 2: เทพจักรพรรดิผู้สร้างจักรวาล (แกร่งที่สุดในเกม!)", reqLevel: 12, isSupreme: true }
+    ],
+    "cosmic-spider-man": [
+      { stage: 1, name: "Iron Spider Awakened", title: "🕷️✨ ร่าง 1: ไอรอนสไปเดอร์ 4 ขาเหล็กทอง", reqLevel: 1, isMega: true },
+      { stage: 2, name: "Cosmic Spider-Man", title: "👑🌌🕷️ ร่าง 2: คอสมิกสไปเดอร์แมน พลังจักรวาล (ระดับ APEX!)", reqLevel: 12, isSupreme: true }
     ]
   };
 
@@ -2489,10 +2493,84 @@
     `;
   }
 
+  /* ==================== TRANSCENDENT BANNER 2: COSMIC SPIDER-MAN (2 ULTRA-EPIC FORMS!) ==================== */
+  function renderCosmicSpiderMan(accId, evoStage = 1) {
+    const isCosmic = evoStage >= 2;
+
+    // STAGE 2: COSMIC CAPTAIN UNIVERSE SPIDER-MAN (Starfield Galaxy Suit + White Cosmic Torso + Enigma Force Halo & Wings!)
+    if (isCosmic) {
+      return `
+        <svg class="pet-live-svg evo-form-5 is-shiny-pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="cspAura"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <linearGradient id="cspGalaxy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#020617"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="94" fill="url(#cspAura)" opacity="0.34" />
+          <circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="#38bdf8" stroke-width="4.2" stroke-dasharray="20 6" opacity="0.96" />
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#fde047" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.88" />
+          <!-- Blazing Cosmic Enigma Force Energy Wings -->
+          <g class="pet-mega-wings">
+            <path d="M62 114 L4 34 L22 110 L48 134 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.6" opacity="0.94" />
+            <path d="M138 114 L196 34 L178 110 L152 134 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.6" opacity="0.94" />
+          </g>
+          <!-- Orbiting Cosmic Web Orbs -->
+          <g class="pet-orbit-stars">
+            <circle cx="24" cy="68" r="6.5" fill="#38bdf8" stroke="#fff" stroke-width="1.6" />
+            <circle cx="176" cy="68" r="6.5" fill="#fde047" stroke="#fff" stroke-width="1.6" />
+            <circle cx="22" cy="128" r="5.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4" />
+            <circle cx="178" cy="128" r="5.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4" />
+          </g>
+          <!-- Galaxy Starfield & Pure White Cosmic Suit -->
+          <path d="M62 112 Q100 104 138 112 L142 170 Q100 178 58 170 Z" fill="url(#cspGalaxy)" stroke="#38bdf8" stroke-width="2.8" />
+          <path d="M74 114 L126 114 L118 156 L82 156 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.8" />
+          <circle cx="70" cy="134" r="2" fill="#fff" /><circle cx="130" cy="142" r="2.2" fill="#fde047" /><circle cx="80" cy="164" r="1.8" fill="#fff" />
+          <text x="92" y="140" font-size="16">🕷️</text>
+          <g class="pet-part-head">
+            <ellipse cx="100" cy="80" rx="36" ry="34" fill="url(#cspGalaxy)" stroke="#7dd3fc" stroke-width="2.8" />
+            <!-- White Cosmic Lower Mask Band + Star Dots -->
+            <path d="M66 88 Q100 102 134 88 L128 104 Q100 116 72 104 Z" fill="#f8fafc" />
+            <circle cx="88" cy="58" r="1.8" fill="#fff" /><circle cx="114" cy="62" r="2" fill="#fde047" /><circle cx="100" cy="52" r="1.6" fill="#fff" />
+            <!-- Blazing White-Cyan Cosmic Spider Lenses -->
+            <path d="M70 72 Q84 62 95 82 Q80 92 70 72 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2.8" />
+            <path d="M130 72 Q116 62 105 82 Q120 92 130 72 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2.8" />
+            <!-- Enigma Force Cosmic Crown -->
+            <path d="M76 44 L86 24 L100 34 L114 24 L124 44 Z" fill="#38bdf8" stroke="#fef08a" stroke-width="2" />
+            ${renderAccessorySvg(accId, -14)}
+          </g>
+        </svg>
+      `;
+    }
+
+    // STAGE 1: IRON SPIDER AWAKENED (Crimson & Gold Nano-Armor + 4 Articulated Golden Spider Legs!)
+    return `
+      <svg class="pet-live-svg evo-form-4" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-dasharray="14 6" opacity="0.88" />
+        <!-- 4 Iconic Golden Iron Spider Mechanical Legs -->
+        <g stroke="#facc15" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M66 116 L24 72 L10 108" />
+          <path d="M66 128 L18 118 L8 156" />
+          <path d="M134 116 L176 72 L190 108" />
+          <path d="M134 128 L182 118 L192 156" />
+        </g>
+        <path d="M64 112 Q100 106 136 112 L140 168 Q100 176 60 168 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="2.6" />
+        <path d="M74 112 L126 112 L120 150 L80 150 Z" fill="#dc2626" stroke="#facc15" stroke-width="2.2" />
+        <text x="92" y="138" font-size="16">🕷️</text>
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="82" rx="36" ry="34" fill="#dc2626" stroke="#facc15" stroke-width="2.8" />
+          <path d="M100 48 L100 116 M64 82 L136 82" stroke="rgba(250,204,21,0.45)" stroke-width="1.6" />
+          <path d="M72 74 Q84 66 94 84 Q80 94 72 74 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.8" />
+          <path d="M128 74 Q116 66 106 84 Q120 94 128 74 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.8" />
+          ${renderAccessorySvg(accId, -12)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (petId === "god-emperor-doom") svg = renderGodEmperorDoom(accId, s);
+    if (petId === "cosmic-spider-man") svg = renderCosmicSpiderMan(accId, s);
+    else if (petId === "god-emperor-doom") svg = renderGodEmperorDoom(accId, s);
     else if (petId === "madara-uchiha") svg = renderMadaraSpecial(accId, s);
     else if (petId === "thanos") svg = renderThanos(accId, s);
     else if (petId === "frieza") svg = renderFrieza(accId, s);

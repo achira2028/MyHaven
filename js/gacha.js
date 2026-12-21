@@ -380,9 +380,9 @@
       prefix: "apex", set: "Bosses & APEX", acc: "none",
       bgs: ["linear-gradient(135deg,#052e16,#16a34a,#fde047)", "linear-gradient(135deg,#18181b,#991b1b,#38bdf8)", "linear-gradient(135deg,#3b0764,#7e22ce,#facc15)"],
       pets: [
-        ["god-emperor-doom", "God Emperor Doom — Reality Erasure"], ["madara-uchiha", "Madara Uchiha — Ten-Tails Six Paths"], ["thanos", "Thanos — Mad Titan Supreme"], ["kaido", "Kaido — Flame Bagua Dragon"],
-        ["god-emperor-doom", "Sorcerer Supreme Doom — Eldritch"], ["madara-uchiha", "Madara Uchiha — Perfect Susanoo"], ["frieza", "Black Frieza — Galactic Emperor"], ["madara", "Madara — Rinnegan Legend"],
-        ["frieza", "Golden Frieza — Death Beam"], ["kaido", "Kaido — Thunder Bagua"], ["madara-uchiha", "Madara — Warring States Gunbai"], ["thanos", "Thanos — Infinity Warlord"]
+        ["god-emperor-doom", "God Emperor Doom — Reality Erasure"], ["cosmic-spider-man", "Cosmic Spider-Man — Enigma Force"], ["madara-uchiha", "Madara Uchiha — Ten-Tails Six Paths"], ["thanos", "Thanos — Mad Titan Supreme"],
+        ["god-emperor-doom", "Sorcerer Supreme Doom — Eldritch"], ["cosmic-spider-man", "Iron Spider Awakened — 4 Gold Legs"], ["madara-uchiha", "Madara Uchiha — Perfect Susanoo"], ["frieza", "Black Frieza — Galactic Emperor"],
+        ["kaido", "Kaido — Flame Bagua Dragon"], ["frieza", "Golden Frieza — Death Beam"], ["madara-uchiha", "Madara — Warring States Gunbai"], ["thanos", "Thanos — Infinity Warlord"]
       ]
     }
   ];
@@ -795,7 +795,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 12;
+  const CATALOG_VERSION = 13;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;

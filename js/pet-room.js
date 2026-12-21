@@ -607,6 +607,22 @@
         "แม้แต่เทพเจ้าและบอสทุกตัวยังต้องก้มหัวให้ข้า! ⚡",
         "จงรับรู้ถึงพลังแห่งการลบความเป็นจริง — Reality Erasure!"
       ]
+    },
+    {
+      id: "cosmic-spider-man",
+      name: "Cosmic Spider-Man (APEX)",
+      icon: "🕷️",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "cosmic-spidey",
+      isDeity: true,
+      passive: "👑🌌🕷️ APEX ระดับเดียวกับ God Doom (+85% ทุกสเตตัส · แปลงร่างกลางศึกได้!)",
+      lines: [
+        "พลังแห่ง Enigma Force ไหลเวียนอยู่ในตัวฉันแล้ว! 🌌🕷️",
+        "พร้อมแปลงร่างเป็น Cosmic Spider-Man พิชิตทุกจักรวาล! ⚡",
+        "พลังอันยิ่งใหญ่ที่สุดในจักรวาล มาพร้อมความรับผิดชอบที่ยิ่งใหญ่ที่สุด!"
+      ]
     }
   ];
 
@@ -647,6 +663,19 @@
   ];
 
   const ANIME_BANNERS = [
+    {
+      id: "cosmic-spidey",
+      badge: "👑🌌 APEX TRANSCENDENT BANNER · ระดับเดียวกับ God Doom!",
+      title: "ตู้พิเศษ Cosmic Spider-Man (1 ตัว · 2 ร่างเทพสูงสุด!)",
+      petIds: ["cosmic-spider-man"],
+      petId: "cosmic-spider-man",
+      desc: "ระดับ APEX เสมอ God Emperor Doom! ร่าง 1 ไอรอนสไปเดอร์ 4 ขาเหล็ก → แปลงร่างกลางศึกเป็น Cosmic Spider-Man พลังจักรวาล +85% สเตตัส!",
+      cost1: 150,
+      cost5: 680,
+      pityMax: 15,
+      heroBg: "linear-gradient(135deg, #020617 0%, #1e3a8a 40%, #0284c7 75%, #fde047 100%)",
+      accent: "#38bdf8"
+    },
     {
       id: "god-doom",
       badge: "👑💚 APEX TRANSCENDENT BANNER · หายากที่สุดในเกม!",

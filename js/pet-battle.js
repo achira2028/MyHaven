@@ -482,6 +482,16 @@
         { id: "will", name: "God Emperor's Will", icon: "👑", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "เจตจำนงเทพเจ้า ฮีล 65% + บัฟคู่!" },
         { id: "ult", name: "Secret Wars: Reality Erasure", icon: "💥", power: 3.6, status: "burn", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุดในเกม: ลบความเป็นจริงทั้งจักรวาล!!" }
       ]
+    },
+    "cosmic-spider-man": {
+      typeKey: "cyber",
+      type: "👑🌌 APEX SPIDER-MAN",
+      moves: [
+        { id: "cweb", name: "Cosmic Web Barrage", icon: "🕸️", power: 1.38, critBonus: 0.3, spGain: 40, vfx: "slash", desc: "ใยจักรวาล (+40 SP · CRIT สูงมาก!)" },
+        { id: "enigma", name: "Enigma Force Impact", icon: "🌌", power: 1.82, status: "stun", statusChance: 0.65, spGain: 30, vfx: "beam", desc: "หมัดพลังจักรวาล (65% ⚡Stun)" },
+        { id: "usense", name: "Universe Spider-Sense", icon: "✨", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "สัมผัสจักรวาล ฮีล 65% + บัฟคู่!" },
+        { id: "ult", name: "Captain Universe: Cosmic Web", icon: "💥", power: 3.6, status: "stun", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุดในเกม: พายุใยจักรวาล Enigma Force!!" }
+      ]
     }
   };
 
@@ -643,7 +653,7 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
-    const bossBonus = petId === "god-emperor-doom" ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
+    const bossBonus = (petId === "god-emperor-doom" || petId === "cosmic-spider-man") ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
@@ -655,7 +665,7 @@
       name: form.name,
       title: form.title,
       level,
-      evoStage: petId === "god-emperor-doom" ? 1 : visStage,
+      evoStage: (petId === "god-emperor-doom" || petId === "cosmic-spider-man") ? 1 : visStage,
       powerStage: evoStage,
       isShiny,
       acc,
@@ -980,7 +990,7 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      if (atkF.petId === "god-emperor-doom" && (atkF.transformed || atkF.evoStage >= 2)) {
+      if ((atkF.petId === "god-emperor-doom" || atkF.petId === "cosmic-spider-man") && (atkF.transformed || atkF.evoStage >= 2)) {
         spawnDoomSignatureVfx(defSide, Boolean(move.isUlt));
       } else {
         spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
@@ -1097,11 +1107,12 @@
   function transformGodDoom() {
     if (!battle.active || battle.busy || battle.finished) return;
     const p = getActivePlayer();
-    if (!p || p.petId !== "god-emperor-doom" || p.transformed) return;
+    if (!p || (p.petId !== "god-emperor-doom" && p.petId !== "cosmic-spider-man") || p.transformed) return;
 
+    const isSpidey = p.petId === "cosmic-spider-man";
     p.transformed = true;
     p.evoStage = 2;
-    p.name = "God Emperor Doom";
+    p.name = isSpidey ? "Cosmic Spider-Man" : "God Emperor Doom";
     p.isShiny = true;
     p.atk = Math.round(p.atk * 1.45);
     p.def = Math.round(p.def * 1.45);
@@ -1114,12 +1125,13 @@
     p.status = null;
 
     playSfx("win");
-    toast("👑⚡ แปลงร่างเป็น God Emperor Doom! (+45% ATK/DEF · +40% HP · +50% SP)", "success");
-    battle.logs = [`👑⚡ Sorcerer Supreme Doom แปลงร่างเป็น GOD EMPEROR DOOM!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
+    const label = isSpidey ? "COSMIC SPIDER-MAN" : "GOD EMPEROR DOOM";
+    toast(`👑⚡ แปลงร่างเป็น ${label}! (+45% ATK/DEF · +40% HP · +50% SP)`, "success");
+    battle.logs = [`👑⚡ แปลงร่างเป็น ${label}!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
     renderPetBattle();
 
     // Spawn Transformation Cinema VFX AFTER renderPetBattle() so DOM isn't wiped!
-    spawnUltCutIn(p, { icon: "👑", name: "ASCENSION: GOD EMPEROR DOOM!" });
+    spawnUltCutIn(p, { icon: isSpidey ? "🕷️" : "👑", name: `ASCENSION: ${label}!` });
     spawnDoomSignatureVfx("player", true);
     const stage = document.getElementById("pb-arena-stage");
     if (stage) {
@@ -1129,12 +1141,12 @@
         <div class="pb-asc-pillar"></div>
         <div class="pb-asc-ring is-r1"></div>
         <div class="pb-asc-ring is-r2"></div>
-        <div class="pb-asc-text">👑⚡ GOD EMPEROR ASCENSION!!</div>
+        <div class="pb-asc-text">👑⚡ ${label} ASCENSION!!</div>
       `;
       stage.appendChild(asc);
       setTimeout(() => asc.remove(), 1250);
     }
-    spawnFloatText("player", "👑 GOD FORM! +45% STATS!", "is-crit");
+    spawnFloatText("player", `👑 ${isSpidey ? "COSMIC FORM!" : "GOD FORM!"} +45% STATS!`, "is-crit");
   }
 
   function switchPlayerPet(newIdx) {
@@ -1760,9 +1772,9 @@
                 ${
                   battle.consoleTab === "fight"
                     ? `${
-                        p.petId === "god-emperor-doom" && !p.transformed
+                        (p.petId === "god-emperor-doom" || p.petId === "cosmic-spider-man") && !p.transformed
                           ? `<button type="button" class="pb-transform-btn" id="pb-transform-btn" ${battle.busy ? "disabled" : ""}>
-                              👑⚡ แปลงร่าง: GOD EMPEROR DOOM (+45% ATK/DEF · +40% HP · +50% SP)
+                              👑⚡ แปลงร่าง: ${p.petId === "cosmic-spider-man" ? "COSMIC SPIDER-MAN" : "GOD EMPEROR DOOM"} (+45% ATK/DEF · +40% HP · +50% SP)
                             </button>`
                           : ""
                       }
