@@ -2449,10 +2449,10 @@
       : ownedCards;
 
     host.innerHTML = `
-      <div class="view-header">
+      <div class="view-header ${activePetSubtab === "battle" ? "is-compact-battle-head" : ""}">
         <div>
           <h1 class="view-title">🐾 Pet &amp; Idol Buddy Room</h1>
-          <p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Pet Battle รับ EXP + Stardust!</p>
+          ${activePetSubtab === "battle" ? "" : `<p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Pet Battle รับ EXP + Stardust!</p>`}
         </div>
         <div class="cg-top-controls">
           <button type="button" class="pill-chip ${activePetSubtab === "room" ? "is-active" : ""}" data-pet-subtab="room">🏠 ห้องเลี้ยง &amp; Evo</button>

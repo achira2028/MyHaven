@@ -1127,18 +1127,20 @@
           </div>
         </div>
 
-        <!-- 4 Pokémon Boss Raid Selector (only in Boss mode) -->
+        <!-- 4 Pokémon Boss Raid Selector (compact strip) -->
         ${
           battle.mode === "boss"
-            ? `<div class="pb-gym-case">
+            ? `<div class="pb-gym-case is-compact">
                 ${POKEMON_BOSSES.map((b) => {
                   const captured = stats.defeatedBosses.includes(b.id);
                   const active = battle.bossId === b.id;
                   return `
-                    <button type="button" class="pb-gym-card ${active ? "is-active" : ""} ${captured ? "is-won" : ""}" data-pb-boss="${b.id}">
-                      <div style="width:52px;height:52px;">${window.MyHavenPetSvg?.renderPetSvg(b.id, "none", b.stage, false) || ""}</div>
-                      <strong>${escapeHtml(b.name)}</strong>
-                      <small>${captured ? "✅ จับมาเล่นแล้ว!" : `👹 ตีชนะรับตัวนี้! (+${b.dust}✧)`}</small>
+                    <button type="button" class="pb-gym-card is-compact-chip ${active ? "is-active" : ""} ${captured ? "is-won" : ""}" data-pb-boss="${b.id}">
+                      <div class="pb-boss-mini-svg">${window.MyHavenPetSvg?.renderPetSvg(b.id, "none", b.stage, false) || ""}</div>
+                      <div style="text-align:left;min-width:0;">
+                        <strong>${escapeHtml(b.name)}</strong>
+                        <small>${captured ? "✅ จับแล้ว" : `👹 +${b.dust}✧`}</small>
+                      </div>
                     </button>
                   `;
                 }).join("")}
@@ -1146,18 +1148,20 @@
             : ""
         }
 
-        <!-- 8 Gym Badges Case (only in Gym mode) -->
+        <!-- 8 Gym Badges Case (compact strip) -->
         ${
           battle.mode === "gym"
-            ? `<div class="pb-gym-case">
+            ? `<div class="pb-gym-case is-compact">
                 ${GYMS.map((g) => {
                   const won = stats.badges.includes(g.id);
                   const active = battle.gymId === g.id;
                   return `
-                    <button type="button" class="pb-gym-card ${active ? "is-active" : ""} ${won ? "is-won" : ""}" data-pb-gym="${g.id}">
+                    <button type="button" class="pb-gym-card is-compact-chip ${active ? "is-active" : ""} ${won ? "is-won" : ""}" data-pb-gym="${g.id}">
                       <span class="pb-gym-ico">${g.badge}</span>
-                      <strong>${escapeHtml(g.name)}</strong>
-                      <small>${won ? "✅ ผ่านแล้ว" : `Stage ${g.stage} · +${g.dust}✧`}</small>
+                      <div style="text-align:left;min-width:0;">
+                        <strong>${escapeHtml(g.name)}</strong>
+                        <small>${won ? "✅ ผ่าน" : `St.${g.stage}`}</small>
+                      </div>
                     </button>
                   `;
                 }).join("")}
@@ -1165,6 +1169,8 @@
             : ""
         }
 
+        <!-- One-Screen Side-by-Side Arena + Command Console -->
+        <div class="pb-onescreen-grid">
         <!-- Cinematic Pokémon Perspective Arena -->
         <div class="pb-arena-stage pb-v2-stage arena-${battle.arenaId}" id="pb-arena-stage">
           ${renderArenaSceneSvg(battle.arenaId)}
@@ -1232,10 +1238,11 @@
           </div>
         </div>
 
-        <!-- Bottom Pokémon Command Console -->
+        <!-- Side/Bottom Pokémon Command Console -->
+        <div class="pb-onescreen-console">
         ${
           battle.finished
-            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}" style="margin-top:12px;">
+            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}">
                 <strong>${
                   battle.winner === "player"
                     ? battle.mode === "tower"
@@ -1316,6 +1323,8 @@
                 }
               </div>`
         }
+        </div>
+        </div>
 
         <details class="pb-log-details">
           <summary>📜 ประวัติการต่อสู้ล่าสุด (${battle.logs.length})</summary>

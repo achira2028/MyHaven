@@ -16416,3 +16416,104 @@ body.is-pin-locked {
   font-size: 1.25rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
+
+/* ==================== PET BATTLE ZERO-SCROLL ONE-SCREEN LAYOUT ==================== */
+.view-header.is-compact-battle-head {
+  margin-bottom: 10px;
+  padding-bottom: 0;
+}
+
+.view-header.is-compact-battle-head .view-title {
+  font-size: 1.25rem;
+}
+
+.pb-v2-shell {
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.pb-gym-case.is-compact {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.pb-gym-card.is-compact-chip {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  min-width: 138px;
+}
+
+.pb-boss-mini-svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.pb-boss-mini-svg svg {
+  width: 34px;
+  height: 34px;
+}
+
+.pb-onescreen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pb-onescreen-grid .pb-v2-stage {
+  min-height: 320px;
+  height: 100%;
+}
+
+.pb-onescreen-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+}
+
+.pb-onescreen-console .pb-console-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pb-onescreen-console .pb-skills-grid.pb-v2-skills {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.pb-onescreen-console .pb-v2-skill {
+  padding: 10px 12px;
+}
+
+.pb-onescreen-console .pb-party-grid,
+.pb-onescreen-console .pb-bag-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .pb-onescreen-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pb-onescreen-grid .pb-v2-stage {
+    min-height: 255px;
+  }
+  .pb-onescreen-grid .pb-v2-perspective {
+    padding: 72px 18px 46px;
+  }
+  .pb-onescreen-console .pb-skills-grid.pb-v2-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
