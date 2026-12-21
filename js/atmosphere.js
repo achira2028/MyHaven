@@ -8,6 +8,7 @@
   const ATMO_KEY = "myhaven_atmosphere_theme_v1";
 
   const THEMES = [
+    { id: "doomsday", icon: "💚", name: "Doomsday", desc: "ละอองเพลิงมรกต & ประกายทองมัลติเวิร์ส" },
     { id: "default", icon: "✨", name: "Classic", desc: "บรรยากาศปกติสะอาดตา" },
     { id: "rainy", icon: "🌧️", name: "Rainy Cafe", desc: "ฝนโปรยเบาๆ โทนคาเฟ่อุ่น" },
     { id: "sakura", icon: "🌸", name: "Sakura Night", desc: "กลีบซากุระปลิวกลางคืน" },
@@ -15,8 +16,8 @@
     { id: "sunset", icon: "🌅", name: "Sunset Beach", desc: "ละอองแสงทองริมทะเล" }
   ];
 
-  let currentTheme = storage.get(ATMO_KEY, "default");
-  if (!THEMES.some((t) => t.id === currentTheme)) currentTheme = "default";
+  let currentTheme = storage.get(ATMO_KEY, "doomsday");
+  if (!THEMES.some((t) => t.id === currentTheme)) currentTheme = "doomsday";
 
   let canvas = null;
   let ctx = null;
@@ -53,7 +54,22 @@
     particles = [];
     if (themeId === "default") return;
 
-    if (themeId === "rainy") {
+    if (themeId === "doomsday") {
+      const count = Math.min(58, Math.max(28, Math.floor(w / 26)));
+      const palette = ["#22c55e", "#4ade80", "#fde047", "#f59e0b", "#bbf7d0"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.8 + Math.random() * 3.4,
+          vx: (Math.random() - 0.5) * 0.85,
+          vy: -0.7 - Math.random() * 1.4,
+          pulse: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.5,
+          color: palette[i % palette.length]
+        });
+      }
+    } else if (themeId === "rainy") {
       const count = Math.min(75, Math.max(35, Math.floor(w / 20)));
       for (let i = 0; i < count; i++) {
         particles.push({
@@ -174,6 +190,26 @@
         if (p.y < -15) {
           p.x = Math.random() * w;
           p.y = h + 15;
+        }
+      }
+    } else if (currentTheme === "doomsday") {
+      for (const p of particles) {
+        p.pulse += 0.05;
+        p.x += p.vx + Math.sin(p.pulse) * 0.35;
+        p.y += p.vy;
+        const a = p.alpha * (0.55 + 0.45 * Math.sin(p.pulse));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+        if (p.y < -18) {
+          p.x = Math.random() * w;
+          p.y = h + 18;
         }
       }
     } else if (currentTheme === "sunset") {

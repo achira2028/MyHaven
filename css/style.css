@@ -17937,6 +17937,28 @@ html[data-site-theme="doomsday"] .hh-kicker {
   color: #fde047 !important;
 }
 
+html[data-site-theme="doomsday"] .mobile-bottom-nav {
+  background: rgba(5, 17, 11, 0.94) !important;
+  border-top: 1.5px solid rgba(34, 197, 94, 0.45) !important;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65), 0 0 20px rgba(34, 197, 94, 0.16) !important;
+}
+
+html[data-site-theme="doomsday"] .mob-nav-item {
+  color: #86efac !important;
+}
+
+html[data-site-theme="doomsday"] .mob-nav-item.is-active {
+  color: #fde047 !important;
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.45), rgba(202, 138, 4, 0.35)) !important;
+  border-radius: 14px;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.3);
+}
+
+html[data-site-theme="doomsday"] .mob-nav-item.is-active .mob-nav-ico {
+  stroke: #fde047 !important;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8));
+}
+
 /* 2. CYBER NEON 2099 THEME */
 html[data-site-theme="cyber"] {
   --bg-page: #070818;
