@@ -38,28 +38,28 @@
           <span class="hh-doom-kicker">👑💚 AVENGERS: DOOMSDAY · SPECIAL EDITION</span>
         </div>
 
-        <!-- Cinematic Ensemble Stage: Iron Man + Spider-Man + GOD EMPEROR DOOM (Center) + Thor + Thanos -->
-        <div class="hh-ensemble-stage">
-          <div class="hh-member is-far-left" title="Spider-Man">
-            ${svg("spider-man", 5, true)}
-            <small>SPIDER-MAN</small>
+        <!-- Cinematic 5-APEX Ensemble Stage: Worthy Cap · Cosmic Spider-Man · GOD EMPEROR DOOM · Scarlet Witch · Rune King Thor -->
+        <div class="hh-ensemble-stage is-apex-5">
+          <div class="hh-member is-far-left is-aura-blue" title="Worthy Captain America (APEX)">
+            ${svg("apex-cap", 2, true)}
+            <small>WORTHY CAP</small>
           </div>
-          <div class="hh-member is-near-left" title="Iron Man">
-            ${svg("iron-man", 5, true)}
-            <small>IRON MAN</small>
+          <div class="hh-member is-near-left is-aura-cyan" title="Cosmic Spider-Man (APEX)">
+            ${svg("cosmic-spider-man", 2, true)}
+            <small>COSMIC SPIDER-MAN</small>
           </div>
           <div class="hh-member is-center-doom" title="God Emperor Doom (APEX)">
             <div class="hh-doom-center-glow"></div>
             ${svg("god-emperor-doom", 2, true)}
             <span class="hh-doom-crown-label">👑 GOD EMPEROR DOOM</span>
           </div>
-          <div class="hh-member is-near-right" title="Thor">
-            ${svg("thor", 5, true)}
-            <small>THOR</small>
+          <div class="hh-member is-near-right is-aura-crimson" title="Chaos Nexus Scarlet Witch (APEX)">
+            ${svg("apex-wanda", 2, true)}
+            <small>SCARLET WITCH</small>
           </div>
-          <div class="hh-member is-far-right" title="Thanos">
-            ${svg("thanos", 5, true)}
-            <small>THANOS</small>
+          <div class="hh-member is-far-right is-aura-gold" title="Rune King Thor (APEX)">
+            ${svg("apex-thor", 2, true)}
+            <small>RUNE KING THOR</small>
           </div>
         </div>
 

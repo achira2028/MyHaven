@@ -18096,6 +18096,17 @@ html[data-site-theme="sakura"] body {
   z-index: 3;
   margin: 0 -8px;
   filter: drop-shadow(0 0 28px rgba(34, 197, 94, 0.7)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75));
+  animation: hhFloatHero 3.2s ease-in-out infinite;
+}
+
+.hh-member.is-aura-blue { filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.8)) drop-shadow(0 10px 16px rgba(0,0,0,0.65)); animation: hhFloatHero 3.6s ease-in-out 0.2s infinite; }
+.hh-member.is-aura-cyan { filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.85)) drop-shadow(0 12px 18px rgba(0,0,0,0.65)); animation: hhFloatHero 3.4s ease-in-out 0.5s infinite; }
+.hh-member.is-aura-crimson { filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.85)) drop-shadow(0 12px 18px rgba(0,0,0,0.65)); animation: hhFloatHero 3.5s ease-in-out 0.35s infinite; }
+.hh-member.is-aura-gold { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.85)) drop-shadow(0 10px 16px rgba(0,0,0,0.65)); animation: hhFloatHero 3.7s ease-in-out 0.7s infinite; }
+
+@keyframes hhFloatHero {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 .hh-doom-center-glow {
