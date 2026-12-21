@@ -488,19 +488,33 @@
       state.mode = "pet";
       state.activePetId = picked.id;
       saveState();
-      playSfx("win");
       speechText = shinyRoll
         ? `✨🥚 SHINY HATCH!! ฟักได้ ${picked.icon} ${picked.name} ร่างสีพิเศษหายาก!!`
         : `🥚 ฟักไข่สำเร็จ! ได้น้องใหม่ ${picked.icon} ${picked.name} เข้าทีมแล้ว!`;
-      toast(speechText, "success");
       syncScreenBuddyDom();
       renderPetRoom();
+      triggerPetSummonCinema({
+        bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+        isEgg: true,
+        results: [
+          {
+            rarity: shinyRoll ? "SUPREME" : "MYTHIC",
+            icon: picked.icon,
+            label: shinyRoll ? `✨ SHINY ${picked.name}!!` : `${picked.name}`,
+            sub: shinyRoll ? "สัตว์เลี้ยงใหม่ + ร่างสีพิเศษ!" : "สัตว์เลี้ยงใหม่เข้าทีม!",
+            petId: picked.id,
+            stage: 1,
+            shiny: shinyRoll,
+            isNew: true
+          }
+        ]
+      });
       return;
     }
 
     // Roll Shiny for an already owned pet
     const nonShinyOwned = state.unlockedPets.filter((id) => !state.shinyUnlocked[id]);
-    if (nonShinyOwned.length > 0 && (shinyRoll || locked.length === 0 && Math.random() < 0.35)) {
+    if (nonShinyOwned.length > 0 && (shinyRoll || (locked.length === 0 && Math.random() < 0.35))) {
       const targetId = nonShinyOwned[Math.floor(Math.random() * nonShinyOwned.length)];
       const def = CHIBI_PETS.find((p) => p.id === targetId) || CHIBI_PETS[0];
       state.shinyUnlocked[targetId] = true;
@@ -508,21 +522,45 @@
       state.mode = "pet";
       state.activePetId = targetId;
       saveState();
-      playSfx("win");
       speechText = `✨🌟 แจ็กพอต SHINY!! ปลดล็อกร่างสีพิเศษของ ${def.icon} ${def.name} แล้ว!!`;
-      toast(speechText, "success");
       syncScreenBuddyDom();
       renderPetRoom();
+      triggerPetSummonCinema({
+        bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+        isEgg: true,
+        results: [
+          {
+            rarity: "SUPREME",
+            icon: "✨",
+            label: `✨ SHINY ${def.name}!!`,
+            sub: "ปลดล็อกร่างสีพิเศษ (+8% สเตตัส)",
+            petId: targetId,
+            stage: getPetEvoStage(targetId),
+            shiny: true,
+            isNew: true
+          }
+        ]
+      });
       return;
     }
 
     // Otherwise grant Super EXP Egg Candy + partial Stardust refund!
     gainExp(65);
     addDust(20, "", false);
-    playSfx("streak");
     speechText = "🥚 ฟักได้ลูกอม Rare Candy! น้องรับ +65 EXP และคืน +20 ✧!";
-    toast("🥚 ฟักได้ Rare Candy (+65 Pet EXP · +20 ✧)!", "success");
     renderPetRoom();
+    triggerPetSummonCinema({
+      bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+      isEgg: true,
+      results: [
+        {
+          rarity: "R",
+          icon: "🍬",
+          label: "Rare Egg Candy",
+          sub: "+65 Pet EXP · คืน +20 ✧"
+        }
+      ]
+    });
   }
 
   function getPetEvoStage(petId = state.activePetId) {
@@ -1063,6 +1101,196 @@
     renderPetRoom();
   }
 
+  function playSummonCinemaSfx(phase, tier) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!window.__myhavenSummonAudioCtx) window.__myhavenSummonAudioCtx = new Ctx();
+      const ctx = window.__myhavenSummonAudioCtx;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+
+      if (phase === "charge") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(tier === "supreme" ? 1120 : tier === "mythic" ? 880 : 660, now + 0.95);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.75);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.02);
+        return;
+      }
+
+      if (phase === "impact") {
+        const notes =
+          tier === "supreme"
+            ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98]
+            : tier === "mythic"
+            ? [440, 554.37, 659.25, 880, 1108.73]
+            : tier === "sr"
+            ? [392, 493.88, 587.33, 783.99]
+            : [392, 523.25, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? "triangle" : "sine";
+          const t0 = now + idx * 0.055;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.12, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.58);
+        });
+      }
+    } catch {
+      // ignore audio errors
+    }
+  }
+
+  function triggerPetSummonCinema({ bannerTitle = "🎰 กาชาสัตว์เลี้ยง", isEgg = false, results = [] } = {}) {
+    if (!results.length) return;
+    const rankOrder = { SUPREME: 5, SECRET: 5, MYTHIC: 4, SSR: 4, SR: 3, R: 2 };
+    let topRank = 2;
+    results.forEach((r) => {
+      const k = String(r.rarity || "R").toUpperCase();
+      if ((rankOrder[k] || 2) > topRank) topRank = rankOrder[k] || 2;
+    });
+    const tier = topRank >= 5 ? "supreme" : topRank === 4 ? "mythic" : topRank === 3 ? "sr" : "r";
+    const tierLabel =
+      tier === "supreme"
+        ? "👑✨ ULTRA JACKPOT — พลังระดับตำนานตื่นขึ้นแล้ว!!"
+        : tier === "mythic"
+        ? "🌟 GOLDEN SUMMON — แสงสีทองส่องสว่าง!!"
+        : tier === "sr"
+        ? "💜 VIOLET STARLIGHT — ดาวสีม่วงตกลงมา!"
+        : "💠 STARLIGHT SUMMON";
+
+    let ov = document.getElementById("pet-summon-cinema-overlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "pet-summon-cinema-overlay";
+      ov.className = "pet-summon-cinema";
+      document.body.appendChild(ov);
+    }
+
+    // Clear any pending timers from a previous roll
+    if (ov._timers) {
+      ov._timers.forEach((t) => clearTimeout(t));
+    }
+    ov._timers = [];
+
+    const particlesHtml = Array.from({ length: 26 }, (_, i) => {
+      const angle = (360 / 26) * i + (i % 3) * 5;
+      const dist = 90 + (i % 5) * 42;
+      const delay = (i % 4) * 35;
+      const sym = i % 3 === 0 ? "✦" : i % 3 === 1 ? "★" : "•";
+      return `<span class="psc-particle" style="--ang:${angle}deg;--dist:${dist}px;--dly:${delay}ms;">${sym}</span>`;
+    }).join("");
+
+    const cardsHtml = results
+      .map((r, idx) => {
+        const rLow = String(r.rarity || "R").toLowerCase();
+        const isHigh = ["supreme", "secret", "mythic", "ssr"].includes(rLow);
+        const artHtml =
+          r.petId && window.MyHavenPetSvg?.renderPetSvg
+            ? `<div class="psc-card-svg">${window.MyHavenPetSvg.renderPetSvg(r.petId, "none", r.stage || 1, Boolean(r.shiny))}</div>`
+            : `<div class="psc-card-icon">${r.icon || "🎁"}</div>`;
+        return `
+          <div class="psc-reveal-card is-${rLow} ${isHigh ? "is-jackpot" : ""}" style="animation-delay:${idx * 110}ms;">
+            ${isHigh ? `<div class="psc-card-rays" aria-hidden="true"></div>` : ""}
+            <span class="psc-rarity-pill is-${rLow}">${escapeHtml(r.rarity || "R")}</span>
+            ${r.isNew ? `<span class="psc-new-pill">NEW!</span>` : ""}
+            ${artHtml}
+            <strong class="psc-card-name">${escapeHtml(r.label || "")}</strong>
+            ${r.sub ? `<small class="psc-card-sub">${escapeHtml(r.sub)}</small>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+
+    ov.className = `pet-summon-cinema is-open is-tier-${tier} is-phase-charge`;
+    ov.innerHTML = `
+      <div class="psc-backdrop-stars" aria-hidden="true"></div>
+      <button type="button" class="psc-skip-btn" id="psc-skip-btn">⏭ ข้าม</button>
+
+      <!-- Phase 1: Portal Charge & Falling Meteor / Egg -->
+      <div class="psc-charge-stage">
+        <div class="psc-portal-ring is-outer"></div>
+        <div class="psc-portal-ring is-inner"></div>
+        <div class="psc-meteor-trail"></div>
+        <div class="psc-core-orb">${isEgg ? "🥚" : tier === "supreme" ? "👑" : tier === "mythic" ? "🌟" : "✦"}</div>
+        <div class="psc-charge-caption">
+          <strong>${escapeHtml(bannerTitle)}</strong>
+          <span>${isEgg ? "กำลังฟักไข่ลึกลับ..." : "กำลังเปิดประตูอัญเชิญดวงดาว..."}</span>
+        </div>
+      </div>
+
+      <!-- Phase 2: Flash & Particle Burst -->
+      <div class="psc-flash-layer" aria-hidden="true"></div>
+      <div class="psc-burst-ring" aria-hidden="true"></div>
+      <div class="psc-particles-wrap" aria-hidden="true">${particlesHtml}</div>
+
+      <!-- Phase 3: Grand Reveal Stage -->
+      <div class="psc-reveal-stage">
+        <div class="psc-reveal-head">
+          <span class="psc-tier-kicker">${escapeHtml(tierLabel)}</span>
+          <h2 class="psc-reveal-title">${escapeHtml(bannerTitle)}</h2>
+        </div>
+        <div class="psc-reveal-grid ${results.length === 1 ? "is-single" : "is-multi"}">
+          ${cardsHtml}
+        </div>
+        <div class="psc-reveal-actions">
+          <button type="button" class="btn-pill btn-gacha-gold" id="psc-close-btn">✨ รับรางวัลทั้งหมดเข้าคลัง!</button>
+        </div>
+      </div>
+    `;
+
+    playSummonCinemaSfx("charge", tier);
+
+    let revealed = false;
+    const goReveal = (instant = false) => {
+      if (revealed) return;
+      revealed = true;
+      ov._timers.forEach((t) => clearTimeout(t));
+      ov._timers = [];
+      ov.classList.remove("is-phase-charge");
+      ov.classList.add("is-phase-impact");
+      playSummonCinemaSfx("impact", tier);
+
+      if (instant) {
+        ov.classList.add("is-phase-reveal");
+      } else {
+        const t2 = setTimeout(() => {
+          ov.classList.add("is-phase-reveal");
+        }, 280);
+        ov._timers.push(t2);
+      }
+    };
+
+    const t1 = setTimeout(() => goReveal(false), 1050);
+    ov._timers.push(t1);
+
+    const closeOverlay = () => {
+      ov._timers.forEach((t) => clearTimeout(t));
+      ov._timers = [];
+      ov.classList.remove("is-open", "is-phase-charge", "is-phase-impact", "is-phase-reveal");
+    };
+
+    ov.querySelector("#psc-skip-btn")?.addEventListener("click", () => goReveal(true));
+    ov.querySelector("#psc-close-btn")?.addEventListener("click", closeOverlay);
+    ov.addEventListener("click", (e) => {
+      if (e.target === ov && revealed) closeOverlay();
+    });
+  }
+
   function triggerMythicSummonOverlay(petId, formName, formTitle, isSupreme = false) {
     let ov = document.getElementById("pet-mythic-fx-overlay");
     if (!ov) {
@@ -1124,15 +1352,15 @@
           state.mode = "pet";
           state.activePetId = pickedId;
           wonSupreme = { petId: pickedId, name: f5.name, title: f5.title };
-          results.push({ rarity: "SUPREME", icon: "👑", label: `ร่างเทพสูงสุด ${f5.name} (NEW!!)` });
+          results.push({ rarity: "SUPREME", icon: "👑", label: `ร่างเทพสูงสุด ${f5.name}`, sub: f5.title, petId: pickedId, stage: 5, shiny: false, isNew: true });
         } else if (!state.shinyUnlocked[pickedId]) {
           state.shinyUnlocked[pickedId] = true;
           state.shinyActive[pickedId] = true;
-          results.push({ rarity: "SUPREME", icon: "✨", label: `✨ SHINY ${f5.name}!!` });
+          results.push({ rarity: "SUPREME", icon: "✨", label: `✨ SHINY ${f5.name}!!`, sub: "ร่างเทพสีพิเศษ", petId: pickedId, stage: 5, shiny: true, isNew: true });
         } else {
           gainExp(320);
           addDust(120, "", false);
-          results.push({ rarity: "SUPREME", icon: "👑", label: `${f5.name} (ซ้ำ → +320 EXP · +120✧)` });
+          results.push({ rarity: "SUPREME", icon: "👑", label: `${f5.name}`, sub: "ซ้ำ → +320 EXP · +120✧", petId: pickedId, stage: 5, shiny: false });
         }
         continue;
       }
@@ -1145,11 +1373,11 @@
           const did = missingDeity[Math.floor(Math.random() * missingDeity.length)];
           state.unlockedPets.push(did);
           const def = CHIBI_PETS.find((p) => p.id === did);
-          results.push({ rarity: "MYTHIC", icon: def?.icon || "👑", label: `สัตว์เทพ ${def?.name || did} (ร่างต้น!)` });
+          results.push({ rarity: "MYTHIC", icon: def?.icon || "👑", label: `สัตว์เทพ ${def?.name || did}`, sub: "ร่างต้น Stage 1", petId: did, stage: 1, shiny: false, isNew: true });
         } else {
           gainExp(140);
           addDust(75, "", false);
-          results.push({ rarity: "SSR", icon: "💎", label: "ผลึกเทพ (+140 EXP · +75✧)" });
+          results.push({ rarity: "SSR", icon: "💎", label: "ผลึกเทพ", sub: "+140 EXP · +75✧" });
         }
       } else if (roll < 0.5) {
         const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
@@ -1159,28 +1387,30 @@
           : gachaAccs[Math.floor(Math.random() * gachaAccs.length)];
         if (!state.ownedAccessories.includes(acc.id)) {
           state.ownedAccessories.push(acc.id);
-          results.push({ rarity: "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label} (NEW!)` });
+          results.push({ rarity: "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label}`, sub: "ของแต่งหายากเฉพาะกาชา", isNew: true });
         } else {
           addDust(60, "", false);
           gainExp(70);
-          results.push({ rarity: "SR", icon: "✨", label: "ผงศักดิ์สิทธิ์ (+70 EXP · +60✧)" });
+          results.push({ rarity: "SR", icon: "✨", label: "ผงศักดิ์สิทธิ์", sub: "+70 EXP · +60✧" });
         }
       } else {
         gainExp(110);
         addDust(55, "", false);
-        results.push({ rarity: "R", icon: "🍬", label: "Divine Elixir Candy (+110 EXP · +55✧)" });
+        results.push({ rarity: "R", icon: "🍬", label: "Divine Elixir Candy", sub: "+110 EXP · +55✧" });
       }
     }
 
     lastSupremeResults = results;
     saveState();
-    playSfx(wonSupreme ? "win" : "streak");
     if (wonSupreme) {
       speechText = `👑🔥 SUPREME ASCENSION!! สุ่มติดร่างเทพสูงสุด "${wonSupreme.name}" หายากสุดในจักรวาล!!`;
-      triggerMythicSummonOverlay(wonSupreme.petId, wonSupreme.name, wonSupreme.title, true);
     }
     syncScreenBuddyDom();
     renderPetRoom();
+    triggerPetSummonCinema({
+      bannerTitle: `👑 กาชาร่างเทพสูงสุด ×${count}`,
+      results
+    });
   }
 
   function rollSecretFormGacha(count = 1) {
@@ -1211,15 +1441,15 @@
           state.mode = "pet";
           state.activePetId = pickedId;
           wonSecret = { petId: pickedId, name: f5.name, title: f5.title };
-          results.push({ rarity: "SECRET", icon: "🌌", label: `ร่างพิเศษ ${f5.name} (NEW!)` });
+          results.push({ rarity: "SECRET", icon: "🌌", label: `ร่างพิเศษ ${f5.name}`, sub: f5.title, petId: pickedId, stage: 5, shiny: false, isNew: true });
         } else if (!state.shinyUnlocked[pickedId]) {
           state.shinyUnlocked[pickedId] = true;
           state.shinyActive[pickedId] = true;
-          results.push({ rarity: "SECRET", icon: "✨", label: `✨ SHINY ${f5.name}!` });
+          results.push({ rarity: "SECRET", icon: "✨", label: `✨ SHINY ${f5.name}!`, sub: "ร่างลับสีพิเศษ", petId: pickedId, stage: 5, shiny: true, isNew: true });
         } else {
           gainExp(200);
           addDust(70, "", false);
-          results.push({ rarity: "SECRET", icon: "🌌", label: `${f5.name} (ซ้ำ → +200 EXP · +70✧)` });
+          results.push({ rarity: "SECRET", icon: "🌌", label: `${f5.name}`, sub: "ซ้ำ → +200 EXP · +70✧", petId: pickedId, stage: 5, shiny: false });
         }
         continue;
       }
@@ -1231,11 +1461,11 @@
         const curStage = getPetEvoStage(curId);
         if (curStage < 4) {
           state.petEvoStages[curId] = curStage + 1;
-          results.push({ rarity: "SSR", icon: "💎", label: `คริสตัลวิวัฒนาการ! อัปเป็น Stage ${curStage + 1}` });
+          results.push({ rarity: "SSR", icon: "💎", label: "คริสตัลวิวัฒนาการ", sub: `อัปเป็น Stage ${curStage + 1}` });
         } else {
           gainExp(100);
           addDust(45, "", false);
-          results.push({ rarity: "SSR", icon: "💎", label: "คริสตัลพลัง (+100 EXP · +45✧)" });
+          results.push({ rarity: "SSR", icon: "💎", label: "คริสตัลพลัง", sub: "+100 EXP · +45✧" });
         }
       } else if (roll < 0.65) {
         // Shiny Essence
@@ -1244,28 +1474,30 @@
           const tid = nonShiny[Math.floor(Math.random() * nonShiny.length)];
           state.shinyUnlocked[tid] = true;
           state.shinyActive[tid] = true;
-          results.push({ rarity: "SR", icon: "✨", label: `ปลดล็อก Shiny ให้ ${tid}!` });
+          results.push({ rarity: "SR", icon: "✨", label: `Shiny ${tid}!`, sub: "ปลดล็อกสีพิเศษ", petId: tid, stage: getPetEvoStage(tid), shiny: true, isNew: true });
         } else {
           addDust(50, "", false);
           gainExp(60);
-          results.push({ rarity: "SR", icon: "✨", label: "ผงออร่า Shiny (+60 EXP · +50✧)" });
+          results.push({ rarity: "SR", icon: "✨", label: "ผงออร่า Shiny", sub: "+60 EXP · +50✧" });
         }
       } else {
         gainExp(80);
         addDust(40, "", false);
-        results.push({ rarity: "R", icon: "🍬", label: "Super Mythic Candy (+80 EXP · +40✧)" });
+        results.push({ rarity: "R", icon: "🍬", label: "Super Mythic Candy", sub: "+80 EXP · +40✧" });
       }
     }
 
     lastSecretResults = results;
     saveState();
-    playSfx(wonSecret ? "win" : "streak");
     if (wonSecret) {
       speechText = `🌌✨ สุ่มติดร่างลับพิเศษ "${wonSecret.name}"!! เอฟเฟกต์อลังการสุดๆ!!`;
-      triggerMythicSummonOverlay(wonSecret.petId, wonSecret.name, wonSecret.title);
     }
     syncScreenBuddyDom();
     renderPetRoom();
+    triggerPetSummonCinema({
+      bannerTitle: `🌌 กาชาร่างลับพิเศษ ×${count}`,
+      results
+    });
   }
 
   function rollDivinePetGacha(count = 1) {
@@ -1294,15 +1526,15 @@
           state.unlockedPets.push(picked.id);
           state.mode = "pet";
           state.activePetId = picked.id;
-          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `👑 สัตว์เทพ ${picked.name} (NEW!)` });
+          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `👑 ${picked.name}`, sub: "สัตว์เทพระดับ MYTHIC!", petId: picked.id, stage: 1, shiny: false, isNew: true });
         } else if (!state.shinyUnlocked[picked.id]) {
           state.shinyUnlocked[picked.id] = true;
           state.shinyActive[picked.id] = true;
-          results.push({ rarity: "MYTHIC", icon: "✨", label: `✨ SHINY สัตว์เทพ ${picked.name}!` });
+          results.push({ rarity: "MYTHIC", icon: "✨", label: `✨ SHINY ${picked.name}!`, sub: "สัตว์เทพสีพิเศษ!", petId: picked.id, stage: getPetEvoStage(picked.id), shiny: true, isNew: true });
         } else {
           gainExp(140);
           addDust(45, "", false);
-          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `${picked.name} (ซ้ำ → +140 EXP · +45✧)` });
+          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `${picked.name}`, sub: "ซ้ำ → +140 EXP · +45✧", petId: picked.id, stage: 1, shiny: false });
         }
         continue;
       }
@@ -1317,11 +1549,11 @@
         if (!state.ownedAccessories.includes(acc.id)) {
           state.ownedAccessories.push(acc.id);
           state.activeAccessory = acc.id;
-          results.push({ rarity: acc.rarity || "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label} (NEW!)` });
+          results.push({ rarity: acc.rarity || "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label}`, sub: "สวมใส่ได้ทันที!", isNew: true });
         } else {
           addDust(25, "", false);
           gainExp(20);
-          results.push({ rarity: acc.rarity || "R", icon: acc.icon, label: `${acc.label} (ซ้ำ → +25✧ · +20 EXP)` });
+          results.push({ rarity: acc.rarity || "R", icon: acc.icon, label: `${acc.label}`, sub: "ซ้ำ → +25✧ · +20 EXP" });
         }
       } else if (roll < 0.8) {
         // Exclusive Room Theme!
@@ -1332,28 +1564,30 @@
         if (!state.ownedRooms.includes(rm.id)) {
           state.ownedRooms.push(rm.id);
           state.activeRoom = rm.id;
-          results.push({ rarity: rm.rarity || "SR", icon: "🏛️", label: `ธีมห้อง: ${rm.label} (NEW!)` });
+          results.push({ rarity: rm.rarity || "SR", icon: "🏛️", label: `ธีมห้อง: ${rm.label}`, sub: "ธีมวิหารเทพสุดแรร์!", isNew: true });
         } else {
           addDust(25, "", false);
           gainExp(20);
-          results.push({ rarity: "R", icon: "🏛️", label: `${rm.label} (ซ้ำ → +25✧ · +20 EXP)` });
+          results.push({ rarity: "R", icon: "🏛️", label: `${rm.label}`, sub: "ซ้ำ → +25✧ · +20 EXP" });
         }
       } else {
         gainExp(45);
         addDust(30, "", false);
-        results.push({ rarity: "R", icon: "🍬", label: "Rare Candy (+45 EXP · +30✧)" });
+        results.push({ rarity: "R", icon: "🍬", label: "Rare Candy", sub: "+45 EXP · +30✧" });
       }
     }
 
     lastDivineResults = results;
     saveState();
-    playSfx(gotDeity ? "win" : "streak");
     if (gotDeity) {
       speechText = "👑✨ สุ่มติดสัตว์เทพระดับ MYTHIC!! ยินดีด้วยสุดๆ เลย!!";
-      toast("👑✨ ยินดีด้วย! คุณสุ่มได้สัตว์เทพจากตู้กาชาสัตว์เทพ!", "success");
     }
     syncScreenBuddyDom();
     renderPetRoom();
+    triggerPetSummonCinema({
+      bannerTitle: `🏛️ กาชาสัตว์เทพ ×${count}`,
+      results
+    });
   }
 
   function grantAdminPet(petId = "pikachu", evoStage = 1, makeShiny = false) {

@@ -14237,3 +14237,457 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== PET GACHA SUMMON CINEMA FX ==================== */
+.pet-summon-cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #1e1b4b 0%, #090617 70%, #02030a 100%);
+  color: #ffffff;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.pet-summon-cinema.is-open {
+  display: flex;
+}
+
+.pet-summon-cinema.is-tier-supreme {
+  --psc-glow: #fde047;
+  --psc-glow2: #ec4899;
+}
+
+.pet-summon-cinema.is-tier-mythic {
+  --psc-glow: #fbbf24;
+  --psc-glow2: #f97316;
+}
+
+.pet-summon-cinema.is-tier-sr {
+  --psc-glow: #c084fc;
+  --psc-glow2: #818cf8;
+}
+
+.pet-summon-cinema.is-tier-r {
+  --psc-glow: #38bdf8;
+  --psc-glow2: #60a5fa;
+}
+
+.psc-backdrop-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 22%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 82% 18%, rgba(253, 224, 71, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 28% 76%, rgba(192, 132, 252, 0.85), transparent),
+    radial-gradient(2px 2px at 74% 68%, rgba(56, 189, 248, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 52% 12%, rgba(255, 255, 255, 0.75), transparent);
+  pointer-events: none;
+  animation: pscTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.psc-skip-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 20;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.pet-summon-cinema.is-phase-reveal .psc-skip-btn {
+  display: none;
+}
+
+/* Phase 1: Charge Stage */
+.psc-charge-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 280px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pet-summon-cinema.is-phase-impact .psc-charge-stage {
+  opacity: 0;
+  transform: scale(1.6);
+  pointer-events: none;
+  position: absolute;
+}
+
+.psc-portal-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px dashed var(--psc-glow, #fbbf24);
+  box-shadow: 0 0 28px var(--psc-glow, #fbbf24), inset 0 0 22px var(--psc-glow2, #ec4899);
+}
+
+.psc-portal-ring.is-outer {
+  width: 220px;
+  height: 220px;
+  animation: pscSpinFast 1.1s linear infinite;
+}
+
+.psc-portal-ring.is-inner {
+  width: 146px;
+  height: 146px;
+  border-style: solid;
+  border-color: var(--psc-glow2, #ec4899) transparent var(--psc-glow, #fbbf24) transparent;
+  animation: pscSpinRev 0.75s linear infinite;
+}
+
+.psc-meteor-trail {
+  position: absolute;
+  top: -160px;
+  width: 8px;
+  height: 160px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, var(--psc-glow, #fbbf24), #ffffff);
+  filter: blur(1px);
+  animation: pscMeteorDrop 0.95s cubic-bezier(0.35, 0, 0.9, 1) forwards;
+}
+
+.psc-core-orb {
+  position: relative;
+  z-index: 3;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: radial-gradient(circle, #ffffff 0%, var(--psc-glow, #fbbf24) 55%, var(--psc-glow2, #ec4899) 100%);
+  box-shadow: 0 0 42px var(--psc-glow, #fbbf24), 0 0 80px var(--psc-glow2, #ec4899);
+  animation: pscOrbPulse 0.45s ease-in-out infinite alternate;
+}
+
+.psc-charge-caption {
+  position: absolute;
+  bottom: -62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.psc-charge-caption strong {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.psc-charge-caption span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Phase 2: Flash & Particle Explosion */
+.psc-flash-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff 0%, var(--psc-glow, #fbbf24) 45%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.pet-summon-cinema.is-phase-impact .psc-flash-layer {
+  animation: pscFlashBoom 0.65s ease-out forwards;
+}
+
+.pet-summon-cinema.is-phase-impact.is-tier-supreme,
+.pet-summon-cinema.is-phase-impact.is-tier-mythic {
+  animation: pscScreenShake 0.42s ease-out;
+}
+
+.psc-burst-ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 6px solid var(--psc-glow, #fbbf24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.pet-summon-cinema.is-phase-impact .psc-burst-ring {
+  animation: pscRingExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.psc-particles-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 13;
+}
+
+.psc-particle {
+  position: absolute;
+  font-size: 1.1rem;
+  color: var(--psc-glow, #fde047);
+  text-shadow: 0 0 12px var(--psc-glow2, #ec4899);
+  opacity: 0;
+}
+
+.pet-summon-cinema.is-phase-impact .psc-particle {
+  animation: pscParticleFly 0.95s cubic-bezier(0.12, 0.85, 0.25, 1) var(--dly, 0ms) forwards;
+}
+
+/* Phase 3: Grand Reveal */
+.psc-reveal-stage {
+  position: relative;
+  z-index: 10;
+  width: min(920px, 96vw);
+  max-height: 92vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 12px 6px;
+}
+
+.pet-summon-cinema.is-phase-reveal .psc-reveal-stage {
+  display: flex;
+}
+
+.psc-reveal-head {
+  text-align: center;
+}
+
+.psc-tier-kicker {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--psc-glow, #fbbf24), var(--psc-glow2, #ec4899));
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.psc-reveal-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+
+.psc-reveal-grid {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  justify-content: center;
+}
+
+.psc-reveal-grid.is-single {
+  grid-template-columns: minmax(220px, 280px);
+}
+
+.psc-reveal-grid.is-multi {
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+}
+
+.psc-reveal-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 12px 16px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(160deg, rgba(30, 27, 75, 0.92), rgba(15, 23, 42, 0.96));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: scale(0.7) translateY(24px);
+  animation: pscCardPop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.psc-reveal-card.is-supreme,
+.psc-reveal-card.is-secret {
+  border-color: #fde047;
+  box-shadow: 0 0 36px rgba(253, 224, 71, 0.45), 0 0 60px rgba(236, 72, 153, 0.3);
+}
+
+.psc-reveal-card.is-mythic,
+.psc-reveal-card.is-ssr {
+  border-color: #fbbf24;
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.4);
+}
+
+.psc-reveal-card.is-sr {
+  border-color: #c084fc;
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.32);
+}
+
+.psc-card-rays {
+  position: absolute;
+  inset: -45%;
+  background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.22) 0deg 14deg, transparent 14deg 30deg);
+  animation: pscSpinFast 12s linear infinite;
+  pointer-events: none;
+}
+
+.psc-rarity-pill {
+  position: relative;
+  z-index: 2;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.psc-rarity-pill.is-supreme,
+.psc-rarity-pill.is-secret {
+  background: linear-gradient(135deg, #fde047, #ec4899);
+  color: #111827;
+}
+
+.psc-rarity-pill.is-mythic,
+.psc-rarity-pill.is-ssr {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #111827;
+}
+
+.psc-rarity-pill.is-sr {
+  background: linear-gradient(135deg, #8b5cf6, #c084fc);
+  color: #ffffff;
+}
+
+.psc-new-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.psc-card-svg {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.psc-card-svg svg {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.psc-card-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 3.1rem;
+  line-height: 1.1;
+  padding: 14px 0;
+  filter: drop-shadow(0 0 16px var(--psc-glow, #fbbf24));
+}
+
+.psc-card-name {
+  position: relative;
+  z-index: 2;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.psc-card-sub {
+  position: relative;
+  z-index: 2;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.psc-reveal-actions {
+  margin-top: 6px;
+}
+
+@keyframes pscTwinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes pscSpinFast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pscSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pscMeteorDrop {
+  0% { transform: translateY(-90px) scaleY(1.3); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(155px) scaleY(0.4); opacity: 0; }
+}
+
+@keyframes pscOrbPulse {
+  from { transform: scale(0.92); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes pscFlashBoom {
+  0% { opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes pscRingExpand {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(12); opacity: 0; }
+}
+
+@keyframes pscParticleFly {
+  0% { transform: rotate(var(--ang)) translateX(0) scale(0.4); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: rotate(var(--ang)) translateX(var(--dist)) scale(1.25); opacity: 0; }
+}
+
+@keyframes pscCardPop {
+  0% { opacity: 0; transform: scale(0.68) translateY(28px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pscScreenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-7px, 5px); }
+  40% { transform: translate(7px, -6px); }
+  60% { transform: translate(-5px, -4px); }
+  80% { transform: translate(5px, 4px); }
+}
