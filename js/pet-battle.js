@@ -783,6 +783,36 @@
     return battle.enemyTeam[battle.enemyIdx];
   }
 
+  function spawnDoomSignatureVfx(targetSide, isUlt = false) {
+    const stage = document.getElementById("pb-arena-stage");
+    if (!stage) return;
+
+    stage.classList.remove("is-pb-shake", "is-pb-shake-hard");
+    void stage.offsetWidth;
+    stage.classList.add("is-pb-shake-hard");
+    setTimeout(() => stage.classList.remove("is-pb-shake-hard"), 650);
+
+    const layer = document.createElement("div");
+    layer.className = `pb-doom-cinema ${isUlt ? "is-doom-ult" : ""} target-${targetSide}`;
+    layer.innerHTML = `
+      <div class="pb-doom-flash"></div>
+      <div class="pb-doom-sigil">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#4ade80" stroke-width="4" stroke-dasharray="14 6" />
+          <circle cx="100" cy="100" r="68" fill="none" stroke="#fde047" stroke-width="3" />
+          <polygon points="100,14 174,142 26,142" fill="none" stroke="#34d399" stroke-width="3.2" />
+          <polygon points="100,186 26,58 174,58" fill="none" stroke="#fde047" stroke-width="3.2" />
+          <circle cx="100" cy="100" r="24" fill="rgba(74,222,128,0.45)" stroke="#fff" stroke-width="2.5" />
+        </svg>
+      </div>
+      <div class="pb-doom-bolt is-b1"></div>
+      <div class="pb-doom-bolt is-b2"></div>
+      ${isUlt ? `<div class="pb-doom-fracture"></div><div class="pb-doom-banner">👑💥 REALITY ERASURE!!</div>` : ""}
+    `;
+    stage.appendChild(layer);
+    setTimeout(() => layer.remove(), isUlt ? 1150 : 880);
+  }
+
   function spawnArenaVfx(vfxType, targetSide, isEpic = false) {
     const stage = document.getElementById("pb-arena-stage");
     if (!stage) return;
@@ -950,7 +980,11 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
+      if (atkF.petId === "god-emperor-doom" || atkF.petId === "doctor-doom") {
+        spawnDoomSignatureVfx(defSide, Boolean(move.isUlt));
+      } else {
+        spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
+      }
       const effLabel = typeMult > 1 ? " SUPER!" : typeMult < 1 ? " (ต้าน)" : "";
       spawnFloatText(
         defSide,
