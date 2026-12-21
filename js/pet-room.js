@@ -591,6 +591,22 @@
         "จงชมพลังของซูซาโนะโอะสมบูรณ์และเซียนหกวิถีสิบหาง! 💙🤍",
         "ไม่มีใครต้านทานพลังของข้าได้หรอก!"
       ]
+    },
+    {
+      id: "god-emperor-doom",
+      name: "God Emperor Doom (APEX)",
+      icon: "👑",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "god-doom",
+      isDeity: true,
+      passive: "👑💚⚡ APEX หายากที่สุด & แกร่งที่สุดในเกม (+85% ทุกสเตตัส · 2 ร่างเทพสูงสุด!)",
+      lines: [
+        "ข้าคือ God Emperor Doom ผู้สร้างและปกครองทุกจักรวาล! 👑💚",
+        "แม้แต่เทพเจ้าและบอสทุกตัวยังต้องก้มหัวให้ข้า! ⚡",
+        "จงรับรู้ถึงพลังแห่งการลบความเป็นจริง — Reality Erasure!"
+      ]
     }
   ];
 
@@ -631,6 +647,19 @@
   ];
 
   const ANIME_BANNERS = [
+    {
+      id: "god-doom",
+      badge: "👑💚 APEX TRANSCENDENT BANNER · หายากที่สุดในเกม!",
+      title: "ตู้พิเศษ God Emperor Doom (1 ตัว · 2 ร่างเทพสูงสุด!)",
+      petIds: ["god-emperor-doom"],
+      petId: "god-emperor-doom",
+      desc: "ระดับสูงสุดเหนือกว่าทุกตัวในเกม! ร่าง 1 จอมเวทสูงสุด → ร่าง 2 God Emperor Doom ชุดขาว-ทอง ปีกแสง + มณีมัลติเวิร์ส สเตตัส +85% แกร่งที่สุดในเกม!",
+      cost1: 150,
+      cost5: 680,
+      pityMax: 15,
+      heroBg: "linear-gradient(135deg, #052e16 0%, #15803d 35%, #ca8a04 75%, #fef08a 100%)",
+      accent: "#facc15"
+    },
     {
       id: "madara",
       badge: "👁️ MYTHIC SOLO BANNER · MADARA UCHIHA",

@@ -297,6 +297,10 @@
       { stage: 1, name: "Madara (Warring States)", title: "🔥 ร่าง 1: เกราะแดงอุจิวะ & พัดกุนไบ", reqLevel: 1 },
       { stage: 2, name: "Perfect Susanoo Madara", title: "💙 ร่าง 2: ซูซาโนะโอะยักษ์สีฟ้าสมบูรณ์", reqLevel: 8, isMega: true },
       { stage: 3, name: "Ten-Tails Six Paths Madara", title: "👑🤍 ร่าง 3: เซียนหกวิถีสิบหาง (แกร่งที่สุด!)", reqLevel: 15, isSupreme: true }
+    ],
+    "god-emperor-doom": [
+      { stage: 1, name: "Sorcerer Supreme Doom", title: "💚✨ ร่าง 1: จอมเวทสูงสุดแห่งแลตเวอเรีย", reqLevel: 1, isMega: true },
+      { stage: 2, name: "God Emperor Doom", title: "👑🤍⚡ ร่าง 2: เทพจักรพรรดิผู้สร้างจักรวาล (แกร่งที่สุดในเกม!)", reqLevel: 12, isSupreme: true }
     ]
   };
 
@@ -2404,10 +2408,92 @@
     `;
   }
 
+  /* ==================== TRANSCENDENT BANNER: GOD EMPEROR DOOM (2 ULTRA-EPIC FORMS!) ==================== */
+  function renderGodEmperorDoom(accId, evoStage = 1) {
+    const isGod = evoStage >= 2;
+
+    // STAGE 2: GOD EMPEROR DOOM (White & Gold Imperial Robes + Seraphic Light Wings + Multiverse Shards + Platinum Mask!)
+    if (isGod) {
+      return `
+        <svg class="pet-live-svg evo-form-5 is-shiny-pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="gedAura"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <linearGradient id="gedGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+          </defs>
+          <!-- Blazing Transcendent God Aura -->
+          <circle cx="100" cy="100" r="94" fill="url(#gedAura)" opacity="0.32" />
+          <circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="url(#gedGold)" stroke-width="4.2" stroke-dasharray="22 6" opacity="0.96" />
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.85" />
+          <!-- Giant Seraphic Golden-White Wings -->
+          <g class="pet-mega-wings">
+            <path d="M62 114 L4 34 L18 110 L46 134 Z" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.6" opacity="0.95" />
+            <path d="M138 114 L196 34 L182 110 L154 134 Z" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.6" opacity="0.95" />
+          </g>
+          <!-- 6 Orbiting Multiverse Reality Prisms -->
+          <g class="pet-orbit-stars">
+            <polygon points="24,68 30,58 36,68 30,78" fill="#34d399" stroke="#fff" stroke-width="1.4" />
+            <polygon points="164,68 170,58 176,68 170,78" fill="#38bdf8" stroke="#fff" stroke-width="1.4" />
+            <polygon points="20,126 26,116 32,126 26,136" fill="#f472b6" stroke="#fff" stroke-width="1.4" />
+            <polygon points="168,126 174,116 180,126 174,136" fill="#fde047" stroke="#fff" stroke-width="1.4" />
+          </g>
+          <!-- Pure White & Gold Imperial God-Emperor Cloak -->
+          <path d="M50 108 Q100 96 150 108 L160 178 Q100 188 40 178 Z" fill="#f8fafc" stroke="url(#gedGold)" stroke-width="3.2" />
+          <path d="M74 110 L126 110 L118 176 L82 176 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.8" />
+          <!-- Golden Cloak Clasps & Chain -->
+          <circle cx="76" cy="116" r="6" fill="url(#gedGold)" stroke="#78350f" stroke-width="1.6" />
+          <circle cx="124" cy="116" r="6" fill="url(#gedGold)" stroke="#78350f" stroke-width="1.6" />
+          <path d="M82 116 Q100 128 118 116" fill="none" stroke="#f59e0b" stroke-width="3" />
+          <g class="pet-part-head">
+            <!-- Imperial White Hood -->
+            <path d="M56 100 C52 44, 148 44, 144 100 L132 108 L68 108 Z" fill="#ffffff" stroke="url(#gedGold)" stroke-width="3" />
+            <!-- Platinum & Gold Chiseled God Mask -->
+            <path d="M70 64 Q100 54 130 64 L126 102 Q100 112 74 102 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2.4" />
+            <rect x="82" y="92" width="36" height="9" rx="3" fill="#475569" />
+            <line x1="90" y1="92" x2="90" y2="101" stroke="#e2e8f0" stroke-width="1.6" />
+            <line x1="100" y1="92" x2="100" y2="101" stroke="#e2e8f0" stroke-width="1.6" />
+            <line x1="110" y1="92" x2="110" y2="101" stroke="#e2e8f0" stroke-width="1.6" />
+            <!-- Blazing Cosmic Emerald-Gold Eyes -->
+            <path d="M77 77 L95 82 L80 86 Z" fill="#34d399" />
+            <path d="M123 77 L105 82 L120 86 Z" fill="#34d399" />
+            <!-- Floating God-Emperor Crown -->
+            <path d="M74 44 L82 22 L94 34 L100 14 L106 34 L118 22 L126 44 Z" fill="url(#gedGold)" stroke="#78350f" stroke-width="2" />
+            ${renderAccessorySvg(accId, -14)}
+          </g>
+        </svg>
+      `;
+    }
+
+    // STAGE 1: SORCERER SUPREME DOOM (Emerald Velvet Hood + Twin Glowing Arcane Mandalas + Iron Mask!)
+    return `
+      <svg class="pet-live-svg evo-form-4" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="86" fill="none" stroke="#22c55e" stroke-width="3.6" stroke-dasharray="16 6" opacity="0.9" />
+        <!-- Twin Floating Green Eldritch Arcane Mandalas -->
+        <g stroke="#4ade80" fill="none" stroke-width="2.2" opacity="0.92">
+          <circle cx="32" cy="126" r="18" /><polygon points="32,110 46,134 18,134" />
+          <circle cx="168" cy="126" r="18" /><polygon points="168,110 182,134 154,134" />
+        </g>
+        <!-- Emerald Velvet Cloak & Steel Armor -->
+        <path d="M52 110 Q100 100 148 110 L156 176 Q100 184 44 176 Z" fill="#15803d" stroke="#052e16" stroke-width="3" />
+        <path d="M74 112 L126 112 L118 172 L82 172 Z" fill="#475569" stroke="#1e293b" stroke-width="2" />
+        <circle cx="76" cy="116" r="6" fill="#facc15" stroke="#854d0e" stroke-width="1.6" />
+        <circle cx="124" cy="116" r="6" fill="#facc15" stroke="#854d0e" stroke-width="1.6" />
+        <g class="pet-part-head">
+          <path d="M56 100 C52 44, 148 44, 144 100 L132 108 L68 108 Z" fill="#16a34a" stroke="#052e16" stroke-width="3" />
+          <path d="M70 64 Q100 54 130 64 L126 102 Q100 112 74 102 Z" fill="#94a3b8" stroke="#334155" stroke-width="2.4" />
+          <rect x="82" y="92" width="36" height="9" rx="3" fill="#1e293b" />
+          <path d="M77 77 L95 82 L80 86 Z" fill="#4ade80" />
+          <path d="M123 77 L105 82 L120 86 Z" fill="#4ade80" />
+          ${renderAccessorySvg(accId, -12)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (petId === "madara-uchiha") svg = renderMadaraSpecial(accId, s);
+    if (petId === "god-emperor-doom") svg = renderGodEmperorDoom(accId, s);
+    else if (petId === "madara-uchiha") svg = renderMadaraSpecial(accId, s);
     else if (petId === "thanos") svg = renderThanos(accId, s);
     else if (petId === "frieza") svg = renderFrieza(accId, s);
     else if (petId === "kaido") svg = renderKaido(accId, s);

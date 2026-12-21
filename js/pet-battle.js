@@ -472,6 +472,16 @@
         { id: "tsukuyomi", name: "Infinite Tsukuyomi", icon: "🌕", healPct: 0.55, buffAtk: true, buffDef: true, spGain: 25, vfx: "heal", desc: "อ่านจันทรานิรันดร์ ฮีล 55% + บัฟคู่!" },
         { id: "ult", name: "Ten-Tails Limbo Cataclysm", icon: "☄️", power: 3.15, status: "stun", statusChance: 0.95, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุด: สิบหางลิมโบถล่มโลก!!" }
       ]
+    },
+    "god-emperor-doom": {
+      typeKey: "void",
+      type: "👑💚 APEX GOD DOOM",
+      moves: [
+        { id: "ebolt", name: "Eldritch Doom Bolt", icon: "💚", power: 1.38, critBonus: 0.28, spGain: 40, vfx: "beam", desc: "ลำแสงเวทสูงสุด (+40 SP · CRIT สูงมาก!)" },
+        { id: "collapse", name: "Multiverse Collapse", icon: "🌌", power: 1.82, status: "stun", statusChance: 0.65, spGain: 30, vfx: "void", desc: "ถล่มมัลติเวิร์ส (65% ⚡Stun)" },
+        { id: "will", name: "God Emperor's Will", icon: "👑", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "เจตจำนงเทพเจ้า ฮีล 65% + บัฟคู่!" },
+        { id: "ult", name: "Secret Wars: Reality Erasure", icon: "💥", power: 3.6, status: "burn", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุดในเกม: ลบความเป็นจริงทั้งจักรวาล!!" }
+      ]
     }
   };
 
@@ -633,7 +643,7 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
-    const bossBonus = petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
+    const bossBonus = petId === "god-emperor-doom" ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
