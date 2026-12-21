@@ -655,7 +655,7 @@
       name: form.name,
       title: form.title,
       level,
-      evoStage: visStage,
+      evoStage: petId === "god-emperor-doom" ? 1 : visStage,
       powerStage: evoStage,
       isShiny,
       acc,
@@ -667,6 +667,7 @@
       atkBuff: false,
       defBuff: false,
       critGuaranteed: false,
+      transformed: false,
       status: null // burn | stun | freeze
     };
   }
@@ -1057,6 +1058,34 @@
     }
 
     setTimeout(handleEnemyTurn, 760);
+  }
+
+  function transformGodDoom() {
+    if (!battle.active || battle.busy || battle.finished) return;
+    const p = getActivePlayer();
+    if (!p || p.petId !== "god-emperor-doom" || p.transformed) return;
+
+    p.transformed = true;
+    p.evoStage = 2;
+    p.name = "God Emperor Doom";
+    p.isShiny = true;
+    p.atk = Math.round(p.atk * 1.45);
+    p.def = Math.round(p.def * 1.45);
+    const hpBonus = Math.round(p.maxHp * 0.3);
+    p.maxHp += hpBonus;
+    p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.4));
+    p.sp = Math.min(100, p.sp + 50);
+    p.atkBuff = true;
+    p.defBuff = true;
+    p.status = null;
+
+    spawnUltCutIn(p, { icon: "👑", name: "ASCENSION: GOD EMPEROR DOOM!" });
+    spawnArenaVfx("beam", "player", true);
+    spawnFloatText("player", "👑 GOD FORM! +45% STATS!", "is-crit");
+    playSfx("win");
+    toast("👑⚡ แปลงร่างเป็น God Emperor Doom! (+45% ATK/DEF · +40% HP · +50% SP)", "success");
+    battle.logs = [`👑⚡ Sorcerer Supreme Doom แปลงร่างเป็น GOD EMPEROR DOOM!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
+    renderPetBattle();
   }
 
   function switchPlayerPet(newIdx) {
@@ -1678,7 +1707,14 @@
 
                 ${
                   battle.consoleTab === "fight"
-                    ? `<div class="pb-skills-grid pb-v2-skills">
+                    ? `${
+                        p.petId === "god-emperor-doom" && !p.transformed
+                          ? `<button type="button" class="pb-transform-btn" id="pb-transform-btn" ${battle.busy ? "disabled" : ""}>
+                              👑⚡ แปลงร่าง: GOD EMPEROR DOOM (+45% ATK/DEF · +40% HP · +50% SP)
+                            </button>`
+                          : ""
+                      }
+                      <div class="pb-skills-grid pb-v2-skills">
                         ${pSkills.moves
                           .map((m, idx) => {
                             const lockedUlt = Boolean(m.spCost && p.sp < m.spCost);
@@ -1832,6 +1868,7 @@
     host.querySelectorAll("[data-pb-item]").forEach((b) =>
       b.addEventListener("click", () => useBattleItem(b.dataset.pbItem))
     );
+    host.querySelector("#pb-transform-btn")?.addEventListener("click", transformGodDoom);
     host.querySelectorAll("[data-pb-move]").forEach((b) =>
       b.addEventListener("click", () => handlePlayerMove(b.dataset.pbMove))
     );

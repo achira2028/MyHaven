@@ -17703,3 +17703,23 @@ body.is-pin-locked {
   0% { transform: scale(0.4) rotate(0deg); opacity: 1; }
   100% { transform: scale(1.85) rotate(24deg); opacity: 0; }
 }
+
+.pb-transform-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 2px solid #fde047;
+  background: linear-gradient(135deg, #052e16, #15803d 45%, #ca8a04 100%);
+  color: #fef9c3;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-bottom: 6px;
+}
+
+.pb-transform-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 26px rgba(234, 179, 8, 0.6);
+}
