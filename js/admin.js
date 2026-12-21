@@ -382,6 +382,10 @@
       sourceTitle: gift.title || "ของขวัญจากแอดมิน"
     });
 
+    if (gift.petId && window.MyHavenPetRoom?.grantAdminPet) {
+      window.MyHavenPetRoom.grantAdminPet(gift.petId, Number(gift.petStage) || 1, Boolean(gift.petShiny));
+    }
+
     updateMailboxBadge();
     renderMailboxModal();
     syncUserProfile();
@@ -1032,6 +1036,26 @@
         </div>
       </div>
       ${panelHtml}
+      ${
+        activeAdminSubtab === "overview" || activeAdminSubtab === "users"
+          ? `<article class="bento-card" style="margin-top:16px;border:1.5px solid #facc15;background:linear-gradient(135deg, rgba(254,240,138,0.16), rgba(245,158,11,0.1));">
+              <div class="card-header" style="margin-bottom:8px;">
+                <div class="card-title-group">
+                  <span class="card-badge badge-amber">ADMIN EXCLUSIVE PET</span>
+                  <h2 class="card-title">⚡ แจกสัตว์พิเศษ: พิคาชู (Pikachu)</h2>
+                </div>
+              </div>
+              <p class="view-subtitle" style="margin:0 0 12px;">
+                พิคาชูเป็นสัตว์เลี้ยง Exclusive ที่ไม่สามารถซื้อหรือสุ่มได้ — สามารถเสกให้ตัวเอง หรือส่งเข้า Mailbox แจกผู้เล่นทุกคนได้จากตรงนี้!
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="admin-grant-pika-self">⚡ เสกพิคาชูให้ตัวเอง (ร่างต้น)</button>
+                <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="admin-grant-pika-max">👑 เสกพิคาชูร่างเทพสายฟ้าสูงสุด (Stage 5 + Shiny ✨)</button>
+                <button type="button" class="btn-pill btn-lime btn-sm" id="admin-send-pika-global">🎁 ส่งพิคาชูเข้า Mailbox ให้ทุกคน</button>
+              </div>
+            </article>`
+          : ""
+      }
     `;
 
     bindAdminEvents(root);
@@ -1048,6 +1072,42 @@
           loadModerationData();
         }
       });
+    });
+
+    // Admin Exclusive Pikachu Grant Buttons
+    root.querySelector("#admin-grant-pika-self")?.addEventListener("click", () => {
+      if (window.MyHavenPetRoom?.grantAdminPet?.("pikachu", 1, false)) {
+        toast("⚡ เสกพิคาชูเข้า Pet Room ให้คุณเรียบร้อยแล้ว!", "success");
+      }
+    });
+    root.querySelector("#admin-grant-pika-max")?.addEventListener("click", () => {
+      if (window.MyHavenPetRoom?.grantAdminPet?.("pikachu", 5, true)) {
+        toast("👑⚡ เสกพิคาชูร่างเทพสายฟ้าสูงสุด (Stage 5 + Shiny) เรียบร้อยแล้ว!", "success");
+      }
+    });
+    root.querySelector("#admin-send-pika-global")?.addEventListener("click", async () => {
+      if (!FB || !FB.db) {
+        toast("ต้องเชื่อมต่อ Firebase เพื่อส่งของขวัญเข้า Mailbox", "warn");
+        return;
+      }
+      try {
+        const id = `pika_${Date.now()}`;
+        await FB.getGlobalGiftsRef(id).set({
+          id,
+          title: "⚡ ของขวัญพิเศษจากแอดมิน: สัตว์เลี้ยง Exclusive พิคาชู!",
+          message: "ยินดีด้วย! แอดมินส่งสัตว์พิเศษ พิคาชู (Pikachu) มาให้คุณแล้ว กดรับเพื่อพาเข้า Pet Room ได้เลย!",
+          tokens: 0,
+          stardust: 50,
+          petId: "pikachu",
+          petStage: 1,
+          petShiny: false,
+          createdAt: Date.now(),
+          createdBy: currentUser?.uid || "admin"
+        });
+        toast("🎁 ส่งพิคาชูเข้า Mailbox ให้ทุกคนเรียบร้อยแล้ว!", "success");
+      } catch (err) {
+        toast(`ส่งไม่สำเร็จ: ${err?.message || err}`, "warn");
+      }
     });
 
     // Overview: jump to Gacha Manage

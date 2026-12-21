@@ -114,6 +114,13 @@
       { stage: 3, name: "Astral Leviathan", title: "👑 วาฬเทพเลเวียธาน", reqLevel: 10 },
       { stage: 4, name: "Mega Cosmos Leviathan", title: "🧬 เมก้าวาฬเทพจักรวาล", reqLevel: 15, isMega: true },
       { stage: 5, name: "Omniverse Star Leviathan", title: "👑🌌 ร่างเทพสูงสุด: ผู้สร้างดาราจักร", reqLevel: 99, isSupreme: true, gachaOnlyForm: true }
+    ],
+    "pikachu": [
+      { stage: 1, name: "Pikachu", title: "⚡ พิคาชู (Admin Exclusive)", reqLevel: 1 },
+      { stage: 2, name: "Cap Pikachu", title: "⚡ พิคาชูหมวกเทรนเนอร์", reqLevel: 5 },
+      { stage: 3, name: "Volt Pikachu", title: "⚡ พิคาชูแสนโวลต์", reqLevel: 10 },
+      { stage: 4, name: "Mega Volt Pikachu", title: "🧬 เมก้าพิคาชูหมื่นโวลต์", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Gigantamax Thunder Pikachu", title: "👑⚡ พิคาชูเทพอัสนีสูงสุด", reqLevel: 20, isSupreme: true }
     ]
   };
 
@@ -1123,6 +1130,90 @@
     `;
   }
 
+  /* ==================== ADMIN EXCLUSIVE: PIKACHU (5-STAGE ELECTRIC LEGEND) ==================== */
+  function renderPikachu(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    const isSup = evoStage >= 5;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${
+          isSup
+            ? `<!-- Gigantamax Thunder Clouds & Electric Ring -->
+               <circle class="pet-mega-aura-ring" cx="100" cy="96" r="88" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="14 6" opacity="0.96" />
+               <ellipse cx="100" cy="24" rx="54" ry="12" fill="#ef4444" stroke="#fde047" stroke-width="2.5" opacity="0.9" />
+               <text x="20" y="64" font-size="18" fill="#fde047">⚡</text>
+               <text x="164" y="64" font-size="18" fill="#fde047">⚡</text>`
+            : isMega
+            ? `<circle class="pet-mega-aura-ring" cx="100" cy="96" r="80" fill="none" stroke="#facc15" stroke-width="3.2" stroke-dasharray="10 6" opacity="0.9" />`
+            : ""
+        }
+        ${isEvo3 ? renderOrbitingStars("#fde047") : ""}
+
+        <!-- Iconic Zigzag Lightning Bolt Tail -->
+        <g class="pet-part-tail">
+          <polygon points="130,144 150,126 142,122 164,98 156,94 182,66 164,108 172,112 150,136 156,140 132,154" fill="#facc15" stroke="#a16207" stroke-width="2.6" stroke-linejoin="round" />
+          <polygon points="130,144 146,130 148,142 132,154" fill="#92400e" />
+        </g>
+
+        <!-- Mega Lightning Cape -->
+        ${
+          isMega
+            ? `<path d="M62 118 L36 166 Q100 178 164 166 L138 118 Z" fill="${isSup ? "#dc2626" : "#1d4ed8"}" stroke="#fde047" stroke-width="2.6" />`
+            : ""
+        }
+
+        <!-- Feet -->
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="14" ry="9.5" fill="#facc15" stroke="#a16207" stroke-width="2.5" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="14" ry="9.5" fill="#facc15" stroke="#a16207" stroke-width="2.5" /></g>
+
+        <!-- Chubby Yellow Body -->
+        <ellipse cx="100" cy="136" rx="44" ry="37" fill="#fde047" stroke="#ca8a04" stroke-width="2.8" />
+        <!-- Front Paws -->
+        <g class="pet-paw-right"><ellipse cx="76" cy="144" rx="10" ry="12" transform="rotate(20 76 144)" fill="#fde047" stroke="#ca8a04" stroke-width="2.4" /></g>
+        <g class="pet-paw-left"><ellipse cx="124" cy="144" rx="10" ry="12" transform="rotate(-20 124 144)" fill="#fde047" stroke="#ca8a04" stroke-width="2.4" /></g>
+
+        <!-- Head Group -->
+        <g class="pet-part-head">
+          <!-- Long Black-Tipped Pointed Ears -->
+          <g class="pet-ear-left">
+            <path d="M66 64 L36 18 L86 48 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M46 34 L36 18 L58 31 Z" fill="#18181b" />
+          </g>
+          <g class="pet-ear-right">
+            <path d="M134 64 L164 18 L114 48 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M154 34 L164 18 L142 31 Z" fill="#18181b" />
+          </g>
+
+          <ellipse cx="100" cy="84" rx="46" ry="39" fill="#fde047" stroke="#ca8a04" stroke-width="2.8" />
+
+          <!-- Trainer Cap on Stage 2+ -->
+          ${
+            isEvo2
+              ? `<path d="M58 64 Q100 32 142 64 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.4" />
+                 <path d="M68 62 Q100 44 132 62 Z" fill="#ffffff" />
+                 <path d="M90 54 Q100 48 110 54" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+                 <rect x="52" y="60" width="96" height="7" rx="3.5" fill="#dc2626" stroke="#991b1b" stroke-width="2" />`
+              : ""
+          }
+
+          <!-- Nose -->
+          <polygon points="97,89 103,89 100,93" fill="#18181b" />
+
+          ${renderEyesAndMouth(81, 97, "#18181b", "#ffffff")}
+
+          <!-- Iconic Bright Red Electric Cheek Pouches (Override soft blush!) -->
+          <circle cx="65" cy="95" r="9.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.8" />
+          <circle cx="135" cy="95" r="9.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.8" />
+          ${isEvo3 ? `<text x="53" y="99" font-size="10" fill="#fef08a">⚡</text><text x="137" y="99" font-size="10" fill="#fef08a">⚡</text>` : ""}
+
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -1141,6 +1232,7 @@
     else if (petId === "celestial-qilin") svg = renderCelestialQilin(accId, s);
     else if (petId === "abyssal-fenrir") svg = renderAbyssalFenrir(accId, s);
     else if (petId === "astral-leviathan") svg = renderAstralLeviathan(accId, s);
+    else if (petId === "pikachu") svg = renderPikachu(accId, s);
     else svg = renderMochiCat(accId, s);
 
     if (isShiny) {

@@ -233,6 +233,23 @@
         "ฟังเสียงคลื่นแห่งจักรวาลสิ สงบและยิ่งใหญ่มาก ✨",
         "ส่งข้าไปหาสมบัติสิ เดี๋ยวพากลับมาเป็นกองภูเขา!"
       ]
+    },
+    {
+      id: "pikachu",
+      name: "Pikachu",
+      icon: "⚡",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      adminOnly: true,
+      isDeity: true,
+      passive: "🛡️ Admin Exclusive: สเตตัส +25% & สายฟ้าสิบล้านโวลต์!",
+      lines: [
+        "ปิก้า~ ปิก้าจู!! ⚡💛",
+        "ปิก้า ปิก้า! พร้อมปล่อยแสนโวลต์ใส่ศัตรูแล้ว! ⚡",
+        "ปิก้า~ ลูบแก้มแดงๆ เบาๆ นะ เดี๋ยวไฟช็อต! ✨",
+        "ปิก้าจู! ขอบคุณแอดมินที่พามาอยู่ด้วยนะ!"
+      ]
     }
   ];
 
@@ -1153,7 +1170,7 @@
     const cost = count === 5 ? 270 : 60;
     if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
 
-    const deities = CHIBI_PETS.filter((p) => p.isDeity);
+    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly);
     const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
     const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
     const results = [];
@@ -1237,10 +1254,42 @@
     renderPetRoom();
   }
 
+  function grantAdminPet(petId = "pikachu", evoStage = 1, makeShiny = false) {
+    const def = CHIBI_PETS.find((p) => p.id === petId);
+    if (!def) return false;
+    if (!state.unlockedPets.includes(petId)) {
+      state.unlockedPets.push(petId);
+    }
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
+    const safeStage = Math.max(1, Math.min(line.length || 5, Number(evoStage) || 1));
+    const cur = getPetEvoStage(petId);
+    if (safeStage > cur) {
+      state.petEvoStages[petId] = safeStage;
+    }
+    if (makeShiny) {
+      state.shinyUnlocked[petId] = true;
+      state.shinyActive[petId] = true;
+    }
+    state.mode = "pet";
+    state.activePetId = petId;
+    saveState();
+    playSfx("win");
+    const form = line[safeStage - 1] || { name: def.name, title: "⚡ สัตว์พิเศษจากแอดมิน" };
+    speechText = `⚡ ปิก้าจู!! ได้รับสัตว์พิเศษ "${form.name}" จากแอดมินแล้ว!`;
+    triggerMythicSummonOverlay(petId, form.name, form.title, safeStage >= 5);
+    syncScreenBuddyDom();
+    renderPetRoom();
+    return true;
+  }
+
   function selectOrUnlockPet(petId) {
     const def = CHIBI_PETS.find((p) => p.id === petId);
     if (!def) return;
     if (!state.unlockedPets.includes(petId)) {
+      if (def.adminOnly) {
+        toast(`⚡ ${def.name} เป็นสัตว์พิเศษ Exclusive! ต้องให้แอดมินแจกจากหน้า Admin เท่านั้น`, "warn");
+        return;
+      }
       if (def.gachaOnly) {
         toast(`👑 ${def.name} เป็นสัตว์เทพหายาก! ต้องสุ่มจาก "🏛️ ตู้กาชาสัตว์เทพ" ด้านบนเท่านั้น`, "warn");
         return;
@@ -1720,7 +1769,7 @@
                       ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
                     </div>
                     <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -1949,6 +1998,7 @@
     grantBattleExp(amount) {
       gainExp(amount);
     },
+    grantAdminPet,
     getUnlockedPets: () => [...state.unlockedPets],
     isPetShiny
   };

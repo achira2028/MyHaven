@@ -197,6 +197,16 @@
         { id: "tide", name: "Nebula Tide", icon: "💎", healPct: 0.44, buffDef: true, spGain: 22, vfx: "heal", desc: "คลื่นเนบิวลา ฮีล 44% + เกราะ" },
         { id: "ult", name: "Galactic Maelstrom", icon: "🌌", power: 2.58, status: "freeze", statusChance: 0.7, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตายเทพ: วังวนกาแล็กซี!" }
       ]
+    },
+    "pikachu": {
+      typeKey: "cyber",
+      type: "⚡ Admin Electric",
+      moves: [
+        { id: "quick", name: "Quick Attack", icon: "⚡", power: 1.16, spGain: 36, vfx: "slash", desc: "พุ่งสายฟ้าไว (+36 SP)" },
+        { id: "bolt", name: "Thunderbolt", icon: "🌩️", power: 1.5, status: "stun", statusChance: 0.48, spGain: 26, vfx: "beam", desc: "แสนโวลต์! (48% ⚡Stun)" },
+        { id: "charge", name: "Volt Charge", icon: "💛", healPct: 0.4, buffAtk: true, spGain: 25, vfx: "heal", desc: "ชาร์จไฟฟ้า ฮีล 40% + ATK+30%" },
+        { id: "ult", name: "10,000,000 Volt Thunderbolt", icon: "⚡", power: 2.75, status: "stun", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: สายฟ้าสิบล้านโวลต์!!" }
+      ]
     }
   };
 
@@ -309,7 +319,7 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId);
-    const deityMult = isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : 1.0;
+    const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : 1.0;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
     const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * deityMult * mult);
@@ -845,14 +855,14 @@
 
           <div class="pb-fighters-row">
             <div class="pb-fighter-slot is-player-side" id="pb-player-slot">
-              <div class="pb-pet-figure ${p.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(p.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
+              <div class="pb-pet-figure ${p.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"].includes(p.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(p.petId, p.acc, p.evoStage, p.isShiny) || ""}
               </div>
               <div class="pb-platform"></div>
             </div>
 
             <div class="pb-fighter-slot is-enemy-side" id="pb-enemy-slot">
-              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(e.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
+              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"].includes(e.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(e.petId, e.acc, e.evoStage, e.isShiny) || ""}
               </div>
               <div class="pb-platform is-enemy-plat"></div>
