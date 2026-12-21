@@ -1,5 +1,5 @@
-/**
- * MyHaven — Ultimate Pokémon-Style Pet Battle Arena
+﻿/**
+ * MyHaven — Ultimate Pokémon-Style Hero Battle Arena
  * Features:
  *   1. Elemental Type Chart (SUPER EFFECTIVE ×1.5 / RESIST ×0.75) + Status Effects (Burn, Stun, Freeze)
  *   2. Endless Battle Tower (Persistent HP across floors, Boss every 5F, Best Floor record)
@@ -1249,7 +1249,7 @@
         window.MyHavenGacha?.earnArcadeReward?.(boss.tokens, boss.dust, `จับบอส ${boss.name}!`);
         window.MyHavenPetRoom?.unlockBossPet?.(boss.id);
         battle.logs = [
-          `👹🏆 พิชิตบอส ${boss.name} สำเร็จ! ${firstClear ? `จับ ${boss.name} เข้า Pet Room แล้ว!` : `รับรางวัล +${boss.dust} ✧ · +${boss.tokens} ✦`}`,
+          `👹🏆 พิชิตบอส ${boss.name} สำเร็จ! ${firstClear ? `จับ ${boss.name} เข้า Hero Base แล้ว!` : `รับรางวัล +${boss.dust} ✧ · +${boss.tokens} ✦`}`,
           ...battle.logs
         ].slice(0, 7);
       } else if (battle.mode === "gym") {
@@ -1265,7 +1265,7 @@
       } else {
         const dust = 45 + Math.min(35, (stats.streak - 1) * 5);
         window.MyHavenPetRoom?.grantBattleExp?.(50);
-        window.MyHavenGacha?.earnArcadeReward?.(1, dust, "3v3 Pet Battle");
+        window.MyHavenGacha?.earnArcadeReward?.(1, dust, "3v3 Hero Battle");
         battle.logs = [`🏆 ชัยชนะ 3v3! รับ +50 Pet EXP · +${dust} ✧ · +1 ✦`, ...battle.logs].slice(0, 7);
       }
       playSfx("win");
@@ -1535,7 +1535,7 @@
                 return `
                   <div class="pb-squad-panel">
                     <div class="pb-squad-head">
-                      <strong>👥 จัดทีมต่อสู้ 3 ตัว (${displayIds.length}/3) — คลิกเลือกสัตว์เลี้ยงที่ปลดล็อกแล้ว</strong>
+                      <strong>👥 จัดทีมต่อสู้ 3 ตัว (${displayIds.length}/3) — คลิกเลือกฮีโร่ที่ปลดล็อกแล้ว</strong>
                       <div style="display:flex;gap:6px;">
                         <button type="button" class="btn-pill btn-outline btn-sm" id="pb-squad-clear">ล้างทีม</button>
                         <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pb-squad-apply">⚡ บันทึก &amp; ลงสนาม</button>
@@ -1870,7 +1870,7 @@
         if (!cur.length) cur = battle.playerTeam.map((x) => x.petId);
         if (cur.includes(pid)) {
           if (cur.length <= 1) {
-            toast("ต้องมีสัตว์เลี้ยงในทีมอย่างน้อย 1 ตัว!", "warn");
+            toast("ต้องมีฮีโร่ในทีมอย่างน้อย 1 ตัว!", "warn");
             return;
           }
           cur = cur.filter((x) => x !== pid);

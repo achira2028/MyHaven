@@ -1,5 +1,5 @@
-/**
- * MyHaven — Pet Snap! (Marvel Snap-Style 3-Lane Pet Card Battle)
+﻿/**
+ * MyHaven — Hero Snap! (Marvel Snap-Style 3-Lane Pet Card Battle)
  * - 6 Turns, Energy 1 -> 6
  * - 3 Locations that reveal on Turn 1, Turn 2, Turn 3 with real gameplay effects
  * - Pet Trading Cards with Cost (1-6), Power, & On Reveal Abilities
@@ -288,7 +288,7 @@
       snapStats.cubes += game.cubes;
       const dust = game.cubes * 25;
       const tokens = game.cubes >= 4 ? 2 : 1;
-      window.MyHavenGacha?.earnArcadeReward?.(tokens, dust, `⚡ Pet Snap! (+${game.cubes} Cubes)`);
+      window.MyHavenGacha?.earnArcadeReward?.(tokens, dust, `⚡ Hero Snap! (+${game.cubes} Cubes)`);
       game.log = `🏆 VICTORY! ชนะ ${pLanes}-${aiLanes} เลน! รับ +${game.cubes} Cubes · +${dust} ✧ · +${tokens} ✦`;
       playSfx("win");
     } else if (draw) {
@@ -336,7 +336,7 @@
       <article class="bento-card ps-shell">
         <div class="ps-topbar">
           <div class="ps-title-grp">
-            <strong>🃏 จัดเด็ค Pet Snap! (${customDeckIds.length}/12 ใบ)</strong>
+            <strong>🃏 จัดเด็ค Hero Snap! (${customDeckIds.length}/12 ใบ)</strong>
             <span class="ps-stat-pill">${ownedPool.length >= 12 ? "ใช้การ์ดที่คุณสะสมไว้" : "ปลดล็อกโหมดทดลองใช้การ์ดทั้งหมด"}</span>
           </div>
           <div class="ps-actions-top">

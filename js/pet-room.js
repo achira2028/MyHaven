@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Pet & Idol Buddy Room (v2: Live Roaming + Interactive Floor + Screen Companion)
  * Features:
  * - 4 kawaii Chibi Pets (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime) + Idol Card / Custom Photo Buddy
@@ -74,7 +74,7 @@
       icon: "🐉",
       image: "assets/pets/star-fox.jpg",
       unlockCost: 150,
-      passive: "พลังโจมตี Pet Battle +12% & ขุดสมบัติแรง!",
+      passive: "พลังโจมตี Hero Battle +12% & ขุดสมบัติแรง!",
       lines: [
         "ก๊าซ~ มังกรฟ้าพร้อมบินสู่ท้องฟ้าแล้ว! 🐉",
         "ปีกฉันเริ่มใหญ่ขึ้นแล้วนะ ลองพาไปสู้ดูสิ! 🔥",
@@ -88,7 +88,7 @@
       icon: "🐧",
       image: "assets/pets/mochi-cat.jpg",
       unlockCost: 130,
-      passive: "เกราะป้องกัน Pet Battle +15% & แช่แข็งศัตรู!",
+      passive: "เกราะป้องกัน Hero Battle +15% & แช่แข็งศัตรู!",
       lines: [
         "ปิ๊บๆ~ เพนกวินหิมะรายงานตัวครับ! 🐧❄️",
         "อากาศเย็นๆ แบบนี้สไลด์พุงสนุกมาก~ 🧊",
@@ -102,7 +102,7 @@
       icon: "🐰",
       image: "assets/pets/mochi-cat.jpg",
       unlockCost: 110,
-      passive: "ฮีลแรงขึ้น + ฟื้นฟูไวใน Pet Battle!",
+      passive: "ฮีลแรงขึ้น + ฟื้นฟูไวใน Hero Battle!",
       lines: [
         "กระดึ๊บๆ~ กระต่ายแสงจันทร์มาแล้ว! 🐰🌙",
         "หูยาวๆ นุ่มมากเลยนะ ลูบได้~ 💖",
@@ -182,7 +182,7 @@
       unlockCost: 0,
       gachaOnly: true,
       isDeity: true,
-      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & เปลวไฟอมตะ!",
+      passive: "👑 ฮีโร่เทพ: สเตตัส Hero Battle +15% & เปลวไฟอมตะ!",
       lines: [
         "🔥 วิหคสุริยันตื่นขึ้นแล้ว! เปลวเพลิงนี้จะปกป้องเจ้าเอง!",
         "ขนนกทองคำของข้านำความโชคดีมาสู่ตู้กาชา! ✨",
@@ -197,11 +197,11 @@
       unlockCost: 0,
       gachaOnly: true,
       isDeity: true,
-      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & พรสวรรค์ฮีลแรง!",
+      passive: "👑 ฮีโร่เทพ: สเตตัส Hero Battle +15% & พรสวรรค์ฮีลแรง!",
       lines: [
         "✨ กิเลนสวรรค์เหยียบเมฆาลงมาหาเจ้าแล้ว!",
         "พรแห่งหยกจะทำให้วันนี้มีแต่เรื่องดีๆ นะ 💚",
-        "ข้าคือสัตว์เทพแห่งโชคลาภ ลูบหัวรับพรได้เลย~"
+        "ข้าคือฮีโร่เทพแห่งโชคลาภ ลูบหัวรับพรได้เลย~"
       ]
     },
     {
@@ -212,7 +212,7 @@
       unlockCost: 0,
       gachaOnly: true,
       isDeity: true,
-      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & เขี้ยวน้ำแข็งทมิฬ!",
+      passive: "👑 ฮีโร่เทพ: สเตตัส Hero Battle +15% & เขี้ยวน้ำแข็งทมิฬ!",
       lines: [
         "🐺 โบร๋วว! หมาป่าเทพเฟนรีร์พร้อมฉีกกระชากศัตรูแล้ว!",
         "โซ่แห่งห้วงมิติไม่อาจกักขังพลังของข้าได้ ❄️",
@@ -227,7 +227,7 @@
       unlockCost: 0,
       gachaOnly: true,
       isDeity: true,
-      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & คลื่นดาราจักรวาล!",
+      passive: "👑 ฮีโร่เทพ: สเตตัส Hero Battle +15% & คลื่นดาราจักรวาล!",
       lines: [
         "🐋 วาฬเทพเลเวียธานแหวกว่ายข้ามทะเลดาวมาหาเจ้าแล้ว~",
         "ฟังเสียงคลื่นแห่งจักรวาลสิ สงบและยิ่งใหญ่มาก ✨",
@@ -436,7 +436,7 @@
       icon: "🌸",
       image: "assets/pets/mochi-cat.jpg",
       unlockCost: 140,
-      passive: "🌸 ฮีลแรงขึ้น +20% & เพิ่มความสุขสัตว์เลี้ยงไวขึ้น!",
+      passive: "🌸 ฮีลแรงขึ้น +20% & เพิ่มความสุขฮีโร่ไวขึ้น!",
       lines: ["กลีบซากุระปลิวสวยจังเลย~ 🌸", "มาเดินเล่นในสวนด้วยกันนะ! ✨"]
     },
     {
@@ -481,7 +481,7 @@
       icon: "🦅",
       image: "assets/pets/star-fox.jpg",
       unlockCost: 165,
-      passive: "🦅 CRIT +22% & โจมตีทะลุเกราะใน Pet Battle!",
+      passive: "🦅 CRIT +22% & โจมตีทะลุเกราะใน Hero Battle!",
       lines: ["กางปีกมรกตทะยานขึ้นฟ้า! 🦅", "สายตาเหยี่ยวพร้อมเล็งจุดอ่อนแล้ว! 💚"]
     },
     {
@@ -492,7 +492,7 @@
       unlockCost: 0,
       gachaOnly: true,
       isDeity: true,
-      passive: "👑⏳ สัตว์เทพกาลเวลา: สเตตัส +32% & ควบคุมเวลา!",
+      passive: "👑⏳ ฮีโร่เทพกาลเวลา: สเตตัส +32% & ควบคุมเวลา!",
       lines: ["เวลาทั้งจักรวาลอยู่ในกำมือข้า ⏳🐉", "อดีตและอนาคตล้วนเป็นของเจ้า!"]
     },
     {
@@ -901,7 +901,7 @@
 
   function hatchPetEgg() {
     const cost = 50;
-    if (!spendDust(cost, "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ")) return;
+    if (!spendDust(cost, "🥚 ฟักไข่ฮีโร่ลึกลับ")) return;
 
     const locked = CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly && !state.unlockedPets.includes(p.id));
     const shinyRoll = Math.random() < 0.18;
@@ -922,14 +922,14 @@
       syncScreenBuddyDom();
       renderPetRoom();
       triggerPetSummonCinema({
-        bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+        bannerTitle: "🥚 ฟักไข่ฮีโร่ลึกลับ",
         isEgg: true,
         results: [
           {
             rarity: shinyRoll ? "SUPREME" : "MYTHIC",
             icon: picked.icon,
             label: shinyRoll ? `✨ SHINY ${picked.name}!!` : `${picked.name}`,
-            sub: shinyRoll ? "สัตว์เลี้ยงใหม่ + ร่างสีพิเศษ!" : "สัตว์เลี้ยงใหม่เข้าทีม!",
+            sub: shinyRoll ? "ฮีโร่ใหม่ + ร่างสีพิเศษ!" : "ฮีโร่ใหม่เข้าทีม!",
             petId: picked.id,
             stage: 1,
             shiny: shinyRoll,
@@ -954,7 +954,7 @@
       syncScreenBuddyDom();
       renderPetRoom();
       triggerPetSummonCinema({
-        bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+        bannerTitle: "🥚 ฟักไข่ฮีโร่ลึกลับ",
         isEgg: true,
         results: [
           {
@@ -978,7 +978,7 @@
     speechText = "🥚 ฟักได้ลูกอม Rare Candy! น้องรับ +65 EXP และคืน +20 ✧!";
     renderPetRoom();
     triggerPetSummonCinema({
-      bannerTitle: "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ",
+      bannerTitle: "🥚 ฟักไข่ฮีโร่ลึกลับ",
       isEgg: true,
       results: [
         {
@@ -1312,7 +1312,7 @@
       motion.lastFrame = now;
       const wall = Date.now();
 
-      // 1. Room Pet motion (only when Pet Room tab is visible)
+      // 1. Room Pet motion (only when Hero Base tab is visible)
       const roomVisible = document.getElementById("view-pet-room")?.classList.contains("is-active");
       if (roomVisible && !document.hidden) {
         if (motion.action === "walk") {
@@ -1583,7 +1583,7 @@
     }
   }
 
-  function triggerPetSummonCinema({ bannerTitle = "🎰 กาชาสัตว์เลี้ยง", isEgg = false, results = [] } = {}) {
+  function triggerPetSummonCinema({ bannerTitle = "🎰 กาชาฮีโร่", isEgg = false, results = [] } = {}) {
     if (!results.length) return;
     const rankOrder = { SUPREME: 5, SECRET: 5, MYTHIC: 4, SSR: 4, SR: 3, R: 2 };
     let topRank = 2;
@@ -1801,7 +1801,7 @@
           const did = missingDeity[Math.floor(Math.random() * missingDeity.length)];
           state.unlockedPets.push(did);
           const def = CHIBI_PETS.find((p) => p.id === did);
-          results.push({ rarity: "MYTHIC", icon: def?.icon || "👑", label: `สัตว์เทพ ${def?.name || did}`, sub: "ร่างต้น Stage 1", petId: did, stage: 1, shiny: false, isNew: true });
+          results.push({ rarity: "MYTHIC", icon: def?.icon || "👑", label: `ฮีโร่เทพ ${def?.name || did}`, sub: "ร่างต้น Stage 1", petId: did, stage: 1, shiny: false, isNew: true });
         } else {
           gainExp(140);
           addDust(75, "", false);
@@ -1930,7 +1930,7 @@
 
   function rollDivinePetGacha(count = 1) {
     const cost = count === 5 ? 270 : 60;
-    if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
+    if (!spendDust(cost, `🏛️ สุ่มกาชาฮีโร่เทพ ×${count}`)) return;
 
     const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly && !p.animeBanner);
     const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
@@ -1954,11 +1954,11 @@
           state.unlockedPets.push(picked.id);
           state.mode = "pet";
           state.activePetId = picked.id;
-          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `👑 ${picked.name}`, sub: "สัตว์เทพระดับ MYTHIC!", petId: picked.id, stage: 1, shiny: false, isNew: true });
+          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `👑 ${picked.name}`, sub: "ฮีโร่เทพระดับ MYTHIC!", petId: picked.id, stage: 1, shiny: false, isNew: true });
         } else if (!state.shinyUnlocked[picked.id]) {
           state.shinyUnlocked[picked.id] = true;
           state.shinyActive[picked.id] = true;
-          results.push({ rarity: "MYTHIC", icon: "✨", label: `✨ SHINY ${picked.name}!`, sub: "สัตว์เทพสีพิเศษ!", petId: picked.id, stage: getPetEvoStage(picked.id), shiny: true, isNew: true });
+          results.push({ rarity: "MYTHIC", icon: "✨", label: `✨ SHINY ${picked.name}!`, sub: "ฮีโร่เทพสีพิเศษ!", petId: picked.id, stage: getPetEvoStage(picked.id), shiny: true, isNew: true });
         } else {
           gainExp(140);
           addDust(45, "", false);
@@ -2008,12 +2008,12 @@
     lastDivineResults = results;
     saveState();
     if (gotDeity) {
-      speechText = "👑✨ สุ่มติดสัตว์เทพระดับ MYTHIC!! ยินดีด้วยสุดๆ เลย!!";
+      speechText = "👑✨ สุ่มติดฮีโร่เทพระดับ MYTHIC!! ยินดีด้วยสุดๆ เลย!!";
     }
     syncScreenBuddyDom();
     renderPetRoom();
     triggerPetSummonCinema({
-      bannerTitle: `🏛️ กาชาสัตว์เทพ ×${count}`,
+      bannerTitle: `🏛️ กาชาฮีโร่เทพ ×${count}`,
       results
     });
   }
@@ -2191,7 +2191,7 @@
     const accNote = sigAcc ? ` + ของแต่งประจำตัว ${sigAcc.icon} ${sigAcc.label}` : "";
     speechText = `👹🎉 จับบอส "${form.name}" สำเร็จ!${accNote}`;
     if (accUnlockedNow && sigAcc) {
-      toast(`🎁 ได้รับของแต่งประจำตัวบอส: ${sigAcc.icon} ${sigAcc.label}! (สวมใส่ได้ทุกตัวในห้องสัตว์เลี้ยง)`, "success");
+      toast(`🎁 ได้รับของแต่งประจำตัวบอส: ${sigAcc.icon} ${sigAcc.label}! (สวมใส่ได้ทุกตัวในห้องฮีโร่)`, "success");
     }
     if (isNew || accUnlockedNow) {
       triggerMythicSummonOverlay(petId, `${form.name} (CAPTURED!)`, `👹 ปลดล็อกบอสมาเล่นได้แล้ว${accNote}!`, true);
@@ -2206,7 +2206,7 @@
     if (!def) return;
     if (!state.unlockedPets.includes(petId)) {
       if (def.bossOnly) {
-        toast(`👹 ${def.name} เป็นบอสโปเกมอน! ต้องไปตีชนะใน "⚔️ Pet Battle → 👹 Boss Raid" เพื่อจับมาเล่น`, "warn");
+        toast(`👹 ${def.name} เป็นบอสโปเกมอน! ต้องไปตีชนะใน "⚔️ Hero Battle → 👹 Boss Raid" เพื่อจับมาเล่น`, "warn");
         return;
       }
       if (def.animeBanner) {
@@ -2219,7 +2219,7 @@
         return;
       }
       if (def.gachaOnly) {
-        toast(`👑 ${def.name} เป็นสัตว์เทพหายาก! ต้องสุ่มจาก "🏛️ ตู้กาชาสัตว์เทพ" ด้านบนเท่านั้น`, "warn");
+        toast(`👑 ${def.name} เป็นฮีโร่เทพหายาก! ต้องสุ่มจาก "🏛️ ตู้กาชาฮีโร่เทพ" ด้านบนเท่านั้น`, "warn");
         return;
       }
       if (!spendDust(def.unlockCost, `ปลดล็อกน้อง ${def.name}`)) return;
@@ -2294,7 +2294,7 @@
         return;
       }
       if (acc.gachaOnly) {
-        toast(`✨ "${acc.label}" เป็นของแต่งเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
+        toast(`✨ "${acc.label}" เป็นของแต่งเฉพาะตู้กาชาฮีโร่เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
         return;
       }
       if (!spendDust(acc.cost, `ซื้อเครื่องประดับ ${acc.label}`)) return;
@@ -2313,7 +2313,7 @@
     if (!rm) return;
     if (!state.ownedRooms.includes(roomId)) {
       if (rm.gachaOnly) {
-        toast(`🏛️ "${rm.label}" เป็นธีมห้องเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
+        toast(`🏛️ "${rm.label}" เป็นธีมห้องเฉพาะตู้กาชาฮีโร่เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
         return;
       }
       if (!spendDust(rm.cost, `ซื้อธีมห้อง ${rm.label}`)) return;
@@ -2420,13 +2420,13 @@
           })
         },
         {
-          name: "🏛️ สัตว์เทพร่างต้น (หรือ ผลึกเทพ +140 EXP · +75✧)",
+          name: "🏛️ ฮีโร่เทพร่างต้น (หรือ ผลึกเทพ +140 EXP · +75✧)",
           rate: "13.65%",
           cls: "is-mythic",
           items: deities.map((p) => ({
             svg: window.MyHavenPetSvg?.renderPetSvg(p.id, "none", 1, false) || "",
             name: p.name,
-            sub: "สัตว์เทพ Stage 1",
+            sub: "ฮีโร่เทพ Stage 1",
             rate: "3.41%",
             owned: state.unlockedPets.includes(p.id)
           }))
@@ -2492,17 +2492,17 @@
       ];
     } else if (bannerKey === "divine") {
       badge = "🏛️ DIVINE PET GACHA";
-      title = "ตู้กาชาสัตว์เทพ & ของแต่งหายาก";
-      desc = "ค่าสุ่ม 60 ✧ / ครั้ง (5× = 270 ✧) · การันตีสัตว์เทพทุก 15 ครั้ง (Pity ปัจจุบัน " + (state.divinePity || 0) + "/15)";
+      title = "ตู้กาชาฮีโร่เทพ & ของแต่งหายาก";
+      desc = "ค่าสุ่ม 60 ✧ / ครั้ง (5× = 270 ✧) · การันตีฮีโร่เทพทุก 15 ครั้ง (Pity ปัจจุบัน " + (state.divinePity || 0) + "/15)";
       tiers = [
         {
-          name: "👑 สัตว์เทพ MYTHIC (4 ตัวประจำตู้)",
+          name: "👑 ฮีโร่เทพ MYTHIC (4 ตัวประจำตู้)",
           rate: "10.0% (การันตีที่โรล 15)",
           cls: "is-supreme",
           items: deities.map((p) => ({
             svg: window.MyHavenPetSvg?.renderPetSvg(p.id, "none", 1, false) || "",
             name: p.name,
-            sub: "สัตว์เทพหายาก (ถ้าซ้ำได้ Shiny!)",
+            sub: "ฮีโร่เทพหายาก (ถ้าซ้ำได้ Shiny!)",
             rate: "2.50%",
             owned: state.unlockedPets.includes(p.id)
           }))
@@ -2540,11 +2540,11 @@
       ];
     } else {
       badge = "🥚 MYSTERY EGG";
-      title = "ตู้ฟักไข่สัตว์เลี้ยงลึกลับ & ✨ ร่าง Shiny";
-      desc = "ค่าฟัก 50 ✧ / ฟอง · ลุ้นปลดสัตว์เลี้ยงทั่วไปที่ยังไม่มี + โอกาสติดร่างสีพิเศษ ✨ Shiny (+8% สเตตัส)!";
+      title = "ตู้ฟักไข่ฮีโร่ลึกลับ & ✨ ร่าง Shiny";
+      desc = "ค่าฟัก 50 ✧ / ฟอง · ลุ้นปลดฮีโร่ทั่วไปที่ยังไม่มี + โอกาสติดร่างสีพิเศษ ✨ Shiny (+8% สเตตัส)!";
       tiers = [
         {
-          name: "🐾 สัตว์เลี้ยงทั่วไปที่ฟักได้ (โอกาสติด ✨ Shiny 18%)",
+          name: "🐾 ฮีโร่ทั่วไปที่ฟักได้ (โอกาสติด ✨ Shiny 18%)",
           rate: "60.0% (เมื่อยังมีตัวที่ยังไม่ปลด)",
           cls: "is-mythic",
           items: normalEggPets.map((p) => ({
@@ -2685,12 +2685,12 @@
       <div class="view-header ${activePetSubtab === "battle" ? "is-compact-battle-head" : ""}">
         <div>
           <h1 class="view-title">🐾 Pet &amp; Idol Buddy Room</h1>
-          ${activePetSubtab === "battle" ? "" : `<p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Pet Battle รับ EXP + Stardust!</p>`}
+          ${activePetSubtab === "battle" ? "" : `<p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Hero Battle รับ EXP + Stardust!</p>`}
         </div>
         <div class="cg-top-controls">
           <button type="button" class="pill-chip ${activePetSubtab === "room" ? "is-active" : ""}" data-pet-subtab="room">🏠 ห้องเลี้ยง &amp; Evo</button>
           <button type="button" class="pill-chip ${activePetSubtab === "gacha" ? "is-active" : ""}" data-pet-subtab="gacha">🎰 กาชาสัตว์ &amp; ร่างพิเศษ</button>
-          <button type="button" class="pill-chip ${activePetSubtab === "battle" ? "is-active" : ""}" data-pet-subtab="battle">⚔️ Pet Battle</button>
+          <button type="button" class="pill-chip ${activePetSubtab === "battle" ? "is-active" : ""}" data-pet-subtab="battle">⚔️ Hero Battle</button>
           <button type="button" class="pill-chip ${state.screenBuddyEnabled ? "is-active" : ""}" id="pet-screen-buddy-toggle">
             🐾 ${state.screenBuddyEnabled ? "เที่ยวทุกหน้า (เปิด)" : "พาน้องเที่ยวทุกหน้า"}
           </button>
@@ -2784,7 +2784,7 @@
                   <div>
                     <span class="pet-supreme-pill">👑 ULTRA RARE 2.5% · SUPREME DEITY ASCENSION</span>
                     <h3 class="pet-supreme-title">ตู้กาชาร่างเทพสูงสุด — อลังการที่สุดในเกม!</h3>
-                    <p class="pet-secret-sub">ร่างพิเศษเฉพาะ <strong>4 สัตว์เทพ</strong> (ปลดล็อกได้จากตู้นี้เท่านั้น!) พลังต่อสู้โหดสุด + ออร่าแสงเทพ 3 ชั้น!</p>
+                    <p class="pet-secret-sub">ร่างพิเศษเฉพาะ <strong>4 ฮีโร่เทพ</strong> (ปลดล็อกได้จากตู้นี้เท่านั้น!) พลังต่อสู้โหดสุด + ออร่าแสงเทพ 3 ชั้น!</p>
                   </div>
                   <span class="count-pill" style="background:rgba(253,224,71,0.24);color:#fef08a;border:1px solid rgba(253,224,71,0.5);">Pity ${state.supremePity || 0}/25</span>
                 </div>
@@ -2880,11 +2880,11 @@
               <!-- Divine Deity Pet & Accessories Gacha Banner -->
               <article class="bento-card pet-divine-gacha-card">
                 <div class="rm-panel-head">
-                  <strong>🏛️ กาชาสัตว์เทพ &amp; ของแต่งหายาก</strong>
+                  <strong>🏛️ กาชาฮีโร่เทพ &amp; ของแต่งหายาก</strong>
                   <span class="count-pill">Pity การันตีเทพ ${state.divinePity || 0}/15</span>
                 </div>
                 <p class="view-subtitle" style="margin:0 0 10px;">
-                  สุ่มลุ้น <strong>4 สัตว์เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 72%!
+                  สุ่มลุ้น <strong>4 ฮีโร่เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 72%!
                 </p>
                 <div class="pet-secret-showcase-grid" style="margin-bottom:12px;">
                   ${CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly && !p.animeBanner)
@@ -2925,11 +2925,11 @@
               <!-- Mystery Pet Egg Hatcher -->
               <article class="bento-card">
                 <div class="rm-panel-head">
-                  <strong>🥚 ตู้ฟักไข่สัตว์เลี้ยงลึกลับ &amp; ✨ ร่าง Shiny</strong>
+                  <strong>🥚 ตู้ฟักไข่ฮีโร่ลึกลับ &amp; ✨ ร่าง Shiny</strong>
                   <span class="count-pill">50 ✧ / ฟอง</span>
                 </div>
                 <p class="view-subtitle" style="margin:0 0 10px;">
-                  สุ่มปลดล็อกสัตว์เลี้ยงทั่วไปที่ยังไม่มี หรือลุ้นรับ <strong>✨ ร่าง Shiny สีพิเศษ (+8% สเตตัส)</strong> ให้สัตว์เลี้ยงของคุณ!
+                  สุ่มปลดล็อกฮีโร่ทั่วไปที่ยังไม่มี หรือลุ้นรับ <strong>✨ ร่าง Shiny สีพิเศษ (+8% สเตตัส)</strong> ให้ฮีโร่ของคุณ!
                 </p>
                 <div class="pet-secret-showcase-grid" style="margin-bottom:12px;">
                   ${CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly)
@@ -3100,7 +3100,7 @@
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 สัตว์เลี้ยง (28 สายพันธุ์ · รวม Avengers · อนิเมะ · 4 บอส 👹)</strong>
+              <strong>🐾 ฮีโร่ (28 สายพันธุ์ · รวม Avengers · อนิเมะ · 4 บอส 👹)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-jump-gacha-btn">🎰 ไปหน้ากาชาสัตว์</button>
                 ${
@@ -3108,7 +3108,7 @@
                     ? `<button type="button" class="pill-chip ${isPetShiny(state.activePetId) ? "is-active" : ""}" id="pet-toggle-shiny-btn">✨ Shiny ${isPetShiny(state.activePetId) ? "ON" : "OFF"}</button>`
                     : ""
                 }
-                <button type="button" class="pill-chip ${showBuddyPicker ? "is-active" : ""}" id="pet-toggle-buddy-btn">🌟 การ์ดไอดอล</button>
+                <button type="button" class="pill-chip ${showBuddyPicker ? "is-active" : ""}" id="pet-toggle-buddy-btn">🌟 การ์ดฮีโร่</button>
                 <label class="pill-chip" style="cursor:pointer;">
                   📸 อัปโหลดรูป
                   <input type="file" id="pet-upload-photo" accept="image/*" hidden />
@@ -3128,7 +3128,7 @@
                       ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
                     </div>
                     <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.bossOnly ? "👹 ตีบอสจับมาเล่น" : p.animeBanner ? "🎰 ตู้พิเศษอนิเมะ" : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.bossOnly ? "👹 ตีบอสจับมาเล่น" : p.animeBanner ? "🎰 ตู้พิเศษอนิเมะ" : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาฮีโร่เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -3137,7 +3137,7 @@
             ${
               showBuddyPicker
                 ? `<div class="pet-buddy-picker">
-                    <input type="text" id="pet-buddy-search" class="field-input" placeholder="ค้นหาการ์ดไอดอลในคลังของคุณ..." value="${escapeHtml(buddySearch)}" />
+                    <input type="text" id="pet-buddy-search" class="field-input" placeholder="ค้นหาการ์ดฮีโร่ในคลังของคุณ..." value="${escapeHtml(buddySearch)}" />
                     <div class="pet-buddy-grid">
                       ${
                         filteredCards.length

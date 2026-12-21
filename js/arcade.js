@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Arcade View (Phase 2)
  * 1. Solo Break Games (Tic-Tac-Toe vs AI, Reaction Time) -> localStorage stats & Win Streak
  * 2. Realtime 2P Room (4-digit Room Code, Invite Link, Connect 4 & Thai Checkers)
@@ -1680,14 +1680,14 @@
           <p class="view-subtitle">ศูนย์รวมการ์ดเกมใช้รูปสุดมันส์! ดวลการ์ด 3v3 · ทายพลังสูง-ต่ำ · แบล็คแจ็ค 21 · จับคู่การ์ด และดวล 2 คนแบบเรียลไทม์</p>
         </div>
         <div class="arcade-subtabs cg-game-tabs" role="tablist" aria-label="เลือกการ์ดเกม">
-          <button type="button" class="pill-chip is-active" data-arcade-subtab="snap">⚡ Pet Snap!</button>
+          <button type="button" class="pill-chip is-active" data-arcade-subtab="snap">⚡ Hero Snap!</button>
           <button type="button" class="pill-chip" data-arcade-subtab="clash">⚔️ Card Clash 3v3</button>
           <button type="button" class="pill-chip" data-arcade-subtab="hilo">🔥 Higher / Lower</button>
           <button type="button" class="pill-chip" data-arcade-subtab="blackjack">🃏 Card 21</button>
           <button type="button" class="pill-chip" data-arcade-subtab="crash">🚀 Rocket Crash</button>
-          <button type="button" class="pill-chip" data-arcade-subtab="slot">🎰 Pet Slot</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="slot">🎰 Hero Slot</button>
           <button type="button" class="pill-chip" data-arcade-subtab="sicbo">🎯 Hi-Lo Dice</button>
-          <button type="button" class="pill-chip" data-arcade-subtab="derby">🏇 Pet Derby</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="derby">🏇 Hero Derby</button>
           <button type="button" class="pill-chip" data-arcade-subtab="rhythm">🕹️ Rhythm Beat</button>
           <button type="button" class="pill-chip" data-arcade-subtab="raid">🦖 Raid Boss</button>
           <button type="button" class="pill-chip" data-arcade-subtab="stocks">📈 Card Stocks</button>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Photo Card Gacha & Collection v2 (Full Upgrade)
  * - Gacha Tokens (start 10) + Star Dust (✧) + Daily Bonus + To-Do/Pomodoro auto-earn
  * - Banner Selector: Standard (50/30/15/5), Special 2x Rate-Up (30/30/30/10), & Custom Banners
@@ -30,7 +30,7 @@
       id: "cozy-classic",
       name: "🐾 ตู้คอลเลกชัน Cozy Classic",
       tag: "COZY PETS",
-      desc: "คอลเลกชันสัตว์เลี้ยงรุ่นแรก 12 ใบไม่ซ้ำ! (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime, Sky Dragon, Frost Penguin) · SSR 12%",
+      desc: "คอลเลกชันฮีโร่รุ่นแรก 12 ใบไม่ซ้ำ! (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime, Sky Dragon, Frost Penguin) · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Cozy Classic",
       featuredIds: ["petcard-cozy-01-ssr", "petcard-cozy-02-ssr", "petcard-cozy-03-ssr", "petcard-cozy-04-ssr"],
@@ -50,7 +50,7 @@
       id: "divine-deities",
       name: "👑 ตู้คอลเลกชัน Divine Deities",
       tag: "DEITY PETS",
-      desc: "คอลเลกชันสัตว์เทพ 12 ใบไม่ซ้ำ! (Solar Phoenix, Celestial Qilin, Abyssal Fenrir, Astral Leviathan) · SSR 12%",
+      desc: "คอลเลกชันฮีโร่เทพ 12 ใบไม่ซ้ำ! (Solar Phoenix, Celestial Qilin, Abyssal Fenrir, Astral Leviathan) · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Divine Deities",
       featuredIds: ["petcard-deity-01-ssr", "petcard-deity-02-ssr", "petcard-deity-03-ssr", "petcard-deity-04-ssr"],
@@ -90,7 +90,7 @@
       id: "woodland-sky",
       name: "🌿 ตู้คอลเลกชัน Woodland & Sky (ใหม่!)",
       tag: "NEW 6 PETS",
-      desc: "คอลเลกชันสัตว์เลี้ยงใหม่ 6 ตัว 12 ใบไม่ซ้ำ! (Sakura Deer, Ember Fox, Cloud Sheep, Thunder Tiger, Crystal Whale, Emerald Griffin) · SSR 12%",
+      desc: "คอลเลกชันฮีโร่ใหม่ 6 ตัว 12 ใบไม่ซ้ำ! (Sakura Deer, Ember Fox, Cloud Sheep, Thunder Tiger, Crystal Whale, Emerald Griffin) · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Woodland & Sky",
       featuredIds: ["petcard-wood-01-ssr", "petcard-wood-02-ssr", "petcard-wood-03-ssr", "petcard-wood-04-ssr"],
@@ -98,9 +98,9 @@
     },
     {
       id: "mythic-deities-2",
-      name: "🌌 ตู้คอลเลกชัน Mythic Deities II (สัตว์เทพใหม่!)",
+      name: "🌌 ตู้คอลเลกชัน Mythic Deities II (ฮีโร่เทพใหม่!)",
       tag: "DEITIES II",
-      desc: "คอลเลกชันสัตว์เทพชุด 2 ทั้ง 4 ตัว 12 ใบไม่ซ้ำ! (Chrono Dragon, Void Seraph, Storm Pegasus, Crimson Kitsune) · SSR 12%",
+      desc: "คอลเลกชันฮีโร่เทพชุด 2 ทั้ง 4 ตัว 12 ใบไม่ซ้ำ! (Chrono Dragon, Void Seraph, Storm Pegasus, Crimson Kitsune) · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Mythic Deities II",
       featuredIds: ["petcard-deity2-01-ssr", "petcard-deity2-02-ssr", "petcard-deity2-03-ssr", "petcard-deity2-04-ssr"],
@@ -110,7 +110,7 @@
       id: "summer-beach",
       name: "🌊 ตู้คอลเลกชัน Summer Beach Party",
       tag: "SUMMER",
-      desc: "คอลเลกชันสัตว์เลี้ยงเที่ยวทะเลซัมเมอร์ 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่เที่ยวทะเลซัมเมอร์ 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Summer Beach",
       featuredIds: ["petcard-beach-01-ssr", "petcard-beach-02-ssr", "petcard-beach-03-ssr", "petcard-beach-04-ssr"],
@@ -120,7 +120,7 @@
       id: "cyber-neon",
       name: "🌃 ตู้คอลเลกชัน Cyberpunk Neon 2099",
       tag: "CYBER 2099",
-      desc: "คอลเลกชันสัตว์เลี้ยงโลกไซเบอร์นีออน 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่โลกไซเบอร์นีออน 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Cyberpunk Neon",
       featuredIds: ["petcard-cyber-01-ssr", "petcard-cyber-02-ssr", "petcard-cyber-03-ssr", "petcard-cyber-04-ssr"],
@@ -130,7 +130,7 @@
       id: "royal-edo",
       name: "👘 ตู้คอลเลกชัน Royal Edo Dynasty",
       tag: "EDO ROYAL",
-      desc: "คอลเลกชันสัตว์เลี้ยงยุคเอโดะซามูไร & ศาลเจ้า 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่ยุคเอโดะซามูไร & ศาลเจ้า 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Royal Edo",
       featuredIds: ["petcard-edo-01-ssr", "petcard-edo-02-ssr", "petcard-edo-03-ssr", "petcard-edo-04-ssr"],
@@ -140,7 +140,7 @@
       id: "cosmic-galaxy",
       name: "🌌 ตู้คอลเลกชัน Cosmic Galaxy",
       tag: "COSMIC",
-      desc: "คอลเลกชันสัตว์เลี้ยงท่องจักรวาลและเนบิวลา 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่ท่องจักรวาลและเนบิวลา 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Cosmic Galaxy",
       featuredIds: ["petcard-cosmic-01-ssr", "petcard-cosmic-02-ssr", "petcard-cosmic-03-ssr", "petcard-cosmic-04-ssr"],
@@ -150,7 +150,7 @@
       id: "spooky-halloween",
       name: "🎃 ตู้คอลเลกชัน Spooky Halloween",
       tag: "HALLOWEEN",
-      desc: "คอลเลกชันสัตว์เลี้ยงคืนฮาโลวีน 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่คืนฮาโลวีน 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Spooky Halloween",
       featuredIds: ["petcard-spooky-01-ssr", "petcard-spooky-02-ssr", "petcard-spooky-03-ssr", "petcard-spooky-04-ssr"],
@@ -160,7 +160,7 @@
       id: "winter-wonderland",
       name: "❄️ ตู้คอลเลกชัน Winter Wonderland",
       tag: "WINTER",
-      desc: "คอลเลกชันสัตว์เลี้ยงเทศกาลหิมะและคริสต์มาส 12 ใบไม่ซ้ำ! · SSR 12%",
+      desc: "คอลเลกชันฮีโร่เทศกาลหิมะและคริสต์มาส 12 ใบไม่ซ้ำ! · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Winter Wonderland",
       featuredIds: ["petcard-winter-01-ssr", "petcard-winter-02-ssr", "petcard-winter-03-ssr", "petcard-winter-04-ssr"],
@@ -188,9 +188,9 @@
     },
     {
       id: "standard",
-      name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
+      name: "✨ ตู้รวมการ์ดฮีโร่ทั้งหมด (All-Stars)",
       tag: "ALL 192 CARDS",
-      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 192 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      desc: "รวมการ์ดฮีโร่ทุกคอลเลกชัน 192 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
       featuredIds: ["petcard-apex-01-ssr", "petcard-apex-02-ssr", "petcard-endgame-01-ssr", "petcard-deity2-01-ssr"],
       isBuiltin: true
@@ -412,7 +412,7 @@
     {
       id: "quest-cozy-all",
       title: "🐾 ครบคอลเลกชัน Cozy Classic (12/12)",
-      desc: "สะสมการ์ดสัตว์เลี้ยงคอลเลกชัน Cozy Classic ครบทั้ง 12 ใบ",
+      desc: "สะสมการ์ดฮีโร่คอลเลกชัน Cozy Classic ครบทั้ง 12 ใบ",
       badge: "🐾 Cozy Master",
       rewardTokens: 10,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Cozy Classic").map((c) => c.id)
@@ -428,7 +428,7 @@
     {
       id: "quest-deity-all",
       title: "👑 ครบคอลเลกชัน Divine Deities (12/12)",
-      desc: "สะสมการ์ดสัตว์เทพคอลเลกชัน Divine Deities ครบทั้ง 12 ใบ",
+      desc: "สะสมการ์ดฮีโร่เทพคอลเลกชัน Divine Deities ครบทั้ง 12 ใบ",
       badge: "👑 Deity Keeper",
       rewardTokens: 12,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Divine Deities").map((c) => c.id)
@@ -460,7 +460,7 @@
     {
       id: "quest-woodland-all",
       title: "🌿 ครบคอลเลกชัน Woodland & Sky (12/12)",
-      desc: "สะสมการ์ดสัตว์เลี้ยงใหม่ทั้ง 6 ตัวครบ 12 ใบ",
+      desc: "สะสมการ์ดฮีโร่ใหม่ทั้ง 6 ตัวครบ 12 ใบ",
       badge: "🌿 Woodland Keeper",
       rewardTokens: 12,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Woodland & Sky").map((c) => c.id)
@@ -468,7 +468,7 @@
     {
       id: "quest-deities2-all",
       title: "🌌 ครบคอลเลกชัน Mythic Deities II (12/12)",
-      desc: "สะสมการ์ดสัตว์เทพชุด 2 ครบทั้ง 12 ใบ",
+      desc: "สะสมการ์ดฮีโร่เทพชุด 2 ครบทั้ง 12 ใบ",
       badge: "🌌 Mythic Sovereign",
       rewardTokens: 15,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Mythic Deities II").map((c) => c.id)
@@ -4249,7 +4249,7 @@
         const bInfo = getBannerPoolDetails(b);
         const lead = bInfo.featuredCards[0];
         const ownedInBanner = bInfo.pool.filter((c) => (state.owned[c.id] || 0) > 0).length;
-        const shortName = String(b.name || "").replace(/ตู้คอลเลกชัน\s*/g, "").replace(/ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด\s*/g, "✨ รวมทั้งหมด ");
+        const shortName = String(b.name || "").replace(/ตู้คอลเลกชัน\s*/g, "").replace(/ตู้รวมการ์ดฮีโร่ทั้งหมด\s*/g, "✨ รวมทั้งหมด ");
         const pctOwned = Math.round((ownedInBanner / Math.max(1, bInfo.pool.length)) * 100);
         return `
           <button type="button" class="gacha-banner-chip gacha-banner-v3 gacha-banner-aaa ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">

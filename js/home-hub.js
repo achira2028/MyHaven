@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Avengers: Doomsday Cinematic Game Hub Home Dashboard
  * Features God Emperor Doom centerpiece + flanking Avengers roster (Iron Man, Spider-Man, Thor, Thanos),
  * Live Wallet & Collection Stats, and 1-Click Game Portals.
@@ -65,13 +65,13 @@
 
         <div class="hh-doom-headline">
           <h1>AVENGERS: DOOMSDAY</h1>
-          <p>ยุคแห่ง God Emperor Doom มาถึงแล้ว — ปลดล็อกร่างเทพสูงสุด แปลงร่างกลางศึก และสะสมการ์ดสัตว์เลี้ยงครบ 192 ใบ!</p>
+          <p>ยุคแห่ง God Emperor Doom มาถึงแล้ว — ปลดล็อกร่างเทพสูงสุด แปลงร่างกลางศึก และสะสมการ์ดฮีโร่ครบ 192 ใบ!</p>
         </div>
 
         <div class="hh-stats-row hh-doom-stats">
           <div class="hh-stat-pill"><span>✦</span><strong>${tokens.toLocaleString()}</strong><small>เหรียญสุ่ม</small></div>
           <div class="hh-stat-pill"><span>✧</span><strong>${stardust.toLocaleString()}</strong><small>เศษดาว</small></div>
-          <div class="hh-stat-pill"><span>🐾</span><strong>${unlockedPets.length}/44</strong><small>สัตว์เลี้ยง</small></div>
+          <div class="hh-stat-pill"><span>🐾</span><strong>${unlockedPets.length}/44</strong><small>ฮีโร่</small></div>
           <div class="hh-stat-pill"><span>🃏</span><strong>${ownedCards}/${allCards.length || 192}</strong><small>การ์ดสะสม</small></div>
           <div class="hh-stat-pill"><span>🗼</span><strong>${bestTower}F</strong><small>หอคอยสูงสุด</small></div>
         </div>
@@ -81,7 +81,7 @@
         <button type="button" class="hh-portal-card is-pet" data-hh-go="pet-room">
           <span class="hh-portal-ico">👑</span>
           <div class="hh-portal-copy">
-            <strong>Pet Room &amp; Battle</strong>
+            <strong>Hero Base &amp; Battle</strong>
             <small>สุ่ม God Emperor Doom · จัดทีม 3 ตัว · ไต่หอคอย &amp; ตี 8 บอส</small>
           </div>
           <span class="hh-portal-arrow">→</span>
@@ -99,7 +99,7 @@
         <button type="button" class="hh-portal-card is-arcade" data-hh-go="arcade">
           <span class="hh-portal-ico">⚡</span>
           <div class="hh-portal-copy">
-            <strong>Pet Snap! &amp; Arcade</strong>
+            <strong>Hero Snap! &amp; Arcade</strong>
             <small>การ์ดเกม 3 เลนสไตล์ Marvel Snap · จัดเด็ค 12 ใบเอง!</small>
           </div>
           <span class="hh-portal-arrow">→</span>
