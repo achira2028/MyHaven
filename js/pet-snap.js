@@ -9,6 +9,29 @@
   const { storage, escapeHtml, toast } = window.MyHaven;
 
   const SNAP_STATS_KEY = "myhaven_pet_snap_stats_v1";
+  const SNAP_DECK_KEY = "myhaven_pet_snap_deck_v1";
+
+  let customDeckIds = storage.get(SNAP_DECK_KEY, []);
+  if (!Array.isArray(customDeckIds)) customDeckIds = [];
+  let showDeckBuilder = false;
+
+  function getDeterministicCardStats(rawCard) {
+    const r = rawCard.rarity || "N";
+    let h = 0;
+    const s = String(rawCard.id || "");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    const cost =
+      r === "SSR" ? (h % 2 === 0 ? 5 : 6)
+      : r === "SR" ? (h % 2 === 0 ? 3 : 4)
+      : r === "R" ? (h % 2 === 0 ? 2 : 3)
+      : (h % 2 === 0 ? 1 : 2);
+    const basePower =
+      r === "SSR" ? cost * 2 + 2
+      : r === "SR" ? cost * 2 + 1
+      : r === "R" ? cost * 2
+      : cost * 2 + 1;
+    return { cost, basePower };
+  }
 
   const LOCATIONS = [
     { id: "sakura", name: "🌸 Sakura Shrine", desc: "การ์ดใบแรกที่ลงที่นี่ได้ +3 Power", bg: "linear-gradient(135deg,#f472b6,#fbcfe8)" },
@@ -29,16 +52,7 @@
 
   function buildSnapCard(rawCard, uid) {
     const r = rawCard.rarity || "N";
-    const cost =
-      r === "SSR" ? (Math.random() < 0.5 ? 5 : 6)
-      : r === "SR" ? (Math.random() < 0.5 ? 3 : 4)
-      : r === "R" ? (Math.random() < 0.5 ? 2 : 3)
-      : (Math.random() < 0.5 ? 1 : 2);
-    const basePower =
-      r === "SSR" ? cost * 2 + 2
-      : r === "SR" ? cost * 2 + 1
-      : r === "R" ? cost * 2
-      : cost * 2 + 1;
+    const { cost, basePower } = getDeterministicCardStats(rawCard);
     const ability =
       r === "SSR" ? { type: "buff_allies", val: 3, text: "🔥 On Reveal: เพื่อนในเลนนี้ +3 Power" }
       : r === "SR" ? { type: "debuff_enemy", val: 2, text: "⚡ On Reveal: ศัตรูในเลนนี้ -2 Power" }
@@ -71,6 +85,15 @@
       { id: "p6", name: "Star Fox", rarity: "N", petId: "star-fox", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#4f46e5,#22d3ee)" }
     ];
     const src = pool.length >= 12 ? pool : fallback;
+    if (prefix === "p" && customDeckIds.length === 12) {
+      const byId = Object.fromEntries(src.map((c) => [c.id, c]));
+      const chosen = customDeckIds.map((id) => byId[id]).filter(Boolean);
+      if (chosen.length === 12) {
+        return [...chosen]
+          .sort(() => Math.random() - 0.5)
+          .map((c, i) => buildSnapCard(c, `${prefix}_${i}_${Date.now()}`));
+      }
+    }
     const shuffled = [...src].sort(() => Math.random() - 0.5);
     const deck = [];
     for (let i = 0; i < 12; i++) {
@@ -294,9 +317,115 @@
     `;
   }
 
+  function renderDeckBuilder(host) {
+    const allPool = (window.MyHavenGacha?.getAllCards?.() || []).filter((c) => c && c.petId);
+    const ownedPool = allPool.filter((c) => (c.ownedCount || 0) > 0);
+    const catalog = ownedPool.length >= 12 ? ownedPool : allPool;
+    const selectedSet = new Set(customDeckIds);
+
+    // Energy curve 1..6
+    const curve = [0, 0, 0, 0, 0, 0];
+    catalog.forEach((c) => {
+      if (selectedSet.has(c.id)) {
+        const st = getDeterministicCardStats(c);
+        curve[Math.min(5, Math.max(0, st.cost - 1))] += 1;
+      }
+    });
+
+    host.innerHTML = `
+      <article class="bento-card ps-shell">
+        <div class="ps-topbar">
+          <div class="ps-title-grp">
+            <strong>🃏 จัดเด็ค Pet Snap! (${customDeckIds.length}/12 ใบ)</strong>
+            <span class="ps-stat-pill">${ownedPool.length >= 12 ? "ใช้การ์ดที่คุณสะสมไว้" : "ปลดล็อกโหมดทดลองใช้การ์ดทั้งหมด"}</span>
+          </div>
+          <div class="ps-actions-top">
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ps-db-auto">✨ จัดอัตโนมัติ</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ps-db-clear">🗑️ ล้างเด็ค</button>
+            <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="ps-db-play">⚡ บันทึก &amp; ลงสนาม</button>
+          </div>
+        </div>
+
+        <div class="ps-curve-bar">
+          ${curve
+            .map(
+              (cnt, idx) => `
+              <div class="ps-curve-col">
+                <div class="ps-curve-track"><div class="ps-curve-fill" style="height:${Math.min(100, cnt * 25)}%;"></div></div>
+                <small>⚡${idx + 1} (${cnt})</small>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+
+        <div class="ps-deck-grid">
+          ${catalog
+            .slice(0, 60)
+            .map((c) => {
+              const st = getDeterministicCardStats(c);
+              const picked = selectedSet.has(c.id);
+              return `
+                <button type="button" class="ps-hand-card rarity-${(c.rarity || "n").toLowerCase()} ${picked ? "is-selected" : ""}" data-ps-pick="${escapeHtml(c.id)}">
+                  <span class="ps-hc-cost">${st.cost}</span>
+                  <span class="ps-hc-pwr">${st.basePower}</span>
+                  <div class="ps-hc-art" style="background:${escapeHtml(c.bg || "#6366f1")};">
+                    ${window.MyHavenPetSvg?.renderPetSvg(c.petId, c.acc || "none", c.stage || 1, Boolean(c.isShiny)) || ""}
+                  </div>
+                  <strong class="ps-hc-name">${escapeHtml(String(c.name || "").split("—")[0].trim())}</strong>
+                  <small class="ps-hc-ab">${picked ? "✅ อยู่ในเด็ค" : "+ เลือกเข้าเด็ค"}</small>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </article>
+    `;
+
+    host.querySelector("#ps-db-auto")?.addEventListener("click", () => {
+      customDeckIds = [...catalog].sort(() => Math.random() - 0.5).slice(0, 12).map((c) => c.id);
+      storage.set(SNAP_DECK_KEY, customDeckIds);
+      renderSnap();
+    });
+    host.querySelector("#ps-db-clear")?.addEventListener("click", () => {
+      customDeckIds = [];
+      storage.set(SNAP_DECK_KEY, customDeckIds);
+      renderSnap();
+    });
+    host.querySelector("#ps-db-play")?.addEventListener("click", () => {
+      if (customDeckIds.length > 0 && customDeckIds.length < 12) {
+        toast("กรุณาเลือกให้ครบ 12 ใบ (หรือกดจัดอัตโนมัติ)!", "warn");
+        return;
+      }
+      storage.set(SNAP_DECK_KEY, customDeckIds);
+      showDeckBuilder = false;
+      startNewMatch();
+    });
+    host.querySelectorAll("[data-ps-pick]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.psPick;
+        if (customDeckIds.includes(id)) {
+          customDeckIds = customDeckIds.filter((x) => x !== id);
+        } else {
+          if (customDeckIds.length >= 12) {
+            toast("เด็คเต็ม 12 ใบแล้ว! กดใบที่เลือกไว้เพื่อเอาออกก่อน", "warn");
+            return;
+          }
+          customDeckIds.push(id);
+        }
+        storage.set(SNAP_DECK_KEY, customDeckIds);
+        renderSnap();
+      })
+    );
+  }
+
   function renderSnap() {
     const host = document.getElementById("arcade-panel-snap");
     if (!host) return;
+    if (showDeckBuilder) {
+      renderDeckBuilder(host);
+      return;
+    }
     if (!game) {
       startNewMatch();
       return;
@@ -311,6 +440,7 @@
             <span class="ps-stat-pill">🏆 ชนะ ${snapStats.wins} · 🧊 รวม ${snapStats.cubes}</span>
           </div>
           <div class="ps-actions-top">
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ps-deck-btn">🃏 จัดเด็ค (${customDeckIds.length === 12 ? "Custom" : "สุ่ม"})</button>
             <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="ps-snap-btn" ${game.playerSnapped || game.finished ? "disabled" : ""}>
               ${game.playerSnapped ? "🫰 SNAPPED!" : "🫰 SNAP! (×2)"}
             </button>
@@ -388,6 +518,10 @@
       </article>
     `;
 
+    host.querySelector("#ps-deck-btn")?.addEventListener("click", () => {
+      showDeckBuilder = true;
+      renderSnap();
+    });
     host.querySelector("#ps-snap-btn")?.addEventListener("click", triggerSnap);
     host.querySelector("#ps-new-btn")?.addEventListener("click", startNewMatch);
     host.querySelector("#ps-rematch-btn")?.addEventListener("click", startNewMatch);

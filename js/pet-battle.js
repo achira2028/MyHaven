@@ -424,7 +424,11 @@
     { id: "charizard", name: "Charizard", title: "🔥 ลิซาร์ดอน", arena: "sunset", stage: 3, levelOffset: 2, mult: 1.25, dust: 120, tokens: 1 },
     { id: "gengar", name: "Gengar", title: "👻 เก็งการ์", arena: "starlight", stage: 3, levelOffset: 3, mult: 1.32, dust: 150, tokens: 1 },
     { id: "mewtwo", name: "Mewtwo", title: "🟣 มิวทู", arena: "cyber", stage: 4, levelOffset: 4, mult: 1.42, dust: 220, tokens: 2 },
-    { id: "rayquaza", name: "Rayquaza", title: "🐉 เร็คควอซา", arena: "sakura", stage: 4, levelOffset: 5, mult: 1.52, dust: 300, tokens: 2 }
+    { id: "rayquaza", name: "Rayquaza", title: "🐉 เร็คควอซา", arena: "sakura", stage: 4, levelOffset: 5, mult: 1.52, dust: 300, tokens: 2 },
+    { id: "doctor-doom", name: "Doctor Doom", title: "💚 ด็อกเตอร์ดูม", arena: "cyber", stage: 5, levelOffset: 6, mult: 1.6, dust: 350, tokens: 3 },
+    { id: "goku", name: "Goku UI", title: "🥋 โกคูอัตนิยม", arena: "starlight", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
+    { id: "luffy", name: "Luffy Gear 5", title: "☀️ ลูฟี่เกียร์ 5", arena: "sunset", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 },
+    { id: "naruto", name: "Naruto Baryon", title: "🦊 นารูโตะแบริออน", arena: "sakura", stage: 5, levelOffset: 6, mult: 1.65, dust: 380, tokens: 3 }
   ];
 
   const BATTLE_ITEMS = [
@@ -1300,7 +1304,7 @@
         <div class="pb-v2-topbar">
           <div class="pb-v2-modes" role="tablist">
             <button type="button" class="pb-mode-tab ${battle.mode === "quick" ? "is-active" : ""}" data-pb-mode="quick">⚔️ 3v3 Battle</button>
-            <button type="button" class="pb-mode-tab ${battle.mode === "boss" ? "is-active" : ""}" data-pb-mode="boss">👹 Boss Raid (${stats.defeatedBosses.length}/4)</button>
+            <button type="button" class="pb-mode-tab ${battle.mode === "boss" ? "is-active" : ""}" data-pb-mode="boss">👹 Boss Raid (${stats.defeatedBosses.length}/${POKEMON_BOSSES.length})</button>
             <button type="button" class="pb-mode-tab ${battle.mode === "tower" ? "is-active" : ""}" data-pb-mode="tower">🗼 Tower (${stats.bestTowerFloor || 0}F)</button>
             <button type="button" class="pb-mode-tab ${battle.mode === "gym" ? "is-active" : ""}" data-pb-mode="gym">🏅 8 Gyms (${stats.badges.length}/8)</button>
           </div>

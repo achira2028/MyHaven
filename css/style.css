@@ -17444,3 +17444,47 @@ body.is-pin-locked {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== PET SNAP DECK BUILDER ==================== */
+.ps-curve-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+.ps-curve-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ps-curve-track {
+  width: 24px;
+  height: 44px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.22);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ps-curve-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #38bdf8, #6366f1);
+  border-radius: 6px;
+  transition: height 0.2s ease;
+}
+
+.ps-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
