@@ -3554,7 +3554,9 @@
     const rLower = (card.rarity || "N").toLowerCase();
     const stars = !locked ? (typeof overrideStars === "number" ? Math.max(1, Math.min(5, overrideStars)) : getCardStars(card.id)) : 1;
     const starClass = !locked && stars >= 3 ? `star-tier-${stars}` : "";
-    const isHolo = enableHolo && !locked && (card.rarity === "SR" || card.rarity === "SSR" || stars >= 3);
+    const foilMeta = !locked ? window.MyHavenHoloFoil?.getCardSkinMeta?.(card.id) : null;
+    const foilClass = foilMeta ? foilMeta.className : "";
+    const isHolo = enableHolo && !locked && (card.rarity === "SR" || card.rarity === "SSR" || stars >= 3 || Boolean(foilMeta));
     const safeImg = escapeHtml(card.image || "");
     const safeName = escapeHtml(card.name || "Photo Card");
     const safeSub = escapeHtml(card.subtitle || "");
@@ -3562,9 +3564,12 @@
       !locked && stars > 1
         ? `<span class="gacha-star-badge is-star-${stars}" title="Limit Break ระดับ ★${stars}">${stars === 5 ? "👑 ★5" : `★${stars}`}</span>`
         : "";
+    const foilBadgeHtml = foilMeta
+      ? `<span class="holo-foil-pill is-${foilMeta.id}" title="${escapeHtml(foilMeta.desc)}">${foilMeta.id === "gold" ? "👑 GOLD" : "✨ HOLO"}</span>`
+      : "";
 
     return `
-      <div class="gacha-art-frame rarity-${rLower} ${starClass} ${locked ? "is-locked" : ""} ${!safeImg ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
+      <div class="gacha-art-frame rarity-${rLower} ${starClass} ${foilClass} ${locked ? "is-locked" : ""} ${!safeImg ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
         <div class="gacha-card-fallback rarity-${rLower}" aria-hidden="true">
           <span class="gacha-fb-sparkle">✦</span>
           <span class="gacha-fb-rarity">${escapeHtml(card.rarity)}</span>
@@ -3587,6 +3592,7 @@
         ${locked ? `<div class="gacha-lock-overlay"><span class="gacha-lock-pill">🔒 ล็อกอยู่</span></div>` : ""}
         <span class="gacha-rarity-badge rarity-${rLower}">${escapeHtml(card.rarity)}</span>
         ${starBadgeHtml}
+        ${foilBadgeHtml}
       </div>
     `;
   }
@@ -3847,6 +3853,17 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     bindHoloTilt(modal);
+    window.MyHavenHoloFoil?.bindInteractiveFoil?.(modal);
+    modal.querySelectorAll("[data-holo-upgrade]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const ok = window.MyHavenHoloFoil?.upgradeCardSkin?.(btn.dataset.holoCard, btn.dataset.holoUpgrade);
+        if (ok) {
+          openCardModal(btn.dataset.holoCard);
+          renderGachaView();
+        }
+      });
+    });
     const close = () => {
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
@@ -3923,6 +3940,7 @@
         </div>
 
         ${limitBreakHtml}
+        ${window.MyHavenHoloFoil ? window.MyHavenHoloFoil.renderModalSkinSection(card.id) : ""}
 
         <div class="gacha-preview-actions" style="flex-wrap:wrap;">
           <button type="button" class="btn-pill ${isFav ? "btn-gacha-lime" : "btn-ghost"} btn-sm" id="gacha-modal-fav-btn" style="flex:1;">
@@ -3949,6 +3967,17 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     bindHoloTilt(modal);
+    window.MyHavenHoloFoil?.bindInteractiveFoil?.(modal);
+    modal.querySelectorAll("[data-holo-upgrade]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const ok = window.MyHavenHoloFoil?.upgradeCardSkin?.(btn.dataset.holoCard, btn.dataset.holoUpgrade);
+        if (ok) {
+          openCardModal(btn.dataset.holoCard);
+          renderGachaView();
+        }
+      });
+    });
 
     const close = () => {
       modal.classList.remove("is-open");
@@ -5719,6 +5748,17 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     bindHoloTilt(modal);
+    window.MyHavenHoloFoil?.bindInteractiveFoil?.(modal);
+    modal.querySelectorAll("[data-holo-upgrade]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const ok = window.MyHavenHoloFoil?.upgradeCardSkin?.(btn.dataset.holoCard, btn.dataset.holoUpgrade);
+        if (ok) {
+          openCardModal(btn.dataset.holoCard);
+          renderGachaView();
+        }
+      });
+    });
 
     const close = () => {
       modal.classList.remove("is-open");

@@ -1619,7 +1619,20 @@
   /* =========================================================
      PHOTO CARD GAME ARENA SHELL & INITIALIZATION
      ========================================================= */
-  const VALID_CARD_SUBTABS = ["clash", "hilo", "blackjack", "memory", "multiplayer"];
+  const VALID_CARD_SUBTABS = [
+    "clash",
+    "hilo",
+    "blackjack",
+    "memory",
+    "multiplayer",
+    "crash",
+    "slot",
+    "sicbo",
+    "derby",
+    "rhythm",
+    "raid",
+    "stocks"
+  ];
 
   function switchArcadeSubtab(subtab) {
     const target = VALID_CARD_SUBTABS.includes(subtab) ? subtab : "clash";
@@ -1638,6 +1651,19 @@
       else if (target === "blackjack") CG.renderBlackjack();
       else if (target === "memory") CG.renderMemory();
     }
+    const SG = window.MyHavenStardustGames;
+    if (SG) {
+      if (target === "crash") SG.renderCrash();
+      else if (target === "slot") SG.renderSlot();
+      else if (target === "sicbo") SG.renderSicBo();
+      else if (target === "derby") SG.renderDerby();
+      else if (target === "rhythm") SG.renderRhythm();
+    }
+    const RM = window.MyHavenRaidMarket;
+    if (RM) {
+      if (target === "raid") RM.renderRaid();
+      else if (target === "stocks") RM.renderStocks();
+    }
     if (target === "multiplayer") renderMultiplayerPanel();
   }
 
@@ -1655,6 +1681,13 @@
           <button type="button" class="pill-chip is-active" data-arcade-subtab="clash">⚔️ Card Clash 3v3</button>
           <button type="button" class="pill-chip" data-arcade-subtab="hilo">🔥 Higher / Lower</button>
           <button type="button" class="pill-chip" data-arcade-subtab="blackjack">🃏 Card 21</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="crash">🚀 Rocket Crash</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="slot">🎰 Idol Slot</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="sicbo">🎯 Hi-Lo Dice</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="derby">🏇 Idol Derby</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="rhythm">🕹️ Rhythm Beat</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="raid">🦖 Raid Boss</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="stocks">📈 Card Stocks</button>
           <button type="button" class="pill-chip" data-arcade-subtab="memory">🧠 Memory Flip</button>
           <button type="button" class="pill-chip" data-arcade-subtab="multiplayer">👥 2P Card Duel</button>
         </div>
@@ -1670,6 +1703,34 @@
 
       <div id="arcade-panel-blackjack" class="arcade-panel">
         <div id="cg-bj-root"></div>
+      </div>
+
+      <div id="arcade-panel-crash" class="arcade-panel">
+        <div id="sg-crash-root"></div>
+      </div>
+
+      <div id="arcade-panel-slot" class="arcade-panel">
+        <div id="sg-slot-root"></div>
+      </div>
+
+      <div id="arcade-panel-sicbo" class="arcade-panel">
+        <div id="sg-sicbo-root"></div>
+      </div>
+
+      <div id="arcade-panel-derby" class="arcade-panel">
+        <div id="sg-derby-root"></div>
+      </div>
+
+      <div id="arcade-panel-rhythm" class="arcade-panel">
+        <div id="sg-rhythm-root"></div>
+      </div>
+
+      <div id="arcade-panel-raid" class="arcade-panel">
+        <div id="rm-raid-root"></div>
+      </div>
+
+      <div id="arcade-panel-stocks" class="arcade-panel">
+        <div id="rm-stocks-root"></div>
       </div>
 
       <div id="arcade-panel-memory" class="arcade-panel">
