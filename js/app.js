@@ -300,138 +300,115 @@
     }
 
     function renderAuthBody(user) {
+      const pinApi = window.MyHavenPinAuth;
+      const nickname = pinApi?.getNickname?.() || storage.get("myhaven_player_name", "MyHaven");
+      const displayName = (nickname && nickname !== "MyHaven" ? nickname : user?.displayName || (user?.email ? user.email.split("@")[0] : "MyHaven"));
+
       if (navLabel) {
-        if (user) {
-          const shortName = user.displayName || (user.email ? user.email.split("@")[0] : "Guest");
-          navLabel.textContent = shortName.slice(0, 12);
-        } else {
-          navLabel.textContent = "Account";
-        }
+        navLabel.textContent = displayName.slice(0, 12);
       }
 
-      if (!FB || !FB.auth) {
-        body.innerHTML = `
-          <p class="view-subtitle" style="margin-bottom:10px;">
-            ยังไม่ได้เชื่อมต่อ Firebase Auth หรืออยู่ในโหมดออฟไลน์ — สามารถใช้งานฟีเจอร์ localStorage ได้ตามปกติ
-          </p>
-        `;
-        return;
-      }
+      const adminApi = window.MyHavenAdmin;
+      const isAdminUser = Boolean(user && adminApi && adminApi.isAdmin(user));
+      const canBootstrap = Boolean(user && adminApi && adminApi.canBootstrapAdmin(user));
+      const hasCloud = Boolean(user && FB?.isConfigured);
 
-      if (user) {
-        const authorized = FB.isAuthorizedUser(user);
-        const adminApi = window.MyHavenAdmin;
-        const isAdminUser = Boolean(adminApi && adminApi.isAdmin(user));
-        const canBootstrap = Boolean(adminApi && adminApi.canBootstrapAdmin(user));
-
-        body.innerHTML = `
-          <div class="auth-user-box">
-            <div style="font-weight:800;font-size:1rem;">${escapeHtml(user.displayName || user.email || "ผู้ใช้โหมด Guest")}</div>
-            <div class="view-subtitle" style="font-size:0.8rem;margin:2px 0 8px;">UID: <code>${escapeHtml(user.uid)}</code></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span class="count-pill" style="background:${authorized ? "var(--lime-soft)" : "var(--peach-soft)"};color:${authorized ? "var(--lime)" : "var(--peach)"};">
-                ${authorized ? "✓ ได้รับสิทธิ์เข้าถึงพื้นที่ส่วนตัว" : "⚠️ ไม่อยู่ใน Allowlist"}
+      body.innerHTML = `
+        <div class="auth-user-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="font-weight:800;font-size:1.02rem;">🔐 ${escapeHtml(displayName)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="count-pill" style="background:var(--lime-soft);color:var(--lime);">
+                ${hasCloud ? "☁️ ซิงก์ Cloud อัตโนมัติ" : "💾 โหมดในเครื่อง"}
               </span>
               ${isAdminUser ? `<span class="count-pill" style="background:rgba(244,63,94,0.14);color:#e11d48;">🛡️ Admin</span>` : ""}
             </div>
           </div>
+          ${user ? `<div class="view-subtitle" style="font-size:0.76rem;margin:6px 0 0;">Cloud ID: <code>${escapeHtml(user.uid)}</code></div>` : ""}
+        </div>
+
+        <form id="pin-profile-name-form" style="display:flex;gap:8px;margin:12px 0;">
+          <input id="pin-profile-name-input" class="field-input" type="text" maxlength="24" placeholder="ชื่อเล่นของคุณ" value="${escapeHtml(displayName)}" required />
+          <button type="submit" class="btn-pill btn-ink btn-sm">บันทึกชื่อ</button>
+        </form>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn-pill btn-violet btn-full" id="auth-lock-now-btn">🔒 ล็อกหน้าจอทันที (PIN Lock)</button>
+          <button type="button" class="btn-pill btn-outline btn-full btn-sm" id="auth-change-pin-btn">🔑 เปลี่ยนรหัส PIN ส่วนตัว</button>
           ${
             isAdminUser
-              ? `<div style="margin:12px 0;"><button type="button" class="btn-pill btn-violet btn-full btn-sm" id="auth-open-admin-btn">🛡️ เปิดหน้า Admin Control Center</button></div>`
+              ? `<button type="button" class="btn-pill btn-lime btn-full btn-sm" id="auth-open-admin-btn">🛡️ เปิดหน้า Admin Control Center</button>`
               : canBootstrap
-                ? `<div class="admin-bootstrap-box">
-                    <div style="font-weight:700;font-size:0.86rem;margin-bottom:4px;">🛡️ ยังไม่มีแอดมินในระบบ</div>
-                    <p class="helper-hint" style="margin:0 0 10px;">คุณสามารถตั้งค่าบัญชีนี้เป็น Admin คนแรกได้ทันที (หลังตั้งแล้วจะมีเพียงแอดมินที่เพิ่มสิทธิ์ให้คนอื่นได้)</p>
-                    <button type="button" class="btn-pill btn-ink btn-full btn-sm" id="auth-bootstrap-admin-btn">ตั้งบัญชีนี้เป็น Admin คนแรก</button>
-                  </div>`
-                : ""
+              ? `<button type="button" class="btn-pill btn-ink btn-full btn-sm" id="auth-bootstrap-admin-btn">🛡️ ตั้งบัญชีนี้เป็น Admin คนแรก</button>`
+              : ""
           }
-          <p class="helper-hint" style="margin:10px 0 14px;">
-            คัดลอก UID ด้านบนไปใส่ใน <code>database.rules.json</code> / <code>storage.rules</code> เพื่อล็อกสิทธิ์เฉพาะบัญชีของคุณได้
-          </p>
-          <button type="button" class="btn-pill btn-ghost btn-full" id="auth-signout-btn">ออกจากระบบ</button>
-        `;
-        body.querySelector("#auth-open-admin-btn")?.addEventListener("click", () => {
-          closeModal();
-          switchTab("admin");
-          window.MyHavenAdmin?.render?.();
-        });
-        body.querySelector("#auth-bootstrap-admin-btn")?.addEventListener("click", async () => {
-          const ok = await window.MyHavenAdmin?.bootstrapFirstAdmin?.();
-          if (ok) renderAuthBody(user);
-        });
-        body.querySelector("#auth-signout-btn")?.addEventListener("click", async () => {
-          await FB.signOut();
-          toast("ออกจากระบบแล้ว");
-        });
-        return;
-      }
-
-      body.innerHTML = `
-        <p class="view-subtitle" style="margin-bottom:12px;">
-          เข้าสู่ระบบเพื่อยืนยันตัวตนตาม Security Rules ของ Firebase (Realtime Database & Storage)
-        </p>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-          <button type="button" class="btn-pill btn-violet btn-full" id="auth-google-btn">เข้าสู่ระบบด้วย Google</button>
-          <button type="button" class="btn-pill btn-lime btn-full" id="auth-anon-btn">เข้าสู่ระบบแบบ Guest (Anonymous)</button>
         </div>
-        <form id="auth-email-form" style="display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px dashed var(--border-soft);">
-          <input id="auth-email" class="field-input" type="email" placeholder="อีเมล" required />
-          <input id="auth-pass" class="field-input" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" minlength="6" required />
-          <div style="display:flex;gap:8px;">
-            <button type="submit" class="btn-pill btn-dark btn-sm" style="flex:1;">ล็อกอิน Email</button>
-            <button type="button" class="btn-pill btn-ghost btn-sm" id="auth-signup-btn" style="flex:1;">สมัครใหม่</button>
+
+        <details class="pin-cloud-details">
+          <summary>☁️ ตัวเลือกซิงก์ข้ามเครื่อง (เผื่อเปิดบนมือถือ/คอมอีกเครื่อง)</summary>
+          <div style="padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <p class="helper-hint" style="margin:0;">
+              ${
+                user && !user.isAnonymous
+                  ? `เชื่อมต่ออยู่กับบัญชี: <strong>${escapeHtml(user.email || user.displayName || "Google")}</strong>`
+                  : "ระบบซิงก์เบื้องหลังอัตโนมัติอยู่แล้ว แต่ถ้าอยากดึงข้อมูลการ์ดไปเล่นบนอุปกรณ์อื่น สามารถเชื่อมบัญชี Google ได้"
+              }
+            </p>
+            ${
+              !user || user.isAnonymous
+                ? `<button type="button" class="btn-pill btn-ghost btn-full btn-sm" id="auth-link-google-btn">เชื่อมบัญชี Google สำหรับซิงก์ข้ามเครื่อง</button>`
+                : `<button type="button" class="btn-pill btn-ghost btn-full btn-sm" id="auth-signout-cloud-btn">ตัดการเชื่อมต่อบัญชี Google</button>`
+            }
           </div>
-        </form>
+        </details>
       `;
 
-      body.querySelector("#auth-google-btn")?.addEventListener("click", async () => {
+      body.querySelector("#pin-profile-name-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = body.querySelector("#pin-profile-name-input").value.trim();
+        if (pinApi?.updateNickname?.(val)) {
+          toast(`บันทึกชื่อ "${val}" เรียบร้อย!`, "success");
+          renderAuthBody(user);
+        }
+      });
+
+      body.querySelector("#auth-lock-now-btn")?.addEventListener("click", () => {
+        closeModal();
+        pinApi?.lockNow?.();
+      });
+
+      body.querySelector("#auth-change-pin-btn")?.addEventListener("click", () => {
+        closeModal();
+        pinApi?.startChangePin?.();
+      });
+
+      body.querySelector("#auth-open-admin-btn")?.addEventListener("click", () => {
+        closeModal();
+        switchTab("admin");
+        window.MyHavenAdmin?.render?.();
+      });
+
+      body.querySelector("#auth-bootstrap-admin-btn")?.addEventListener("click", async () => {
+        const ok = await window.MyHavenAdmin?.bootstrapFirstAdmin?.();
+        if (ok) renderAuthBody(user);
+      });
+
+      body.querySelector("#auth-link-google-btn")?.addEventListener("click", async () => {
+        if (!FB) return;
         try {
           await FB.signInWithGoogle();
-          toast("เข้าสู่ระบบด้วย Google สำเร็จ!", "success");
-          closeModal();
+          toast("เชื่อมต่อบัญชี Google สำเร็จ! ข้อมูลจะซิงก์ข้ามเครื่องอัตโนมัติ", "success");
+          renderAuthBody(FB.getCurrentUser());
         } catch (err) {
-          toast(`ล็อกอินไม่สำเร็จ: ${err.code || err.message} (ต้องเปิด Google Provider ใน Firebase Auth)`, "warn");
+          toast(`เชื่อมต่อไม่สำเร็จ: ${err.code || err.message}`, "warn");
         }
       });
 
-      body.querySelector("#auth-anon-btn")?.addEventListener("click", async () => {
-        try {
-          await FB.signInAnonymously();
-          toast("เข้าสู่ระบบแบบ Guest สำเร็จ!", "success");
-          closeModal();
-        } catch (err) {
-          toast(`ไม่สำเร็จ: ${err.code || err.message} (ต้องเปิด Anonymous ใน Firebase Auth)`, "warn");
-        }
-      });
-
-      body.querySelector("#auth-email-form")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = body.querySelector("#auth-email").value.trim();
-        const pass = body.querySelector("#auth-pass").value;
-        try {
-          await FB.signInWithEmail(email, pass);
-          toast("เข้าสู่ระบบสำเร็จ!", "success");
-          closeModal();
-        } catch (err) {
-          toast(`ล็อกอินไม่สำเร็จ: ${err.code || err.message}`, "warn");
-        }
-      });
-
-      body.querySelector("#auth-signup-btn")?.addEventListener("click", async () => {
-        const email = body.querySelector("#auth-email").value.trim();
-        const pass = body.querySelector("#auth-pass").value;
-        if (!email || pass.length < 6) {
-          toast("กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษร", "warn");
-          return;
-        }
-        try {
-          await FB.signUpWithEmail(email, pass);
-          toast("สมัครสมาชิกและเข้าสู่ระบบแล้ว!", "success");
-          closeModal();
-        } catch (err) {
-          toast(`สมัครไม่สำเร็จ: ${err.code || err.message}`, "warn");
-        }
+      body.querySelector("#auth-signout-cloud-btn")?.addEventListener("click", async () => {
+        if (!FB) return;
+        await FB.signOut();
+        toast("ตัดการเชื่อมต่อบัญชี Google แล้ว", "info");
+        pinApi?.ensureBackgroundFirebaseSync?.();
       });
     }
 
@@ -449,6 +426,9 @@
     if (FB && typeof FB.onAuthStateChanged === "function") {
       FB.onAuthStateChanged((user) => renderAuthBody(user));
     }
+    window.addEventListener("myhaven:pinchange", () => {
+      renderAuthBody(FB && FB.getCurrentUser ? FB.getCurrentUser() : null);
+    });
     window.addEventListener("myhaven:adminchange", () => {
       if (backdrop.classList.contains("is-open")) {
         renderAuthBody(FB && FB.getCurrentUser ? FB.getCurrentUser() : null);

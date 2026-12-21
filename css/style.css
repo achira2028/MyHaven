@@ -11119,3 +11119,209 @@ a,
     font-size: 2.3rem;
   }
 }
+
+/* ==================== PIN LOCK SCREEN ==================== */
+body.is-pin-locked {
+  overflow: hidden;
+}
+
+.pin-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 20% 15%, rgba(139, 92, 246, 0.25), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.22), transparent 50%),
+    rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.pin-lock-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pin-lock-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px 22px;
+  border-radius: 26px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.2));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pin-lock-card.is-shaking {
+  animation: pinShake 0.36s ease;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.pin-brand-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-brand-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(245, 158, 11, 0.18));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.pin-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-violet, #7c3aed);
+}
+
+.pin-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.pin-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.pin-name-wrap {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.pin-name-input {
+  text-align: center;
+  font-weight: 600;
+}
+
+.pin-len-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.pin-dots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 0 4px;
+  min-height: 20px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong, rgba(148, 163, 184, 0.65));
+  background: transparent;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.pin-dot.is-filled {
+  background: var(--accent-violet, #7c3aed);
+  border-color: var(--accent-violet, #7c3aed);
+  transform: scale(1.14);
+}
+
+.pin-dot.is-error {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.pin-status {
+  min-height: 18px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+}
+
+.pin-status.is-error {
+  color: #ef4444;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 264px;
+  margin-top: 4px;
+}
+
+.pin-key {
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  color: var(--text-main, #18181b);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.1s ease, background 0.14s ease;
+}
+
+.pin-key:hover {
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.pin-key:active {
+  transform: scale(0.94);
+  background: var(--accent-violet, #7c3aed);
+  color: #fff;
+}
+
+.pin-key.is-util {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+}
+
+.pin-footer-links {
+  margin-top: 4px;
+  min-height: 22px;
+}
+
+.pin-cloud-details {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  border: 1px dashed var(--border-soft, rgba(0, 0, 0, 0.12));
+  font-size: 0.82rem;
+}
+
+.pin-cloud-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+}
