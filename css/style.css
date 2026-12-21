@@ -16517,3 +16517,134 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== BATTLE TOWER 2.0 BAR & RELIC PICKER ==================== */
+.pb-tower-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(245, 158, 11, 0.12));
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.pb-tower-left,
+.pb-tower-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pb-tower-floor-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #4c1d95;
+  color: #fde68a;
+  letter-spacing: 0.02em;
+}
+
+.pb-tower-floor-pill.is-boss {
+  background: linear-gradient(135deg, #b91c1c, #ea580c);
+  color: #fff;
+}
+
+.pb-tower-floor-pill.is-mega {
+  background: linear-gradient(135deg, #f59e0b, #db2777, #7c3aed);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.pb-tower-jump {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+}
+
+.pb-relic-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--text-main);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.pb-milestone-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+[data-theme="dark"] .pb-milestone-pill {
+  color: #fde68a;
+}
+
+.pb-relic-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(139, 92, 246, 0.12), rgba(245, 158, 11, 0.1));
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  height: 100%;
+  justify-content: center;
+}
+
+.pb-relic-head {
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.pb-relic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.pb-relic-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pb-relic-card:hover {
+  transform: translateY(-2px);
+  border-color: #f59e0b;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+}
+
+.pb-relic-ico {
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.pb-relic-card strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.pb-relic-card small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}

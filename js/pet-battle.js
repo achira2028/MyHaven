@@ -344,6 +344,33 @@
     { id: "gym8", badge: "👑", name: "Champion League", leader: "Grand Master", arena: "cyber", team: ["sky-dragon", "boba-shiba", "cosmic-slime"], stage: 4, mult: 1.35, dust: 350, tokens: 3 }
   ];
 
+  const TOWER_RELICS = [
+    { id: "atk", icon: "⚔️", name: "ดาบเพลิงหอคอย", desc: "ATK ทั้งทีม +18% ตลอดการไต่", apply: (t, r) => { r.atkPct += 18; } },
+    { id: "def", icon: "🛡️", name: "โล่ไททัน", desc: "DEF ทั้งทีม +20% ตลอดการไต่", apply: (t, r) => { r.defPct += 20; } },
+    { id: "heal", icon: "💖", name: "น้ำพุศักดิ์สิทธิ์", desc: "ฮีลทั้งทีม +60% HP & ชุบตัวหมดแรง 40%", apply: (t) => {
+      t.forEach((p) => {
+        if (p.hp <= 0) p.hp = Math.round(p.maxHp * 0.4);
+        else p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.6));
+        p.status = null;
+      });
+    }},
+    { id: "crit", icon: "💥", name: "ตาเหยี่ยวสังหาร", desc: "โอกาส CRIT +20% ตลอดการไต่", apply: (t, r) => { r.critPct += 20; } },
+    { id: "sp", icon: "⚡", name: "แกนพลังงาน SP", desc: "เริ่มชั้นหน้า SP 100% เต็มทุกตัว!", apply: (t) => { t.forEach((p) => { if (p.hp > 0) p.sp = 100; }); } },
+    { id: "vamp", icon: "🩸", name: "เขี้ยวดูดเลือด", desc: "ทุกสกิลดูดเลือด +12% ตลอดการไต่", apply: (t, r) => { r.lifestealPct += 12; } }
+  ];
+
+  const TOWER_MILESTONES = [
+    { floor: 5, tokens: 2, dust: 150, exp: 80, title: "ผู้พิชิตชั้น 5" },
+    { floor: 10, tokens: 4, dust: 300, exp: 150, title: "ราชาหอคอยชั้น 10" },
+    { floor: 15, tokens: 5, dust: 450, exp: 220, title: "จอมยุทธ์ชั้น 15" },
+    { floor: 20, tokens: 8, dust: 650, exp: 320, title: "ตำนานชั้น 20" },
+    { floor: 30, tokens: 12, dust: 1000, exp: 500, title: "มหาเทพชั้น 30" },
+    { floor: 50, tokens: 20, dust: 2000, exp: 900, title: "จักรพรรดิหอคอย 50F" },
+    { floor: 100, tokens: 50, dust: 5000, exp: 2000, title: "พระเจ้าแห่งหอคอย 100F" }
+  ];
+
+  const MEGA_BOSS_POOL = ["charizard", "gengar", "mewtwo", "rayquaza", "solar-phoenix", "abyssal-fenrir", "doctor-doom", "goku", "luffy", "naruto", "thor", "iron-man"];
+
   let stats = storage.get(BATTLE_STATS_KEY, {
     wins: 0,
     losses: 0,
@@ -351,10 +378,12 @@
     bestStreak: 0,
     bestTowerFloor: 0,
     badges: [],
-    defeatedBosses: []
+    defeatedBosses: [],
+    towerMilestonesClaimed: []
   });
   if (!Array.isArray(stats.badges)) stats.badges = [];
   if (!Array.isArray(stats.defeatedBosses)) stats.defeatedBosses = [];
+  if (!Array.isArray(stats.towerMilestonesClaimed)) stats.towerMilestonesClaimed = [];
 
   /* ==================== 8-BIT CHIPTUNE BATTLE BGM ==================== */
   let bgmEnabled = false;
@@ -415,6 +444,9 @@
     mode: "quick", // quick | tower | gym | boss
     consoleTab: "fight", // fight | party | bag
     autoBattle: false,
+    towerAutoClimb: false,
+    towerRelics: { atkPct: 0, defPct: 0, critPct: 0, lifestealPct: 0 },
+    towerRelicChoices: [],
     arenaId: "sakura",
     gymId: "gym1",
     bossId: "charizard",
@@ -487,7 +519,7 @@
     });
   }
 
-  function startBattle(modeOverride = null, keepTowerTeam = false) {
+  function startBattle(modeOverride = null, keepTowerTeam = false, startFloorOverride = null) {
     if (modeOverride) battle.mode = modeOverride;
     const allIds = Object.keys(PET_SKILLS);
     const playerTeam = keepTowerTeam && battle.playerTeam.length > 0 ? battle.playerTeam : buildPlayerSquad();
@@ -495,16 +527,29 @@
     let enemyTeam = [];
 
     if (battle.mode === "tower") {
-      if (!keepTowerTeam) battle.towerFloor = 1;
+      if (!keepTowerTeam) {
+        battle.towerFloor = Math.max(1, Number(startFloorOverride) || 1);
+        battle.towerRelics = { atkPct: 0, defPct: 0, critPct: 0, lifestealPct: 0 };
+      }
+      battle.towerRelicChoices = [];
       const fl = battle.towerFloor;
+      const isMegaBoss = fl % 10 === 0;
       const isBossFloor = fl % 5 === 0;
-      const count = isBossFloor ? 3 : fl >= 3 ? 2 : 1;
-      const eStage = Math.min(4, 1 + Math.floor((fl - 1) / 3));
-      const mult = 0.8 + fl * 0.08 + (isBossFloor ? 0.14 : 0);
+      const count = isMegaBoss ? 1 : isBossFloor ? 3 : fl >= 3 ? 2 : 1;
+      const eStage = isMegaBoss ? Math.min(5, 3 + Math.floor(fl / 10)) : Math.min(4, 1 + Math.floor((fl - 1) / 3));
+      const mult = 0.8 + fl * 0.08 + (isMegaBoss ? 0.25 : isBossFloor ? 0.14 : 0);
       battle.arenaId = ARENAS[(fl - 1) % ARENAS.length].id;
-      for (let i = 0; i < count; i++) {
-        const pid = allIds[Math.floor(Math.random() * allIds.length)];
-        enemyTeam.push(buildFighter(pid, Math.max(1, baseLvl + Math.floor(fl / 2) - 1), eStage, mult, isBossFloor && i === 0));
+      if (isMegaBoss) {
+        const bossId = MEGA_BOSS_POOL[Math.floor((fl / 10 - 1) % MEGA_BOSS_POOL.length)];
+        const mega = buildFighter(bossId, Math.max(5, baseLvl + Math.floor(fl / 2)), eStage, mult, true);
+        mega.maxHp = Math.round(mega.maxHp * 1.6);
+        mega.hp = mega.maxHp;
+        enemyTeam.push(mega);
+      } else {
+        for (let i = 0; i < count; i++) {
+          const pid = allIds[Math.floor(Math.random() * allIds.length)];
+          enemyTeam.push(buildFighter(pid, Math.max(1, baseLvl + Math.floor(fl / 2) - 1), eStage, mult, isBossFloor && i === 0));
+        }
       }
     } else if (battle.mode === "boss") {
       const boss = POKEMON_BOSSES.find((b) => b.id === battle.bossId) || POKEMON_BOSSES[0];
@@ -661,11 +706,15 @@
     const atkType = PET_SKILLS[atkF.petId]?.typeKey || "fairy";
     const defType = PET_SKILLS[defF.petId]?.typeKey || "fairy";
     const typeMult = getTypeMultiplier(atkType, defType);
-    const atkVal = atkF.atk * (atkF.atkBuff ? 1.3 : 1.0);
+    const relicAtk = battle.mode === "tower" && attackerSide === "player" ? 1 + (battle.towerRelics.atkPct || 0) / 100 : 1;
+    const relicDef = battle.mode === "tower" && defSide === "player" ? 1 + (battle.towerRelics.defPct || 0) / 100 : 1;
+    const relicCrit = battle.mode === "tower" && attackerSide === "player" ? (battle.towerRelics.critPct || 0) / 100 : 0;
+    const relicVamp = battle.mode === "tower" && attackerSide === "player" ? (battle.towerRelics.lifestealPct || 0) / 100 : 0;
+    const atkVal = atkF.atk * relicAtk * (atkF.atkBuff ? 1.3 : 1.0);
     const defMit = defF.defBuff ? 0.65 : 1.0;
-    const isCrit = atkF.critGuaranteed || Math.random() < 0.16 + (move.critBonus || 0) + (move.isUlt ? 0.25 : 0);
+    const isCrit = atkF.critGuaranteed || Math.random() < 0.16 + relicCrit + (move.critBonus || 0) + (move.isUlt ? 0.25 : 0);
     const variance = 0.92 + Math.random() * 0.16;
-    const rawDmg = Math.max(18, (atkVal * (move.power || 1) - defF.def * 0.32) * defMit * typeMult * variance);
+    const rawDmg = Math.max(18, (atkVal * (move.power || 1) - defF.def * relicDef * 0.32) * defMit * typeMult * variance);
     const finalDmg = Math.max(14, Math.round(rawDmg * (isCrit ? 1.55 : 1.0)));
 
     defF.hp = Math.max(0, defF.hp - finalDmg);
@@ -691,8 +740,9 @@
       );
     }, 130);
 
-    if (move.lifesteal) {
-      const drain = Math.max(8, Math.round(finalDmg * move.lifesteal));
+    const totalLifesteal = (move.lifesteal || 0) + relicVamp;
+    if (totalLifesteal > 0) {
+      const drain = Math.max(8, Math.round(finalDmg * totalLifesteal));
       atkF.hp = Math.min(atkF.maxHp, atkF.hp + drain);
       setTimeout(() => spawnFloatText(attackerSide, `+${drain}`, "is-heal"), 220);
     }
@@ -848,16 +898,41 @@
         const fl = battle.towerFloor;
         stats.bestTowerFloor = Math.max(stats.bestTowerFloor || 0, fl);
         const dust = 30 + fl * 12;
-        const tokens = fl % 5 === 0 ? 2 : fl % 2 === 0 ? 1 : 0;
+        const tokens = fl % 10 === 0 ? 3 : fl % 5 === 0 ? 2 : fl % 2 === 0 ? 1 : 0;
         window.MyHavenPetRoom?.grantBattleExp?.(35 + fl * 8);
         if (tokens > 0) window.MyHavenGacha?.earnArcadeReward?.(tokens, dust, `Battle Tower ชั้น ${fl}`);
         else window.MyHavenGacha?.addStardust?.(dust, `🗼 ผ่าน Battle Tower ชั้น ${fl}`, { sfx: "SR" });
+
+        // Check Milestone First-Clear Bonus
+        const ms = TOWER_MILESTONES.find((m) => m.floor === fl);
+        let msNote = "";
+        if (ms && !stats.towerMilestonesClaimed.includes(fl)) {
+          stats.towerMilestonesClaimed.push(fl);
+          window.MyHavenPetRoom?.grantBattleExp?.(ms.exp);
+          window.MyHavenGacha?.earnArcadeReward?.(ms.tokens, ms.dust, `🏆 Milestone ${ms.title}!`);
+          toast(`🏆 ปลดล็อก Milestone ชั้น ${fl}! รับโบนัส +${ms.tokens} ✦ · +${ms.dust} ✧`, "success");
+          msNote = ` · 🎁 โบนัส Milestone +${ms.tokens}✦ +${ms.dust}✧!`;
+        }
+
         // Heal 25% HP between tower floors
         battle.playerTeam.forEach((p) => {
           if (p.hp > 0) p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.25));
           p.status = null;
         });
-        battle.logs = [`🏆 ผ่านหอคอยชั้น ${fl}! ทีมฟื้น 25% HP · รับ +${dust} ✧${tokens ? ` · +${tokens} ✦` : ""}`, ...battle.logs].slice(0, 7);
+
+        // Roll 3 random Tower Relics to choose from!
+        battle.towerRelicChoices = [...TOWER_RELICS].sort(() => Math.random() - 0.5).slice(0, 3);
+        battle.logs = [`🏆 ผ่านหอคอยชั้น ${fl}! ทีมฟื้น 25% HP · รับ +${dust} ✧${tokens ? ` · +${tokens} ✦` : ""}${msNote}`, ...battle.logs].slice(0, 7);
+
+        if (battle.autoBattle && battle.towerAutoClimb) {
+          setTimeout(() => {
+            if (battle.mode !== "tower" || !battle.finished || battle.winner !== "player" || !battle.towerAutoClimb) return;
+            const lowHp = battle.playerTeam.some((p) => p.hp < p.maxHp * 0.55);
+            const healChoice = battle.towerRelicChoices.find((r) => r.id === "heal");
+            const picked = (lowHp && healChoice) ? healChoice : battle.towerRelicChoices[0];
+            if (picked) pickTowerRelicAndClimb(picked.id);
+          }, 950);
+        }
       } else if (battle.mode === "boss") {
         const boss = POKEMON_BOSSES.find((b) => b.id === battle.bossId) || POKEMON_BOSSES[0];
         const firstClear = !stats.defeatedBosses.includes(boss.id);
@@ -925,6 +1000,19 @@
     if (logBox) logBox.innerHTML = battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("");
     const liveAnn = document.getElementById("pb-live-announcer");
     if (liveAnn && battle.logs[0]) liveAnn.textContent = battle.logs[0];
+  }
+
+  function pickTowerRelicAndClimb(relicId) {
+    const relic = TOWER_RELICS.find((r) => r.id === relicId);
+    if (relic) {
+      relic.apply(battle.playerTeam, battle.towerRelics);
+      toast(`✨ รับพร: ${relic.icon} ${relic.name}!`, "success");
+    }
+    battle.towerFloor += 1;
+    startBattle("tower", true);
+    if (battle.autoBattle) {
+      setTimeout(runAutoBattleStep, 520);
+    }
   }
 
   function renderTeamBalls(team, activeIdx) {
@@ -1127,6 +1215,45 @@
           </div>
         </div>
 
+        <!-- Battle Tower 2.0 Control Strip (compact single row) -->
+        ${
+          battle.mode === "tower"
+            ? (() => {
+                const fl = battle.towerFloor;
+                const best = stats.bestTowerFloor || 0;
+                const checkpoints = [1];
+                for (let c = 5; c <= best; c += 5) checkpoints.push(c);
+                const nextMs = TOWER_MILESTONES.find((m) => !stats.towerMilestonesClaimed.includes(m.floor)) || TOWER_MILESTONES[TOWER_MILESTONES.length - 1];
+                const r = battle.towerRelics;
+                const relicChips = [
+                  r.atkPct ? `⚔️+${r.atkPct}%` : "",
+                  r.defPct ? `🛡️+${r.defPct}%` : "",
+                  r.critPct ? `💥+${r.critPct}%` : "",
+                  r.lifestealPct ? `🩸+${r.lifestealPct}%` : ""
+                ].filter(Boolean);
+                return `
+                  <div class="pb-tower-bar">
+                    <div class="pb-tower-left">
+                      <span class="pb-tower-floor-pill ${fl % 10 === 0 ? "is-mega" : fl % 5 === 0 ? "is-boss" : ""}">
+                        ${fl % 10 === 0 ? `👑 MEGA BOSS ${fl}F` : fl % 5 === 0 ? `👹 BOSS ${fl}F` : `🗼 ชั้น ${fl}`}
+                      </span>
+                      <select id="pb-tower-jump" class="pill-select pb-tower-jump" aria-label="วาร์ปจุดเช็กพอยต์">
+                        ${checkpoints.map((c) => `<option value="${c}" ${c === fl ? "selected" : ""}>🚀 เริ่มชั้น ${c}F</option>`).join("")}
+                      </select>
+                      <button type="button" class="pill-chip ${battle.towerAutoClimb ? "is-active" : ""}" id="pb-autoclimb-toggle">
+                        ${battle.towerAutoClimb ? "⚡ Auto-Climb: ON" : "⚡ Auto-Climb"}
+                      </button>
+                    </div>
+                    <div class="pb-tower-right">
+                      ${relicChips.map((c) => `<span class="pb-relic-chip">${c}</span>`).join("")}
+                      <span class="pb-milestone-pill" title="${escapeHtml(nextMs.title)}">🎁 เป้า ${nextMs.floor}F (+${nextMs.tokens}✦)</span>
+                    </div>
+                  </div>
+                `;
+              })()
+            : ""
+        }
+
         <!-- 4 Pokémon Boss Raid Selector (compact strip) -->
         ${
           battle.mode === "boss"
@@ -1242,7 +1369,28 @@
         <div class="pb-onescreen-console">
         ${
           battle.finished
-            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}">
+            ? battle.winner === "player" && battle.mode === "tower" && battle.towerRelicChoices.length
+              ? `<div class="pb-relic-picker">
+                  <div class="pb-relic-head">
+                    <strong>🏆 ผ่านชั้น ${battle.towerFloor}! เลือกพรหอคอย 1 อย่างเพื่อขึ้นชั้น ${battle.towerFloor + 1}</strong>
+                  </div>
+                  <div class="pb-relic-grid">
+                    ${battle.towerRelicChoices
+                      .map(
+                        (r) => `
+                          <button type="button" class="pb-relic-card" data-pb-relic="${r.id}">
+                            <span class="pb-relic-ico">${r.icon}</span>
+                            <div>
+                              <strong>${escapeHtml(r.name)}</strong>
+                              <small>${escapeHtml(r.desc)}</small>
+                            </div>
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                </div>`
+              : `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}">
                 <strong>${
                   battle.winner === "player"
                     ? battle.mode === "tower"
@@ -1389,6 +1537,20 @@
       battle.towerFloor += 1;
       startBattle("tower", true);
     });
+    host.querySelector("#pb-tower-jump")?.addEventListener("change", (ev) => {
+      startBattle("tower", false, Number(ev.target.value) || 1);
+    });
+    host.querySelector("#pb-autoclimb-toggle")?.addEventListener("click", () => {
+      battle.towerAutoClimb = !battle.towerAutoClimb;
+      if (battle.towerAutoClimb && !battle.autoBattle) battle.autoBattle = true;
+      renderPetBattle();
+      if (battle.autoBattle && !battle.busy && !battle.finished) {
+        setTimeout(runAutoBattleStep, 260);
+      }
+    });
+    host.querySelectorAll("[data-pb-relic]").forEach((b) =>
+      b.addEventListener("click", () => pickTowerRelicAndClimb(b.dataset.pbRelic))
+    );
     host.querySelector("#pb-rematch-btn")?.addEventListener("click", () => startBattle(battle.mode, false));
   }
 
