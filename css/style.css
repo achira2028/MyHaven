@@ -13139,3 +13139,129 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== SUPREME DEITY ASCENSION BANNER & TRIPLE-LAYER AURA ==================== */
+.pet-supreme-banner-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(253, 224, 71, 0.34), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(244, 63, 94, 0.28), transparent 46%),
+    radial-gradient(circle at 50% 96%, rgba(34, 211, 238, 0.24), transparent 52%),
+    linear-gradient(145deg, #09070d 0%, #24130a 48%, #1a0b2e 100%) !important;
+  border: 2.5px solid #fde047 !important;
+  box-shadow: 0 14px 44px rgba(245, 158, 11, 0.36), inset 0 0 36px rgba(253, 224, 71, 0.16);
+  color: #ffffff;
+}
+
+.pet-supreme-pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #fde047, #f97316, #ef4444, #ec4899);
+  color: #18181b;
+  margin-bottom: 6px;
+}
+
+.pet-supreme-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #fef08a, #fbbf24, #ffffff, #fde047);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pet-secret-show-card.is-supreme-card {
+  background: rgba(9, 7, 13, 0.78);
+  border: 1.5px solid rgba(253, 224, 71, 0.65);
+  box-shadow: inset 0 0 18px rgba(253, 224, 71, 0.14);
+}
+
+.pet-secret-show-rays.is-gold-rays {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(253, 224, 71, 0.34) 18deg, transparent 42deg, rgba(244, 63, 94, 0.28) 90deg, transparent 130deg, rgba(34, 211, 238, 0.28) 195deg, transparent 245deg);
+  animation-duration: 7s;
+}
+
+.pet-divine-drop.is-supreme {
+  background: linear-gradient(135deg, rgba(253, 224, 71, 0.36), rgba(244, 63, 94, 0.3), rgba(168, 85, 247, 0.3));
+  border: 1.5px solid #fde047;
+  color: #ffffff;
+}
+
+.pet-divine-drop.is-supreme small {
+  background: linear-gradient(90deg, #fde047, #f97316);
+  color: #18181b;
+}
+
+.pet-evo-banner.is-supreme-ready {
+  background: linear-gradient(135deg, #1a0f08, #2b123f);
+  border: 1.5px solid #fde047;
+  color: #fef08a;
+}
+
+.pet-evo-banner.is-supreme-ready .quiet-meta {
+  color: #fde68a;
+}
+
+/* THE MOST SPECTACULAR TRIPLE-LAYER SUPREME DEITY AURA IN THE GAME */
+.pet-roam-stage.evo-supreme .pet-mover-wrap::before,
+.pb-pet-figure.is-supreme-form::before {
+  content: "";
+  position: absolute;
+  inset: -38px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(253, 224, 71, 0.65),
+    transparent 24deg,
+    rgba(244, 63, 94, 0.55) 72deg,
+    transparent 108deg,
+    rgba(34, 211, 238, 0.58) 156deg,
+    transparent 196deg,
+    rgba(168, 85, 247, 0.58) 250deg,
+    transparent 290deg,
+    rgba(253, 224, 71, 0.65) 340deg
+  );
+  filter: blur(8px);
+  animation: petMegaSpin 4.2s linear infinite;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.pet-roam-stage.evo-supreme .pet-mover-wrap::after,
+.pb-pet-figure.is-supreme-form::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 28px rgba(253, 224, 71, 0.65), inset 0 0 22px rgba(244, 63, 94, 0.35);
+  animation: petMegaSpin 8s linear infinite reverse;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pet-roam-stage.evo-supreme .pet-live-char-btn,
+.pb-pet-figure.is-supreme-form {
+  animation: petSupremePulse 2s ease-in-out infinite !important;
+}
+
+@keyframes petSupremePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)) drop-shadow(0 0 44px rgba(244, 63, 94, 0.8));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(34, 211, 238, 1)) drop-shadow(0 0 56px rgba(253, 224, 71, 0.95));
+  }
+}
+
+.pet-mythic-fx-burst.is-supreme-burst {
+  background: linear-gradient(155deg, #09070d, #2b1506, #240b38);
+  border: 3px solid #fde047;
+  box-shadow: 0 0 80px rgba(253, 224, 71, 0.78), 0 0 130px rgba(244, 63, 94, 0.52);
+}

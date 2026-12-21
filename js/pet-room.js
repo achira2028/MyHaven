@@ -295,6 +295,7 @@
       shinyActive: {},
       divinePity: 0,
       secretPity: 0,
+      supremePity: 0,
       screenBuddyEnabled: false,
       hunt: null
     };
@@ -306,12 +307,15 @@
   if (!state.shinyActive || typeof state.shinyActive !== "object") state.shinyActive = {};
   if (typeof state.divinePity !== "number") state.divinePity = 0;
   if (typeof state.secretPity !== "number") state.secretPity = 0;
+  if (typeof state.supremePity !== "number") state.supremePity = 0;
   let evolvingNow = false;
   let lastDivineResults = [];
   let lastSecretResults = [];
+  let lastSupremeResults = [];
   let featuredSecretPetId = "mochi-cat";
 
   const SECRET_FORM_IDS = ["mochi-cat", "boba-shiba", "star-fox", "sky-dragon"];
+  const SUPREME_DEITY_IDS = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"];
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
@@ -447,8 +451,9 @@
     const stoneCost = curStage === 1 ? 80 : curStage === 2 ? 150 : curStage === 3 ? 250 : 350;
     const isNextMega = Boolean(nextForm && nextForm.isMega);
     const isNextSecret = Boolean(nextForm && nextForm.isSecret);
-    const readyByLevel = Boolean(nextForm && state.level >= nextForm.reqLevel);
-    return { line, curStage, maxStage: line.length, curForm, nextForm, stoneCost, isNextMega, isNextSecret, readyByLevel };
+    const isNextSupreme = Boolean(nextForm && nextForm.isSupreme);
+    const readyByLevel = Boolean(nextForm && !nextForm.gachaOnlyForm && state.level >= nextForm.reqLevel);
+    return { line, curStage, maxStage: line.length, curForm, nextForm, stoneCost, isNextMega, isNextSecret, isNextSupreme, readyByLevel };
   }
 
   function triggerEvolution(useStone = false) {
@@ -456,6 +461,10 @@
     const info = getEvoInfo(state.activePetId);
     if (!info.nextForm) {
       toast("🌌 น้องอยู่ในร่างสูงสุดแล้ว!", "info");
+      return;
+    }
+    if (info.nextForm.gachaOnlyForm) {
+      toast(`👑 "${info.nextForm.name}" เป็นร่างเทพสูงสุดหายาก! ต้องสุ่มจากตู้ "👑 กาชาร่างเทพสูงสุด" เท่านั้น`, "warn");
       return;
     }
 
@@ -517,6 +526,8 @@
 
   function getEvolutionInfo(level) {
     const curStage = state.mode === "pet" ? getPetEvoStage(state.activePetId) : level >= 15 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
+    const isSupDeity = curStage >= 5 && SUPREME_DEITY_IDS.includes(state.activePetId);
+    if (isSupDeity) return { stage: "supreme", label: "👑 ร่างเทพสูงสุด (SUPREME)", badge: "👑 SUPREME DEITY FORM" };
     if (curStage >= 5) return { stage: "secret", label: "🌌 ร่างลับมิธิค (SECRET)", badge: "🌌 SECRET MYTHIC FORM" };
     if (curStage === 4) return { stage: "mega", label: "🧬 ร่างเมก้า (MEGA)", badge: "🧬 MEGA EVOLUTION" };
     if (curStage === 3) return { stage: "royal", label: "👑 ร่าง 3 (Final)", badge: "STAGE 3 · FINAL" };
@@ -935,7 +946,7 @@
     renderPetRoom();
   }
 
-  function triggerMythicSummonOverlay(petId, formName, formTitle) {
+  function triggerMythicSummonOverlay(petId, formName, formTitle, isSupreme = false) {
     let ov = document.getElementById("pet-mythic-fx-overlay");
     if (!ov) {
       ov = document.createElement("div");
@@ -943,14 +954,15 @@
       ov.className = "pet-mythic-fx-overlay";
       document.body.appendChild(ov);
     }
+    ov.classList.toggle("is-supreme-overlay", isSupreme);
     ov.innerHTML = `
-      <div class="pet-mythic-fx-burst">
+      <div class="pet-mythic-fx-burst ${isSupreme ? "is-supreme-burst" : ""}">
         <div class="pet-mythic-rays" aria-hidden="true"></div>
-        <span class="pet-mythic-kicker">🌌 SECRET MYTHIC FORM UNLOCKED!!</span>
+        <span class="pet-mythic-kicker">${isSupreme ? "👑✨ SUPREME DEITY ASCENSION!! (ULTRA RARE 2.5%)" : "🌌 SECRET MYTHIC FORM UNLOCKED!!"}</span>
         <div class="pet-mythic-art">${window.MyHavenPetSvg?.renderPetSvg(petId, "none", 5, false) || ""}</div>
         <h2 class="pet-mythic-name">${escapeHtml(formName)}</h2>
         <p class="pet-mythic-sub">${escapeHtml(formTitle)}</p>
-        <button type="button" class="btn-pill btn-gacha-gold" id="pet-mythic-fx-close">✨ รับร่างพิเศษเข้าทีม!</button>
+        <button type="button" class="btn-pill btn-gacha-gold" id="pet-mythic-fx-close">${isSupreme ? "👑 อัญเชิญเทพสูงสุดเข้าทีม!" : "✨ รับร่างพิเศษเข้าทีม!"}</button>
       </div>
     `;
     ov.classList.add("is-open");
@@ -964,6 +976,93 @@
       },
       { once: true }
     );
+  }
+
+  function rollSupremeDeityGacha(count = 1) {
+    const cost = count === 5 ? 680 : 150;
+    if (!spendDust(cost, `👑 สุ่มตู้ร่างเทพสูงสุด ×${count}`)) return;
+
+    const results = [];
+    let wonSupreme = null;
+
+    for (let i = 0; i < count; i++) {
+      state.supremePity = (state.supremePity || 0) + 1;
+      // Ultra-Rare 2.5% base rate, Hard Pity at 25 rolls!
+      const hitSupreme = state.supremePity >= 25 || Math.random() < 0.025;
+
+      if (hitSupreme) {
+        state.supremePity = 0;
+        const missing = SUPREME_DEITY_IDS.filter((id) => getPetEvoStage(id) < 5);
+        const pickedId = missing.length > 0
+          ? missing[Math.floor(Math.random() * missing.length)]
+          : SUPREME_DEITY_IDS[Math.floor(Math.random() * SUPREME_DEITY_IDS.length)];
+
+        if (!state.unlockedPets.includes(pickedId)) state.unlockedPets.push(pickedId);
+        const line = window.MyHavenPetSvg?.getEvoLine?.(pickedId) || [];
+        const f5 = line[4] || { name: "Supreme Deity", title: "👑 ร่างเทพสูงสุด" };
+
+        if (getPetEvoStage(pickedId) < 5) {
+          state.petEvoStages[pickedId] = 5;
+          state.mode = "pet";
+          state.activePetId = pickedId;
+          wonSupreme = { petId: pickedId, name: f5.name, title: f5.title };
+          results.push({ rarity: "SUPREME", icon: "👑", label: `ร่างเทพสูงสุด ${f5.name} (NEW!!)` });
+        } else if (!state.shinyUnlocked[pickedId]) {
+          state.shinyUnlocked[pickedId] = true;
+          state.shinyActive[pickedId] = true;
+          results.push({ rarity: "SUPREME", icon: "✨", label: `✨ SHINY ${f5.name}!!` });
+        } else {
+          gainExp(320);
+          addDust(120, "", false);
+          results.push({ rarity: "SUPREME", icon: "👑", label: `${f5.name} (ซ้ำ → +320 EXP · +120✧)` });
+        }
+        continue;
+      }
+
+      const roll = Math.random();
+      if (roll < 0.14) {
+        // Consolation: Unlock a base Deity Pet if missing
+        const missingDeity = SUPREME_DEITY_IDS.filter((id) => !state.unlockedPets.includes(id));
+        if (missingDeity.length > 0) {
+          const did = missingDeity[Math.floor(Math.random() * missingDeity.length)];
+          state.unlockedPets.push(did);
+          const def = CHIBI_PETS.find((p) => p.id === did);
+          results.push({ rarity: "MYTHIC", icon: def?.icon || "👑", label: `สัตว์เทพ ${def?.name || did} (ร่างต้น!)` });
+        } else {
+          gainExp(140);
+          addDust(75, "", false);
+          results.push({ rarity: "SSR", icon: "💎", label: "ผลึกเทพ (+140 EXP · +75✧)" });
+        }
+      } else if (roll < 0.5) {
+        const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
+        const missingAcc = gachaAccs.filter((a) => !state.ownedAccessories.includes(a.id));
+        const acc = missingAcc.length > 0
+          ? missingAcc[Math.floor(Math.random() * missingAcc.length)]
+          : gachaAccs[Math.floor(Math.random() * gachaAccs.length)];
+        if (!state.ownedAccessories.includes(acc.id)) {
+          state.ownedAccessories.push(acc.id);
+          results.push({ rarity: "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label} (NEW!)` });
+        } else {
+          addDust(60, "", false);
+          gainExp(70);
+          results.push({ rarity: "SR", icon: "✨", label: "ผงศักดิ์สิทธิ์ (+70 EXP · +60✧)" });
+        }
+      } else {
+        gainExp(110);
+        addDust(55, "", false);
+        results.push({ rarity: "R", icon: "🍬", label: "Divine Elixir Candy (+110 EXP · +55✧)" });
+      }
+    }
+
+    lastSupremeResults = results;
+    saveState();
+    playSfx(wonSupreme ? "win" : "streak");
+    if (wonSupreme) {
+      speechText = `👑🔥 SUPREME ASCENSION!! สุ่มติดร่างเทพสูงสุด "${wonSupreme.name}" หายากสุดในจักรวาล!!`;
+      triggerMythicSummonOverlay(wonSupreme.petId, wonSupreme.name, wonSupreme.title, true);
+    }
+    syncScreenBuddyDom();
+    renderPetRoom();
   }
 
   function rollSecretFormGacha(count = 1) {
@@ -1357,7 +1456,14 @@
 
           ${
             state.mode === "pet" && evoInfo.nextForm
-              ? `<div class="pet-evo-banner ${evoInfo.isNextSecret ? "is-secret-ready" : evoInfo.isNextMega ? "is-mega-ready" : ""} ${evoInfo.readyByLevel ? "is-ready" : ""}">
+              ? evoInfo.nextForm.gachaOnlyForm
+                ? `<div class="pet-evo-banner is-supreme-ready">
+                    <div>
+                      <strong>👑 ร่างเทพสูงสุด: ${escapeHtml(evoInfo.nextForm.name)} (${escapeHtml(evoInfo.nextForm.title)})</strong>
+                      <div class="quiet-meta">ร่างสุดหายาก 2.5% — ปลดล็อกได้เฉพาะจากตู้ "👑 กาชาร่างเทพสูงสุด" ด้านขวาเท่านั้น!</div>
+                    </div>
+                  </div>`
+                : `<div class="pet-evo-banner ${evoInfo.isNextSecret ? "is-secret-ready" : evoInfo.isNextMega ? "is-mega-ready" : ""} ${evoInfo.readyByLevel ? "is-ready" : ""}">
                   <div>
                     <strong>${evoInfo.isNextSecret ? "🌌 ปลุกพลังร่างลับพิเศษ:" : evoInfo.isNextMega ? "🧬 ปลดล็อกร่างเมก้า:" : "✨ วิวัฒนาการขั้นต่อไป:"} ${escapeHtml(evoInfo.nextForm.name)} (${escapeHtml(evoInfo.nextForm.title)})</strong>
                     <div class="quiet-meta">${
@@ -1374,7 +1480,7 @@
                 </div>`
               : state.mode === "pet"
               ? `<div class="pet-evo-banner is-max">
-                  <strong>${evoInfo.curStage >= 5 ? "🌌" : "🧬"} ${escapeHtml(evoInfo.curForm.name)} — ร่างสูงสุดแล้ว! (+${(evoInfo.curStage - 1) * 15}% รางวัลหาสมบัติ)</strong>
+                  <strong>${evoInfo.curStage >= 5 ? "👑" : "🧬"} ${escapeHtml(evoInfo.curForm.name)} — ร่างสูงสุดแล้ว! (+${(evoInfo.curStage - 1) * 15}% รางวัลหาสมบัติ)</strong>
                 </div>`
               : ""
           }
@@ -1457,6 +1563,54 @@
                 </article>`
               : ""
           }
+
+          <!-- ULTRA-RARE SUPREME DEITY ASCENSION GACHA BANNER -->
+          <article class="bento-card pet-supreme-banner-card">
+            <div class="pet-secret-banner-head">
+              <div>
+                <span class="pet-supreme-pill">👑 ULTRA RARE 2.5% · SUPREME DEITY ASCENSION</span>
+                <h3 class="pet-supreme-title">ตู้กาชาร่างเทพสูงสุด — อลังการที่สุดในเกม!</h3>
+                <p class="pet-secret-sub">ร่างพิเศษเฉพาะ <strong>4 สัตว์เทพ</strong> (ปลดล็อกได้จากตู้นี้เท่านั้น!) พลังต่อสู้โหดสุด + ออร่าแสงเทพ 3 ชั้น!</p>
+              </div>
+              <span class="count-pill" style="background:rgba(253,224,71,0.24);color:#fef08a;border:1px solid rgba(253,224,71,0.5);">Pity ${state.supremePity || 0}/25</span>
+            </div>
+
+            <div class="pet-secret-showcase-grid">
+              ${SUPREME_DEITY_IDS.map((pid) => {
+                const line = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+                const f5 = line[4] || { name: "Supreme", title: "👑 เทพสูงสุด" };
+                const owned = getPetEvoStage(pid) >= 5;
+                return `
+                  <div class="pet-secret-show-card is-supreme-card ${owned ? "is-owned" : ""}">
+                    <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                    <div class="pet-secret-show-svg">
+                      ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(pid, "none", 5, false) : ""}
+                    </div>
+                    <strong>${escapeHtml(f5.name)}</strong>
+                    <small>${owned ? "✅ ครอบครองแล้ว" : "🔒 2.5% หายากสุด"}</small>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="pet-secret-cta-row">
+              <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-supreme-roll1" ${bal < 150 ? "disabled" : ""}>👑 อัญเชิญเทพสูงสุด 1× (-150 ✧)</button>
+              <button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-supreme-roll5" ${bal < 680 ? "disabled" : ""}>🔥 อัญเชิญเทพสูงสุด 5× (-680 ✧)</button>
+            </div>
+
+            ${
+              lastSupremeResults.length
+                ? `<div class="pet-divine-results">
+                    ${lastSupremeResults
+                      .map(
+                        (r) =>
+                          `<div class="pet-divine-drop is-${String(r.rarity).toLowerCase()}"><span>${r.icon}</span><strong>${escapeHtml(r.label)}</strong><small>${escapeHtml(r.rarity)}</small></div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </article>
 
           <!-- Secret Mythic Form Gacha Banner (Decorated Showcase!) -->
           <article class="bento-card pet-secret-banner-card">
@@ -1714,6 +1868,8 @@
     host.querySelector("#pet-hunt-claim-btn")?.addEventListener("click", claimTreasureHunt);
     host.querySelector("#pet-hunt-speed-btn")?.addEventListener("click", speedUpHunt);
 
+    host.querySelector("#pet-supreme-roll1")?.addEventListener("click", () => rollSupremeDeityGacha(1));
+    host.querySelector("#pet-supreme-roll5")?.addEventListener("click", () => rollSupremeDeityGacha(5));
     host.querySelector("#pet-secret-roll1")?.addEventListener("click", () => rollSecretFormGacha(1));
     host.querySelector("#pet-secret-roll5")?.addEventListener("click", () => rollSecretFormGacha(5));
     host.querySelectorAll("[data-secret-preview]").forEach((b) =>

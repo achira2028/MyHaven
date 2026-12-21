@@ -308,7 +308,8 @@
     const form = line[Math.max(0, Math.min(line.length - 1, evoStage - 1))] || { name: petId, title: "Pet" };
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
-    const deityMult = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId) ? 1.15 : 1.0;
+    const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId);
+    const deityMult = isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : 1.0;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
     const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * deityMult * mult);
@@ -844,14 +845,14 @@
 
           <div class="pb-fighters-row">
             <div class="pb-fighter-slot is-player-side" id="pb-player-slot">
-              <div class="pb-pet-figure ${p.evoStage >= 5 ? "is-secret-form" : ""}">
+              <div class="pb-pet-figure ${p.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(p.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(p.petId, p.acc, p.evoStage, p.isShiny) || ""}
               </div>
               <div class="pb-platform"></div>
             </div>
 
             <div class="pb-fighter-slot is-enemy-side" id="pb-enemy-slot">
-              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? "is-secret-form" : ""}">
+              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(e.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(e.petId, e.acc, e.evoStage, e.isShiny) || ""}
               </div>
               <div class="pb-platform is-enemy-plat"></div>
