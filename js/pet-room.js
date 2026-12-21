@@ -252,6 +252,57 @@
       ]
     },
     {
+      id: "goku",
+      name: "Goku",
+      icon: "🥋",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      adminOnly: true,
+      isDeity: true,
+      passive: "🛡️ Anime Exclusive: สเตตัส +25% & พลังคลื่นเต่า + บอลเก็งกิ!",
+      lines: [
+        "หวัดดี! ฉันชื่อโกคู! มาฝึกวิชาด้วยกันเถอะ! 🥋🔥",
+        "พลังคลื่นเต่าาาาา!! ฮ่าาาา!! ⚡",
+        "หิวจังเลย มีข้าวหรือขนมให้กินมั้ย? 🍣",
+        "เตรียมปลดปล่อยอัตนิยมสมบูรณ์แล้วนะ! 🤍"
+      ]
+    },
+    {
+      id: "luffy",
+      name: "Luffy",
+      icon: "👒",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      adminOnly: true,
+      isDeity: true,
+      passive: "🛡️ Anime Exclusive: สเตตัส +25% & หมัดยางยืดเกียร์ 5 นิกะ!",
+      lines: [
+        "ฉันจะเป็นราชาโจรสลัดให้ได้เลย!! 👒🏴‍☠️",
+        "ชิชิชิ! เนื้ออยู่ไหนน้าาา~ 🍖",
+        "เกียร์ 5!! ได้ยินเสียงกลองแห่งการปลดปล่อยมั้ย! ☀️",
+        "ออกผจญภัยหาสมบัติกันเถอะพวกพ้อง! 🗺️"
+      ]
+    },
+    {
+      id: "naruto",
+      name: "Naruto",
+      icon: "🍥",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      adminOnly: true,
+      isDeity: true,
+      passive: "🛡️ Anime Exclusive: สเตตัส +25% & กระสุนวงจักร + โหมดแบริออน!",
+      lines: [
+        "ฉันจะต้องเป็นโฮคาเงะให้ได้เลย ดัตเตะบาโย! 🍥🦊",
+        "คาถาแยกเงาพันร่าง!! กระสุนวงจักร!! 💙",
+        "กินราเม็งอิจิราคุกันเถอะ! 🍜✨",
+        "พลังเก้าหางคุรามะพร้อมลุยแล้ว! 🔥"
+      ]
+    },
+    {
       id: "charizard",
       name: "Charizard",
       icon: "🔥",
@@ -2425,7 +2476,7 @@
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 สัตว์เลี้ยง (21 สายพันธุ์ · รวม 4 บอสโปเกมอน 👹)</strong>
+              <strong>🐾 สัตว์เลี้ยง (24 สายพันธุ์ · รวม 4 บอส 👹 &amp; 4 ตัวพิเศษ 🛡️)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-jump-gacha-btn">🎰 ไปหน้ากาชาสัตว์</button>
                 ${

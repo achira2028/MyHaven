@@ -208,6 +208,36 @@
         { id: "ult", name: "10,000,000 Volt Thunderbolt", icon: "⚡", power: 2.75, status: "stun", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: สายฟ้าสิบล้านโวลต์!!" }
       ]
     },
+    "goku": {
+      typeKey: "shogun",
+      type: "🥋 Saiyan Ki",
+      moves: [
+        { id: "kaio", name: "Kaioken Rush", icon: "🥊", power: 1.18, spGain: 36, vfx: "slash", desc: "หมัดไคโอเคนรัว (+36 SP)" },
+        { id: "kame", name: "Kamehameha!", icon: "💙", power: 1.54, status: "burn", statusChance: 0.45, spGain: 26, vfx: "beam", desc: "พลังคลื่นเต่า! (45% 🔥Burn)" },
+        { id: "sen", name: "Senzu Focus", icon: "🫘", healPct: 0.42, buffAtk: true, spGain: 25, vfx: "heal", desc: "กินถั่วเซียน ฮีล 42% + ATK+30%" },
+        { id: "ult", name: "Super Spirit Bomb", icon: "☄️", power: 2.8, status: "stun", statusChance: 0.75, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: บอลเก็งกิถล่มจักรวาล!!" }
+      ]
+    },
+    "luffy": {
+      typeKey: "shogun",
+      type: "☀️ Sun God Nika",
+      moves: [
+        { id: "gatling", name: "Gomu Gomu Gatling", icon: "👊", power: 1.16, spGain: 35, vfx: "slash", desc: "หมัดยางยืดปืนกล (+35 SP)" },
+        { id: "redhawk", name: "Red Hawk!", icon: "🔥", power: 1.52, status: "burn", statusChance: 0.55, spGain: 26, vfx: "meteor", desc: "หมัดเพลิงเรดฮอว์ก (55% 🔥Burn)" },
+        { id: "drums", name: "Drums of Liberation", icon: "🥁", healPct: 0.44, buffDef: true, spGain: 25, vfx: "heal", desc: "เสียงกลองเกียร์ 5 ฮีล 44% + เกราะ!" },
+        { id: "ult", name: "Bajrang Gun", icon: "💥", power: 2.8, status: "stun", statusChance: 0.8, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: หมัดยักษ์บารังกัน!!" }
+      ]
+    },
+    "naruto": {
+      typeKey: "cyber",
+      type: "🦊 Kurama Chakra",
+      moves: [
+        { id: "clone", name: "Shadow Clone Combo", icon: "🍥", power: 1.17, spGain: 36, vfx: "slash", desc: "คาถาแยกเงาพันร่าง (+36 SP)" },
+        { id: "rasen", name: "Rasengan!", icon: "🌀", power: 1.52, status: "stun", statusChance: 0.45, spGain: 26, vfx: "beam", desc: "กระสุนวงจักร! (45% ⚡Stun)" },
+        { id: "kurama", name: "Kurama Cloak", icon: "🦊", healPct: 0.42, buffAtk: true, spGain: 25, vfx: "heal", desc: "จักระเก้าหาง ฮีล 42% + ATK+30%" },
+        { id: "ult", name: "Baryon Rasenshuriken", icon: "🔥", power: 2.8, status: "burn", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: ดาวกระจายวงจักรแบริออน!!" }
+      ]
+    },
     "charizard": {
       typeKey: "shogun",
       type: "🔥 Boss Fire",
@@ -1034,7 +1064,7 @@
     const typeAdv = getTypeMultiplier(pSkills.typeKey, eSkills.typeKey);
     const bal = window.MyHavenGacha?.getStardust?.() ?? 0;
     const stBadge = (st) => (st === "burn" ? "🔥Burn" : st === "freeze" ? "❄️Freeze" : st === "stun" ? "⚡Stun" : "");
-    const supremeIds = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"];
+    const supremeIds = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu", "goku", "luffy", "naruto"];
 
     host.innerHTML = `
       <article class="bento-card pb-v2-shell">

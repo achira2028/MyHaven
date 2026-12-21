@@ -122,6 +122,27 @@
       { stage: 4, name: "Mega Volt Pikachu", title: "🧬 เมก้าพิคาชูหมื่นโวลต์", reqLevel: 15, isMega: true },
       { stage: 5, name: "Gigantamax Thunder Pikachu", title: "👑⚡ พิคาชูเทพอัสนีสูงสุด", reqLevel: 20, isSupreme: true }
     ],
+    "goku": [
+      { stage: 1, name: "Goku", title: "🥋 โกคู (Admin Exclusive)", reqLevel: 1 },
+      { stage: 2, name: "Super Saiyan Goku", title: "⚡ ซูเปอร์ไซย่า (SSJ)", reqLevel: 4 },
+      { stage: 3, name: "Super Saiyan Blue Goku", title: "💙 ซูเปอร์ไซย่าบลู (SSB)", reqLevel: 8 },
+      { stage: 4, name: "Ultra Instinct Sign", title: "🧬 อัตนิยม (UI Sign)", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Mastered Ultra Instinct Goku", title: "👑🤍 อัตนิยมสมบูรณ์สูงสุด", reqLevel: 18, isSupreme: true }
+    ],
+    "luffy": [
+      { stage: 1, name: "Luffy", title: "👒 ลูฟี่ หมวกฟาง (Admin Exclusive)", reqLevel: 1 },
+      { stage: 2, name: "Gear 2 Luffy", title: "💨 ลูฟี่ เกียร์ 2 ไอน้ำ", reqLevel: 4 },
+      { stage: 3, name: "Gear 4 Bounce Man", title: "💥 ลูฟี่ เกียร์ 4 บาวน์แมน", reqLevel: 8 },
+      { stage: 4, name: "Gear 5 Nika Luffy", title: "🧬 เกียร์ 5 เทพพระอาทิตย์นิกะ", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Sun God King of Pirates", title: "👑☀️ จ้าวแห่งโจรสลัด นิกะสูงสุด", reqLevel: 18, isSupreme: true }
+    ],
+    "naruto": [
+      { stage: 1, name: "Naruto", title: "🍥 นารูโตะ (Admin Exclusive)", reqLevel: 1 },
+      { stage: 2, name: "Sage Mode Naruto", title: "🐸 โหมดเซียนกบ", reqLevel: 4 },
+      { stage: 3, name: "Kurama Chakra Mode", title: "🦊 โหมดจักระเก้าหาง (KCM)", reqLevel: 8 },
+      { stage: 4, name: "Six Paths Sage Naruto", title: "🧬 โหมดเซียนหกวิถี", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Baryon Mode Naruto", title: "👑🔥 โหมดแบริออน เก้าหางสูงสุด", reqLevel: 18, isSupreme: true }
+    ],
     "charizard": [
       { stage: 1, name: "Charizard", title: "🔥 บอสลิซาร์ดอน", reqLevel: 1 },
       { stage: 2, name: "Blaze Charizard", title: "🔥 ลิซาร์ดอนเพลิงคลั่ง", reqLevel: 5 },
@@ -1402,6 +1423,161 @@
     `;
   }
 
+  /* ==================== ANIME EXCLUSIVE 1: GOKU ==================== */
+  function renderGoku(accId, evoStage = 1) {
+    const isSSJ = evoStage === 2;
+    const isSSB = evoStage === 3;
+    const isUI = evoStage >= 4;
+    const isMUI = evoStage >= 5;
+    const hair = isMUI ? "#f8fafc" : isUI ? "#e2e8f0" : isSSB ? "#06b6d4" : isSSJ ? "#facc15" : "#18181b";
+    const hairStroke = isMUI ? "#94a3b8" : isUI ? "#64748b" : isSSB ? "#0e7490" : isSSJ ? "#ca8a04" : "#09090b";
+    const auraColor = isMUI ? "#e0f2fe" : isUI ? "#93c5fd" : isSSB ? "#22d3ee" : isSSJ ? "#fde047" : "";
+    const eyeColor = isUI ? "#cbd5e1" : isSSB ? "#06b6d4" : isSSJ ? "#10b981" : "#18181b";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${auraColor ? `<circle class="pet-mega-aura-ring" cx="100" cy="102" r="82" fill="none" stroke="${auraColor}" stroke-width="${isMUI ? 4 : 3}" stroke-dasharray="14 7" opacity="0.92" />` : ""}
+        ${isMUI ? `<circle class="pet-secret-burst" cx="100" cy="102" r="70" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 10" opacity="0.85" />` : ""}
+        <!-- Floating Saiyan Belt Sash -->
+        <g class="pet-part-tail">
+          <path d="M128 142 Q156 150 166 136" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" />
+        </g>
+        <!-- Martial Arts Boots -->
+        <g class="pet-paw-left"><ellipse cx="80" cy="172" rx="14" ry="9" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.4" /><rect x="70" y="164" width="20" height="4" rx="2" fill="#facc15" /></g>
+        <g class="pet-paw-right"><ellipse cx="120" cy="172" rx="14" ry="9" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.4" /><rect x="110" y="164" width="20" height="4" rx="2" fill="#facc15" /></g>
+        <!-- Orange Turtle Gi Body -->
+        <path d="M68 118 Q100 112 132 118 L138 164 Q100 172 62 164 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.6" />
+        <path d="M84 116 L100 138 L116 116 Z" fill="#1d4ed8" />
+        <rect x="66" y="140" width="68" height="9" rx="4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8" />
+        <!-- Kame Badge -->
+        <circle cx="116" cy="129" r="7" fill="#ffffff" stroke="#18181b" stroke-width="1.4" />
+        <text x="112" y="133" font-size="9" font-weight="800" fill="#18181b">亀</text>
+        <!-- Glowing Ki Orb in Hand -->
+        ${evoStage >= 2 ? `<circle cx="52" cy="138" r="${isMUI ? 14 : 10}" fill="${auraColor}" opacity="0.88" /><circle cx="52" cy="138" r="6" fill="#ffffff" />` : ""}
+        <g class="pet-part-head">
+          <!-- Iconic Spiky Saiyan Hair -->
+          <path d="M56 76 L26 62 L52 54 L36 30 L68 44 L76 14 L98 38 L120 12 L126 42 L162 28 L146 54 L174 64 L144 78 L154 94 L136 90 L64 90 L46 94 Z" fill="${hair}" stroke="${hairStroke}" stroke-width="2.6" stroke-linejoin="round" />
+          <!-- Face -->
+          <ellipse cx="100" cy="84" rx="34" ry="32" fill="#fed7aa" stroke="#9a3412" stroke-width="2.4" />
+          <!-- Front Hair Bangs -->
+          <path d="M68 68 L80 56 L86 72 L100 54 L112 72 L120 56 L132 68 Q100 56 68 68 Z" fill="${hair}" stroke="${hairStroke}" stroke-width="1.8" />
+          ${renderEyesAndMouth(82, 98, eyeColor, "#ffffff")}
+          ${renderAccessorySvg(accId, -12)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== ANIME EXCLUSIVE 2: LUFFY ==================== */
+  function renderLuffy(accId, evoStage = 1) {
+    const isG2 = evoStage === 2;
+    const isG4 = evoStage === 3;
+    const isG5 = evoStage >= 4;
+    const isKing = evoStage >= 5;
+    const hair = isG5 ? "#ffffff" : "#18181b";
+    const skin = isG2 ? "#fca5a5" : "#fed7aa";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isG5 ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="${isKing ? "#fde047" : "#f8fafc"}" stroke-width="3.4" stroke-dasharray="12 8" opacity="0.92" />` : ""}
+        <!-- Gear 5 / Gear 4 Floating Hagoromo Cloud Scarf -->
+        ${
+          isG4 || isG5
+            ? `<path class="pet-part-tail" d="M44 126 C26 96, 48 64, 72 82 C88 70, 112 70, 128 82 C152 64, 174 96, 156 126" fill="none" stroke="${isG5 ? "#ffffff" : "#e2e8f0"}" stroke-width="13" stroke-linecap="round" opacity="0.92" />`
+            : ""
+        }
+        <!-- Sandals -->
+        <g class="pet-paw-left"><ellipse cx="82" cy="173" rx="14" ry="8" fill="#d97706" stroke="#78350f" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="173" rx="14" ry="8" fill="#d97706" stroke="#78350f" stroke-width="2.2" /></g>
+        <!-- Blue Pirate Shorts & Yellow Sash -->
+        <rect x="72" y="144" width="56" height="24" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.4" />
+        <rect x="70" y="140" width="60" height="8" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.8" />
+        <!-- Iconic Red Pirate Vest -->
+        <path d="M68 114 Q100 108 132 114 L136 146 L64 146 Z" fill="${isG5 ? "#f8fafc" : "#dc2626"}" stroke="${isG5 ? "#cbd5e1" : "#991b1b"}" stroke-width="2.6" />
+        <!-- Chest X Scar -->
+        <path d="M90 116 L110 116 L108 142 L92 142 Z" fill="${skin}" />
+        <path d="M94 122 L106 134 M106 122 L94 134" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" />
+        <!-- Gear 2 Steam Puffs -->
+        ${isG2 ? `<circle cx="52" cy="116" r="10" fill="#ffffff" opacity="0.75" /><circle cx="148" cy="116" r="10" fill="#ffffff" opacity="0.75" />` : ""}
+        <g class="pet-part-head">
+          <!-- Hair -->
+          <path d="M62 84 C54 58, 74 44, 100 44 C126 44, 146 58, 138 84 L144 92 L128 88 L72 88 L56 92 Z" fill="${hair}" stroke="#334155" stroke-width="2" />
+          <!-- Face -->
+          <ellipse cx="100" cy="86" rx="34" ry="31" fill="${skin}" stroke="#9a3412" stroke-width="2.4" />
+          <!-- Iconic Straw Hat! -->
+          <ellipse cx="100" cy="58" rx="52" ry="12" fill="#facc15" stroke="#a16207" stroke-width="2.6" />
+          <path d="M68 58 C68 30, 132 30, 132 58 Z" fill="#facc15" stroke="#a16207" stroke-width="2.6" />
+          <path d="M70 54 Q100 62 130 54 L132 58 Q100 66 68 58 Z" fill="#dc2626" />
+          ${renderEyesAndMouth(84, 100, isG5 ? "#ec4899" : "#18181b", "#ffffff")}
+          <!-- Under-eye Scar -->
+          <path d="M110 95 Q116 98 122 95" fill="none" stroke="#991b1b" stroke-width="2" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -18)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== ANIME EXCLUSIVE 3: NARUTO ==================== */
+  function renderNaruto(accId, evoStage = 1) {
+    const isSage = evoStage === 2;
+    const isKCM = evoStage === 3;
+    const isSixPaths = evoStage === 4;
+    const isBaryon = evoStage >= 5;
+    const cloak = isBaryon ? "#ea580c" : isKCM || isSixPaths ? "#fbbf24" : "#f97316";
+    const aura = isBaryon ? "#ef4444" : isKCM || isSixPaths ? "#fde047" : "";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${aura ? `<circle class="pet-mega-aura-ring" cx="100" cy="102" r="82" fill="none" stroke="${aura}" stroke-width="3.6" stroke-dasharray="14 6" opacity="0.92" />` : ""}
+        <!-- Kurama Fox Tails (Stage 3+) -->
+        ${
+          evoStage >= 3
+            ? `<g class="pet-part-tail">
+                <path d="M70 144 C30 148, 18 112, 34 86" fill="none" stroke="${isBaryon ? "#ef4444" : "#fbbf24"}" stroke-width="11" stroke-linecap="round" />
+                <path d="M130 144 C170 148, 182 112, 166 86" fill="none" stroke="${isBaryon ? "#ef4444" : "#fbbf24"}" stroke-width="11" stroke-linecap="round" />
+                <path d="M100 148 C150 164, 184 144, 182 118" fill="none" stroke="${isBaryon ? "#f97316" : "#fde047"}" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+              </g>`
+            : ""
+        }
+        <!-- Six Paths Truth-Seeking Orbs (Stage 4+) -->
+        ${
+          evoStage >= 4
+            ? `<g fill="#18181b" stroke="${isBaryon ? "#ef4444" : "#fde047"}" stroke-width="2">
+                <circle cx="42" cy="70" r="6.5" /><circle cx="58" cy="44" r="6.5" /><circle cx="142" cy="44" r="6.5" /><circle cx="158" cy="70" r="6.5" />
+              </g>`
+            : ""
+        }
+        <!-- Ninja Sandals -->
+        <g class="pet-paw-left"><ellipse cx="82" cy="172" rx="13" ry="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="172" rx="13" ry="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" /></g>
+        <!-- Orange-Black Ninja Jacket -->
+        <path d="M68 116 Q100 110 132 116 L138 164 Q100 172 62 164 Z" fill="${cloak}" stroke="#9a3412" stroke-width="2.6" />
+        <path d="M74 116 L94 116 L94 146 L70 146 Z" fill="#18181b" opacity="0.85" />
+        <path d="M106 116 L126 116 L130 146 L106 146 Z" fill="#18181b" opacity="0.85" />
+        <line x1="100" y1="116" x2="100" y2="166" stroke="#ffffff" stroke-width="2.2" />
+        <!-- Glowing Rasengan in Hand! -->
+        <circle cx="150" cy="138" r="${evoStage >= 4 ? 14 : 11}" fill="#38bdf8" opacity="0.9" />
+        <circle cx="150" cy="138" r="6" fill="#e0f2fe" />
+        <g class="pet-part-head">
+          <!-- Spiky Blonde Hair (with Fox Ears in Baryon Mode!) -->
+          <path d="M58 74 L40 50 L64 52 L58 24 L84 42 L100 18 L116 42 L142 24 L136 52 L160 50 L142 74 Z" fill="${isBaryon ? "#f97316" : "#facc15"}" stroke="#a16207" stroke-width="2.4" stroke-linejoin="round" />
+          <!-- Face -->
+          <ellipse cx="100" cy="86" rx="34" ry="31" fill="#fed7aa" stroke="#9a3412" stroke-width="2.4" />
+          <!-- Konoha Forehead Protector (Headband) -->
+          <rect x="65" y="59" width="70" height="12" rx="5" fill="#1e293b" />
+          <rect x="82" y="60" width="36" height="10" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+          <text x="95" y="68" font-size="8" font-weight="800" fill="#1e293b">🌀</text>
+          <!-- Sage Mode Eye Shadow -->
+          ${isSage || isBaryon ? `<ellipse cx="83" cy="84" rx="11" ry="6" fill="#ea580c" opacity="0.55" /><ellipse cx="117" cy="84" rx="11" ry="6" fill="#ea580c" opacity="0.55" />` : ""}
+          ${renderEyesAndMouth(84, 100, isSage || isSixPaths ? "#f59e0b" : "#0284c7", "#ffffff")}
+          <!-- Iconic 3 Whiskers on Each Cheek -->
+          <g stroke="#78350f" stroke-width="1.8" stroke-linecap="round">
+            <line x1="68" y1="90" x2="77" y2="91" /><line x1="67" y1="95" x2="77" y2="95" /><line x1="69" y1="100" x2="77" y2="99" />
+            <line x1="123" y1="91" x2="132" y2="90" /><line x1="123" y1="95" x2="133" y2="95" /><line x1="123" y1="99" x2="131" y2="100" />
+          </g>
+          ${renderAccessorySvg(accId, -14)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -1421,6 +1597,9 @@
     else if (petId === "abyssal-fenrir") svg = renderAbyssalFenrir(accId, s);
     else if (petId === "astral-leviathan") svg = renderAstralLeviathan(accId, s);
     else if (petId === "pikachu") svg = renderPikachu(accId, s);
+    else if (petId === "goku") svg = renderGoku(accId, s);
+    else if (petId === "luffy") svg = renderLuffy(accId, s);
+    else if (petId === "naruto") svg = renderNaruto(accId, s);
     else if (petId === "charizard") svg = renderCharizard(accId, s);
     else if (petId === "gengar") svg = renderGengar(accId, s);
     else if (petId === "mewtwo") svg = renderMewtwo(accId, s);
