@@ -13,6 +13,11 @@
   const { storage, escapeHtml, toast } = window.MyHaven;
 
   const BATTLE_STATS_KEY = "myhaven_pet_battle_stats_v2";
+  const BATTLE_SQUAD_KEY = "myhaven_pet_battle_squad_v1";
+
+  let savedSquadIds = storage.get(BATTLE_SQUAD_KEY, []);
+  if (!Array.isArray(savedSquadIds)) savedSquadIds = [];
+  let showSquadPicker = false;
 
   const ARENAS = [
     { id: "sakura", name: "🌸 ศาลเจ้าซากุระ", badge: "SAKURA SHRINE" },
@@ -653,9 +658,14 @@
     const level = Math.max(1, Number(raw.level) || 1);
     const acc = raw.activeAccessory || "none";
 
-    // Put active pet first, then up to 2 more unlocked pets (3v3 squad!)
-    const ordered = [activeId, ...unlocked.filter((id) => id !== activeId)].slice(0, 3);
-    return ordered.map((pid, idx) => {
+    // Use player's custom 3-pet squad if valid, else fill with unlocked pets
+    const validCustom = savedSquadIds.filter((id) => unlocked.includes(id));
+    const ordered = [...validCustom];
+    if (!ordered.length) ordered.push(activeId);
+    unlocked.forEach((id) => {
+      if (ordered.length < 3 && !ordered.includes(id)) ordered.push(id);
+    });
+    return ordered.slice(0, 3).map((pid, idx) => {
       const stage = Math.max(1, Math.min(5, Number(raw.petEvoStages?.[pid]) || 1));
       const dispStage = window.MyHavenPetRoom?.getDisplayFormStage?.(pid) || stage;
       const shiny = Boolean(window.MyHavenPetRoom?.isPetShiny?.(pid));
@@ -1353,11 +1363,56 @@
             <select id="pb-arena-select" class="pill-select pb-arena-select" aria-label="เลือกฉากสนาม">
               ${ARENAS.map((a) => `<option value="${a.id}" ${battle.arenaId === a.id ? "selected" : ""}>${a.name}</option>`).join("")}
             </select>
+            <button type="button" class="pill-chip ${showSquadPicker ? "is-active" : ""}" id="pb-squad-toggle">👥 จัดทีม (${Math.min(3, savedSquadIds.length || battle.playerTeam.length)}/3)</button>
             <button type="button" class="pill-chip ${battle.autoBattle ? "is-active" : ""}" id="pb-auto-toggle">${battle.autoBattle ? "🤖 Auto: ON" : "🤖 Auto"}</button>
             <button type="button" class="pill-chip ${bgmEnabled ? "is-active" : ""}" id="pb-bgm-toggle">${bgmEnabled ? "🔊 BGM" : "🔇 BGM"}</button>
             <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
           </div>
         </div>
+
+        <!-- Inline 3v3 Squad Builder Panel -->
+        ${
+          showSquadPicker
+            ? (() => {
+                const raw = storage.get("myhaven_pet_room_state_v1", {}) || {};
+                const unlocked = window.MyHavenPetRoom?.getUnlockedPets?.() || raw.unlockedPets || ["mochi-cat"];
+                const currentIds = savedSquadIds.filter((id) => unlocked.includes(id));
+                const displayIds = currentIds.length ? currentIds : battle.playerTeam.map((x) => x.petId);
+                return `
+                  <div class="pb-squad-panel">
+                    <div class="pb-squad-head">
+                      <strong>👥 จัดทีมต่อสู้ 3 ตัว (${displayIds.length}/3) — คลิกเลือกสัตว์เลี้ยงที่ปลดล็อกแล้ว</strong>
+                      <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn-pill btn-outline btn-sm" id="pb-squad-clear">ล้างทีม</button>
+                        <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pb-squad-apply">⚡ บันทึก &amp; ลงสนาม</button>
+                      </div>
+                    </div>
+                    <div class="pb-squad-grid">
+                      ${unlocked
+                        .map((pid) => {
+                          const slotIdx = displayIds.indexOf(pid);
+                          const picked = slotIdx >= 0;
+                          const stg = Math.max(1, Math.min(5, Number(raw.petEvoStages?.[pid]) || 1));
+                          const shiny = Boolean(window.MyHavenPetRoom?.isPetShiny?.(pid));
+                          const line = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+                          const form = line[Math.min(line.length - 1, stg - 1)] || { name: pid };
+                          const sk = PET_SKILLS[pid] || PET_SKILLS["mochi-cat"];
+                          return `
+                            <button type="button" class="pb-squad-card ${picked ? "is-picked" : ""}" data-pb-squad-pick="${escapeHtml(pid)}">
+                              ${picked ? `<span class="pb-squad-slot-badge">#${slotIdx + 1}</span>` : ""}
+                              <div class="pb-squad-svg">${window.MyHavenPetSvg?.renderPetSvg(pid, "none", stg, shiny) || ""}</div>
+                              <strong>${escapeHtml(form.name)}</strong>
+                              <small>${sk.type} · St.${stg}</small>
+                            </button>
+                          `;
+                        })
+                        .join("")}
+                    </div>
+                  </div>
+                `;
+              })()
+            : ""
+        }
 
         <!-- Battle Tower 2.0 Control Strip (compact single row) -->
         ${
@@ -1627,6 +1682,45 @@
       </article>
     `;
 
+    host.querySelector("#pb-squad-toggle")?.addEventListener("click", () => {
+      showSquadPicker = !showSquadPicker;
+      renderPetBattle();
+    });
+    host.querySelector("#pb-squad-clear")?.addEventListener("click", () => {
+      savedSquadIds = [];
+      storage.set(BATTLE_SQUAD_KEY, savedSquadIds);
+      renderPetBattle();
+    });
+    host.querySelector("#pb-squad-apply")?.addEventListener("click", () => {
+      showSquadPicker = false;
+      startBattle(battle.mode, false);
+      toast("👥 อัปเดตทีมต่อสู้เรียบร้อย!", "success");
+    });
+    host.querySelectorAll("[data-pb-squad-pick]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.pbSquadPick;
+        const raw = storage.get("myhaven_pet_room_state_v1", {}) || {};
+        const unlocked = window.MyHavenPetRoom?.getUnlockedPets?.() || raw.unlockedPets || ["mochi-cat"];
+        let cur = savedSquadIds.filter((id) => unlocked.includes(id));
+        if (!cur.length) cur = battle.playerTeam.map((x) => x.petId);
+        if (cur.includes(pid)) {
+          if (cur.length <= 1) {
+            toast("ต้องมีสัตว์เลี้ยงในทีมอย่างน้อย 1 ตัว!", "warn");
+            return;
+          }
+          cur = cur.filter((x) => x !== pid);
+        } else {
+          if (cur.length >= 3) {
+            toast("ทีมเต็ม 3 ตัวแล้ว! กดตัวที่เลือกไว้เพื่อเอาออกก่อน", "warn");
+            return;
+          }
+          cur.push(pid);
+        }
+        savedSquadIds = cur;
+        storage.set(BATTLE_SQUAD_KEY, savedSquadIds);
+        renderPetBattle();
+      })
+    );
     host.querySelector("#pb-bgm-toggle")?.addEventListener("click", () => {
       bgmEnabled = !bgmEnabled;
       if (bgmEnabled) startBattleBgm();
