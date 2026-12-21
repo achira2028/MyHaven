@@ -27,518 +27,210 @@
 
   const BUILTIN_BANNERS = [
     {
+      id: "cozy-classic",
+      name: "🐾 ตู้คอลเลกชัน Cozy Classic",
+      tag: "COZY PETS",
+      desc: "คอลเลกชันสัตว์เลี้ยงรุ่นแรก 12 ใบไม่ซ้ำ! (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime, Sky Dragon, Frost Penguin) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Cozy Classic",
+      featuredIds: ["petcard-cozy-01-ssr", "petcard-cozy-02-ssr", "petcard-cozy-03-ssr", "petcard-cozy-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "mystic-fantasy",
+      name: "🌙 ตู้คอลเลกชัน Mystic Fantasy",
+      tag: "MYSTIC PETS",
+      desc: "คอลเลกชันสัตว์เวทมนตร์ 12 ใบไม่ซ้ำ! (Moon Bunny, Zen Panda, Arcane Owl, Star Unicorn, Coral Turtle, Sun Lion) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Mystic Fantasy",
+      featuredIds: ["petcard-mystic-01-ssr", "petcard-mystic-02-ssr", "petcard-mystic-03-ssr", "petcard-mystic-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "divine-deities",
+      name: "👑 ตู้คอลเลกชัน Divine Deities",
+      tag: "DEITY PETS",
+      desc: "คอลเลกชันสัตว์เทพ 12 ใบไม่ซ้ำ! (Solar Phoenix, Celestial Qilin, Abyssal Fenrir, Astral Leviathan) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Divine Deities",
+      featuredIds: ["petcard-deity-01-ssr", "petcard-deity-02-ssr", "petcard-deity-03-ssr", "petcard-deity-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "pokemon-legends",
+      name: "👹 ตู้คอลเลกชัน Pokémon Legends",
+      tag: "POKÉMON",
+      desc: "คอลเลกชันโปเกมอนในตำนาน 12 ใบไม่ซ้ำ! (Pikachu, Charizard, Gengar, Mewtwo, Rayquaza) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Pokémon Legends",
+      featuredIds: ["petcard-poke-01-ssr", "petcard-poke-02-ssr", "petcard-poke-03-ssr", "petcard-poke-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "anime-heroes",
+      name: "⚡ ตู้คอลเลกชัน Anime Heroes",
+      tag: "ANIME",
+      desc: "คอลเลกชันตัวเอกอนิเมะ 12 ใบไม่ซ้ำ! (Goku Ultra Instinct, Luffy Gear 5, Naruto Baryon) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Anime Heroes",
+      featuredIds: ["petcard-anime-01-ssr", "petcard-anime-02-ssr", "petcard-anime-03-ssr", "petcard-anime-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "avengers-doomsday",
+      name: "🛡️ ตู้คอลเลกชัน Avengers: Doomsday",
+      tag: "AVENGERS",
+      desc: "คอลเลกชัน Avengers: Doomsday 12 ใบไม่ซ้ำ! (Doctor Doom, Iron Man, Thor, Spider-Man) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Avengers: Doomsday",
+      featuredIds: ["petcard-av-01-ssr", "petcard-av-02-ssr", "petcard-av-03-ssr", "petcard-av-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
-      name: "ตู้ธรรมดา",
-      tag: "NORMAL",
-      desc: "รวมการ์ดทั้งหมด 275 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
+      tag: "ALL 72 CARDS",
+      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 72 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: [],
-      isBuiltin: true
-    },
-    {
-      id: "jennie-blackpink",
-      name: "🖤💗 ตู้ Jennie BLACKPINK Exclusive",
-      tag: "JENNIE ONLY",
-      desc: "ตู้พิเศษรูปเดี่ยว Jennie BLACKPINK ล้วน 100% (12 ใบ) · SSR 12% · SR 30% · R 33% · N 25%",
-      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
-      filterSet: "Jennie BLACKPINK",
-      featuredIds: ["card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr"],
-      isBuiltin: true
-    },
-    {
-      id: "swimwear-collection",
-      name: "🏖️ ตู้คอลเลกชันชุดว่ายน้ำ",
-      tag: "SWIMWEAR",
-      desc: "คอลเลกชันชุดว่ายน้ำ Summer Resort 12 ใบใหม่! · SSR 12% · SR 30% · R 33% · N 25%",
-      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
-      filterSet: "ชุดว่ายน้ำ",
-      featuredIds: ["card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr"],
-      isBuiltin: true
-    },
-    {
-      id: "tpop-swimwear",
-      name: "🇹🇭🏖️ ตู้ชุดว่ายน้ำ T-Pop Summer",
-      tag: "T-POP SWIM",
-      desc: "คอลเลกชันชุดว่ายน้ำเฉพาะ T-Pop ทะเลไทย 12 ใบ! · SSR 12% · SR 30% · R 33% · N 25%",
-      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
-      filterSet: "ชุดว่ายน้ำ T-Pop",
-      featuredIds: ["card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr"],
-      isBuiltin: true
-    },
-    {
-      id: "kpop-stage",
-      name: "🎤 ตู้ K-Pop Stage Spotlight",
-      tag: "K-POP ONLY",
-      desc: "เฉพาะศิลปินหญิง K-Pop บนเวที · เรตอัป SSR 10% · SR 28% · R 32% · N 30%",
-      rates: { SSR: 10, SR: 28, R: 32, N: 30 },
-      filterSubtitle: "K-Pop",
-      featuredIds: [],
-      isBuiltin: true
-    },
-    {
-      id: "tpop-stage",
-      name: "🇹🇭 ตู้ T-Pop On Stage",
-      tag: "T-POP ONLY",
-      desc: "เฉพาะศิลปินหญิง T-Pop บนเวที · เรตอัป SSR 10% · SR 28% · R 32% · N 30%",
-      rates: { SSR: 10, SR: 28, R: 32, N: 30 },
-      filterSubtitle: "T-Pop",
-      featuredIds: [],
-      isBuiltin: true
-    },
-    {
-      id: "ssr-encore",
-      name: "👑 ตู้ SSR Encore",
-      tag: "SSR 15%",
-      desc: "ตู้เรตทองพุ่ง 3 เท่า! รวมทุกวง · SSR 15% · SR 35% · R 30% · N 20%",
-      rates: { SSR: 15, SR: 35, R: 30, N: 20 },
-      featuredIds: [],
+      featuredIds: ["petcard-deity-01-ssr", "petcard-poke-04-ssr", "petcard-anime-01-ssr", "petcard-av-01-ssr"],
       isBuiltin: true
     }
   ];
 
   const DEFAULT_CARDS = [
-    // --- Original 8 Starter Cards ---
-    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", isDefault: true },
-    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/lisa-sr.webp", isDefault: true },
-    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/ryujin-sr.webp", isDefault: true },
-    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/lia-r.webp", isDefault: true },
-    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/matcha-r.webp", isDefault: true },
-    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/desk-n.webp", isDefault: true },
-    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/sunset-n.webp", isDefault: true },
-    { id: "card-lofi-n", name: "Pun — Daily Snap", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/lofi-n.webp", isDefault: true },
+    // ==================== 1. COZY CLASSIC (12 cards) ====================
+    { id: "petcard-cozy-01-ssr", name: "Mochi Cat — Celestial Empress", subtitle: "Cozy Classic · Stage 5 Shiny", set: "Cozy Classic", rarity: "SSR", petId: "mochi-cat", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#f472b6,#c084fc,#fde047)", isDefault: true },
+    { id: "petcard-cozy-02-ssr", name: "Boba Shiba — Crimson Shogun", subtitle: "Cozy Classic · Stage 5 Shiny", set: "Cozy Classic", rarity: "SSR", petId: "boba-shiba", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#ef4444,#f59e0b,#fef08a)", isDefault: true },
+    { id: "petcard-cozy-03-ssr", name: "Star Fox — Astral Overlord", subtitle: "Cozy Classic · Stage 5 Shiny", set: "Cozy Classic", rarity: "SSR", petId: "star-fox", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#06b6d4,#6366f1,#e879f9)", isDefault: true },
+    { id: "petcard-cozy-04-ssr", name: "Sky Dragon — Solar Monarch", subtitle: "Cozy Classic · Stage 5 Shiny", set: "Cozy Classic", rarity: "SSR", petId: "sky-dragon", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#f97316,#eab308,#38bdf8)", isDefault: true },
+    { id: "petcard-cozy-05-sr", name: "Cosmic Slime — Nebula Core", subtitle: "Cozy Classic · Stage 4 Mega", set: "Cozy Classic", rarity: "SR", petId: "cosmic-slime", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#3b0764,#7c3aed,#22d3ee)", isDefault: true },
+    { id: "petcard-cozy-06-sr", name: "Frost Penguin — Glacier King", subtitle: "Cozy Classic · Stage 4 Mega", set: "Cozy Classic", rarity: "SR", petId: "frost-penguin", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0284c7,#38bdf8,#e0f2fe)", isDefault: true },
+    { id: "petcard-cozy-07-sr", name: "Mochi Cat — Sakura Fairy", subtitle: "Cozy Classic · Stage 3 Ultimate", set: "Cozy Classic", rarity: "SR", petId: "mochi-cat", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#fbcfe8,#f472b6,#a855f7)", isDefault: true },
+    { id: "petcard-cozy-08-sr", name: "Boba Shiba — Flame Ronin", subtitle: "Cozy Classic · Stage 3 Ultimate", set: "Cozy Classic", rarity: "SR", petId: "boba-shiba", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#fb923c,#ea580c,#7c2d12)", isDefault: true },
+    { id: "petcard-cozy-09-r", name: "Star Fox — Neon Dash", subtitle: "Cozy Classic · Stage 2 Evolved", set: "Cozy Classic", rarity: "R", petId: "star-fox", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#312e81,#4f46e5,#22d3ee)", isDefault: true },
+    { id: "petcard-cozy-10-r", name: "Sky Dragon — Wind Drake", subtitle: "Cozy Classic · Stage 2 Evolved", set: "Cozy Classic", rarity: "R", petId: "sky-dragon", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#0ea5e9,#34d399,#fef08a)", isDefault: true },
+    { id: "petcard-cozy-11-n", name: "Cosmic Slime — Baby Jelly", subtitle: "Cozy Classic · Stage 1 Baby", set: "Cozy Classic", rarity: "N", petId: "cosmic-slime", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#6366f1,#a855f7)", isDefault: true },
+    { id: "petcard-cozy-12-n", name: "Frost Penguin — Snow Chick", subtitle: "Cozy Classic · Stage 1 Baby", set: "Cozy Classic", rarity: "N", petId: "frost-penguin", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#38bdf8,#bae6fd)", isDefault: true },
 
-    // --- K-Pop & Asian Glam Icons (Idol Set) ---
-    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/rose-ssr.webp", isDefault: true },
-    { id: "card-jisoo-ssr", name: "Sana — Spotlight Queen", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/jisoo-ssr.webp", isDefault: true },
-    { id: "card-karina-ssr", name: "Momo — Spotlight Queen", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/karina-ssr.webp", isDefault: true },
-    { id: "card-wonyoung-ssr", name: "Jennis — Spotlight Queen", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/wonyoung-ssr.webp", isDefault: true },
-    { id: "card-winter-sr", name: "Mina — Stage Shimmer", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/winter-sr.webp", isDefault: true },
-    { id: "card-yujin-sr", name: "Jihyo — Stage Shimmer", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/yujin-sr.webp", isDefault: true },
-    { id: "card-sana-sr", name: "Kim Chaewon — Stage Shimmer", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/sana-sr.webp", isDefault: true },
-    { id: "card-momo-sr", name: "Mobile — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/momo-sr.webp", isDefault: true },
-    { id: "card-tzuyu-sr", name: "Sakura — Stage Shimmer", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/tzuyu-sr.webp", isDefault: true },
-    { id: "card-nayeon-r", name: "Huh Yunjin — Sweet Melody", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/nayeon-r.webp", isDefault: true },
-    { id: "card-mina-r", name: "Yeji — Sweet Melody", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/mina-r.webp", isDefault: true },
-    { id: "card-chaewon-sr", name: "Music — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/chaewon-sr.webp", isDefault: true },
-    { id: "card-kazuha-r", name: "Ryujin — Sweet Melody", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/kazuha-r.webp", isDefault: true },
-    { id: "card-yunjin-r", name: "Yuna — Sweet Melody", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/yunjin-r.webp", isDefault: true },
-    { id: "card-miyeon-r", name: "Chaeryeong — Sweet Melody", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/miyeon-r.webp", isDefault: true },
-    { id: "card-minnie-sr", name: "Orn — Stage Shimmer", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/minnie-sr.webp", isDefault: true },
-    { id: "card-yuqi-r", name: "Miyeon — Sweet Melody", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/yuqi-r.webp", isDefault: true },
-    { id: "card-shuhua-n", name: "Soyeon — Daily Snap", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/shuhua-n.webp", isDefault: true },
-    { id: "card-yeji-sr", name: "Yuqi — Stage Shimmer", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/yeji-sr.webp", isDefault: true },
-    { id: "card-yuna-r", name: "Namneung — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/yuna-r.webp", isDefault: true },
-    { id: "card-ningning-r", name: "Shuhua — Sweet Melody", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/ningning-r.webp", isDefault: true },
-    { id: "card-giselle-n", name: "Chungha — Daily Snap", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "N", image: "assets/cards/giselle-n.webp", isDefault: true },
-    { id: "card-hwasa-sr", name: "Sunmi — Stage Shimmer", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/hwasa-sr.webp", isDefault: true },
-    { id: "card-sunmi-r", name: "Tarwaan — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/sunmi-r.webp", isDefault: true },
-    { id: "card-somi-r", name: "Moonbyul — Sweet Melody", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/somi-r.webp", isDefault: true },
-    { id: "card-iu-sr", name: "Wheein — Stage Shimmer", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/iu-sr.webp", isDefault: true },
-    { id: "card-suzy-r", name: "Jennie — Starry Smile #2", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/suzy-r.webp", isDefault: true },
-    { id: "card-taeyeon-r", name: "Pupe — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/taeyeon-r.webp", isDefault: true },
-    { id: "card-seulgi-n", name: "Jisoo — Backstage Glow #2", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/seulgi-n.webp", isDefault: true },
-    { id: "card-joy-r", name: "Winter — Starry Smile #2", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/joy-r.webp", isDefault: true },
-    { id: "card-irene-sr", name: "Ningning — Chic Encore #2", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/irene-sr.webp", isDefault: true },
+    // ==================== 2. MYSTIC FANTASY (12 cards) ====================
+    { id: "petcard-mystic-01-ssr", name: "Moon Bunny — Eclipse Valkyrie", subtitle: "Mystic Fantasy · Stage 5 Shiny", set: "Mystic Fantasy", rarity: "SSR", petId: "moon-bunny", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#312e81,#a855f7,#fde047)", isDefault: true },
+    { id: "petcard-mystic-02-ssr", name: "Star Unicorn — Pegasus Prime", subtitle: "Mystic Fantasy · Stage 5 Shiny", set: "Mystic Fantasy", rarity: "SSR", petId: "star-unicorn", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#ec4899,#8b5cf6,#38bdf8)", isDefault: true },
+    { id: "petcard-mystic-03-ssr", name: "Sun Lion — Helios Sovereign", subtitle: "Mystic Fantasy · Stage 5 Shiny", set: "Mystic Fantasy", rarity: "SSR", petId: "sun-lion", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#dc2626,#f59e0b,#fef08a)", isDefault: true },
+    { id: "petcard-mystic-04-ssr", name: "Arcane Owl — Grand Archmage", subtitle: "Mystic Fantasy · Stage 5 Shiny", set: "Mystic Fantasy", rarity: "SSR", petId: "arcane-owl", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#6366f1,#38bdf8)", isDefault: true },
+    { id: "petcard-mystic-05-sr", name: "Zen Panda — Jade Grandmaster", subtitle: "Mystic Fantasy · Stage 4 Mega", set: "Mystic Fantasy", rarity: "SR", petId: "zen-panda", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#065f46,#10b981,#a7f3d0)", isDefault: true },
+    { id: "petcard-mystic-06-sr", name: "Coral Turtle — Atlantis Titan", subtitle: "Mystic Fantasy · Stage 4 Mega", set: "Mystic Fantasy", rarity: "SR", petId: "coral-turtle", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0e7490,#06b6d4,#67e8f9)", isDefault: true },
+    { id: "petcard-mystic-07-sr", name: "Moon Bunny — Lunar Dancer", subtitle: "Mystic Fantasy · Stage 3 Ultimate", set: "Mystic Fantasy", rarity: "SR", petId: "moon-bunny", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#6d28d9,#c084fc,#fbcfe8)", isDefault: true },
+    { id: "petcard-mystic-08-sr", name: "Sun Lion — Golden Mane", subtitle: "Mystic Fantasy · Stage 3 Ultimate", set: "Mystic Fantasy", rarity: "SR", petId: "sun-lion", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#ea580c,#fbbf24,#fef3c7)", isDefault: true },
+    { id: "petcard-mystic-09-r", name: "Arcane Owl — Rune Seeker", subtitle: "Mystic Fantasy · Stage 2 Evolved", set: "Mystic Fantasy", rarity: "R", petId: "arcane-owl", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#1e1b4b,#4338ca,#818cf8)", isDefault: true },
+    { id: "petcard-mystic-10-r", name: "Star Unicorn — Prism Colt", subtitle: "Mystic Fantasy · Stage 2 Evolved", set: "Mystic Fantasy", rarity: "R", petId: "star-unicorn", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#f472b6,#c084fc,#93c5fd)", isDefault: true },
+    { id: "petcard-mystic-11-n", name: "Zen Panda — Bamboo Cub", subtitle: "Mystic Fantasy · Stage 1 Baby", set: "Mystic Fantasy", rarity: "N", petId: "zen-panda", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#34d399,#bbf7d0)", isDefault: true },
+    { id: "petcard-mystic-12-n", name: "Coral Turtle — Reef Hatchling", subtitle: "Mystic Fantasy · Stage 1 Baby", set: "Mystic Fantasy", rarity: "N", petId: "coral-turtle", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#22d3ee,#a5f3fc)", isDefault: true },
 
-    // --- Thai & Global Red-Carpet / Fashion Glam Icons (Glam Set) ---
-    { id: "card-hansohee-ssr", name: "Fond — Spotlight Queen", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/hansohee-ssr.webp", isDefault: true },
-    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/davika-ssr.webp", isDefault: true },
-    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/baifern-sr.webp", isDefault: true },
-    { id: "card-yaya-r", name: "Sana — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/yaya-r.webp", isDefault: true },
-    { id: "card-bella-r", name: "Wee — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/bella-r.webp", isDefault: true },
-    { id: "card-chompoo-r", name: "Momo — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/chompoo-r.webp", isDefault: true },
-    { id: "card-songhyekyo-r", name: "Mina — Starry Smile #2", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/songhyekyo-r.webp", isDefault: true },
-    { id: "card-margot-ssr", name: "Jihyo — Golden Aura #2", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/margot-ssr.webp", isDefault: true },
-    { id: "card-zendaya-ssr", name: "Ink Waruntorn — Spotlight Queen", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/zendaya-ssr.webp", isDefault: true },
-    { id: "card-dualipa-sr", name: "Sakura — Chic Encore #2", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/dualipa-sr.webp", isDefault: true },
-    { id: "card-sydney-sr", name: "Huh Yunjin — Chic Encore #2", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/sydney-sr.webp", isDefault: true },
-    { id: "card-anadearmas-r", name: "Yeji — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/anadearmas-r.webp", isDefault: true },
-    { id: "card-scarlett-r", name: "MILLI — Sweet Melody", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "R", image: "assets/cards/scarlett-r.webp", isDefault: true },
-    { id: "card-galgadot-r", name: "Yuna — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/galgadot-r.webp", isDefault: true },
-    { id: "card-sabrina-r", name: "Chaeryeong — Starry Smile #2", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/sabrina-r.webp", isDefault: true },
-    { id: "card-madison-n", name: "Miyeon — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/madison-n.webp", isDefault: true },
-    { id: "card-taylor-n", name: "Zom Marie — Daily Snap", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "N", image: "assets/cards/taylor-n.webp", isDefault: true },
-    { id: "card-ariana-n", name: "Soyeon — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/ariana-n.webp", isDefault: true },
-    { id: "card-selena-n", name: "Yuqi — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/selena-n.webp", isDefault: true },
-    { id: "card-kendall-n", name: "Shuhua — Backstage Glow #2", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/kendall-n.webp", isDefault: true },
-    { id: "card-bellahadid-n", name: "BNK48 Stage — Daily Snap", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/bellahadid-n.webp", isDefault: true },
-    { id: "card-gigihadid-n", name: "Chungha — Backstage Glow #2", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "N", image: "assets/cards/gigihadid-n.webp", isDefault: true },
-    { id: "card-emily-n", name: "Sunmi — Backstage Glow #2", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "N", image: "assets/cards/emily-n.webp", isDefault: true },
-    { id: "card-megantheestallion-n", name: "Moonbyul — Backstage Glow #2", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/megantheestallion-n.webp", isDefault: true },
-    { id: "card-olivia-n", name: "Cherprang — Backstage Glow #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/olivia-n.webp", isDefault: true },
+    // ==================== 3. DIVINE DEITIES (12 cards) ====================
+    { id: "petcard-deity-01-ssr", name: "Solar Phoenix — Sunburst Supreme", subtitle: "Divine Deities · Stage 5 Shiny", set: "Divine Deities", rarity: "SSR", petId: "solar-phoenix", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#991b1b,#f97316,#fde047)", isDefault: true },
+    { id: "petcard-deity-02-ssr", name: "Celestial Qilin — Heaven Sovereign", subtitle: "Divine Deities · Stage 5 Shiny", set: "Divine Deities", rarity: "SSR", petId: "celestial-qilin", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#047857,#34d399,#fde047)", isDefault: true },
+    { id: "petcard-deity-03-ssr", name: "Abyssal Fenrir — Eclipse Ragnarok", subtitle: "Divine Deities · Stage 5 Shiny", set: "Divine Deities", rarity: "SSR", petId: "abyssal-fenrir", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#581c87,#ec4899)", isDefault: true },
+    { id: "petcard-deity-04-ssr", name: "Astral Leviathan — Galactic God", subtitle: "Divine Deities · Stage 5 Shiny", set: "Divine Deities", rarity: "SSR", petId: "astral-leviathan", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0c4a6e,#2563eb,#c084fc)", isDefault: true },
+    { id: "petcard-deity-05-sr", name: "Solar Phoenix — Flame Avatar", subtitle: "Divine Deities · Stage 4 Mega", set: "Divine Deities", rarity: "SR", petId: "solar-phoenix", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#b91c1c,#f59e0b)", isDefault: true },
+    { id: "petcard-deity-06-sr", name: "Celestial Qilin — Jade Spirit", subtitle: "Divine Deities · Stage 4 Mega", set: "Divine Deities", rarity: "SR", petId: "celestial-qilin", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#059669,#6ee7b7)", isDefault: true },
+    { id: "petcard-deity-07-sr", name: "Abyssal Fenrir — Void Wolf", subtitle: "Divine Deities · Stage 4 Mega", set: "Divine Deities", rarity: "SR", petId: "abyssal-fenrir", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#1e1b4b,#7c3aed)", isDefault: true },
+    { id: "petcard-deity-08-sr", name: "Astral Leviathan — Abyssal Whale", subtitle: "Divine Deities · Stage 4 Mega", set: "Divine Deities", rarity: "SR", petId: "astral-leviathan", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0369a1,#38bdf8)", isDefault: true },
+    { id: "petcard-deity-09-r", name: "Solar Phoenix — Ember Wing", subtitle: "Divine Deities · Stage 2 Evolved", set: "Divine Deities", rarity: "R", petId: "solar-phoenix", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#ea580c,#fdba74)", isDefault: true },
+    { id: "petcard-deity-10-r", name: "Celestial Qilin — Cloud Fawn", subtitle: "Divine Deities · Stage 2 Evolved", set: "Divine Deities", rarity: "R", petId: "celestial-qilin", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#10b981,#a7f3d0)", isDefault: true },
+    { id: "petcard-deity-11-n", name: "Abyssal Fenrir — Shadow Pup", subtitle: "Divine Deities · Stage 1 Baby", set: "Divine Deities", rarity: "N", petId: "abyssal-fenrir", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#4c1d95,#a78bfa)", isDefault: true },
+    { id: "petcard-deity-12-n", name: "Astral Leviathan — Star Calf", subtitle: "Divine Deities · Stage 1 Baby", set: "Divine Deities", rarity: "N", petId: "astral-leviathan", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#0284c7,#7dd3fc)", isDefault: true },
 
-    // --- 24 High-Rarity Summer Swimwear / Resort Editorial Cards (10 SSR + 14 SR) ---
-    { id: "card-summer-01-ssr", name: "Wheein — Golden Aura #2", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-01-ssr.webp", isDefault: true },
-    { id: "card-summer-02-ssr", name: "Jennie — Starlight Muse #3", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-02-ssr.webp", isDefault: true },
-    { id: "card-summer-03-ssr", name: "Jisoo — Starlight Muse #3", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-03-ssr.webp", isDefault: true },
-    { id: "card-summer-04-ssr", name: "Pun — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-04-ssr.webp", isDefault: true },
-    { id: "card-summer-05-ssr", name: "Winter — Starlight Muse #3", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-05-ssr.webp", isDefault: true },
-    { id: "card-summer-06-ssr", name: "Ningning — Starlight Muse #3", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-06-ssr.webp", isDefault: true },
-    { id: "card-summer-07-ssr", name: "Jang Wonyoung — Starlight Muse #3", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-07-ssr.webp", isDefault: true },
-    { id: "card-summer-08-ssr", name: "Jennis — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-08-ssr.webp", isDefault: true },
-    { id: "card-summer-09-ssr", name: "An Yujin — Starlight Muse #3", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-09-ssr.webp", isDefault: true },
-    { id: "card-summer-10-ssr", name: "Sana — Starlight Muse #3", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/summer-10-ssr.webp", isDefault: true },
+    // ==================== 4. POKÉMON LEGENDS (12 cards) ====================
+    { id: "petcard-poke-01-ssr", name: "Pikachu — 10M Volt Champion", subtitle: "Pokémon Legends · Stage 5 Shiny", set: "Pokémon Legends", rarity: "SSR", petId: "pikachu", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#ca8a04,#facc15,#fef08a)", isDefault: true },
+    { id: "petcard-poke-02-ssr", name: "Charizard — Mega Blast X", subtitle: "Pokémon Legends · Stage 4 Shiny", set: "Pokémon Legends", rarity: "SSR", petId: "charizard", stage: 4, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#ea580c,#38bdf8)", isDefault: true },
+    { id: "petcard-poke-03-ssr", name: "Mewtwo — Psystrike Apex", subtitle: "Pokémon Legends · Stage 4 Shiny", set: "Pokémon Legends", rarity: "SSR", petId: "mewtwo", stage: 4, isShiny: true, bg: "linear-gradient(135deg,#3b0764,#a855f7,#f0abfc)", isDefault: true },
+    { id: "petcard-poke-04-ssr", name: "Rayquaza — Dragon Ascent", subtitle: "Pokémon Legends · Stage 4 Shiny", set: "Pokémon Legends", rarity: "SSR", petId: "rayquaza", stage: 4, isShiny: true, bg: "linear-gradient(135deg,#064e3b,#10b981,#fde047)", isDefault: true },
+    { id: "petcard-poke-05-sr", name: "Gengar — G-Max Phantom", subtitle: "Pokémon Legends · Stage 4 Mega", set: "Pokémon Legends", rarity: "SR", petId: "gengar", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#1e1b4b,#6d28d9,#e879f9)", isDefault: true },
+    { id: "petcard-poke-06-sr", name: "Charizard — Inferno Wings", subtitle: "Pokémon Legends · Stage 3 Boss", set: "Pokémon Legends", rarity: "SR", petId: "charizard", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#b91c1c,#f97316)", isDefault: true },
+    { id: "petcard-poke-07-sr", name: "Mewtwo — Aura Sphere", subtitle: "Pokémon Legends · Stage 3 Boss", set: "Pokémon Legends", rarity: "SR", petId: "mewtwo", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#581c87,#c084fc)", isDefault: true },
+    { id: "petcard-poke-08-sr", name: "Rayquaza — Sky Pillar", subtitle: "Pokémon Legends · Stage 3 Boss", set: "Pokémon Legends", rarity: "SR", petId: "rayquaza", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#047857,#34d399)", isDefault: true },
+    { id: "petcard-poke-09-r", name: "Pikachu — Thunderbolt", subtitle: "Pokémon Legends · Stage 3", set: "Pokémon Legends", rarity: "R", petId: "pikachu", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#eab308,#fde047)", isDefault: true },
+    { id: "petcard-poke-10-r", name: "Gengar — Shadow Ball", subtitle: "Pokémon Legends · Stage 2", set: "Pokémon Legends", rarity: "R", petId: "gengar", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#4c1d95,#8b5cf6)", isDefault: true },
+    { id: "petcard-poke-11-n", name: "Pikachu — Partner Spark", subtitle: "Pokémon Legends · Stage 1", set: "Pokémon Legends", rarity: "N", petId: "pikachu", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#facc15,#fef9c3)", isDefault: true },
+    { id: "petcard-poke-12-n", name: "Charizard — Ember Hatch", subtitle: "Pokémon Legends · Stage 1", set: "Pokémon Legends", rarity: "N", petId: "charizard", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#fb923c,#fed7aa)", isDefault: true },
 
-    { id: "card-summer-11-sr", name: "Momo — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-11-sr.webp", isDefault: true },
-    { id: "card-summer-12-sr", name: "Mobile — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-12-sr.webp", isDefault: true },
-    { id: "card-summer-13-sr", name: "Mina — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-13-sr.webp", isDefault: true },
-    { id: "card-summer-14-sr", name: "Jihyo — Velvet Charm #3", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-14-sr.webp", isDefault: true },
-    { id: "card-summer-15-sr", name: "Sakura — Velvet Charm #3", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-15-sr.webp", isDefault: true },
-    { id: "card-summer-16-sr", name: "Music — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-16-sr.webp", isDefault: true },
-    { id: "card-summer-17-sr", name: "Huh Yunjin — Velvet Charm #3", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-17-sr.webp", isDefault: true },
-    { id: "card-summer-18-sr", name: "Yeji — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-18-sr.webp", isDefault: true },
-    { id: "card-summer-19-sr", name: "Yuna — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-19-sr.webp", isDefault: true },
-    { id: "card-summer-20-sr", name: "Namneung — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-20-sr.webp", isDefault: true },
-    { id: "card-summer-21-sr", name: "Chaeryeong — Velvet Charm #3", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-21-sr.webp", isDefault: true },
-    { id: "card-summer-22-sr", name: "Miyeon — Velvet Charm #3", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-22-sr.webp", isDefault: true },
-    { id: "card-summer-23-sr", name: "Soyeon — Velvet Charm #3", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-23-sr.webp", isDefault: true },
-    { id: "card-summer-24-sr", name: "Fond — Chic Encore #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/summer-24-sr.webp", isDefault: true },
+    // ==================== 5. ANIME HEROES (12 cards) ====================
+    { id: "petcard-anime-01-ssr", name: "Goku — Ultra Instinct Mastered", subtitle: "Anime Heroes · Stage 5 Shiny", set: "Anime Heroes", rarity: "SSR", petId: "goku", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#38bdf8,#e2e8f0)", isDefault: true },
+    { id: "petcard-anime-02-ssr", name: "Luffy — Sun God Nika Gear 5", subtitle: "Anime Heroes · Stage 5 Shiny", set: "Anime Heroes", rarity: "SSR", petId: "luffy", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#7c3aed,#f472b6,#fef9c3)", isDefault: true },
+    { id: "petcard-anime-03-ssr", name: "Naruto — Baryon Mode", subtitle: "Anime Heroes · Stage 5 Shiny", set: "Anime Heroes", rarity: "SSR", petId: "naruto", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#b91c1c,#f97316,#fde047)", isDefault: true },
+    { id: "petcard-anime-04-ssr", name: "Goku — Super Saiyan Blue", subtitle: "Anime Heroes · Stage 4 Shiny", set: "Anime Heroes", rarity: "SSR", petId: "goku", stage: 4, isShiny: true, bg: "linear-gradient(135deg,#1d4ed8,#06b6d4,#bae6fd)", isDefault: true },
+    { id: "petcard-anime-05-sr", name: "Luffy — Gear 4 Snakeman", subtitle: "Anime Heroes · Stage 4", set: "Anime Heroes", rarity: "SR", petId: "luffy", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#991b1b,#dc2626,#fbbf24)", isDefault: true },
+    { id: "petcard-anime-06-sr", name: "Naruto — Six Paths Sage", subtitle: "Anime Heroes · Stage 4", set: "Anime Heroes", rarity: "SR", petId: "naruto", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#d97706,#fbbf24,#fef08a)", isDefault: true },
+    { id: "petcard-anime-07-sr", name: "Goku — Super Saiyan", subtitle: "Anime Heroes · Stage 3", set: "Anime Heroes", rarity: "SR", petId: "goku", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#ca8a04,#fde047)", isDefault: true },
+    { id: "petcard-anime-08-sr", name: "Luffy — Red Hawk", subtitle: "Anime Heroes · Stage 3", set: "Anime Heroes", rarity: "SR", petId: "luffy", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#dc2626,#fb923c)", isDefault: true },
+    { id: "petcard-anime-09-r", name: "Naruto — Sage Mode", subtitle: "Anime Heroes · Stage 3", set: "Anime Heroes", rarity: "R", petId: "naruto", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#ea580c,#fdba74)", isDefault: true },
+    { id: "petcard-anime-10-r", name: "Goku — Kaioken", subtitle: "Anime Heroes · Stage 2", set: "Anime Heroes", rarity: "R", petId: "goku", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#be123c,#fb7185)", isDefault: true },
+    { id: "petcard-anime-11-n", name: "Luffy — Straw Hat Rookie", subtitle: "Anime Heroes · Stage 1", set: "Anime Heroes", rarity: "N", petId: "luffy", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#fca5a5)", isDefault: true },
+    { id: "petcard-anime-12-n", name: "Naruto — Hidden Leaf Genin", subtitle: "Anime Heroes · Stage 1", set: "Anime Heroes", rarity: "N", petId: "naruto", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#f97316,#fed7aa)", isDefault: true },
 
-    // --- 12 High-Rarity Luxe Couture / Runway Collection Cards (6 SSR + 6 SR) ---
-    { id: "card-luxe-01-ssr", name: "Yuqi — Starlight Muse #3", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-01-ssr.webp", isDefault: true },
-    { id: "card-luxe-02-ssr", name: "Shuhua — Starlight Muse #3", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-02-ssr.webp", isDefault: true },
-    { id: "card-luxe-03-ssr", name: "Chungha — Starlight Muse #3", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-03-ssr.webp", isDefault: true },
-    { id: "card-luxe-04-ssr", name: "Wee — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-04-ssr.webp", isDefault: true },
-    { id: "card-luxe-05-ssr", name: "Sunmi — Starlight Muse #3", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-05-ssr.webp", isDefault: true },
-    { id: "card-luxe-06-ssr", name: "Moonbyul — Starlight Muse #3", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/luxe-06-ssr.webp", isDefault: true },
-    { id: "card-luxe-07-sr", name: "Wheein — Velvet Charm #3", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-07-sr.webp", isDefault: true },
-    { id: "card-luxe-08-sr", name: "Ink Waruntorn — Chic Encore #2", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-08-sr.webp", isDefault: true },
-    { id: "card-luxe-09-sr", name: "Jennie — Neon Spark #4", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-09-sr.webp", isDefault: true },
-    { id: "card-luxe-10-sr", name: "Jisoo — Neon Spark #4", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-10-sr.webp", isDefault: true },
-    { id: "card-luxe-11-sr", name: "Winter — Neon Spark #4", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-11-sr.webp", isDefault: true },
-    { id: "card-luxe-12-sr", name: "Zom Marie — Chic Encore #2", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/luxe-12-sr.webp", isDefault: true },
-
-    // --- 24 High-Rarity Celebrity & Supermodel Angel Runway Cards (10 SSR + 14 SR) ---
-    { id: "card-angel-01-ssr", name: "Ningning — Velvet Icon #4", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-01-ssr.webp", isDefault: true },
-    { id: "card-angel-02-ssr", name: "Jang Wonyoung — Velvet Icon #4", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-02-ssr.webp", isDefault: true },
-    { id: "card-angel-03-ssr", name: "An Yujin — Velvet Icon #4", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-03-ssr.webp", isDefault: true },
-    { id: "card-angel-04-ssr", name: "BNK48 Stage — Golden Aura #2", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-04-ssr.webp", isDefault: true },
-    { id: "card-angel-05-ssr", name: "Sana — Velvet Icon #4", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-05-ssr.webp", isDefault: true },
-    { id: "card-angel-06-ssr", name: "Momo — Velvet Icon #4", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-06-ssr.webp", isDefault: true },
-    { id: "card-angel-07-ssr", name: "Sakura — Velvet Icon #4", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-07-ssr.webp", isDefault: true },
-    { id: "card-angel-08-ssr", name: "Cherprang — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-08-ssr.webp", isDefault: true },
-    { id: "card-angel-09-ssr", name: "Huh Yunjin — Velvet Icon #4", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-09-ssr.webp", isDefault: true },
-    { id: "card-angel-10-ssr", name: "Yeji — Velvet Icon #4", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/angel-10-ssr.webp", isDefault: true },
-
-    { id: "card-angel-11-sr", name: "Yuna — Neon Spark #4", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-11-sr.webp", isDefault: true },
-    { id: "card-angel-12-sr", name: "Pun — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-12-sr.webp", isDefault: true },
-    { id: "card-angel-13-sr", name: "Chaeryeong — Neon Spark #4", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-13-sr.webp", isDefault: true },
-    { id: "card-angel-14-sr", name: "Miyeon — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-14-sr.webp", isDefault: true },
-    { id: "card-angel-15-sr", name: "Soyeon — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-15-sr.webp", isDefault: true },
-    { id: "card-angel-16-sr", name: "Mobile — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-16-sr.webp", isDefault: true },
-    { id: "card-angel-17-sr", name: "Yuqi — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-17-sr.webp", isDefault: true },
-    { id: "card-angel-18-sr", name: "Shuhua — Neon Spark #4", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-18-sr.webp", isDefault: true },
-    { id: "card-angel-19-sr", name: "Chungha — Neon Spark #4", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-19-sr.webp", isDefault: true },
-    { id: "card-angel-20-sr", name: "Music — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-20-sr.webp", isDefault: true },
-    { id: "card-angel-21-sr", name: "Sunmi — Neon Spark #4", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-21-sr.webp", isDefault: true },
-    { id: "card-angel-22-sr", name: "Moonbyul — Neon Spark #4", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-22-sr.webp", isDefault: true },
-    { id: "card-angel-23-sr", name: "Wheein — Neon Spark #4", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-23-sr.webp", isDefault: true },
-    { id: "card-angel-24-sr", name: "Fond — Velvet Charm #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/angel-24-sr.webp", isDefault: true },
-
-    // --- 15 High-Rarity Velvet Noir / After-Dark Red-Carpet Couture Cards (8 SSR + 7 SR) ---
-    { id: "card-noir-01-ssr", name: "Jennie — Crown Edition #5", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-01-ssr.webp", isDefault: true },
-    { id: "card-noir-02-ssr", name: "Jisoo — Crown Edition #5", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-02-ssr.webp", isDefault: true },
-    { id: "card-noir-03-ssr", name: "Winter — Crown Edition #5", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-03-ssr.webp", isDefault: true },
-    { id: "card-noir-04-ssr", name: "Wee — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-04-ssr.webp", isDefault: true },
-    { id: "card-noir-05-ssr", name: "Ningning — Crown Edition #5", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-05-ssr.webp", isDefault: true },
-    { id: "card-noir-06-ssr", name: "Jang Wonyoung — Crown Edition #5", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-06-ssr.webp", isDefault: true },
-    { id: "card-noir-07-ssr", name: "An Yujin — Crown Edition #5", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-07-ssr.webp", isDefault: true },
-    { id: "card-noir-08-ssr", name: "Ink Waruntorn — Starlight Muse #3", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/noir-08-ssr.webp", isDefault: true },
-    { id: "card-noir-09-sr", name: "Sana — Dreamy Poise #5", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-09-sr.webp", isDefault: true },
-    { id: "card-noir-10-sr", name: "Momo — Dreamy Poise #5", subtitle: "TWICE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-10-sr.webp", isDefault: true },
-    { id: "card-noir-11-sr", name: "Sakura — Dreamy Poise #5", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-11-sr.webp", isDefault: true },
-    { id: "card-noir-12-sr", name: "Zom Marie — Velvet Charm #3", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-12-sr.webp", isDefault: true },
-    { id: "card-noir-13-sr", name: "Yuna — Dreamy Poise #5", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-13-sr.webp", isDefault: true },
-    { id: "card-noir-14-sr", name: "Chaeryeong — Dreamy Poise #5", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-14-sr.webp", isDefault: true },
-    { id: "card-noir-15-sr", name: "Miyeon — Dreamy Poise #5", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/noir-15-sr.webp", isDefault: true },
-
-    // --- 50 Thai & Global Glamorous Sirens Cards (15 SSR + 20 SR + 10 R + 5 N) ---
-    { id: "card-siren-01-ssr", name: "BNK48 Stage — Starlight Muse #3", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-01-ssr.webp", isDefault: true },
-    { id: "card-siren-02-ssr", name: "Soyeon — Crown Edition #5", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-02-ssr.webp", isDefault: true },
-    { id: "card-siren-03-ssr", name: "Shuhua — Crown Edition #5", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-03-ssr.webp", isDefault: true },
-    { id: "card-siren-04-ssr", name: "Chungha — Crown Edition #5", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-04-ssr.webp", isDefault: true },
-    { id: "card-siren-05-ssr", name: "Cherprang — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-05-ssr.webp", isDefault: true },
-    { id: "card-siren-06-ssr", name: "Sunmi — Crown Edition #5", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-06-ssr.webp", isDefault: true },
-    { id: "card-siren-07-ssr", name: "Moonbyul — Crown Edition #5", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-07-ssr.webp", isDefault: true },
-    { id: "card-siren-08-ssr", name: "Wheein — Crown Edition #5", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-08-ssr.webp", isDefault: true },
-    { id: "card-siren-09-ssr", name: "Mobile — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-09-ssr.webp", isDefault: true },
-    { id: "card-siren-10-ssr", name: "Jennie — Runway Prism #6", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-10-ssr.webp", isDefault: true },
-    { id: "card-siren-11-ssr", name: "Jisoo — Runway Prism #6", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-11-ssr.webp", isDefault: true },
-    { id: "card-siren-12-ssr", name: "Winter — Runway Prism #6", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-12-ssr.webp", isDefault: true },
-    { id: "card-siren-13-ssr", name: "Music — Velvet Icon #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-13-ssr.webp", isDefault: true },
-    { id: "card-siren-14-ssr", name: "Ningning — Runway Prism #6", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-14-ssr.webp", isDefault: true },
-    { id: "card-siren-15-ssr", name: "Jang Wonyoung — Runway Prism #6", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/siren-15-ssr.webp", isDefault: true },
-    { id: "card-siren-16-sr", name: "An Yujin — Prism Allure #6", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-16-sr.webp", isDefault: true },
-    { id: "card-siren-17-sr", name: "Fond — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-17-sr.webp", isDefault: true },
-    { id: "card-siren-18-sr", name: "Sakura — Prism Allure #6", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-18-sr.webp", isDefault: true },
-    { id: "card-siren-19-sr", name: "Yuna — Prism Allure #6", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-19-sr.webp", isDefault: true },
-    { id: "card-siren-20-sr", name: "Chaeryeong — Prism Allure #6", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-20-sr.webp", isDefault: true },
-    { id: "card-siren-21-sr", name: "Wee — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-21-sr.webp", isDefault: true },
-    { id: "card-siren-22-sr", name: "Miyeon — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-22-sr.webp", isDefault: true },
-    { id: "card-siren-23-sr", name: "Soyeon — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-23-sr.webp", isDefault: true },
-    { id: "card-siren-24-sr", name: "Shuhua — Prism Allure #6", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-24-sr.webp", isDefault: true },
-    { id: "card-siren-25-sr", name: "Ink Waruntorn — Neon Spark #4", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-25-sr.webp", isDefault: true },
-    { id: "card-siren-26-sr", name: "Sunmi — Prism Allure #6", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-26-sr.webp", isDefault: true },
-    { id: "card-siren-27-sr", name: "Moonbyul — Prism Allure #6", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-27-sr.webp", isDefault: true },
-    { id: "card-siren-28-sr", name: "Wheein — Prism Allure #6", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-28-sr.webp", isDefault: true },
-    { id: "card-siren-29-sr", name: "Zom Marie — Neon Spark #4", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-29-sr.webp", isDefault: true },
-    { id: "card-siren-30-sr", name: "Jennie — Midnight Glow #7", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-30-sr.webp", isDefault: true },
-    { id: "card-siren-31-sr", name: "Jisoo — Midnight Glow #7", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-31-sr.webp", isDefault: true },
-    { id: "card-siren-32-sr", name: "Winter — Midnight Glow #7", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-32-sr.webp", isDefault: true },
-    { id: "card-siren-33-sr", name: "BNK48 Stage — Neon Spark #4", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-33-sr.webp", isDefault: true },
-    { id: "card-siren-34-sr", name: "Ningning — Midnight Glow #7", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-34-sr.webp", isDefault: true },
-    { id: "card-siren-35-sr", name: "Jang Wonyoung — Midnight Glow #7", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/siren-35-sr.webp", isDefault: true },
-    { id: "card-siren-36-r", name: "Sakura — Fresh Beat #7", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-36-r.webp", isDefault: true },
-    { id: "card-siren-37-r", name: "Cherprang — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-37-r.webp", isDefault: true },
-    { id: "card-siren-38-r", name: "Yuna — Fresh Beat #7", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-38-r.webp", isDefault: true },
-    { id: "card-siren-39-r", name: "Miyeon — Fresh Beat #7", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-39-r.webp", isDefault: true },
-    { id: "card-siren-40-r", name: "Shuhua — Fresh Beat #7", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-40-r.webp", isDefault: true },
-    { id: "card-siren-41-r", name: "Music — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-41-r.webp", isDefault: true },
-    { id: "card-siren-42-r", name: "Sunmi — Fresh Beat #7", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-42-r.webp", isDefault: true },
-    { id: "card-siren-43-r", name: "Moonbyul — Fresh Beat #7", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-43-r.webp", isDefault: true },
-    { id: "card-siren-44-r", name: "Wheein — Fresh Beat #7", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-44-r.webp", isDefault: true },
-    { id: "card-siren-45-r", name: "Fond — Sunny Energy #5", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/siren-45-r.webp", isDefault: true },
-    { id: "card-siren-46-n", name: "Jennie — Morning Vibe #8", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/siren-46-n.webp", isDefault: true },
-    { id: "card-siren-47-n", name: "Jisoo — Morning Vibe #8", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/siren-47-n.webp", isDefault: true },
-    { id: "card-siren-48-n", name: "Winter — Morning Vibe #8", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/siren-48-n.webp", isDefault: true },
-    { id: "card-siren-49-n", name: "Ink Waruntorn — Off-Stage Cute #5", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "N", image: "assets/cards/siren-49-n.webp", isDefault: true },
-    { id: "card-siren-50-n", name: "Ningning — Morning Vibe #8", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/siren-50-n.webp", isDefault: true },
-
-    // --- 50 Resort & Swimwear Beach Editorial Cards (15 SSR + 20 SR + 10 R + 5 N) ---
-    { id: "card-beach-01-ssr", name: "Jang Wonyoung — Stage Sovereign #8", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-01-ssr.webp", isDefault: true },
-    { id: "card-beach-02-ssr", name: "Sakura — Stage Sovereign #8", subtitle: "LE SSERAFIM · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-02-ssr.webp", isDefault: true },
-    { id: "card-beach-03-ssr", name: "BNK48 Stage — Crown Edition #5", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-03-ssr.webp", isDefault: true },
-    { id: "card-beach-04-ssr", name: "Yuna — Stage Sovereign #8", subtitle: "ITZY · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-04-ssr.webp", isDefault: true },
-    { id: "card-beach-05-ssr", name: "Miyeon — Stage Sovereign #8", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-05-ssr.webp", isDefault: true },
-    { id: "card-beach-06-ssr", name: "Shuhua — Stage Sovereign #8", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-06-ssr.webp", isDefault: true },
-    { id: "card-beach-07-ssr", name: "Cherprang — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-07-ssr.webp", isDefault: true },
-    { id: "card-beach-08-ssr", name: "Sunmi — Stage Sovereign #8", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-08-ssr.webp", isDefault: true },
-    { id: "card-beach-09-ssr", name: "Moonbyul — Stage Sovereign #8", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-09-ssr.webp", isDefault: true },
-    { id: "card-beach-10-ssr", name: "Wheein — Stage Sovereign #8", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-10-ssr.webp", isDefault: true },
-    { id: "card-beach-11-ssr", name: "Music — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-11-ssr.webp", isDefault: true },
-    { id: "card-beach-12-ssr", name: "Jennie — Spotlight Queen #9", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-12-ssr.webp", isDefault: true },
-    { id: "card-beach-13-ssr", name: "Jisoo — Spotlight Queen #9", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-13-ssr.webp", isDefault: true },
-    { id: "card-beach-14-ssr", name: "Winter — Spotlight Queen #9", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-14-ssr.webp", isDefault: true },
-    { id: "card-beach-15-ssr", name: "Fond — Runway Prism #6", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/beach-15-ssr.webp", isDefault: true },
-    { id: "card-beach-16-sr", name: "Ningning — Stage Shimmer #9", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-16-sr.webp", isDefault: true },
-    { id: "card-beach-17-sr", name: "Jang Wonyoung — Stage Shimmer #9", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-17-sr.webp", isDefault: true },
-    { id: "card-beach-18-sr", name: "Miyeon — Stage Shimmer #9", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-18-sr.webp", isDefault: true },
-    { id: "card-beach-19-sr", name: "Ink Waruntorn — Prism Allure #6", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-19-sr.webp", isDefault: true },
-    { id: "card-beach-20-sr", name: "Shuhua — Stage Shimmer #9", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-20-sr.webp", isDefault: true },
-    { id: "card-beach-21-sr", name: "Moonbyul — Stage Shimmer #9", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-21-sr.webp", isDefault: true },
-    { id: "card-beach-22-sr", name: "Wheein — Stage Shimmer #9", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-22-sr.webp", isDefault: true },
-    { id: "card-beach-23-sr", name: "BNK48 Stage — Prism Allure #6", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-23-sr.webp", isDefault: true },
-    { id: "card-beach-24-sr", name: "Jennie — Chic Encore #10", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-24-sr.webp", isDefault: true },
-    { id: "card-beach-25-sr", name: "Jisoo — Chic Encore #10", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-25-sr.webp", isDefault: true },
-    { id: "card-beach-26-sr", name: "Winter — Chic Encore #10", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-26-sr.webp", isDefault: true },
-    { id: "card-beach-27-sr", name: "Cherprang — Midnight Glow #7", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-27-sr.webp", isDefault: true },
-    { id: "card-beach-28-sr", name: "Ningning — Chic Encore #10", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-28-sr.webp", isDefault: true },
-    { id: "card-beach-29-sr", name: "Jang Wonyoung — Chic Encore #10", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-29-sr.webp", isDefault: true },
-    { id: "card-beach-30-sr", name: "Miyeon — Chic Encore #10", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-30-sr.webp", isDefault: true },
-    { id: "card-beach-31-sr", name: "Music — Midnight Glow #7", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-31-sr.webp", isDefault: true },
-    { id: "card-beach-32-sr", name: "Shuhua — Chic Encore #10", subtitle: "(G)I-DLE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-32-sr.webp", isDefault: true },
-    { id: "card-beach-33-sr", name: "Moonbyul — Chic Encore #10", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-33-sr.webp", isDefault: true },
-    { id: "card-beach-34-sr", name: "Wheein — Chic Encore #10", subtitle: "MAMAMOO · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-34-sr.webp", isDefault: true },
-    { id: "card-beach-35-sr", name: "Ink Waruntorn — Midnight Glow #7", subtitle: "T-Pop Solo", set: "ธรรมดา", rarity: "SR", image: "assets/cards/beach-35-sr.webp", isDefault: true },
-    { id: "card-beach-36-r", name: "Chorong — Sweet Melody", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-36-r.webp", isDefault: true },
-    { id: "card-beach-37-r", name: "Bomi — Sweet Melody", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-37-r.webp", isDefault: true },
-    { id: "card-beach-38-r", name: "Eunji — Sweet Melody", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-38-r.webp", isDefault: true },
-    { id: "card-beach-39-r", name: "BNK48 Stage — Fresh Beat #7", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-39-r.webp", isDefault: true },
-    { id: "card-beach-40-r", name: "Hayoung — Sweet Melody", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-40-r.webp", isDefault: true },
-    { id: "card-beach-41-r", name: "Sieun — Sweet Melody", subtitle: "STAYC · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-41-r.webp", isDefault: true },
-    { id: "card-beach-42-r", name: "Kwon Eunbi — Sweet Melody", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-42-r.webp", isDefault: true },
-    { id: "card-beach-43-r", name: "Cherprang — Pure Charm #8", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-43-r.webp", isDefault: true },
-    { id: "card-beach-44-r", name: "Choi Yena — Sweet Melody", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-44-r.webp", isDefault: true },
-    { id: "card-beach-45-r", name: "Jo Yuri — Sweet Melody", subtitle: "K-Pop Solo", set: "ธรรมดา", rarity: "R", image: "assets/cards/beach-45-r.webp", isDefault: true },
-    { id: "card-beach-46-n", name: "Nagyung — Daily Snap", subtitle: "fromis_9 · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-46-n.webp", isDefault: true },
-    { id: "card-beach-47-n", name: "Music — Morning Vibe #8", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-47-n.webp", isDefault: true },
-    { id: "card-beach-48-n", name: "Chorong — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-48-n.webp", isDefault: true },
-    { id: "card-beach-49-n", name: "Bomi — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-49-n.webp", isDefault: true },
-    { id: "card-beach-50-n", name: "Eunji — Backstage Glow #2", subtitle: "Apink · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/beach-50-n.webp", isDefault: true },
-
-    // --- 12 Summer Swimwear Resort Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
-    { id: "card-swim-01-ssr", name: "Yacht Sunset — Golden Silk", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-01-ssr.jpg", isDefault: true },
-    { id: "card-swim-02-ssr", name: "Santorini — Lavender Infinity", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-02-ssr.jpg", isDefault: true },
-    { id: "card-swim-03-ssr", name: "Maldives — Coral Lagoon", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-03-ssr.jpg", isDefault: true },
-    { id: "card-swim-04-ssr", name: "Bali Twilight — Emerald Pearl", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SSR", image: "assets/cards/swim-04-ssr.jpg", isDefault: true },
-    { id: "card-swim-05-sr", name: "Malibu — Sky Gingham", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-05-sr.jpg", isDefault: true },
-    { id: "card-swim-06-sr", name: "Okinawa — Mint Surf Breeze", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-06-sr.jpg", isDefault: true },
-    { id: "card-swim-07-sr", name: "Phuket Cabana — Lemon Ruffle", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-07-sr.jpg", isDefault: true },
-    { id: "card-swim-08-sr", name: "Capri Cove — Riviera Stripe", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "SR", image: "assets/cards/swim-08-sr.jpg", isDefault: true },
-    { id: "card-swim-09-r", name: "Jeju Promenade — Peach Sunhat", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-09-r.jpg", isDefault: true },
-    { id: "card-swim-10-r", name: "Hawaii Palms — Tropical Floral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "R", image: "assets/cards/swim-10-r.jpg", isDefault: true },
-    { id: "card-swim-11-n", name: "Rooftop Pool — Cream Lounge", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-11-n.jpg", isDefault: true },
-    { id: "card-swim-12-n", name: "Boardwalk — Pastel Coral", subtitle: "Summer Resort · ชุดว่ายน้ำ", set: "ชุดว่ายน้ำ", rarity: "N", image: "assets/cards/swim-12-n.jpg", isDefault: true },
-
-    // --- 12 T-Pop Summer Swimwear Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
-    { id: "card-tpop-swim-01-ssr", name: "Phuket Sunset — Golden Andaman", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-01-ssr.jpg", isDefault: true },
-    { id: "card-tpop-swim-03-ssr", name: "Koh Samui — Pink Horizon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-03-ssr.jpg", isDefault: true },
-    { id: "card-tpop-swim-04-ssr", name: "Krabi Railay — White Pearl", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-04-ssr.jpg", isDefault: true },
-    { id: "card-tpop-swim-06-ssr", name: "Pattaya Yacht — Golden Sunbeam", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SSR", image: "assets/cards/tpop-swim-06-ssr.jpg", isDefault: true },
-    { id: "card-tpop-swim-02-sr", name: "Hua Hin Cabana — Pastel Ribbon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-02-sr.jpg", isDefault: true },
-    { id: "card-tpop-swim-05-sr", name: "Koh Lipe — Floral Lagoon", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-05-sr.jpg", isDefault: true },
-    { id: "card-tpop-swim-07-sr", name: "Phi Phi Cove — Ivory Shore", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-07-sr.jpg", isDefault: true },
-    { id: "card-tpop-swim-08-sr", name: "Similan Blue — Ocean Wave", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "SR", image: "assets/cards/tpop-swim-08-sr.jpg", isDefault: true },
-    { id: "card-tpop-swim-09-r", name: "Koh Samet — Sunhat Breeze", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-09-r.jpg", isDefault: true },
-    { id: "card-tpop-swim-10-r", name: "Koh Tao — Chic Monokini", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "R", image: "assets/cards/tpop-swim-10-r.jpg", isDefault: true },
-    { id: "card-tpop-swim-11-n", name: "Bangsaen — Scarlet Summer", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-11-n.jpg", isDefault: true },
-    { id: "card-tpop-swim-12-n", name: "Koh Chang — Turquoise Dip", subtitle: "T-Pop Summer · ชุดว่ายน้ำ T-Pop", set: "ชุดว่ายน้ำ T-Pop", rarity: "N", image: "assets/cards/tpop-swim-12-n.jpg", isDefault: true },
-
-    // --- 12 Jennie BLACKPINK Exclusive Solo Collection Cards (4 SSR + 4 SR + 2 R + 2 N) ---
-    { id: "card-jennie-bp-01-ssr", name: "Jennie — COEX Live Starlight", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-01-ssr.jpg", isDefault: true },
-    { id: "card-jennie-bp-02-ssr", name: "Jennie — Velvet Ruby Smile", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-02-ssr.jpg", isDefault: true },
-    { id: "card-jennie-bp-03-ssr", name: "Jennie — Seoul Spotlight Muse", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-03-ssr.jpg", isDefault: true },
-    { id: "card-jennie-bp-04-ssr", name: "Jennie — Iconic Stage Crown", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SSR", image: "assets/cards/jennie-04-ssr.jpg", isDefault: true },
-    { id: "card-jennie-bp-05-sr", name: "Jennie — Stage Shimmer Aura", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-05-sr.jpg", isDefault: true },
-    { id: "card-jennie-bp-06-sr", name: "Jennie — Encore Glow", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-06-sr.jpg", isDefault: true },
-    { id: "card-jennie-bp-07-sr", name: "Jennie — Golden Disc Grace", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-07-sr.jpg", isDefault: true },
-    { id: "card-jennie-bp-08-sr", name: "Jennie — Runway Elegance", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "SR", image: "assets/cards/jennie-08-sr.jpg", isDefault: true },
-    { id: "card-jennie-bp-09-r", name: "Jennie — Chic Portrait", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "R", image: "assets/cards/jennie-09-r.jpg", isDefault: true },
-    { id: "card-jennie-bp-10-r", name: "Jennie — Soft Glance", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "R", image: "assets/cards/jennie-10-r.jpg", isDefault: true },
-    { id: "card-jennie-bp-11-n", name: "Jennie — Seoul Finale Snap", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "N", image: "assets/cards/jennie-11-n.jpg", isDefault: true },
-    { id: "card-jennie-bp-12-n", name: "Jennie — Sweet Fansign", subtitle: "BLACKPINK · K-Pop", set: "Jennie BLACKPINK", rarity: "N", image: "assets/cards/jennie-12-n.jpg", isDefault: true }
+    // ==================== 6. AVENGERS: DOOMSDAY (12 cards) ====================
+    { id: "petcard-av-01-ssr", name: "Doctor Doom — God Emperor", subtitle: "Avengers: Doomsday · Stage 5 Shiny", set: "Avengers: Doomsday", rarity: "SSR", petId: "doctor-doom", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#052e16,#16a34a,#fde047)", isDefault: true },
+    { id: "petcard-av-02-ssr", name: "Iron Man — Mark LXXXV Infinity", subtitle: "Avengers: Doomsday · Stage 5 Shiny", set: "Avengers: Doomsday", rarity: "SSR", petId: "iron-man", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#991b1b,#eab308,#38bdf8)", isDefault: true },
+    { id: "petcard-av-03-ssr", name: "Thor — Rune King Stormbreaker", subtitle: "Avengers: Doomsday · Stage 5 Shiny", set: "Avengers: Doomsday", rarity: "SSR", petId: "thor", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#0284c7,#7dd3fc)", isDefault: true },
+    { id: "petcard-av-04-ssr", name: "Spider-Man — Cosmic Iron Spider", subtitle: "Avengers: Doomsday · Stage 5 Shiny", set: "Avengers: Doomsday", rarity: "SSR", petId: "spider-man", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#991b1b,#1d4ed8,#facc15)", isDefault: true },
+    { id: "petcard-av-05-sr", name: "Doctor Doom — Latverian Sorcerer", subtitle: "Avengers: Doomsday · Stage 4", set: "Avengers: Doomsday", rarity: "SR", petId: "doctor-doom", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#14532d,#22c55e)", isDefault: true },
+    { id: "petcard-av-06-sr", name: "Iron Man — Bleeding Edge", subtitle: "Avengers: Doomsday · Stage 4", set: "Avengers: Doomsday", rarity: "SR", petId: "iron-man", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#b91c1c,#f59e0b)", isDefault: true },
+    { id: "petcard-av-07-sr", name: "Thor — Bifrost Awakened", subtitle: "Avengers: Doomsday · Stage 4", set: "Avengers: Doomsday", rarity: "SR", petId: "thor", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#1e3a8a,#38bdf8)", isDefault: true },
+    { id: "petcard-av-08-sr", name: "Spider-Man — Symbiote Suit", subtitle: "Avengers: Doomsday · Stage 4", set: "Avengers: Doomsday", rarity: "SR", petId: "spider-man", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0f172a,#475569,#ef4444)", isDefault: true },
+    { id: "petcard-av-09-r", name: "Doctor Doom — Iron Mask", subtitle: "Avengers: Doomsday · Stage 2", set: "Avengers: Doomsday", rarity: "R", petId: "doctor-doom", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#166534,#4ade80)", isDefault: true },
+    { id: "petcard-av-10-r", name: "Iron Man — Arc Repulsor", subtitle: "Avengers: Doomsday · Stage 2", set: "Avengers: Doomsday", rarity: "R", petId: "iron-man", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#dc2626,#fbbf24)", isDefault: true },
+    { id: "petcard-av-11-n", name: "Thor — Prince of Asgard", subtitle: "Avengers: Doomsday · Stage 1", set: "Avengers: Doomsday", rarity: "N", petId: "thor", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#2563eb,#93c5fd)", isDefault: true },
+    { id: "petcard-av-12-n", name: "Spider-Man — Friendly Neighbor", subtitle: "Avengers: Doomsday · Stage 1", set: "Avengers: Doomsday", rarity: "N", petId: "spider-man", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#60a5fa)", isDefault: true }
   ];
 
   const SET_QUESTS = [
     {
-      id: "quest-jennie-bp-ssr",
-      title: "🖤💗 Jennie BLACKPINK SSR (4/4)",
-      desc: "สะสมการ์ดเดี่ยว Jennie BLACKPINK ระดับ SSR ครบทั้ง 4 ใบ",
-      badge: "🖤💗 Jendeukie Queen",
-      rewardTokens: 8,
-      requiredIds: ["card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr"]
+      id: "quest-cozy-all",
+      title: "🐾 ครบคอลเลกชัน Cozy Classic (12/12)",
+      desc: "สะสมการ์ดสัตว์เลี้ยงคอลเลกชัน Cozy Classic ครบทั้ง 12 ใบ",
+      badge: "🐾 Cozy Master",
+      rewardTokens: 10,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Cozy Classic").map((c) => c.id)
     },
     {
-      id: "quest-jennie-bp-all",
-      title: "👑 ครบคอลเลกชัน Jennie BLACKPINK (12/12)",
-      desc: "สะสมการ์ดเซ็ต Jennie BLACKPINK ล้วนครบทุกใบ",
-      badge: "💎 Ultimate BLINK",
+      id: "quest-mystic-all",
+      title: "🌙 ครบคอลเลกชัน Mystic Fantasy (12/12)",
+      desc: "สะสมการ์ดสัตว์เวทมนตร์คอลเลกชัน Mystic Fantasy ครบทั้ง 12 ใบ",
+      badge: "🌙 Mystic Sage",
+      rewardTokens: 10,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Mystic Fantasy").map((c) => c.id)
+    },
+    {
+      id: "quest-deity-all",
+      title: "👑 ครบคอลเลกชัน Divine Deities (12/12)",
+      desc: "สะสมการ์ดสัตว์เทพคอลเลกชัน Divine Deities ครบทั้ง 12 ใบ",
+      badge: "👑 Deity Keeper",
       rewardTokens: 12,
-      requiredIds: [
-        "card-jennie-bp-01-ssr", "card-jennie-bp-02-ssr", "card-jennie-bp-03-ssr", "card-jennie-bp-04-ssr",
-        "card-jennie-bp-05-sr", "card-jennie-bp-06-sr", "card-jennie-bp-07-sr", "card-jennie-bp-08-sr",
-        "card-jennie-bp-09-r", "card-jennie-bp-10-r", "card-jennie-bp-11-n", "card-jennie-bp-12-n"
-      ]
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Divine Deities").map((c) => c.id)
     },
     {
-      id: "quest-tpop-swim-ssr",
-      title: "🇹🇭🏖️ ชุดว่ายน้ำ T-Pop SSR (4/4)",
-      desc: "สะสมการ์ดชุดว่ายน้ำ T-Pop ระดับ SSR ครบทั้ง 4 ใบ (Phuket, Samui, Krabi, Pattaya)",
-      badge: "🌴 T-Pop Beach Queen",
-      rewardTokens: 8,
-      requiredIds: ["card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr"]
-    },
-    {
-      id: "quest-tpop-swim-all",
-      title: "🇹🇭👙 ครบเซ็ตชุดว่ายน้ำ T-Pop (12/12)",
-      desc: "สะสมการ์ดคอลเลกชันชุดว่ายน้ำเฉพาะ T-Pop ทะเลไทยครบทุกใบ",
-      badge: "🌺 T-Pop Summer Icon",
+      id: "quest-poke-all",
+      title: "👹 ครบคอลเลกชัน Pokémon Legends (12/12)",
+      desc: "สะสมการ์ดโปเกมอนในตำนานครบทั้ง 12 ใบ",
+      badge: "👹 Pokémon Champion",
       rewardTokens: 12,
-      requiredIds: [
-        "card-tpop-swim-01-ssr", "card-tpop-swim-03-ssr", "card-tpop-swim-04-ssr", "card-tpop-swim-06-ssr",
-        "card-tpop-swim-02-sr", "card-tpop-swim-05-sr", "card-tpop-swim-07-sr", "card-tpop-swim-08-sr",
-        "card-tpop-swim-09-r", "card-tpop-swim-10-r", "card-tpop-swim-11-n", "card-tpop-swim-12-n"
-      ]
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Pokémon Legends").map((c) => c.id)
     },
     {
-      id: "quest-swimwear-ssr",
-      title: "🏖️ คอลเลกชันชุดว่ายน้ำ SSR (4/4)",
-      desc: "สะสมการ์ดชุดว่ายน้ำระดับ SSR ครบทั้ง 4 ใบ (Yacht, Santorini, Maldives, Bali)",
-      badge: "🏖️ Beach Queen",
-      rewardTokens: 8,
-      requiredIds: ["card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr"]
-    },
-    {
-      id: "quest-swimwear-all",
-      title: "👙 ครบคอลเลกชันชุดว่ายน้ำ (12/12)",
-      desc: "สะสมการ์ดเซ็ตชุดว่ายน้ำ Summer Resort ครบทุกใบ",
-      badge: "👙 Summer Icon",
+      id: "quest-anime-all",
+      title: "⚡ ครบคอลเลกชัน Anime Heroes (12/12)",
+      desc: "สะสมการ์ดตัวเอกอนิเมะ Goku, Luffy, Naruto ครบทั้ง 12 ใบ",
+      badge: "⚡ Shonen Legend",
       rewardTokens: 12,
-      requiredIds: [
-        "card-swim-01-ssr", "card-swim-02-ssr", "card-swim-03-ssr", "card-swim-04-ssr",
-        "card-swim-05-sr", "card-swim-06-sr", "card-swim-07-sr", "card-swim-08-sr",
-        "card-swim-09-r", "card-swim-10-r", "card-swim-11-n", "card-swim-12-n"
-      ]
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Anime Heroes").map((c) => c.id)
     },
     {
-      id: "quest-idol",
-      title: "ครบเซ็ต Idol รุ่นแรก (4/4)",
-      desc: "สะสมการ์ดเซ็ต Idol เริ่มต้น 4 ใบ (Jennie, Lisa, Ryujin, Lia)",
-      badge: "👑 Idol Stan",
-      rewardTokens: 3,
-      requiredIds: ["card-jennie-ssr", "card-lisa-sr", "card-ryujin-sr", "card-lia-r"]
-    },
-    {
-      id: "quest-chill",
-      title: "ครบเซ็ต Chill (4/4)",
-      desc: "สะสมการ์ดเซ็ต Chill ครบทั้ง 4 ใบ (Matcha, Desk, Sunset, Lo-Fi)",
-      badge: "🌿 Cozy Curator",
-      rewardTokens: 3,
-      requiredIds: ["card-matcha-r", "card-desk-n", "card-sunset-n", "card-lofi-n"]
-    },
-    {
-      id: "quest-glam",
-      title: "ครบเซ็ต Glam ไทย & โกอินเตอร์ (5/5)",
-      desc: "สะสมดาราตัวแม่ 5 ใบ (Mai Davika, Baifern, Han So-hee, Margot, Zendaya)",
-      badge: "💄 Glam Muse",
-      rewardTokens: 5,
-      requiredIds: ["card-davika-ssr", "card-baifern-sr", "card-hansohee-ssr", "card-margot-ssr", "card-zendaya-ssr"]
-    },
-    {
-      id: "quest-summer",
-      title: "ครบเซ็ต Summer SSR (5/5)",
-      desc: "สะสมการ์ดชุดว่ายน้ำระดับ SSR 5 ใบแรก (Malibu, Santorini, Miami, Phuket, Capri)",
-      badge: "🏖️ Summer Queen",
-      rewardTokens: 6,
-      requiredIds: ["card-summer-01-ssr", "card-summer-02-ssr", "card-summer-03-ssr", "card-summer-04-ssr", "card-summer-05-ssr"]
-    },
-    {
-      id: "quest-luxe",
-      title: "ครบเซ็ต Luxe Couture SSR (4/4)",
-      desc: "สะสมการ์ดคอลเล็กชัน Luxe ระดับ SSR 4 ใบแรก",
-      badge: "🎀 Luxe Angel",
-      rewardTokens: 6,
-      requiredIds: ["card-luxe-01-ssr", "card-luxe-02-ssr", "card-luxe-03-ssr", "card-luxe-04-ssr"]
-    },
-    {
-      id: "quest-angel",
-      title: "ครบเซ็ต Angel Runway SSR (5/5)",
-      desc: "สะสมดารานางแบบ Angel ระดับ SSR 5 ใบแรก (Adriana, Alessandra, Candice, Miranda, Barbara)",
-      badge: "🪽 Runway Angel",
-      rewardTokens: 6,
-      requiredIds: ["card-angel-01-ssr", "card-angel-02-ssr", "card-angel-03-ssr", "card-angel-04-ssr", "card-angel-05-ssr"]
-    },
-    {
-      id: "quest-noir",
-      title: "ครบเซ็ต Velvet Noir SSR (5/5)",
-      desc: "สะสมคอลเล็กชันพรมแดง After-Dark ระดับ SSR 5 ใบแรก",
-      badge: "🖤 Velvet Siren",
-      rewardTokens: 6,
-      requiredIds: ["card-noir-01-ssr", "card-noir-02-ssr", "card-noir-03-ssr", "card-noir-04-ssr", "card-noir-05-ssr"]
-    },
-    {
-      id: "quest-master",
-      title: "นักสะสม MyHaven (8/8)",
-      desc: "สะสมการ์ดชุดเริ่มต้นครบ 8 ใบแรก",
-      badge: "✨ Haven Legend",
-      rewardTokens: 5,
-      requiredIds: DEFAULT_CARDS.slice(0, 8).map((c) => c.id)
-    },
-    {
-      id: "quest-sirens",
-      title: "ครบเซ็ต Thai & Global Sirens SSR (5/5)",
-      desc: "สะสมดาราเซ็ต Sirens ระดับ SSR 5 ใบแรก",
-      badge: "💃 Glam Siren",
-      rewardTokens: 8,
-      requiredIds: ["card-siren-01-ssr", "card-siren-02-ssr", "card-siren-03-ssr", "card-siren-04-ssr", "card-siren-05-ssr"]
-    },
-    {
-      id: "quest-beach",
-      title: "ครบเซ็ต Beach & Bikini SSR (5/5)",
-      desc: "สะสมการ์ดชุดว่ายน้ำเซ็ต Beach ระดับ SSR 5 ใบแรก",
-      badge: "🏖️ Beach Queen",
-      rewardTokens: 8,
-      requiredIds: ["card-beach-01-ssr", "card-beach-02-ssr", "card-beach-03-ssr", "card-beach-04-ssr", "card-beach-05-ssr"]
+      id: "quest-avengers-all",
+      title: "🛡️ ครบคอลเลกชัน Avengers: Doomsday (12/12)",
+      desc: "สะสมการ์ด Avengers: Doomsday ครบทั้ง 12 ใบ",
+      badge: "🛡️ Multiverse Hero",
+      rewardTokens: 12,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Avengers: Doomsday").map((c) => c.id)
     }
   ];
 
@@ -3801,8 +3493,17 @@
       ? `<span class="holo-foil-pill is-${foilMeta.id}" title="${escapeHtml(foilMeta.desc)}">${foilMeta.id === "gold" ? "👑 GOLD" : "✨ HOLO"}</span>`
       : "";
 
+    const hasPetArt = Boolean(card.petId && window.MyHavenPetSvg?.renderPetSvg);
+    const petArtHtml = hasPetArt
+      ? `<div class="gacha-pet-card-art" style="background:${escapeHtml(card.bg || "linear-gradient(135deg,#6366f1,#a855f7)")};">
+          <div class="gacha-pet-card-glow"></div>
+          <div class="gacha-pet-card-svg">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>
+          ${card.isShiny ? `<span class="gacha-pet-shiny-tag">✨ SHINY</span>` : ""}
+        </div>`
+      : "";
+
     return `
-      <div class="gacha-art-frame rarity-${rLower} ${starClass} ${foilClass} ${locked ? "is-locked" : ""} ${!safeImg ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
+      <div class="gacha-art-frame rarity-${rLower} ${starClass} ${foilClass} ${locked ? "is-locked" : ""} ${!safeImg && !hasPetArt ? "is-fallback" : ""} ${isHolo ? "holo-tilt" : ""}">
         <div class="gacha-card-fallback rarity-${rLower}" aria-hidden="true">
           <span class="gacha-fb-sparkle">✦</span>
           <span class="gacha-fb-rarity">${escapeHtml(card.rarity)}</span>
@@ -3810,7 +3511,9 @@
           ${safeSub ? `<span class="gacha-fb-sub">${safeSub}</span>` : ""}
         </div>
         ${
-          safeImg
+          hasPetArt
+            ? petArtHtml
+            : safeImg
             ? `<img
                 src="${safeImg}"
                 alt="${safeName}"
@@ -3993,7 +3696,11 @@
         const rLower = card.rarity.toLowerCase();
         return `
           <button type="button" class="home-bias-slot is-filled rarity-${rLower}" data-home-preview="${escapeHtml(card.id)}" title="${escapeHtml(card.name)}">
-            <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+            ${
+              card.petId && window.MyHavenPetSvg?.renderPetSvg
+                ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+                : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />`
+            }
             <span class="home-bias-tag rarity-${rLower}">${escapeHtml(card.rarity)}</span>
           </button>
         `;
@@ -4265,7 +3972,13 @@
         const lead = bInfo.featuredCards[0];
         return `
           <button type="button" class="gacha-banner-chip gacha-banner-v3 ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
-            ${lead ? `<img src="${escapeHtml(lead.image || "")}" alt="" class="gacha-banner-chip-thumb" loading="lazy" decoding="async" />` : ""}
+            ${
+              lead?.petId && window.MyHavenPetSvg?.renderPetSvg
+                ? `<div class="gacha-banner-chip-thumb gacha-pet-chip-svg" style="background:${escapeHtml(lead.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(lead.petId, "none", lead.stage || 1, Boolean(lead.isShiny))}</div>`
+                : lead
+                ? `<img src="${escapeHtml(lead.image || "")}" alt="" class="gacha-banner-chip-thumb" loading="lazy" decoding="async" />`
+                : ""
+            }
             <span class="gacha-banner-chip-text">
               <span class="gacha-banner-chip-name">${escapeHtml(b.name)}</span>
               <span class="gacha-banner-chip-tag">${escapeHtml(b.tag || "CUSTOM")} · ${bInfo.pool.length} ใบ</span>
@@ -5119,7 +4832,11 @@
                 ${isBusy ? "disabled" : ""}
               >
                 <div class="gacha-exp-pick-thumb">
-                  <img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+                  ${
+                    card.petId && window.MyHavenPetSvg?.renderPetSvg
+                      ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+                      : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />`
+                  }
                   <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(card.rarity)}</span>
                   <span class="gacha-power-badge">⚡${cp.total}</span>
                   ${isPicked ? `<span class="gacha-exp-picked-check">✓</span>` : ""}
