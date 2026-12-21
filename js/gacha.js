@@ -4264,7 +4264,7 @@
         const bInfo = getBannerPoolDetails(b);
         const lead = bInfo.featuredCards[0];
         return `
-          <button type="button" class="gacha-banner-chip ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
+          <button type="button" class="gacha-banner-chip gacha-banner-v3 ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
             ${lead ? `<img src="${escapeHtml(lead.image || "")}" alt="" class="gacha-banner-chip-thumb" loading="lazy" decoding="async" />` : ""}
             <span class="gacha-banner-chip-text">
               <span class="gacha-banner-chip-name">${escapeHtml(b.name)}</span>
@@ -4274,6 +4274,9 @@
         `;
       })
       .join("");
+
+    const leadCard = bannerPool.featuredCards[0];
+    const stageBgStyle = leadCard?.image ? `style="--banner-bg:url('${escapeHtml(leadCard.image)}');"` : "";
 
     let stageContent = "";
     if (pendingRip) {
@@ -4313,27 +4316,41 @@
       `;
     } else if (lastPullResults.length > 0) {
       const isSingle = lastPullResults.length === 1;
+      const ssrCnt = lastPullResults.filter((r) => r.card.rarity === "SSR").length;
+      const srCnt = lastPullResults.filter((r) => r.card.rarity === "SR").length;
+      const newCnt = lastPullResults.filter((r) => r.isNew).length;
       stageContent = `
-        <div class="gacha-results-grid ${isSingle ? "is-single" : "is-multi"}">
-          ${lastPullResults
-            .map((res, idx) => {
-              const rLower = res.card.rarity.toLowerCase();
-              return `
-                <article class="gacha-result-card rarity-${rLower}" style="animation-delay:${idx * 75}ms;">
-                  <div class="gacha-card-click" data-gacha-preview="${escapeHtml(res.card.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
-                    ${renderCardArtHtml(res.card, false, true)}
-                    ${res.isNew ? `<span class="gacha-new-badge">NEW</span>` : `<span class="gacha-dup-badge">×${res.ownedCount}</span>`}
-                  </div>
-                  <div class="gacha-card-foot">
-                    <div class="gacha-card-name">${escapeHtml(res.card.name)}</div>
-                    <button type="button" class="btn-pill btn-ghost btn-sm gacha-send-btn" data-gacha-share="${escapeHtml(res.card.id)}">
-                      ส่งอวดลงแชท
-                    </button>
-                  </div>
-                </article>
-              `;
-            })
-            .join("")}
+        <div class="gacha-results-shell">
+          <div class="gacha-results-summary-bar">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <strong>✨ ผลการสุ่ม ${lastPullResults.length} ใบ</strong>
+              ${ssrCnt > 0 ? `<span class="gacha-rate-pill rarity-ssr">SSR ×${ssrCnt}</span>` : ""}
+              ${srCnt > 0 ? `<span class="gacha-rate-pill rarity-sr">SR ×${srCnt}</span>` : ""}
+              ${newCnt > 0 ? `<span class="gacha-new-pill-inline">NEW ×${newCnt}</span>` : ""}
+            </div>
+            <button type="button" class="btn-pill btn-ghost btn-sm" id="gacha-clear-results-btn">↺ กลับหน้าตู้</button>
+          </div>
+          <div class="gacha-results-grid ${isSingle ? "is-single" : "is-multi"}">
+            ${lastPullResults
+              .map((res, idx) => {
+                const rLower = res.card.rarity.toLowerCase();
+                return `
+                  <article class="gacha-result-card rarity-${rLower}" style="animation-delay:${idx * 75}ms;">
+                    <div class="gacha-card-click" data-gacha-preview="${escapeHtml(res.card.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
+                      ${renderCardArtHtml(res.card, false, true)}
+                      ${res.isNew ? `<span class="gacha-new-badge">NEW</span>` : `<span class="gacha-dup-badge">×${res.ownedCount}</span>`}
+                    </div>
+                    <div class="gacha-card-foot">
+                      <div class="gacha-card-name">${escapeHtml(res.card.name)}</div>
+                      <button type="button" class="btn-pill btn-ghost btn-sm gacha-send-btn" data-gacha-share="${escapeHtml(res.card.id)}">
+                        ส่งอวดลงแชท
+                      </button>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
         </div>
       `;
     } else {
@@ -4476,13 +4493,13 @@
             </div>
           </div>
 
-          <div class="gacha-pity-box">
+          <div class="gacha-pity-box ${state.pityCount >= pityMax - 1 ? "is-pity-hot" : ""}">
             <div class="gacha-pity-head">
               <span>🎯 การันตีขั้นต่ำ SR / SSR (Pity)</span>
-              <strong>${state.pityCount} / ${pityMax} ${state.pityCount >= pityMax - 1 ? "· ครั้งหน้าการันตี!" : ""}</strong>
+              <strong>${state.pityCount} / ${pityMax} ${state.pityCount >= pityMax - 1 ? "· 🔥 ครั้งหน้าการันตี!" : ""}</strong>
             </div>
-            <div class="progress-bar-track">
-              <div class="progress-fill gacha-pity-fill" style="width:${pityPct}%;"></div>
+            <div class="gacha-pity-segments" aria-hidden="true">
+              ${Array.from({ length: pityMax }, (_, i) => `<span class="gacha-pity-seg ${i < state.pityCount ? "is-filled" : ""}"></span>`).join("")}
             </div>
           </div>
 
@@ -4496,19 +4513,22 @@
             </button>
           </div>
 
-          <div class="gacha-stage-box">
+          <div class="gacha-stage-box gacha-stage-v3" ${stageBgStyle}>
             ${stageContent}
           </div>
 
-          <div class="gacha-pull-buttons is-three">
+          <div class="gacha-pull-buttons is-three gacha-pull-v3">
             <button type="button" class="btn-pill btn-gacha-violet gacha-pull-cta" id="gacha-pull-1" ${isPullAnimating || pendingRip ? "disabled" : ""}>
-              ✦ สุ่ม 1 ครั้ง (1)
+              <span class="gacha-cta-main">✦ สุ่ม 1 ครั้ง</span>
+              <small class="gacha-cta-cost">1 เหรียญ</small>
             </button>
             <button type="button" class="btn-pill btn-gacha-peach gacha-pull-cta" id="gacha-pull-5" ${isPullAnimating || pendingRip ? "disabled" : ""}>
-              ✦ สุ่ม 5 ครั้ง (5)
+              <span class="gacha-cta-main">✦ สุ่ม 5 ครั้ง</span>
+              <small class="gacha-cta-cost">5 เหรียญ</small>
             </button>
-            <button type="button" class="btn-pill btn-gacha-gold gacha-pull-cta" id="gacha-pull-10" ${isPullAnimating || pendingRip ? "disabled" : ""}>
-              ✦ สุ่ม 10 ครั้ง (10)
+            <button type="button" class="btn-pill btn-gacha-gold gacha-pull-cta is-shimmer" id="gacha-pull-10" ${isPullAnimating || pendingRip ? "disabled" : ""}>
+              <span class="gacha-cta-main">👑 สุ่ม 10 ครั้ง</span>
+              <small class="gacha-cta-cost">10 เหรียญ · การันตี SR+!</small>
             </button>
           </div>
         </article>
@@ -6822,47 +6842,56 @@
                   ? renderManagePanel()
                   : renderPullPanel();
 
+    const totalOwnedHero = state.cards.filter((c) => (state.owned[c.id] || 0) > 0).length;
+
     root.innerHTML = `
-      <div class="view-header">
-        <div>
-          <h1 class="view-title">${icon("gacha", "is-lg")}Photo Card Gacha</h1>
-          <p class="view-subtitle">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · ส่งการ์ดทำภารกิจ · บันทึก PNG &amp; ซิงก์ข้ามเครื่อง</p>
-          ${eventPillHtml}
+      <div class="gacha-hero-v3">
+        <div class="gacha-hero-top">
+          <div>
+            <span class="gacha-hero-kicker">✦ MYHAVEN IDOL PHOTO CARD STUDIO</span>
+            <h1 class="gacha-hero-title">Photo Card Gacha</h1>
+            <p class="gacha-hero-sub">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · ส่งการ์ดทำภารกิจ · ตลาดการ์ด &amp; ซิงก์ Cloud</p>
+            ${eventPillHtml}
+          </div>
+          <div class="gacha-hero-right">
+            <div class="gacha-hero-wallets">
+              <span class="gacha-hero-pill is-tok">✦ ${state.tokens.toLocaleString()}</span>
+              <span class="gacha-hero-pill is-dust">✧ ${state.stardust.toLocaleString()}</span>
+              <span class="gacha-hero-pill">🃏 ${totalOwnedHero}/${state.cards.length}</span>
+            </div>
+            <div class="gacha-cloud-bar">
+              <span class="gacha-cloud-pill is-${cloudSyncStatus}" id="gacha-cloud-status-pill" title="${escapeHtml(getCloudStatusTooltip())}">
+                <span class="gacha-cloud-dot" aria-hidden="true"></span>
+                <span class="gacha-cloud-text">${escapeHtml(getCloudStatusLabel())}</span>
+              </span>
+              <button type="button" class="btn-pill btn-ghost btn-sm gacha-sync-now-btn" id="gacha-sync-now-btn" title="บังคับซิงก์ข้อมูลกับ Firebase Cloud ทันที">
+                ↻ Sync
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="gacha-header-controls">
-          <div class="gacha-cloud-bar">
-            <span class="gacha-cloud-pill is-${cloudSyncStatus}" id="gacha-cloud-status-pill" title="${escapeHtml(getCloudStatusTooltip())}">
-              <span class="gacha-cloud-dot" aria-hidden="true"></span>
-              <span class="gacha-cloud-text">${escapeHtml(getCloudStatusLabel())}</span>
-            </span>
-            <button type="button" class="btn-pill btn-ghost btn-sm gacha-sync-now-btn" id="gacha-sync-now-btn" title="บังคับซิงก์ข้อมูลกับ Firebase Cloud ทันที">
-              ↻ Sync Now
-            </button>
-          </div>
-          <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Gacha">
-            <button type="button" class="pill-chip ${activeSubtab === "pull" ? "is-active" : ""}" data-gacha-subtab="pull">ตู้สุ่ม</button>
-            <button type="button" class="pill-chip ${activeSubtab === "album" ? "is-active" : ""}" data-gacha-subtab="album">สมุดสะสม</button>
-            <button type="button" class="pill-chip ${activeSubtab === "expedition" ? "is-active" : ""}" data-gacha-subtab="expedition">
-              🧭 ส่งภารกิจ${readyExpeditions > 0 ? ` (รับได้ ${readyExpeditions}!)` : activeExpCount > 0 ? ` (${activeExpCount})` : ""}
-            </button>
-            <button type="button" class="pill-chip ${activeSubtab === "trade" ? "is-active" : ""}" data-gacha-subtab="trade">
-              🤝 แลกการ์ด${incomingTrades > 0 ? ` (${incomingTrades})` : ""}
-            </button>
-            <button type="button" class="pill-chip ${activeSubtab === "market" ? "is-active" : ""}" data-gacha-subtab="market">
-              🏪 ตลาดการ์ด${marketBadgeCount > 0 ? ` (💰${marketBadgeCount})` : ""}
-            </button>
-            <button type="button" class="pill-chip ${activeSubtab === "leaderboard" ? "is-active" : ""}" data-gacha-subtab="leaderboard">
-              🏆 อันดับ
-            </button>
-            <button type="button" class="pill-chip ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
-              เควสต์เซ็ต${claimableQuests > 0 ? ` (${claimableQuests})` : ""}
-            </button>
-            ${
-              allowAdminManage
-                ? `<button type="button" class="pill-chip ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">🛡️ จัดการตู้</button>`
-                : ""
-            }
-          </div>
+
+        <div class="gacha-nav-v3" role="tablist" aria-label="แท็บย่อย Gacha">
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "pull" ? "is-active" : ""}" data-gacha-subtab="pull">🎰 ตู้สุ่ม</button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "album" ? "is-active" : ""}" data-gacha-subtab="album">📖 สมุดสะสม</button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "expedition" ? "is-active" : ""}" data-gacha-subtab="expedition">
+            🧭 ภารกิจ${readyExpeditions > 0 ? ` <span class="gacha-nav-badge">${readyExpeditions}</span>` : activeExpCount > 0 ? ` (${activeExpCount})` : ""}
+          </button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "trade" ? "is-active" : ""}" data-gacha-subtab="trade">
+            🤝 แลกการ์ด${incomingTrades > 0 ? ` <span class="gacha-nav-badge">${incomingTrades}</span>` : ""}
+          </button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "market" ? "is-active" : ""}" data-gacha-subtab="market">
+            🏪 ตลาดการ์ด${marketBadgeCount > 0 ? ` <span class="gacha-nav-badge">💰${marketBadgeCount}</span>` : ""}
+          </button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "leaderboard" ? "is-active" : ""}" data-gacha-subtab="leaderboard">🏆 อันดับ</button>
+          <button type="button" class="gacha-nav-pill ${activeSubtab === "quests" ? "is-active" : ""}" data-gacha-subtab="quests">
+            🎁 เควสต์เซ็ต${claimableQuests > 0 ? ` <span class="gacha-nav-badge">${claimableQuests}</span>` : ""}
+          </button>
+          ${
+            allowAdminManage
+              ? `<button type="button" class="gacha-nav-pill ${activeSubtab === "manage" ? "is-active" : ""}" data-gacha-subtab="manage">🛡️ จัดการตู้</button>`
+              : ""
+          }
         </div>
       </div>
 
@@ -7113,6 +7142,10 @@
     // Banner details & drop rate modal
     root.querySelectorAll("[data-banner-details-open]").forEach((btn) => {
       btn.addEventListener("click", () => openBannerDetailsModal(getActiveBanner()));
+    });
+    root.querySelector("#gacha-clear-results-btn")?.addEventListener("click", () => {
+      lastPullResults = [];
+      renderGachaView();
     });
 
     // Pull, Quick Open, Fortune, SFX & Daily actions
