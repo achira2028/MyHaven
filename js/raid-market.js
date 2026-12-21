@@ -378,7 +378,11 @@
                 .map(
                   (t) => `
                   <div class="rm-mini-card">
-                    <img src="${escapeHtml(t.card.image)}" alt="${escapeHtml(t.card.name)}" />
+                    ${
+                      t.card.petId && window.MyHavenPetSvg?.renderPetSvg
+                        ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(t.card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(t.card.petId, "none", t.card.stage || 1, Boolean(t.card.isShiny))}</div>`
+                        : `<img src="${escapeHtml(t.card.image || "")}" alt="${escapeHtml(t.card.name)}" />`
+                    }
                     <span class="rm-mini-pwr">⚡${t.effectivePower}</span>
                     ${t.foil ? `<span class="rm-mini-foil">${t.foil === "gold" ? "👑" : "✨"}</span>` : ""}
                   </div>

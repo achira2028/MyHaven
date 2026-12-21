@@ -384,7 +384,11 @@
     return `
       <div class="cg-photo-card rarity-${rLower} ${compact ? "is-compact" : ""} ${selected ? "is-selected" : ""} ${used ? "is-used" : ""} ${overdrive ? "is-overdrive" : ""}">
         <div class="cg-photo-media">
-          <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />
+          ${
+            card.petId && window.MyHavenPetSvg?.renderPetSvg
+              ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "linear-gradient(135deg,#6366f1,#a855f7)")};padding:8px;">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+              : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />`
+          }
           <div class="cg-photo-scrim"></div>
           ${
             cornerRank
@@ -1387,7 +1391,11 @@
             <span class="cg-fighter-tag is-ai-tag">ผู้ท้าชิงใบใหม่</span>
             <div class="cg-photo-card ${isRevealed || hiloState.hintRevealed ? `rarity-${rRightLower}` : "rarity-mystery"}">
               <div class="cg-photo-media">
-                <img src="${escapeHtml(hiloState.rightCard.image)}" alt="${escapeHtml(hiloState.rightCard.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />
+                ${
+                  hiloState.rightCard.petId && window.MyHavenPetSvg?.renderPetSvg
+                    ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(hiloState.rightCard.bg || "#6366f1")};padding:8px;">${window.MyHavenPetSvg.renderPetSvg(hiloState.rightCard.petId, "none", hiloState.rightCard.stage || 1, Boolean(hiloState.rightCard.isShiny))}</div>`
+                    : `<img src="${escapeHtml(hiloState.rightCard.image || "")}" alt="${escapeHtml(hiloState.rightCard.name)}" loading="lazy" decoding="async" onerror="this.style.opacity='0.15';" />`
+                }
                 <div class="cg-photo-scrim"></div>
                 <span class="cg-rarity-tag ${isRevealed || hiloState.hintRevealed ? `rarity-${rRightLower}` : "rarity-mystery"}">
                   ${isRevealed || hiloState.hintRevealed ? escapeHtml(hiloState.rightCard.rarity) : "???"}
@@ -1992,7 +2000,11 @@
                       <small>MYHAVEN</small>
                     </div>
                     <div class="memory-face memory-front rarity-${rLower}">
-                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />
+                      ${
+                        item.petId && window.MyHavenPetSvg?.renderPetSvg
+                          ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(item.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(item.petId, "none", item.stage || 1, Boolean(item.isShiny))}</div>`
+                          : `<img src="${escapeHtml(item.image || "")}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />`
+                      }
                       <span class="memory-front-label">${escapeHtml(item.name.split("—")[0].trim())}</span>
                     </div>
                   </div>

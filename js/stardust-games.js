@@ -431,7 +431,11 @@
               const r = String(card.rarity || "N").toLowerCase();
               return `
                 <div class="sg-slot-reel rarity-${r}" data-reel="${i}">
-                  <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" />
+                  ${
+                    card.petId && window.MyHavenPetSvg?.renderPetSvg
+                      ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};padding:6px;">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+                      : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" />`
+                  }
                   <span class="sg-slot-rarity rarity-${r}">${escapeHtml(card.rarity)}</span>
                   <div class="sg-slot-name">${escapeHtml(shortName(card))}</div>
                 </div>
@@ -767,7 +771,11 @@
                 </div>
                 <div class="sg-derby-rail">
                   <div class="sg-derby-runner ${r.bursting ? "is-burst" : ""}" style="left:calc(${Math.min(92, r.progress)}% );">
-                    <img src="${escapeHtml(r.card.image)}" alt="${escapeHtml(shortName(r.card))}" />
+                    ${
+                      r.card.petId && window.MyHavenPetSvg?.renderPetSvg
+                        ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(r.card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(r.card.petId, "none", r.card.stage || 1, Boolean(r.card.isShiny))}</div>`
+                        : `<img src="${escapeHtml(r.card.image || "")}" alt="${escapeHtml(shortName(r.card))}" />`
+                    }
                     ${r.bursting ? `<span class="sg-burst-spark">⚡</span>` : ""}
                   </div>
                   <div class="sg-derby-finish">🏁</div>
