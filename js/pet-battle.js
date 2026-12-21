@@ -238,6 +238,46 @@
         { id: "ult", name: "Baryon Rasenshuriken", icon: "🔥", power: 2.8, status: "burn", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: ดาวกระจายวงจักรแบริออน!!" }
       ]
     },
+    "doctor-doom": {
+      typeKey: "void",
+      type: "💚 Doomsday Arcane",
+      moves: [
+        { id: "dbolt", name: "Doom Plasma Bolt", icon: "💚", power: 1.18, spGain: 36, vfx: "beam", desc: "ลำแสงพลาสม่าดูม (+36 SP)" },
+        { id: "sorc", name: "Latverian Sorcery", icon: "🔮", power: 1.56, status: "stun", statusChance: 0.45, spGain: 26, vfx: "void", desc: "เวทมนตร์ต้องห้าม (45% ⚡Stun)" },
+        { id: "bar", name: "Arcane Shield", icon: "🛡️", healPct: 0.42, buffDef: true, spGain: 24, vfx: "heal", desc: "เกราะเวทดูม ฮีล 42% + DEF!" },
+        { id: "ult", name: "Doomsday Decree", icon: "☄️", power: 2.85, status: "burn", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: คำพิพากษา Doomsday!!" }
+      ]
+    },
+    "iron-man": {
+      typeKey: "cyber",
+      type: "🔴 Stark Nano-Tech",
+      moves: [
+        { id: "rep", name: "Repulsor Blast", icon: "🔵", power: 1.16, spGain: 36, vfx: "beam", desc: "ยิงรีพัลเซอร์ (+36 SP)" },
+        { id: "uni", name: "Arc Unibeam!", icon: "⚡", power: 1.54, status: "burn", statusChance: 0.5, spGain: 26, vfx: "beam", desc: "ลำแสงหน้าอก Unibeam (50% 🔥Burn)" },
+        { id: "nano", name: "Nano Repair", icon: "🔧", healPct: 0.42, buffAtk: true, spGain: 25, vfx: "heal", desc: "ซ่อมเกราะนาโน ฮีล 42% + ATK+30%" },
+        { id: "ult", name: "Infinity Unibeam", icon: "💥", power: 2.8, status: "stun", statusChance: 0.75, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: ยูนิบีมอินฟินิตี้!!" }
+      ]
+    },
+    "thor": {
+      typeKey: "cyber",
+      type: "⚡ Asgard Thunder",
+      moves: [
+        { id: "mjo", name: "Mjolnir Strike", icon: "🔨", power: 1.18, spGain: 35, vfx: "slash", desc: "ฟาดค้อนโยเนียร์ (+35 SP)" },
+        { id: "bif", name: "Bifrost Lightning", icon: "🌩️", power: 1.54, status: "stun", statusChance: 0.52, spGain: 26, vfx: "beam", desc: "สายฟ้าไบฟรอสต์ (52% ⚡Stun)" },
+        { id: "asg", name: "Asgardian Vigor", icon: "🛡️", healPct: 0.44, buffAtk: true, spGain: 24, vfx: "heal", desc: "พลังแอสการ์ด ฮีล 44% + ATK+30%" },
+        { id: "ult", name: "Stormbreaker Wrath", icon: "🪓", power: 2.82, status: "stun", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ขวานสตอร์มเบรกเกอร์!!" }
+      ]
+    },
+    "spider-man": {
+      typeKey: "sakura",
+      type: "🕷️ Iron Spider",
+      moves: [
+        { id: "web", name: "Web Barrage", icon: "🕸️", power: 1.15, status: "stun", statusChance: 0.3, spGain: 38, vfx: "slash", desc: "ยิงใยรัว (+38 SP · 30% Stun)" },
+        { id: "ven", name: "Iron Spider Strike", icon: "🕷️", power: 1.5, critBonus: 0.3, spGain: 26, vfx: "slash", desc: "ขาเหล็กโจมตี CRIT สูง!" },
+        { id: "sen", name: "Spider-Sense", icon: "✨", healPct: 0.4, buffDef: true, spGain: 26, vfx: "heal", desc: "หลบหลีกฮีล 40% + เกราะ!" },
+        { id: "ult", name: "Maximum Web Slam", icon: "💥", power: 2.76, status: "stun", statusChance: 0.8, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: พายุใยไอรอนสไปเดอร์!!" }
+      ]
+    },
     "charizard": {
       typeKey: "shogun",
       type: "🔥 Boss Fire",
@@ -1064,7 +1104,7 @@
     const typeAdv = getTypeMultiplier(pSkills.typeKey, eSkills.typeKey);
     const bal = window.MyHavenGacha?.getStardust?.() ?? 0;
     const stBadge = (st) => (st === "burn" ? "🔥Burn" : st === "freeze" ? "❄️Freeze" : st === "stun" ? "⚡Stun" : "");
-    const supremeIds = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu", "goku", "luffy", "naruto"];
+    const supremeIds = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu", "goku", "luffy", "naruto", "doctor-doom", "iron-man", "thor", "spider-man"];
 
     host.innerHTML = `
       <article class="bento-card pb-v2-shell">

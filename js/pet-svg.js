@@ -143,6 +143,34 @@
       { stage: 4, name: "Six Paths Sage Naruto", title: "🧬 โหมดเซียนหกวิถี", reqLevel: 12, isMega: true },
       { stage: 5, name: "Baryon Mode Naruto", title: "👑🔥 โหมดแบริออน เก้าหางสูงสุด", reqLevel: 18, isSupreme: true }
     ],
+    "doctor-doom": [
+      { stage: 1, name: "Doctor Doom", title: "💚 ด็อกเตอร์ดูม (Doomsday)", reqLevel: 1 },
+      { stage: 2, name: "Latveria Monarch Doom", title: "🟢 จอมราชันย์แลตเวอเรีย", reqLevel: 4 },
+      { stage: 3, name: "Sorcerer Supreme Doom", title: "🔮 จอมเวทสูงสุดดูม", reqLevel: 8 },
+      { stage: 4, name: "Cosmic Armor Doom", title: "🧬 ดูมชุดเกราะคอสมิก", reqLevel: 12, isMega: true },
+      { stage: 5, name: "God Emperor Doom", title: "👑💚 จักรพรรดิเทพดูมสูงสุด", reqLevel: 18, isSupreme: true }
+    ],
+    "iron-man": [
+      { stage: 1, name: "Iron Man Mk.III", title: "🔴 ไอรอนแมน", reqLevel: 1 },
+      { stage: 2, name: "Bleeding Edge Iron Man", title: "⚡ นาโนเทค มาร์ค 50", reqLevel: 4 },
+      { stage: 3, name: "Mark 85 Endgame", title: "💎 มาร์ค 85 เอนด์เกม", reqLevel: 8 },
+      { stage: 4, name: "Hulkbuster Armor", title: "🧬 เกราะฮัลค์บัสเตอร์", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Godkiller Iron Man", title: "👑🔴 ไอรอนแมนเกราะเทพสังหาร", reqLevel: 18, isSupreme: true }
+    ],
+    "thor": [
+      { stage: 1, name: "Thor Odinson", title: "⚡ ธอร์ เทพสายฟ้า", reqLevel: 1 },
+      { stage: 2, name: "Mjolnir Awakened Thor", title: "🔨 พลังโยเนียร์ตื่น", reqLevel: 4 },
+      { stage: 3, name: "Stormbreaker Thor", title: "🪓 ขวานสตอร์มเบรกเกอร์", reqLevel: 8 },
+      { stage: 4, name: "King Thor", title: "🧬 ราชาแห่งแอสการ์ด", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Rune King Thor", title: "👑⚡ รูนคิงธอร์สูงสุด", reqLevel: 18, isSupreme: true }
+    ],
+    "spider-man": [
+      { stage: 1, name: "Spider-Man", title: "🕷️ สไปเดอร์แมน", reqLevel: 1 },
+      { stage: 2, name: "Stark Tech Spider-Man", title: "🕸️ ชุดสตาร์คเทค", reqLevel: 4 },
+      { stage: 3, name: "Symbiote Spider-Man", title: "🖤 ชุดซิมไบโอตดำ", reqLevel: 8 },
+      { stage: 4, name: "Iron Spider", title: "🧬 ไอรอนสไปเดอร์ 4 ขาเหล็ก", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Cosmic Spider-Man", title: "👑🌌 คอสมิกสไปเดอร์แมนสูงสุด", reqLevel: 18, isSupreme: true }
+    ],
     "charizard": [
       { stage: 1, name: "Charizard", title: "🔥 บอสลิซาร์ดอน", reqLevel: 1 },
       { stage: 2, name: "Blaze Charizard", title: "🔥 ลิซาร์ดอนเพลิงคลั่ง", reqLevel: 5 },
@@ -426,6 +454,43 @@
           <circle cx="42" cy="56" r="14" fill="#38bdf8" opacity="0.88" />
           <circle cx="42" cy="56" r="9" fill="#bae6fd" />
           <circle cx="42" cy="56" r="4.5" fill="#ffffff" />
+        </g>
+      `;
+    }
+    /* --- Avengers: Doomsday Signature Accessories --- */
+    if (accId === "av_doom_mask") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M68 48 C68 20, 132 20, 132 48 L126 56 L74 56 Z" fill="#15803d" stroke="#052e16" stroke-width="2.2" />
+          <rect x="80" y="34" width="40" height="18" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+          <circle cx="91" cy="43" r="3.2" fill="#4ade80" /><circle cx="109" cy="43" r="3.2" fill="#4ade80" />
+        </g>
+      `;
+    }
+    if (accId === "av_arc_reactor") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="100" cy="134" r="13" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2.5" opacity="0.92" />
+          <circle cx="100" cy="134" r="7" fill="#ffffff" />
+        </g>
+      `;
+    }
+    if (accId === "av_mjolnir") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <rect x="142" y="34" width="32" height="20" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.2" />
+          <rect x="155" y="54" width="6" height="20" rx="2" fill="#78350f" />
+          <text x="146" y="49" font-size="11" fill="#38bdf8">⚡</text>
+        </g>
+      `;
+    }
+    if (accId === "av_cap_shield") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="42" cy="60" r="16" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
+          <circle cx="42" cy="60" r="11" fill="#ffffff" />
+          <circle cx="42" cy="60" r="7" fill="#1d4ed8" />
+          <text x="37" y="64" font-size="10" fill="#ffffff">★</text>
         </g>
       `;
     }
@@ -1687,6 +1752,152 @@
     `;
   }
 
+  /* ==================== AVENGERS: DOOMSDAY 1 — DOCTOR DOOM ==================== */
+  function renderDoctorDoom(accId, evoStage = 1) {
+    const isGod = evoStage >= 5;
+    const cloak = isGod ? "#f8fafc" : "#15803d";
+    const cloakStroke = isGod ? "#cbd5e1" : "#052e16";
+    const energy = isGod ? "#fde047" : "#4ade80";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${evoStage >= 3 ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="${energy}" stroke-width="3.5" stroke-dasharray="14 7" opacity="0.9" />` : ""}
+        <!-- Flowing Monarch Cloak -->
+        <path class="pet-part-tail" d="M52 108 L34 176 Q100 186 166 176 L148 108 Z" fill="${cloak}" stroke="${cloakStroke}" stroke-width="2.8" />
+        <!-- Armored Boots -->
+        <g class="pet-paw-left"><ellipse cx="82" cy="172" rx="14" ry="8" fill="#64748b" stroke="#1e293b" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="172" rx="14" ry="8" fill="#64748b" stroke="#1e293b" stroke-width="2.2" /></g>
+        <!-- Tunic & Gold Cloak Clasps -->
+        <path d="M68 114 Q100 108 132 114 L136 164 L64 164 Z" fill="${cloak}" stroke="${cloakStroke}" stroke-width="2.6" />
+        <rect x="66" y="138" width="68" height="9" rx="3" fill="#78350f" stroke="#451a03" stroke-width="1.8" />
+        <rect x="93" y="136" width="14" height="13" rx="2" fill="#facc15" />
+        <circle cx="74" cy="118" r="6" fill="#facc15" stroke="#a16207" stroke-width="1.8" />
+        <circle cx="126" cy="118" r="6" fill="#facc15" stroke="#a16207" stroke-width="1.8" />
+        <!-- Glowing Arcane Doom Energy Orb -->
+        <circle cx="48" cy="134" r="${evoStage >= 4 ? 14 : 10}" fill="${energy}" opacity="0.88" />
+        <circle cx="48" cy="134" r="5.5" fill="#ffffff" />
+        <g class="pet-part-head">
+          <!-- Iconic Hood -->
+          <path d="M52 94 C48 44, 72 28, 100 28 C128 28, 152 44, 148 94 Q100 112 52 94 Z" fill="${cloak}" stroke="${cloakStroke}" stroke-width="2.8" />
+          <!-- Metallic Iron Mask -->
+          <path d="M68 62 Q100 50 132 62 L128 100 Q100 112 72 100 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.6" />
+          <line x1="84" y1="96" x2="116" y2="96" stroke="#334155" stroke-width="3" stroke-linecap="round" />
+          <line x1="90" y1="92" x2="90" y2="100" stroke="#334155" stroke-width="2" />
+          <line x1="100" y1="92" x2="100" y2="100" stroke="#334155" stroke-width="2" />
+          <line x1="110" y1="92" x2="110" y2="100" stroke="#334155" stroke-width="2" />
+          <!-- Glowing Eyes behind Mask -->
+          <ellipse cx="84" cy="78" rx="7" ry="4.5" fill="#0f172a" /><circle cx="84" cy="78" r="3" fill="${energy}" />
+          <ellipse cx="116" cy="78" rx="7" ry="4.5" fill="#0f172a" /><circle cx="116" cy="78" r="3" fill="${energy}" />
+          ${renderAccessorySvg(accId, -16)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== AVENGERS: DOOMSDAY 2 — IRON MAN ==================== */
+  function renderIronMan(accId, evoStage = 1) {
+    const isCosmic = evoStage >= 5;
+    const red = isCosmic ? "#f8fafc" : "#dc2626";
+    const gold = "#facc15";
+    const glow = isCosmic ? "#a855f7" : "#38bdf8";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${evoStage >= 3 ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="${glow}" stroke-width="3.2" stroke-dasharray="12 6" opacity="0.9" />` : ""}
+        ${evoStage >= 4 ? renderStage3Wings(glow, "#1d4ed8") : ""}
+        <!-- Thruster Boots -->
+        <g class="pet-paw-left"><ellipse cx="82" cy="172" rx="14" ry="8" fill="${red}" stroke="#7f1d1d" stroke-width="2.2" /><ellipse cx="82" cy="180" rx="7" ry="4" fill="${glow}" opacity="0.85" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="172" rx="14" ry="8" fill="${red}" stroke="#7f1d1d" stroke-width="2.2" /><ellipse cx="118" cy="180" rx="7" ry="4" fill="${glow}" opacity="0.85" /></g>
+        <!-- Armored Torso -->
+        <path d="M66 114 Q100 108 134 114 L138 164 Q100 172 62 164 Z" fill="${red}" stroke="#7f1d1d" stroke-width="2.6" />
+        <path d="M76 118 L124 118 L118 152 L82 152 Z" fill="${gold}" opacity="0.9" />
+        <!-- Iconic Glowing Arc Reactor -->
+        <circle cx="100" cy="133" r="11" fill="${glow}" stroke="#ffffff" stroke-width="2.2" />
+        <circle cx="100" cy="133" r="5.5" fill="#ffffff" />
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="80" rx="36" ry="34" fill="${red}" stroke="#7f1d1d" stroke-width="2.8" />
+          <!-- Golden Faceplate -->
+          <path d="M74 64 L88 58 L92 66 L108 66 L112 58 L126 64 L124 98 Q100 108 76 98 Z" fill="${gold}" stroke="#a16207" stroke-width="2" />
+          <!-- Glowing Cyan Eyes -->
+          <rect x="78" y="76" width="16" height="6" rx="3" fill="${glow}" stroke="#ffffff" stroke-width="1.2" />
+          <rect x="106" y="76" width="16" height="6" rx="3" fill="${glow}" stroke="#ffffff" stroke-width="1.2" />
+          <line x1="88" y1="95" x2="112" y2="95" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== AVENGERS: DOOMSDAY 3 — THOR ==================== */
+  function renderThor(accId, evoStage = 1) {
+    const isRune = evoStage >= 5;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${evoStage >= 2 ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="${isRune ? "#fde047" : "#38bdf8"}" stroke-width="3.5" stroke-dasharray="14 6" opacity="0.92" />` : ""}
+        <!-- Crimson Asgardian Cape -->
+        <path class="pet-part-tail" d="M54 110 L36 176 Q100 184 164 176 L146 110 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.6" />
+        <g class="pet-paw-left"><ellipse cx="82" cy="172" rx="14" ry="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="172" rx="14" ry="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" /></g>
+        <!-- Asgardian Armor & Silver Discs -->
+        <path d="M68 114 Q100 108 132 114 L136 164 L64 164 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.6" />
+        <circle cx="84" cy="126" r="6" fill="#cbd5e1" /><circle cx="116" cy="126" r="6" fill="#cbd5e1" />
+        <circle cx="84" cy="144" r="6" fill="#cbd5e1" /><circle cx="116" cy="144" r="6" fill="#cbd5e1" />
+        <!-- Mjolnir / Stormbreaker in Hand -->
+        <g transform="translate(152, 128)">
+          <rect x="-14" y="-14" width="28" height="18" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.2" />
+          <rect x="-3" y="4" width="6" height="20" rx="2" fill="#78350f" />
+          <text x="-8" y="-1" font-size="11" fill="#38bdf8">⚡</text>
+        </g>
+        <g class="pet-part-head">
+          <!-- Flowing Blonde Hair -->
+          <path d="M56 76 C54 44, 146 44, 144 76 L148 104 L52 104 Z" fill="#facc15" stroke="#a16207" stroke-width="2.2" />
+          <ellipse cx="100" cy="84" rx="34" ry="31" fill="#fed7aa" stroke="#9a3412" stroke-width="2.4" />
+          <!-- Winged Asgardian Helmet -->
+          <path d="M66 64 Q100 34 134 64 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.4" />
+          <polygon points="66,60 40,34 60,68" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+          <polygon points="134,60 160,34 140,68" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+          ${renderEyesAndMouth(84, 98, evoStage >= 2 ? "#38bdf8" : "#0284c7", "#ffffff")}
+          ${renderAccessorySvg(accId, -14)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== AVENGERS: DOOMSDAY 4 — SPIDER-MAN ==================== */
+  function renderSpiderMan(accId, evoStage = 1) {
+    const isSymbiote = evoStage === 3;
+    const isCosmic = evoStage >= 5;
+    const suitRed = isSymbiote ? "#18181b" : isCosmic ? "#1e1b4b" : "#dc2626";
+    const suitBlue = isSymbiote ? "#09090b" : isCosmic ? "#38bdf8" : "#1d4ed8";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isCosmic ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-dasharray="10 6" opacity="0.9" />` : ""}
+        <!-- 4 Golden Iron Spider Mechanical Legs (Stage 4+) -->
+        ${
+          evoStage >= 4
+            ? `<g stroke="#facc15" stroke-width="5" stroke-linecap="round" fill="none">
+                <path d="M70 120 L34 78 L20 104" /><path d="M72 136 L26 118 L18 148" />
+                <path d="M130 120 L166 78 L180 104" /><path d="M128 136 L174 118 L182 148" />
+              </g>`
+            : ""
+        }
+        <g class="pet-paw-left"><ellipse cx="82" cy="172" rx="14" ry="8" fill="${suitRed}" stroke="#0f172a" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="172" rx="14" ry="8" fill="${suitRed}" stroke="#0f172a" stroke-width="2.2" /></g>
+        <path d="M68 114 Q100 108 132 114 L136 164 Q100 172 64 164 Z" fill="${suitBlue}" stroke="#0f172a" stroke-width="2.6" />
+        <path d="M78 114 L122 114 L116 146 L84 146 Z" fill="${suitRed}" />
+        <!-- Spider Emblem -->
+        <text x="92" y="137" font-size="16">🕷️</text>
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="82" rx="36" ry="34" fill="${suitRed}" stroke="#0f172a" stroke-width="2.6" />
+          <!-- Web Lines -->
+          <path d="M100 48 L100 116 M64 82 L136 82 M74 58 L126 106 M126 58 L74 106" stroke="rgba(0,0,0,0.28)" stroke-width="1.4" />
+          <!-- Expressive White Spider Lenses -->
+          <path d="M72 74 Q84 66 94 84 Q80 94 72 74 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+          <path d="M128 74 Q116 66 106 84 Q120 94 128 74 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -1709,6 +1920,10 @@
     else if (petId === "goku") svg = renderGoku(accId, s);
     else if (petId === "luffy") svg = renderLuffy(accId, s);
     else if (petId === "naruto") svg = renderNaruto(accId, s);
+    else if (petId === "doctor-doom") svg = renderDoctorDoom(accId, s);
+    else if (petId === "iron-man") svg = renderIronMan(accId, s);
+    else if (petId === "thor") svg = renderThor(accId, s);
+    else if (petId === "spider-man") svg = renderSpiderMan(accId, s);
     else if (petId === "charizard") svg = renderCharizard(accId, s);
     else if (petId === "gengar") svg = renderGengar(accId, s);
     else if (petId === "mewtwo") svg = renderMewtwo(accId, s);

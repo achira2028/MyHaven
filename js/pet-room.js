@@ -303,6 +303,70 @@
       ]
     },
     {
+      id: "doctor-doom",
+      name: "Doctor Doom",
+      icon: "💚",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "doomsday",
+      isDeity: true,
+      passive: "💚 Avengers: Doomsday — จอมเวทเหล็ก สเตตัส +28% & Doomsday Decree!",
+      lines: [
+        "จงคุกเข่าต่อหน้าด็อกเตอร์ดูม! 💚⚡",
+        "วิทยาการและเวทมนตร์ทั้งหมดเป็นของข้าแต่เพียงผู้เดียว!",
+        "เมื่อจักรวาลถึงกาลอวสาน ดูมจะเป็นผู้ปกครอง!"
+      ]
+    },
+    {
+      id: "iron-man",
+      name: "Iron Man",
+      icon: "🔴",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "doomsday",
+      isDeity: true,
+      passive: "🔴 Avengers: Doomsday — เกราะนาโน สเตตัส +26% & Unibeam!",
+      lines: [
+        "I am Iron Man! 🔴⚡",
+        "จาร์วิส ชาร์จพลังงาน Arc Reactor เต็ม 400% เลย!",
+        "ชุดเกราะ Mark 85 พร้อมลุย Doomsday แล้ว!"
+      ]
+    },
+    {
+      id: "thor",
+      name: "Thor",
+      icon: "⚡",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "doomsday",
+      isDeity: true,
+      passive: "⚡ Avengers: Doomsday — เทพสายฟ้า สเตตัส +26% & Stormbreaker!",
+      lines: [
+        "Bring me Doomsday!! ⚡🪓",
+        "สายฟ้าแห่งแอสการ์ดพร้อมฟาดศัตรูทุกคน!",
+        "ค้อนโยเนียร์เลือกผู้คู่ควรเท่านั้น!"
+      ]
+    },
+    {
+      id: "spider-man",
+      name: "Spider-Man",
+      icon: "🕷️",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "doomsday",
+      isDeity: true,
+      passive: "🕷️ Avengers: Doomsday — ไอรอนสไปเดอร์ สเตตัส +25% & ความเร็วสูงสุด!",
+      lines: [
+        "สไปเดอร์เซนส์กำลังทำงานแล้ว! 🕷️🕸️",
+        "พลังอันยิ่งใหญ่ มาพร้อมความรับผิดชอบอันใหญ่ยิ่ง!",
+        "เปิดโหมด Instant Kill… เอ้ย ไม่ใช่ โหมดน่ารักต่างหาก!"
+      ]
+    },
+    {
       id: "charizard",
       name: "Charizard",
       icon: "🔥",
@@ -397,10 +461,27 @@
     { id: "op_jolly", label: "ธงโจรสลัดหมวกฟาง", icon: "🏴‍☠️", cost: 0, animeBanner: "onepiece", rarity: "SR" },
     { id: "nr_headband", label: "ผ้าคาดหน้าผากโคโนฮะ", icon: "🌀", cost: 0, animeBanner: "naruto", rarity: "SR" },
     { id: "nr_kunai", label: "คุไนเทพอัสนี", icon: "🗡️", cost: 0, animeBanner: "naruto", rarity: "SR" },
-    { id: "nr_rasengan", label: "ลูกแก้วกระสุนวงจักร", icon: "🔵", cost: 0, animeBanner: "naruto", rarity: "SSR" }
+    { id: "nr_rasengan", label: "ลูกแก้วกระสุนวงจักร", icon: "🔵", cost: 0, animeBanner: "naruto", rarity: "SSR" },
+    { id: "av_doom_mask", label: "หน้ากากด็อกเตอร์ดูม", icon: "💚", cost: 0, animeBanner: "doomsday", rarity: "SSR" },
+    { id: "av_arc_reactor", label: "เตาปฏิกรณ์อาร์ก (Arc Reactor)", icon: "🔵", cost: 0, animeBanner: "doomsday", rarity: "SSR" },
+    { id: "av_mjolnir", label: "ค้อนสายฟ้าโยเนียร์", icon: "🔨", cost: 0, animeBanner: "doomsday", rarity: "SR" },
+    { id: "av_cap_shield", label: "โล่ไวเบรเนียมกัปตัน", icon: "🛡️", cost: 0, animeBanner: "doomsday", rarity: "SR" }
   ];
 
   const ANIME_BANNERS = [
+    {
+      id: "doomsday",
+      badge: "🛡️ MARVEL · AVENGERS: DOOMSDAY COLLAB",
+      title: "ตู้พิเศษ Avengers: Doomsday (4 ฮีโร่ & วายร้าย)",
+      petIds: ["doctor-doom", "iron-man", "thor", "spider-man"],
+      petId: "doctor-doom",
+      desc: "สุ่มลุ้น Doctor Doom · Iron Man · Thor · Spider-Man (12%) + ของแต่งในเรื่อง: หน้ากากดูม, Arc Reactor, ค้อนโยเนียร์, โล่ไวเบรเนียม!",
+      cost1: 90,
+      cost5: 400,
+      pityMax: 12,
+      accent: "linear-gradient(135deg, rgba(21,128,61,0.22), rgba(220,38,38,0.16), rgba(30,27,75,0.2))",
+      border: "#22c55e"
+    },
     {
       id: "pokemon",
       badge: "⚡ POKÉMON COLLAB BANNER",
@@ -1712,56 +1793,63 @@
 
     if (!state.animePity || typeof state.animePity !== "object") state.animePity = {};
     const bannerAccs = ACCESSORIES.filter((a) => a.animeBanner === bannerId);
-    const petDef = CHIBI_PETS.find((p) => p.id === banner.petId);
-    const line = window.MyHavenPetSvg?.getEvoLine?.(banner.petId) || [];
+    const poolPetIds = Array.isArray(banner.petIds) && banner.petIds.length ? banner.petIds : [banner.petId];
+    const hitRate = poolPetIds.length > 1 ? 0.12 : 0.1;
     const results = [];
 
     for (let i = 0; i < count; i++) {
       state.animePity[bannerId] = (state.animePity[bannerId] || 0) + 1;
-      const hitChar = state.animePity[bannerId] >= banner.pityMax || Math.random() < 0.1;
+      const hitChar = state.animePity[bannerId] >= banner.pityMax || Math.random() < hitRate;
 
       if (hitChar) {
         state.animePity[bannerId] = 0;
-        if (!state.unlockedPets.includes(banner.petId)) {
-          state.unlockedPets.push(banner.petId);
-          state.petEvoStages[banner.petId] = 1;
-          state.petSelectedForm[banner.petId] = 1;
+        const missingIds = poolPetIds.filter((pid) => !state.unlockedPets.includes(pid));
+        const pickedId = missingIds.length
+          ? missingIds[Math.floor(Math.random() * missingIds.length)]
+          : poolPetIds[Math.floor(Math.random() * poolPetIds.length)];
+        const petDef = CHIBI_PETS.find((p) => p.id === pickedId);
+        const line = window.MyHavenPetSvg?.getEvoLine?.(pickedId) || [];
+
+        if (!state.unlockedPets.includes(pickedId)) {
+          state.unlockedPets.push(pickedId);
+          state.petEvoStages[pickedId] = 1;
+          state.petSelectedForm[pickedId] = 1;
           state.mode = "pet";
-          state.activePetId = banner.petId;
+          state.activePetId = pickedId;
           results.push({
             rarity: "SUPREME",
             icon: petDef?.icon || "⭐",
-            label: `${petDef?.name || banner.petId}`,
+            label: `${petDef?.name || pickedId}`,
             sub: "ตัวพิเศษประจำตู้! (NEW!)",
-            petId: banner.petId,
+            petId: pickedId,
             stage: 1,
             shiny: false,
             isNew: true
           });
-        } else if (getPetEvoStage(banner.petId) < (line.length || 5)) {
-          const nextS = getPetEvoStage(banner.petId) + 1;
-          state.petEvoStages[banner.petId] = nextS;
-          state.petSelectedForm[banner.petId] = nextS;
+        } else if (getPetEvoStage(pickedId) < (line.length || 5)) {
+          const nextS = getPetEvoStage(pickedId) + 1;
+          state.petEvoStages[pickedId] = nextS;
+          state.petSelectedForm[pickedId] = nextS;
           const nextForm = line[nextS - 1] || { name: petDef?.name };
           results.push({
             rarity: "SUPREME",
             icon: "🧬",
             label: `${nextForm.name}`,
             sub: `อัปเกรดร่าง Stage ${nextS} อัตโนมัติ!`,
-            petId: banner.petId,
+            petId: pickedId,
             stage: nextS,
             shiny: false,
             isNew: true
           });
-        } else if (!state.shinyUnlocked[banner.petId]) {
-          state.shinyUnlocked[banner.petId] = true;
-          state.shinyActive[banner.petId] = true;
+        } else if (!state.shinyUnlocked[pickedId]) {
+          state.shinyUnlocked[pickedId] = true;
+          state.shinyActive[pickedId] = true;
           results.push({
             rarity: "SUPREME",
             icon: "✨",
             label: `✨ SHINY ${petDef?.name}!`,
             sub: "ปลดล็อกร่างสีพิเศษ!",
-            petId: banner.petId,
+            petId: pickedId,
             stage: 5,
             shiny: true,
             isNew: true
@@ -1774,9 +1862,9 @@
             icon: petDef?.icon || "⭐",
             label: `${petDef?.name}`,
             sub: "ซ้ำเต็มแล้ว → +220 EXP · +80 ✧",
-            petId: banner.petId,
+            petId: pickedId,
             stage: 5,
-            shiny: isPetShiny(banner.petId)
+            shiny: isPetShiny(pickedId)
           });
         }
         continue;
@@ -2033,53 +2121,48 @@
 
     const animeBn = ANIME_BANNERS.find((b) => b.id === bannerKey);
     if (animeBn) {
-      const petDef = CHIBI_PETS.find((p) => p.id === animeBn.petId);
-      const line = window.MyHavenPetSvg?.getEvoLine?.(animeBn.petId) || [];
-      const f5 = line[4] || { name: petDef?.name, title: "ร่างสูงสุด" };
+      const poolPetIds = Array.isArray(animeBn.petIds) && animeBn.petIds.length ? animeBn.petIds : [animeBn.petId];
       const bnAccs = ACCESSORIES.filter((a) => a.animeBanner === animeBn.id);
       const curPity = (state.animePity && state.animePity[animeBn.id]) || 0;
+      const topPct = poolPetIds.length > 1 ? 12 : 10;
       badge = animeBn.badge;
       title = animeBn.title;
       desc = `ค่าสุ่ม ${animeBn.cost1} ✧ / ครั้ง (5× = ${animeBn.cost5} ✧) · การันตีตัวละครประจำตู้ทุก ${animeBn.pityMax} ครั้ง (Pity ปัจจุบัน ${curPity}/${animeBn.pityMax}) · ถ้าสุ่มซ้ำจะอัปร่างวิวัฒนาการให้อัตโนมัติ!`;
       tiers = [
         {
-          name: `👑 ตัวละครพิเศษประจำตู้ (${petDef?.name || animeBn.petId})`,
-          rate: `10.0% (การันตีที่โรล ${animeBn.pityMax})`,
+          name: `👑 ตัวละครพิเศษประจำตู้ (${poolPetIds.length} ตัว)`,
+          rate: `${topPct}.0% (การันตีที่โรล ${animeBn.pityMax})`,
           cls: "is-supreme",
-          items: [
-            {
-              svg: window.MyHavenPetSvg?.renderPetSvg(animeBn.petId, "none", 1, false) || "",
-              name: `${petDef?.icon || "⭐"} ${petDef?.name} (ร่างต้น)`,
-              sub: "ปลดล็อกตัวละคร + ซ้ำอัป Stage!",
-              rate: "10.0%",
-              owned: state.unlockedPets.includes(animeBn.petId)
-            },
-            {
-              svg: window.MyHavenPetSvg?.renderPetSvg(animeBn.petId, "none", 5, false) || "",
-              name: `👑 ${f5.name} (Stage 5)`,
-              sub: f5.title,
-              rate: "วิวัฒนาการได้!",
-              owned: getPetEvoStage(animeBn.petId) >= 5
-            }
-          ]
+          items: poolPetIds.map((pid) => {
+            const pDef = CHIBI_PETS.find((p) => p.id === pid);
+            const ln = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+            const f5 = ln[4] || { name: pDef?.name || pid };
+            return {
+              svg: window.MyHavenPetSvg?.renderPetSvg(pid, "none", 1, false) || "",
+              name: `${pDef?.icon || "⭐"} ${pDef?.name || pid}`,
+              sub: `อัปได้ถึง 👑 ${f5.name}`,
+              rate: `${(topPct / poolPetIds.length).toFixed(1)}%`,
+              owned: state.unlockedPets.includes(pid)
+            };
+          })
         },
         {
           name: "🎀 ของแต่งพิเศษจากในเรื่อง (สวมใส่ได้ทุกตัว!)",
-          rate: "49.50%",
+          rate: `${((100 - topPct) * 0.55).toFixed(2)}%`,
           cls: "is-sr",
           items: bnAccs.map((a) => ({
             icon: a.icon,
             name: a.label,
             sub: `ระดับ ${a.rarity || "SR"}`,
-            rate: `${(49.5 / Math.max(1, bnAccs.length)).toFixed(2)}%`,
+            rate: `${(((100 - topPct) * 0.55) / Math.max(1, bnAccs.length)).toFixed(2)}%`,
             owned: state.ownedAccessories.includes(a.id)
           }))
         },
         {
-          name: "🍬 Anime Training Candy",
-          rate: "40.50%",
+          name: "🍬 Special Training Candy",
+          rate: `${((100 - topPct) * 0.45).toFixed(2)}%`,
           cls: "is-r",
-          items: [{ icon: "🍬", name: "Anime Training Candy", sub: "+70 Pet EXP · +35 ✧ คืนทุน", rate: "40.50%", hideOwned: true }]
+          items: [{ icon: "🍬", name: "Special Training Candy", sub: "+70 Pet EXP · +35 ✧ คืนทุน", rate: `${((100 - topPct) * 0.45).toFixed(2)}%`, hideOwned: true }]
         }
       ];
     } else if (bannerKey === "supreme") {
@@ -2408,31 +2491,49 @@
                     </div>
 
                     <div class="pet-secret-showcase-grid" style="margin-bottom:10px;">
-                      <div class="pet-secret-show-card is-supreme-card ${owned ? "is-owned" : ""}">
-                        <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
-                        <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 1, false) || ""}</div>
-                        <strong>${petDef?.icon || "⭐"} ${escapeHtml(petDef?.name || bn.petId)}</strong>
-                        <small>${owned ? `✅ มีแล้ว (St.${curStage})` : "🔒 10% หน้าตู้"}</small>
-                      </div>
-                      <div class="pet-secret-show-card is-supreme-card ${curStage >= 5 ? "is-owned" : ""}">
-                        <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
-                        <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 5, false) || ""}</div>
-                        <strong>👑 ${escapeHtml(f5.name)}</strong>
-                        <small>ร่างสูงสุด Stage 5</small>
-                      </div>
-                      ${bnAccs
-                        .slice(0, 2)
-                        .map((a) => {
-                          const hasA = state.ownedAccessories.includes(a.id);
-                          return `
-                            <div class="pet-secret-show-card ${hasA ? "is-owned" : ""}">
-                              <div class="pet-secret-show-svg" style="font-size:2.4rem;display:flex;align-items:center;justify-content:center;">${a.icon}</div>
-                              <strong>${escapeHtml(a.label)}</strong>
-                              <small>${hasA ? "✅ มีแล้ว" : `🎀 ของพิเศษ (${a.rarity})`}</small>
+                      ${
+                        Array.isArray(bn.petIds) && bn.petIds.length > 1
+                          ? bn.petIds
+                              .map((pid) => {
+                                const pDef = CHIBI_PETS.find((p) => p.id === pid);
+                                const hasP = state.unlockedPets.includes(pid);
+                                const pSt = getPetEvoStage(pid);
+                                return `
+                                  <div class="pet-secret-show-card is-supreme-card ${hasP ? "is-owned" : ""}">
+                                    <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                                    <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(pid, "none", 1, false) || ""}</div>
+                                    <strong>${pDef?.icon || "⭐"} ${escapeHtml(pDef?.name || pid)}</strong>
+                                    <small>${hasP ? `✅ มีแล้ว (St.${pSt})` : "🔒 หน้าตู้"}</small>
+                                  </div>
+                                `;
+                              })
+                              .join("")
+                          : `<div class="pet-secret-show-card is-supreme-card ${owned ? "is-owned" : ""}">
+                              <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                              <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 1, false) || ""}</div>
+                              <strong>${petDef?.icon || "⭐"} ${escapeHtml(petDef?.name || bn.petId)}</strong>
+                              <small>${owned ? `✅ มีแล้ว (St.${curStage})` : "🔒 10% หน้าตู้"}</small>
                             </div>
-                          `;
-                        })
-                        .join("")}
+                            <div class="pet-secret-show-card is-supreme-card ${curStage >= 5 ? "is-owned" : ""}">
+                              <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                              <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 5, false) || ""}</div>
+                              <strong>👑 ${escapeHtml(f5.name)}</strong>
+                              <small>ร่างสูงสุด Stage 5</small>
+                            </div>
+                            ${bnAccs
+                              .slice(0, 2)
+                              .map((a) => {
+                                const hasA = state.ownedAccessories.includes(a.id);
+                                return `
+                                  <div class="pet-secret-show-card ${hasA ? "is-owned" : ""}">
+                                    <div class="pet-secret-show-svg" style="font-size:2.4rem;display:flex;align-items:center;justify-content:center;">${a.icon}</div>
+                                    <strong>${escapeHtml(a.label)}</strong>
+                                    <small>${hasA ? "✅ มีแล้ว" : `🎀 ของพิเศษ (${a.rarity})`}</small>
+                                  </div>
+                                `;
+                              })
+                              .join("")}`
+                      }
                     </div>
 
                     <div class="pet-secret-cta-row">
@@ -2766,7 +2867,7 @@
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 สัตว์เลี้ยง (24 สายพันธุ์ · รวม 4 บอส 👹 &amp; 4 ตัวพิเศษ 🛡️)</strong>
+              <strong>🐾 สัตว์เลี้ยง (28 สายพันธุ์ · รวม Avengers · อนิเมะ · 4 บอส 👹)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-jump-gacha-btn">🎰 ไปหน้ากาชาสัตว์</button>
                 ${
