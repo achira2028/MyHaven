@@ -173,6 +173,66 @@
         "แผงคอเพลิงของฉันสว่างยิ่งกว่าดวงอาทิตย์!",
         "พาไปลุยยิมลีดเดอร์กันเถอะ เดี๋ยวจัดการเอง!"
       ]
+    },
+    {
+      id: "solar-phoenix",
+      name: "Solar Phoenix",
+      icon: "🐦‍🔥",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & เปลวไฟอมตะ!",
+      lines: [
+        "🔥 วิหคสุริยันตื่นขึ้นแล้ว! เปลวเพลิงนี้จะปกป้องเจ้าเอง!",
+        "ขนนกทองคำของข้านำความโชคดีมาสู่ตู้กาชา! ✨",
+        "พาข้าลงสนามประลองสิ ไม่มีใครต้านเพลิงอมตะได้!"
+      ]
+    },
+    {
+      id: "celestial-qilin",
+      name: "Celestial Qilin",
+      icon: "🦌",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & พรสวรรค์ฮีลแรง!",
+      lines: [
+        "✨ กิเลนสวรรค์เหยียบเมฆาลงมาหาเจ้าแล้ว!",
+        "พรแห่งหยกจะทำให้วันนี้มีแต่เรื่องดีๆ นะ 💚",
+        "ข้าคือสัตว์เทพแห่งโชคลาภ ลูบหัวรับพรได้เลย~"
+      ]
+    },
+    {
+      id: "abyssal-fenrir",
+      name: "Abyssal Fenrir",
+      icon: "🐺",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & เขี้ยวน้ำแข็งทมิฬ!",
+      lines: [
+        "🐺 โบร๋วว! หมาป่าเทพเฟนรีร์พร้อมฉีกกระชากศัตรูแล้ว!",
+        "โซ่แห่งห้วงมิติไม่อาจกักขังพลังของข้าได้ ❄️",
+        "ใครกล้าท้าประลอง พาข้าไปจัดการได้เลย!"
+      ]
+    },
+    {
+      id: "astral-leviathan",
+      name: "Astral Leviathan",
+      icon: "🐋",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑 สัตว์เทพ: สเตตัส Pet Battle +15% & คลื่นดาราจักรวาล!",
+      lines: [
+        "🐋 วาฬเทพเลเวียธานแหวกว่ายข้ามทะเลดาวมาหาเจ้าแล้ว~",
+        "ฟังเสียงคลื่นแห่งจักรวาลสิ สงบและยิ่งใหญ่มาก ✨",
+        "ส่งข้าไปหาสมบัติสิ เดี๋ยวพากลับมาเป็นกองภูเขา!"
+      ]
     }
   ];
 
@@ -182,7 +242,14 @@
     { id: "shades", label: "แว่นเท่", icon: "🕶️", cost: 60 },
     { id: "sakura", label: "ดอกซากุระ", icon: "🌸", cost: 70 },
     { id: "crown", label: "มงกุฎทอง", icon: "👑", cost: 90 },
-    { id: "halo", label: "วงแหวนนางฟ้า", icon: "😇", cost: 120 }
+    { id: "halo", label: "วงแหวนนางฟ้า", icon: "😇", cost: 120 },
+    { id: "wizard_hat", label: "หมวกจอมเวท", icon: "🧙", cost: 0, gachaOnly: true, rarity: "R" },
+    { id: "star_glasses", label: "แว่นดาวซุปตาร์", icon: "🌟", cost: 0, gachaOnly: true, rarity: "R" },
+    { id: "flower_crown", label: "มงกุฎดอกไม้", icon: "💐", cost: 0, gachaOnly: true, rarity: "R" },
+    { id: "cat_headphones", label: "หูฟังเกมมิ่ง", icon: "🎧", cost: 0, gachaOnly: true, rarity: "SR" },
+    { id: "demon_horns", label: "เขาปีศาจน้อย", icon: "😈", cost: 0, gachaOnly: true, rarity: "SR" },
+    { id: "angel_wings", label: "ปีกนางฟ้าจิ๋ว", icon: "🪽", cost: 0, gachaOnly: true, rarity: "SR" },
+    { id: "golden_aura", label: "ออร่าเทพทองคำ", icon: "✨", cost: 0, gachaOnly: true, rarity: "SSR" }
   ];
 
   const ROOM_THEMES = [
@@ -190,7 +257,10 @@
     { id: "cafe", label: "☕ คาเฟ่ขนม", cost: 80 },
     { id: "starlight", label: "🌌 ห้องดูดาว", cost: 90 },
     { id: "sakura", label: "🌸 สวนซากุระ", cost: 100 },
-    { id: "beach", label: "🏖️ ริมทะเลซัมเมอร์", cost: 110 }
+    { id: "beach", label: "🏖️ ริมทะเลซัมเมอร์", cost: 110 },
+    { id: "olympus", label: "🏛️ วิหารเทพโอลิมปัส", cost: 0, gachaOnly: true, rarity: "SR" },
+    { id: "sakura_shrine", label: "⛩️ ศาลเจ้าซากุระทอง", cost: 0, gachaOnly: true, rarity: "SR" },
+    { id: "nebula", label: "🌌 มิติเนบิวลาเทพ", cost: 0, gachaOnly: true, rarity: "SSR" }
   ];
 
   const HUNT_TIERS = [
@@ -223,6 +293,7 @@
       petEvoStages: {},
       shinyUnlocked: {},
       shinyActive: {},
+      divinePity: 0,
       screenBuddyEnabled: false,
       hunt: null
     };
@@ -232,7 +303,9 @@
   if (!state.petEvoStages || typeof state.petEvoStages !== "object") state.petEvoStages = {};
   if (!state.shinyUnlocked || typeof state.shinyUnlocked !== "object") state.shinyUnlocked = {};
   if (!state.shinyActive || typeof state.shinyActive !== "object") state.shinyActive = {};
+  if (typeof state.divinePity !== "number") state.divinePity = 0;
   let evolvingNow = false;
+  let lastDivineResults = [];
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
@@ -298,7 +371,7 @@
     const cost = 50;
     if (!spendDust(cost, "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ")) return;
 
-    const locked = CHIBI_PETS.filter((p) => !state.unlockedPets.includes(p.id));
+    const locked = CHIBI_PETS.filter((p) => !p.gachaOnly && !state.unlockedPets.includes(p.id));
     const shinyRoll = Math.random() < 0.18;
 
     if (locked.length > 0 && Math.random() < 0.6) {
@@ -856,10 +929,102 @@
     renderPetRoom();
   }
 
+  function rollDivinePetGacha(count = 1) {
+    const cost = count === 5 ? 270 : 60;
+    if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
+
+    const deities = CHIBI_PETS.filter((p) => p.isDeity);
+    const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
+    const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
+    const results = [];
+    let gotDeity = false;
+
+    for (let i = 0; i < count; i++) {
+      state.divinePity = (state.divinePity || 0) + 1;
+      const hitDeity = state.divinePity >= 15 || Math.random() < 0.1;
+
+      if (hitDeity) {
+        state.divinePity = 0;
+        gotDeity = true;
+        const missingDeities = deities.filter((d) => !state.unlockedPets.includes(d.id));
+        const picked = missingDeities.length > 0
+          ? missingDeities[Math.floor(Math.random() * missingDeities.length)]
+          : deities[Math.floor(Math.random() * deities.length)];
+
+        if (!state.unlockedPets.includes(picked.id)) {
+          state.unlockedPets.push(picked.id);
+          state.mode = "pet";
+          state.activePetId = picked.id;
+          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `👑 สัตว์เทพ ${picked.name} (NEW!)` });
+        } else if (!state.shinyUnlocked[picked.id]) {
+          state.shinyUnlocked[picked.id] = true;
+          state.shinyActive[picked.id] = true;
+          results.push({ rarity: "MYTHIC", icon: "✨", label: `✨ SHINY สัตว์เทพ ${picked.name}!` });
+        } else {
+          gainExp(140);
+          addDust(45, "", false);
+          results.push({ rarity: "MYTHIC", icon: picked.icon, label: `${picked.name} (ซ้ำ → +140 EXP · +45✧)` });
+        }
+        continue;
+      }
+
+      const roll = Math.random();
+      if (roll < 0.52) {
+        // Exclusive Accessory!
+        const missingAcc = gachaAccs.filter((a) => !state.ownedAccessories.includes(a.id));
+        const acc = missingAcc.length > 0
+          ? missingAcc[Math.floor(Math.random() * missingAcc.length)]
+          : gachaAccs[Math.floor(Math.random() * gachaAccs.length)];
+        if (!state.ownedAccessories.includes(acc.id)) {
+          state.ownedAccessories.push(acc.id);
+          state.activeAccessory = acc.id;
+          results.push({ rarity: acc.rarity || "SR", icon: acc.icon, label: `ของแต่ง: ${acc.label} (NEW!)` });
+        } else {
+          addDust(25, "", false);
+          gainExp(20);
+          results.push({ rarity: acc.rarity || "R", icon: acc.icon, label: `${acc.label} (ซ้ำ → +25✧ · +20 EXP)` });
+        }
+      } else if (roll < 0.8) {
+        // Exclusive Room Theme!
+        const missingRooms = gachaRooms.filter((r) => !state.ownedRooms.includes(r.id));
+        const rm = missingRooms.length > 0
+          ? missingRooms[Math.floor(Math.random() * missingRooms.length)]
+          : gachaRooms[Math.floor(Math.random() * gachaRooms.length)];
+        if (!state.ownedRooms.includes(rm.id)) {
+          state.ownedRooms.push(rm.id);
+          state.activeRoom = rm.id;
+          results.push({ rarity: rm.rarity || "SR", icon: "🏛️", label: `ธีมห้อง: ${rm.label} (NEW!)` });
+        } else {
+          addDust(25, "", false);
+          gainExp(20);
+          results.push({ rarity: "R", icon: "🏛️", label: `${rm.label} (ซ้ำ → +25✧ · +20 EXP)` });
+        }
+      } else {
+        gainExp(45);
+        addDust(30, "", false);
+        results.push({ rarity: "R", icon: "🍬", label: "Rare Candy (+45 EXP · +30✧)" });
+      }
+    }
+
+    lastDivineResults = results;
+    saveState();
+    playSfx(gotDeity ? "win" : "streak");
+    if (gotDeity) {
+      speechText = "👑✨ สุ่มติดสัตว์เทพระดับ MYTHIC!! ยินดีด้วยสุดๆ เลย!!";
+      toast("👑✨ ยินดีด้วย! คุณสุ่มได้สัตว์เทพจากตู้กาชาสัตว์เทพ!", "success");
+    }
+    syncScreenBuddyDom();
+    renderPetRoom();
+  }
+
   function selectOrUnlockPet(petId) {
     const def = CHIBI_PETS.find((p) => p.id === petId);
     if (!def) return;
     if (!state.unlockedPets.includes(petId)) {
+      if (def.gachaOnly) {
+        toast(`👑 ${def.name} เป็นสัตว์เทพหายาก! ต้องสุ่มจาก "🏛️ ตู้กาชาสัตว์เทพ" ด้านบนเท่านั้น`, "warn");
+        return;
+      }
       if (!spendDust(def.unlockCost, `ปลดล็อกน้อง ${def.name}`)) return;
       state.unlockedPets.push(petId);
       toast(`🎉 ปลดล็อก ${def.icon} ${def.name} เข้าห้องแล้ว!`, "success");
@@ -922,6 +1087,10 @@
     const acc = ACCESSORIES.find((a) => a.id === accId);
     if (!acc) return;
     if (!state.ownedAccessories.includes(accId)) {
+      if (acc.gachaOnly) {
+        toast(`✨ "${acc.label}" เป็นของแต่งเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
+        return;
+      }
       if (!spendDust(acc.cost, `ซื้อเครื่องประดับ ${acc.label}`)) return;
       state.ownedAccessories.push(accId);
       toast(`✨ ซื้อ ${acc.icon} ${acc.label} ให้น้องแล้ว!`, "success");
@@ -937,6 +1106,10 @@
     const rm = ROOM_THEMES.find((r) => r.id === roomId);
     if (!rm) return;
     if (!state.ownedRooms.includes(roomId)) {
+      if (rm.gachaOnly) {
+        toast(`🏛️ "${rm.label}" เป็นธีมห้องเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
+        return;
+      }
       if (!spendDust(rm.cost, `ซื้อธีมห้อง ${rm.label}`)) return;
       state.ownedRooms.push(roomId);
       toast(`🏠 เปลี่ยนธีมห้องเป็น ${rm.label} แล้ว!`, "success");
@@ -1164,10 +1337,37 @@
               : ""
           }
 
+          <!-- Divine Deity Pet & Accessories Gacha Banner -->
+          <article class="bento-card pet-divine-gacha-card">
+            <div class="rm-panel-head">
+              <strong>🏛️ กาชาสัตว์เทพ &amp; ของแต่งหายาก</strong>
+              <span class="count-pill">Pity การันตีเทพ ${state.divinePity || 0}/15</span>
+            </div>
+            <p class="view-subtitle" style="margin:0 0 10px;">
+              สุ่มลุ้น <strong>4 สัตว์เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 70%!
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-divine-roll1" ${bal < 60 ? "disabled" : ""}>✨ สุ่ม 1 ครั้ง (-60 ✧)</button>
+              <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-divine-roll5" ${bal < 270 ? "disabled" : ""}>👑 สุ่ม 5 ครั้ง (-270 ✧ · ลด 10%!)</button>
+            </div>
+            ${
+              lastDivineResults.length
+                ? `<div class="pet-divine-results">
+                    ${lastDivineResults
+                      .map(
+                        (r) =>
+                          `<div class="pet-divine-drop is-${String(r.rarity).toLowerCase()}"><span>${r.icon}</span><strong>${escapeHtml(r.label)}</strong><small>${escapeHtml(r.rarity)}</small></div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </article>
+
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 สัตว์เลี้ยง (12 สายพันธุ์) · 🥚 ฟักไข่ &amp; ✨ Shiny</strong>
+              <strong>🐾 สัตว์เลี้ยง (16 สายพันธุ์ · รวม 4 สัตว์เทพ 👑)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-hatch-egg-btn" ${bal < 50 ? "disabled" : ""}>🥚 ฟักไข่ (-50 ✧)</button>
                 ${
@@ -1190,12 +1390,12 @@
                 const pStage = getPetEvoStage(p.id);
                 const pShiny = isPetShiny(p.id);
                 return `
-                  <button type="button" class="pet-roster-card ${active ? "is-active" : ""} ${!unlocked ? "is-locked" : ""}" data-pet-pick="${p.id}">
+                  <button type="button" class="pet-roster-card ${p.isDeity ? "is-deity-pet" : ""} ${active ? "is-active" : ""} ${!unlocked ? "is-locked" : ""}" data-pet-pick="${p.id}">
                     <div class="pet-roster-svg">
                       ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
                     </div>
                     <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : `ปลด ${p.unlockCost} ✧`}</small>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -1238,7 +1438,7 @@
                 const active = state.activeAccessory === a.id;
                 return `
                   <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pet-acc="${a.id}">
-                    ${a.icon} ${a.label}${owned ? "" : ` (${a.cost} ✧)`}
+                    ${a.icon} ${a.label}${owned ? "" : a.gachaOnly ? " (🏛️ กาชา)" : ` (${a.cost} ✧)`}
                   </button>
                 `;
               }).join("")}
@@ -1249,7 +1449,7 @@
                 const active = state.activeRoom === r.id;
                 return `
                   <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pet-room="${r.id}">
-                    ${r.label}${owned ? "" : ` (${r.cost} ✧)`}
+                    ${r.label}${owned ? "" : r.gachaOnly ? " (🏛️ กาชา)" : ` (${r.cost} ✧)`}
                   </button>
                 `;
               }).join("")}
@@ -1343,6 +1543,8 @@
     host.querySelector("#pet-hunt-claim-btn")?.addEventListener("click", claimTreasureHunt);
     host.querySelector("#pet-hunt-speed-btn")?.addEventListener("click", speedUpHunt);
 
+    host.querySelector("#pet-divine-roll1")?.addEventListener("click", () => rollDivinePetGacha(1));
+    host.querySelector("#pet-divine-roll5")?.addEventListener("click", () => rollDivinePetGacha(5));
     host.querySelector("#pet-hatch-egg-btn")?.addEventListener("click", hatchPetEgg);
     host.querySelector("#pet-toggle-shiny-btn")?.addEventListener("click", () => {
       const id = state.activePetId;

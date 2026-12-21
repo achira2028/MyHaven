@@ -12809,3 +12809,76 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== DIVINE PET GACHA & EXCLUSIVE ROOM THEMES ==================== */
+.pet-divine-gacha-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(139, 92, 246, 0.14)) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.45) !important;
+}
+
+.pet-divine-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.pet-divine-drop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  font-size: 0.82rem;
+}
+
+.pet-divine-drop strong {
+  flex: 1;
+}
+
+.pet-divine-drop small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.pet-divine-drop.is-mythic {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(236, 72, 153, 0.22));
+  border-color: #f59e0b;
+}
+
+.pet-divine-drop.is-mythic small {
+  background: #f59e0b;
+  color: #18181b;
+}
+
+.pet-divine-drop.is-ssr {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.14);
+}
+
+.pet-divine-drop.is-sr {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.pet-roster-card.is-deity-pet {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(168, 85, 247, 0.08));
+}
+
+.pet-stage-card.room-theme-olympus {
+  background: linear-gradient(160deg, rgba(254, 240, 138, 0.42), rgba(56, 189, 248, 0.16) 55%, var(--bg-card, #fff));
+}
+
+.pet-stage-card.room-theme-nebula {
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.24) 50%, var(--bg-card, #fff));
+}
+
+.pet-stage-card.room-theme-sakura_shrine {
+  background: linear-gradient(160deg, rgba(244, 114, 182, 0.32), rgba(251, 191, 36, 0.22) 55%, var(--bg-card, #fff));
+}

@@ -157,6 +157,46 @@
         { id: "sun", name: "Helios Pride", icon: "☀️", healPct: 0.24, buffAtk: true, spGain: 26, vfx: "heal", desc: "ฮีล 24% + เพิ่ม ATK+30%" },
         { id: "ult", name: "Supernova Corona", icon: "☀️", power: 2.5, status: "burn", statusChance: 0.9, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ระเบิดสุริยันโคโรนา!" }
       ]
+    },
+    "solar-phoenix": {
+      typeKey: "shogun",
+      type: "👑🔥 Deity Flame",
+      moves: [
+        { id: "wing", name: "Solar Wing", icon: "🐦‍🔥", power: 1.15, spGain: 32, vfx: "slash", desc: "ปีกเพลิงเทพ (+32 SP)" },
+        { id: "flare", name: "Phoenix Flare", icon: "🔥", power: 1.48, status: "burn", statusChance: 0.5, spGain: 25, vfx: "beam", desc: "เปลวสุริยัน (50% 🔥Burn)" },
+        { id: "rebirth", name: "Immortal Rebirth", icon: "✨", healPct: 0.48, buffAtk: true, spGain: 20, vfx: "heal", desc: "คืนชีพอมตะ ฮีล 48% + ATK+!" },
+        { id: "ult", name: "Sunburst Ascension", icon: "☀️", power: 2.6, status: "burn", statusChance: 0.95, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายเทพ: สุริยันอมตะ!" }
+      ]
+    },
+    "celestial-qilin": {
+      typeKey: "fairy",
+      type: "👑✨ Deity Light",
+      moves: [
+        { id: "jade", name: "Jade Antler", icon: "🦌", power: 1.12, spGain: 34, vfx: "slash", desc: "เขาหยกสวรรค์ (+34 SP)" },
+        { id: "ray", name: "Heavenly Ray", icon: "🌟", power: 1.46, critBonus: 0.28, spGain: 25, vfx: "beam", desc: "ลำแสงสวรรค์ CRIT สูง!" },
+        { id: "bless", name: "Divine Blessing", icon: "💚", healPct: 0.46, buffDef: true, buffAtk: true, spGain: 22, vfx: "heal", desc: "พรสวรรค์ ฮีล 46% + บัฟคู่!" },
+        { id: "ult", name: "Sovereign Judgement", icon: "👑", power: 2.55, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายเทพ: พิพากษาสวรรค์!" }
+      ]
+    },
+    "abyssal-fenrir": {
+      typeKey: "void",
+      type: "👑🌑 Deity Void",
+      moves: [
+        { id: "bite", name: "Abyssal Fang", icon: "🐺", power: 1.15, lifesteal: 0.28, spGain: 30, vfx: "slash", desc: "เขี้ยวทมิฬดูดเลือด 28%" },
+        { id: "howl", name: "Ragnarok Frost", icon: "❄️", power: 1.46, status: "freeze", statusChance: 0.42, spGain: 25, vfx: "void", desc: "เหมันต์ทมิฬ (42% ❄️Freeze)" },
+        { id: "chain", name: "Void Roar", icon: "⛓️", healPct: 0.3, buffAtk: true, spGain: 28, vfx: "heal", desc: "คำรามห้วงมิติ ฮีล 30% + ATK+" },
+        { id: "ult", name: "Eclipse Ragnarok", icon: "🌑", power: 2.6, lifesteal: 0.3, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตายเทพ: วันสิ้นโลกแร็กนาร็อก!" }
+      ]
+    },
+    "astral-leviathan": {
+      typeKey: "frost",
+      type: "👑❄️ Deity Frost",
+      moves: [
+        { id: "fin", name: "Starlight Surge", icon: "🐋", power: 1.12, spGain: 32, vfx: "void", desc: "คลื่นดารา (+32 SP)" },
+        { id: "abyss", name: "Cosmic Deluge", icon: "🌊", power: 1.45, status: "freeze", statusChance: 0.44, spGain: 25, vfx: "beam", desc: "มหาสมุทรดารา (44% ❄️Freeze)" },
+        { id: "tide", name: "Nebula Tide", icon: "💎", healPct: 0.44, buffDef: true, spGain: 22, vfx: "heal", desc: "คลื่นเนบิวลา ฮีล 44% + เกราะ" },
+        { id: "ult", name: "Galactic Maelstrom", icon: "🌌", power: 2.58, status: "freeze", statusChance: 0.7, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตายเทพ: วังวนกาแล็กซี!" }
+      ]
     }
   };
 
@@ -268,11 +308,12 @@
     const form = line[Math.max(0, Math.min(line.length - 1, evoStage - 1))] || { name: petId, title: "Pet" };
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
+    const deityMult = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId) ? 1.15 : 1.0;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
-    const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * mult);
-    const atk = Math.round((48 + level * 6.6) * evoMult * shinyMult * speciesAtk * mult);
-    const def = Math.round((25 + level * 3.2) * evoMult * shinyMult * speciesDef * mult);
+    const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * deityMult * mult);
+    const atk = Math.round((48 + level * 6.6) * evoMult * shinyMult * deityMult * speciesAtk * mult);
+    const def = Math.round((25 + level * 3.2) * evoMult * shinyMult * deityMult * speciesDef * mult);
     return {
       petId,
       name: form.name,

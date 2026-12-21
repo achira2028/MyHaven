@@ -86,6 +86,30 @@
       { stage: 2, name: "Solion", title: "สิงโตสุริยะ", reqLevel: 5 },
       { stage: 3, name: "Blaze Mane", title: "ราชสีห์แผงคอเพลิง", reqLevel: 10 },
       { stage: 4, name: "Mega Helios King", title: "🧬 เมก้าราชันย์เฮลิออส", reqLevel: 15, isMega: true }
+    ],
+    "solar-phoenix": [
+      { stage: 1, name: "Emberchick", title: "👑 ลูกฟีนิกซ์สุริยัน", reqLevel: 1 },
+      { stage: 2, name: "Flamewing", title: "👑 ฟีนิกซ์ปีกเพลิง", reqLevel: 5 },
+      { stage: 3, name: "Solar Phoenix", title: "👑 เทพฟีนิกซ์สุริยัน", reqLevel: 10 },
+      { stage: 4, name: "Mega Immortal Sunbird", title: "🧬 เมก้าวิหคอมตะแห่งดวงอาทิตย์", reqLevel: 15, isMega: true }
+    ],
+    "celestial-qilin": [
+      { stage: 1, name: "Qilinkit", title: "👑 ลูกกิเลนสวรรค์", reqLevel: 1 },
+      { stage: 2, name: "Jade Qilin", title: "👑 กิเลนหยกเมฆา", reqLevel: 5 },
+      { stage: 3, name: "Celestial Qilin", title: "👑 เทพกิเลนสวรรค์", reqLevel: 10 },
+      { stage: 4, name: "Mega Sovereign Qilin", title: "🧬 เมก้าจักรพรรดิกิเลนทอง", reqLevel: 15, isMega: true }
+    ],
+    "abyssal-fenrir": [
+      { stage: 1, name: "Fenpup", title: "👑 ลูกหมาป่าเฟนรีร์", reqLevel: 1 },
+      { stage: 2, name: "Frostwolf", title: "👑 หมาป่าน้ำแข็งทมิฬ", reqLevel: 5 },
+      { stage: 3, name: "Abyssal Fenrir", title: "👑 เทพหมาป่าเฟนรีร์", reqLevel: 10 },
+      { stage: 4, name: "Mega Ragnarok Fenrir", title: "🧬 เมก้าเฟนรีร์แร็กนาร็อก", reqLevel: 15, isMega: true }
+    ],
+    "astral-leviathan": [
+      { stage: 1, name: "Whaleling", title: "👑 ลูกวาฬดารา", reqLevel: 1 },
+      { stage: 2, name: "Starwhale", title: "👑 วาฬเนบิวลา", reqLevel: 5 },
+      { stage: 3, name: "Astral Leviathan", title: "👑 วาฬเทพเลเวียธาน", reqLevel: 10 },
+      { stage: 4, name: "Mega Cosmos Leviathan", title: "🧬 เมก้าวาฬเทพจักรวาล", reqLevel: 15, isMega: true }
     ]
   };
 
@@ -142,6 +166,66 @@
           <path d="M95 82 L105 82" stroke="#0f172a" stroke-width="3" />
           <path d="M71 79 L80 79" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
           <path d="M110 79 L119 79" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
+        </g>
+      `;
+    }
+    if (accId === "wizard_hat") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <ellipse cx="100" cy="44" rx="42" ry="9" fill="#4c1d95" stroke="#fde047" stroke-width="2.2" />
+          <path d="M72 44 L100 4 L128 44 Z" fill="#6d28d9" stroke="#fde047" stroke-width="2.2" stroke-linejoin="round" />
+          <text x="93" y="34" font-size="13" fill="#fde047">✦</text>
+        </g>
+      `;
+    }
+    if (accId === "demon_horns") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M70 48 Q56 26 74 22 Q74 36 82 44 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+          <path d="M130 48 Q144 26 126 22 Q126 36 118 44 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+        </g>
+      `;
+    }
+    if (accId === "star_glasses") {
+      return `
+        <g class="pet-part-shades" transform="translate(0, ${yOffset})">
+          <polygon points="81,70 85,78 94,79 87,85 89,93 81,89 73,93 75,85 68,79 77,78" fill="#fde047" stroke="#d97706" stroke-width="2" opacity="0.92" />
+          <polygon points="119,70 123,78 132,79 125,85 127,93 119,89 111,93 113,85 106,79 115,78" fill="#fde047" stroke="#d97706" stroke-width="2" opacity="0.92" />
+          <line x1="92" y1="82" x2="108" y2="82" stroke="#d97706" stroke-width="2.5" />
+        </g>
+      `;
+    }
+    if (accId === "cat_headphones") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M52 84 C52 34, 148 34, 148 84" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" />
+          <rect x="44" y="72" width="14" height="26" rx="7" fill="#1e293b" stroke="#22d3ee" stroke-width="2.4" />
+          <rect x="142" y="72" width="14" height="26" rx="7" fill="#1e293b" stroke="#22d3ee" stroke-width="2.4" />
+        </g>
+      `;
+    }
+    if (accId === "flower_crown") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M64 46 Q100 34 136 46" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+          <circle cx="74" cy="43" r="6.5" fill="#f472b6" /><circle cx="74" cy="43" r="2.5" fill="#fef08a" />
+          <circle cx="100" cy="38" r="7.5" fill="#38bdf8" /><circle cx="100" cy="38" r="3" fill="#fef08a" />
+          <circle cx="126" cy="43" r="6.5" fill="#fbbf24" /><circle cx="126" cy="43" r="2.5" fill="#ffffff" />
+        </g>
+      `;
+    }
+    if (accId === "angel_wings") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M54 114 C24 102, 16 80, 32 72 C44 68, 52 86, 56 104 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2.2" />
+          <path d="M146 114 C176 102, 184 80, 168 72 C156 68, 148 86, 144 104 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="2.2" />
+        </g>
+      `;
+    }
+    if (accId === "golden_aura") {
+      return `
+        <g class="pet-part-acc pet-mega-aura-ring" transform="translate(0, ${yOffset})">
+          <circle cx="100" cy="96" r="74" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="10 6" opacity="0.88" />
         </g>
       `;
     }
@@ -874,6 +958,120 @@
     `;
   }
 
+  /* ==================== DEITY 1: SOLAR PHOENIX ==================== */
+  function renderSolarPhoenix(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="94" r="82" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="12 5" opacity="0.92" />` : ""}
+        <g class="pet-mega-wings">
+          <g class="pet-wing-left"><path d="M66 122 C16 96, 2 50, 26 34 C46 26, 62 64, 70 96 Z" fill="${isMega ? "#fde047" : "#f97316"}" stroke="#b91c1c" stroke-width="2.6" /></g>
+          <g class="pet-wing-right"><path d="M134 122 C184 96, 198 50, 174 34 C154 26, 138 64, 130 96 Z" fill="${isMega ? "#fde047" : "#f97316"}" stroke="#b91c1c" stroke-width="2.6" /></g>
+        </g>
+        <g class="pet-part-tail">
+          <path d="M100 156 C140 184, 182 154, 176 126 C158 140, 132 146, 100 144 Z" fill="#ef4444" stroke="#fde047" stroke-width="2.4" />
+          ${isEvo2 ? `<path d="M100 156 C60 184, 18 154, 24 126 C42 140, 68 146, 100 144 Z" fill="#fbbf24" stroke="#dc2626" stroke-width="2.2" />` : ""}
+        </g>
+        <ellipse cx="100" cy="134" rx="40" ry="34" fill="#ef4444" stroke="#991b1b" stroke-width="2.8" />
+        <ellipse cx="100" cy="140" rx="24" ry="22" fill="#fef08a" />
+        <g class="pet-part-head">
+          <path d="M88 46 L100 ${isMega ? "6" : "18"} L112 46 Z" fill="#fde047" stroke="#dc2626" stroke-width="2.4" />
+          ${isEvo3 ? `<path d="M74 52 L66 22 L92 44 Z M126 52 L134 22 L108 44 Z" fill="#f97316" stroke="#fde047" stroke-width="2" />` : ""}
+          <ellipse cx="100" cy="84" rx="42" ry="37" fill="#ef4444" stroke="#991b1b" stroke-width="2.8" />
+          ${renderEyesAndMouth(82, 98, "#450a0a", "#fde047")}
+          <polygon points="94,91 106,91 100,102" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== DEITY 2: CELESTIAL QILIN ==================== */
+  function renderCelestialQilin(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="96" r="82" fill="none" stroke="#34d399" stroke-width="3.2" stroke-dasharray="10 6" opacity="0.9" />` : ""}
+        ${isEvo2 ? renderOrbitingStars("#fde047") : ""}
+        <g class="pet-part-tail"><path d="M138 144 C174 142, 186 112, 168 96 C158 108, 150 128, 134 134 Z" fill="#fde047" stroke="#059669" stroke-width="2.6" /></g>
+        <!-- Floating Jade Clouds at Hooves -->
+        <ellipse cx="76" cy="172" rx="18" ry="8" fill="#a7f3d0" opacity="0.85" />
+        <ellipse cx="124" cy="172" rx="18" ry="8" fill="#a7f3d0" opacity="0.85" />
+        <g class="pet-paw-left"><ellipse cx="78" cy="166" rx="11" ry="10" fill="#fde047" stroke="#047857" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="166" rx="11" ry="10" fill="#fde047" stroke="#047857" stroke-width="2.4" /></g>
+        <ellipse cx="100" cy="136" rx="44" ry="34" fill="${isMega ? "#fef08a" : "#34d399"}" stroke="#065f46" stroke-width="2.8" />
+        <ellipse cx="100" cy="142" rx="26" ry="20" fill="#ecfdf5" />
+        <g class="pet-part-head">
+          <!-- Golden Sacred Antlers -->
+          <g class="pet-ear-left"><path d="M74 52 L54 16 M64 34 L46 32 M68 42 L78 24" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" /></g>
+          <g class="pet-ear-right"><path d="M126 52 L146 16 M136 34 L154 32 M132 42 L122 24" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" /></g>
+          <ellipse cx="100" cy="84" rx="46" ry="39" fill="${isMega ? "#fef08a" : "#6ee7b7"}" stroke="#065f46" stroke-width="2.8" />
+          ${isEvo3 ? `<polygon points="100,48 108,58 100,68 92,58" fill="#10b981" stroke="#fde047" stroke-width="2" />` : ""}
+          ${renderEyesAndMouth(84, 99, "#064e3b", "#fde047")}
+          ${renderAccessorySvg(accId, 2)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== DEITY 3: ABYSSAL FENRIR ==================== */
+  function renderAbyssalFenrir(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<polygon class="pet-mega-aura-ring" points="100,10 178,56 178,144 100,190 22,144 22,56" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="12 6" opacity="0.9" />` : ""}
+        <g class="pet-part-tail"><path d="M136 146 C176 144, 190 106, 170 84 C156 96, 150 124, 132 136 Z" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.8" /></g>
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="14" ry="11" fill="#312e81" stroke="#38bdf8" stroke-width="2.5" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="14" ry="11" fill="#312e81" stroke="#38bdf8" stroke-width="2.5" /></g>
+        <ellipse cx="100" cy="138" rx="46" ry="36" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.8" />
+        <ellipse cx="100" cy="142" rx="28" ry="22" fill="#e0f2fe" />
+        ${isEvo2 ? `<path d="M56 122 L144 122" stroke="#38bdf8" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" />` : ""}
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><path d="M58 66 L44 18 L86 48 Z" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.8" /></g>
+          <g class="pet-ear-right"><path d="M142 66 L156 18 L114 48 Z" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.8" /></g>
+          <ellipse cx="100" cy="84" rx="48" ry="40" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.8" />
+          <path d="M58 92 Q78 82 100 88 Q122 82 142 92 Q138 121 100 123 Q62 121 58 92 Z" fill="#e0f2fe" />
+          ${isEvo3 ? `<polygon points="100,48 107,58 100,67 93,58" fill="#38bdf8" stroke="#f43f5e" stroke-width="2" />` : ""}
+          ${renderEyesAndMouth(82, 98, "#0f172a", "#38bdf8")}
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== DEITY 4: ASTRAL LEVIATHAN ==================== */
+  function renderAstralLeviathan(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="82" fill="none" stroke="#c084fc" stroke-width="3.2" stroke-dasharray="14 6" opacity="0.9" />` : ""}
+        ${isEvo2 ? renderOrbitingStars("#fde047") : ""}
+        <!-- Starry Whale Tail Fin -->
+        <g class="pet-part-tail">
+          <path d="M144 128 C172 118, 188 94, 174 80 C166 94, 158 108, 146 116 C164 114, 184 124, 178 140 C166 138, 154 134, 144 128 Z" fill="#38bdf8" stroke="#1d4ed8" stroke-width="2.6" />
+        </g>
+        <!-- Cosmic Whale Body -->
+        <g class="pet-part-head">
+          <path d="M28 118 C28 66, 74 52, 118 66 C152 78, 162 112, 148 138 C132 162, 46 164, 28 118 Z" fill="${isMega ? "#312e81" : "#0284c7"}" stroke="#7dd3fc" stroke-width="3" />
+          <path d="M36 128 Q94 148 144 134 Q124 160 66 156 Q44 150 36 128 Z" fill="#e0f2fe" />
+          <text x="64" y="76" font-size="11" fill="#fde047">✦</text>
+          <text x="122" y="92" font-size="10" fill="#fde047">✧</text>
+          ${isEvo3 ? renderAccessorySvg("crown", 16) : ""}
+          ${renderEyesAndMouth(104, 120, "#0f172a", "#fde047")}
+          ${renderAccessorySvg(accId, 20)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -888,6 +1086,10 @@
     else if (petId === "star-unicorn") svg = renderStarUnicorn(accId, s);
     else if (petId === "coral-turtle") svg = renderCoralTurtle(accId, s);
     else if (petId === "sun-lion") svg = renderSunLion(accId, s);
+    else if (petId === "solar-phoenix") svg = renderSolarPhoenix(accId, s);
+    else if (petId === "celestial-qilin") svg = renderCelestialQilin(accId, s);
+    else if (petId === "abyssal-fenrir") svg = renderAbyssalFenrir(accId, s);
+    else if (petId === "astral-leviathan") svg = renderAstralLeviathan(accId, s);
     else svg = renderMochiCat(accId, s);
 
     if (isShiny) {
