@@ -21,8 +21,8 @@
       passive: "โอกาสคาบเหรียญกาชา ✦ เพิ่มขึ้น +20%",
       lines: [
         "เมี๊ยว~ วันนี้สุ่มกาชาขอให้ติด SSR นะ! ✨",
-        "ลูบหัวอีกนิดสิ กำลังฟินเลย~ 💖",
-        "หิวขนมโมจิแล้วน้า~ 🍡",
+        "ฝึกซ้อมอีกนิดสิ กำลังฟินเลย~ 💖",
+        "พลังรบขนมโมจิแล้วน้า~ 🍡",
         "พักสายตาสักแป๊บแล้วค่อยลุยต่อนะ 🐾"
       ]
     },
@@ -64,7 +64,7 @@
       lines: [
         "ดึ๋งดั๋ง~ สไลม์อวกาศพร้อมเด้งแล้ว! 🫧",
         "ข้างในตัวฉันมีเศษดาวลอยอยู่เต็มเลย ✧",
-        "ให้อาหารเยอะๆ นะ อยากอัปเวลไวๆ! 🚀",
+        "ชาร์จพลังเยอะๆ นะ อยากอัปเวลไวๆ! 🚀",
         "บลุ๊บๆ วันนี้สนุกจังเลย~ 💜"
       ]
     },
@@ -201,7 +201,7 @@
       lines: [
         "✨ กิเลนสวรรค์เหยียบเมฆาลงมาหาเจ้าแล้ว!",
         "พรแห่งหยกจะทำให้วันนี้มีแต่เรื่องดีๆ นะ 💚",
-        "ข้าคือฮีโร่เทพแห่งโชคลาภ ลูบหัวรับพรได้เลย~"
+        "ข้าคือฮีโร่เทพแห่งโชคลาภ ฝึกซ้อมรับพรได้เลย~"
       ]
     },
     {
@@ -264,7 +264,7 @@
       lines: [
         "หวัดดี! ฉันชื่อโกคู! มาฝึกวิชาด้วยกันเถอะ! 🥋🔥",
         "พลังคลื่นเต่าาาาา!! ฮ่าาาา!! ⚡",
-        "หิวจังเลย มีข้าวหรือขนมให้กินมั้ย? 🍣",
+        "พลังรบจังเลย มีข้าวหรือขนมให้กินมั้ย? 🍣",
         "เตรียมปลดปล่อยอัตนิยมสมบูรณ์แล้วนะ! 🤍"
       ]
     },
@@ -838,7 +838,7 @@
 
   const SECRET_FORM_IDS = ["mochi-cat", "boba-shiba", "star-fox", "sky-dragon"];
   const SUPREME_DEITY_IDS = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"];
-  let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
+  let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อฝึกซ้อมได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
   let activePetSubtab = "room"; // room | battle
@@ -985,7 +985,7 @@
           rarity: "R",
           icon: "🍬",
           label: "Rare Egg Candy",
-          sub: "+65 Pet EXP · คืน +20 ✧"
+          sub: "+65 Hero EXP · คืน +20 ✧"
         }
       ]
     });
@@ -1262,7 +1262,7 @@
       btn.type = "button";
       btn.id = "myhaven-screen-buddy";
       btn.className = "screen-buddy-widget";
-      btn.title = "แตะเพื่อลูบหัวน้อง!";
+      btn.title = "แตะเพื่อฝึกซ้อมน้อง!";
       btn.innerHTML = `<span class="sb-body"></span>`;
       btn.addEventListener("click", () => {
         state.mood = Math.min(100, state.mood + 4);
@@ -1403,13 +1403,13 @@
     if (tier === "free") {
       const cdLeft = Math.ceil((state.lastFreeSnackAt + 120000 - now) / 1000);
       if (cdLeft > 0) {
-        toast(`ขนมฟรีพร้อมในอีก ${cdLeft} วินาที`, "info");
+        toast(`บูสต์พลังฟรีพร้อมในอีก ${cdLeft} วินาที`, "info");
         return;
       }
       state.lastFreeSnackAt = now;
       state.hunger = Math.min(100, state.hunger + 20);
       state.mood = Math.min(100, state.mood + 5);
-      speechText = "ง่ำๆ วิ่งไปงับขนมฟรีแล้ว อร่อยจัง~ 🍪";
+      speechText = "ง่ำๆ วิ่งไปงับบูสต์พลังฟรีแล้ว อร่อยจัง~ 🍪";
       gainExp(10);
       playSfx("flip");
       renderPetRoom();
@@ -2121,7 +2121,7 @@
       } else {
         gainExp(70);
         addDust(35, "", false);
-        results.push({ rarity: "R", icon: "🍬", label: "Anime Training Candy", sub: "+70 Pet EXP · +35 ✧" });
+        results.push({ rarity: "R", icon: "🍬", label: "Anime Training Candy", sub: "+70 Hero EXP · +35 ✧" });
       }
     }
 
@@ -2191,7 +2191,7 @@
     const accNote = sigAcc ? ` + ของแต่งประจำตัว ${sigAcc.icon} ${sigAcc.label}` : "";
     speechText = `👹🎉 จับบอส "${form.name}" สำเร็จ!${accNote}`;
     if (accUnlockedNow && sigAcc) {
-      toast(`🎁 ได้รับของแต่งประจำตัวบอส: ${sigAcc.icon} ${sigAcc.label}! (สวมใส่ได้ทุกตัวในห้องฮีโร่)`, "success");
+      toast(`🎁 ได้รับของแต่งประจำตัวบอส: ${sigAcc.icon} ${sigAcc.label}! (สวมใส่ได้ทุกตัวในฐานทัพฮีโร่)`, "success");
     }
     if (isNew || accUnlockedNow) {
       triggerMythicSummonOverlay(petId, `${form.name} (CAPTURED!)`, `👹 ปลดล็อกบอสมาเล่นได้แล้ว${accNote}!`, true);
@@ -2240,7 +2240,7 @@
     state.mode = "card";
     state.buddyCardId = cardId;
     showBuddyPicker = false;
-    speechText = "🌟 เปลี่ยนมาเป็น Hero Buddy ประจำห้องแล้ว! ลูบหัวและวิ่งตามได้เหมือนเดิมเลยนะ~";
+    speechText = "🌟 เปลี่ยนมาเป็น Hero Buddy ประจำห้องแล้ว! ฝึกซ้อมและวิ่งตามได้เหมือนเดิมเลยนะ~";
     saveState();
     playSfx("win");
     setPetAction("happy", 1500);
@@ -2395,7 +2395,7 @@
           name: "🍬 Special Training Candy",
           rate: `${((100 - topPct) * 0.45).toFixed(2)}%`,
           cls: "is-r",
-          items: [{ icon: "🍬", name: "Special Training Candy", sub: "+70 Pet EXP · +35 ✧ คืนทุน", rate: `${((100 - topPct) * 0.45).toFixed(2)}%`, hideOwned: true }]
+          items: [{ icon: "🍬", name: "Special Training Candy", sub: "+70 Hero EXP · +35 ✧ คืนทุน", rate: `${((100 - topPct) * 0.45).toFixed(2)}%`, hideOwned: true }]
         }
       ];
     } else if (bannerKey === "supreme") {
@@ -2974,17 +2974,17 @@
               <span class="pet-zzz-float" ${motion.action === "sleep" ? "" : "hidden"}>Zzz</span>
               ${
                 state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
-                  ? `<button type="button" class="pet-live-char-btn" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
+                  ? `<button type="button" class="pet-live-char-btn" id="pet-avatar-btn" title="แตะเพื่อฝึกซ้อมน้อง!">
                        ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.displayStage, isPetShiny(state.activePetId))}
                      </button>`
-                  : `<button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
+                  : `<button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อฝึกซ้อมน้อง!">
                        ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
                        <img src="${escapeHtml(idMeta.image)}" alt="${escapeHtml(idMeta.name)}" />
                      </button>`
               }
               <div class="pet-ground-shadow" aria-hidden="true"></div>
             </div>
-            <div class="pet-tap-hint">👆 แตะบนพื้นให้น้องวิ่งตาม · ขยับเมาส์ให้น้องมองตาม · แตะตัวน้องเพื่อลูบหัว</div>
+            <div class="pet-tap-hint">👆 แตะบนพื้นให้น้องวิ่งตาม · ขยับเมาส์ให้น้องมองตาม · แตะตัวน้องเพื่อฝึกซ้อม</div>
           </div>
 
           ${
@@ -3044,7 +3044,7 @@
           <!-- Care Action Buttons -->
           <div class="pet-care-actions">
             <button type="button" class="btn-pill btn-lime btn-sm" id="pet-feed-free" ${freeCd > 0 ? "disabled" : ""}>
-              🍪 ขนมฟรี ${freeCd > 0 ? `(${freeCd}s)` : ""}
+              🍪 บูสต์พลังฟรี ${freeCd > 0 ? `(${freeCd}s)` : ""}
             </button>
             <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-feed-prem" ${bal < 15 ? "disabled" : ""}>
               🍣 พรีเมียม (-15 ✧)
