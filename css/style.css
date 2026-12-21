@@ -15626,3 +15626,117 @@ body.is-pin-locked {
   75% { opacity: 1; }
   100% { transform: rotate(var(--ang)) translateX(var(--dist)) scale(1.25); opacity: 0; }
 }
+
+/* ==================== ARCADE / CARD GAME GLOBAL ANIMATIONS & FX ==================== */
+#view-arcade .cg-photo-card {
+  animation: agCardDealIn 0.34s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+#view-arcade .cg-arena-card.ag-fx-win-glow,
+#view-arcade .bento-card.ag-fx-win-glow {
+  animation: agWinGlow 0.9s ease-out;
+}
+
+#view-arcade .cg-arena-card.ag-fx-shake,
+#view-arcade .bento-card.ag-fx-shake {
+  animation: agArenaShake 0.36s ease-out;
+}
+
+#view-arcade .cg-arena-card.ag-fx-lose-flash,
+#view-arcade .bento-card.ag-fx-lose-flash {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.55), 0 12px 28px rgba(239, 68, 68, 0.22);
+}
+
+.ag-global-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9500;
+  overflow: hidden;
+}
+
+.ag-fx-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ag-fx-spark {
+  position: absolute;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-shadow: 0 0 12px currentColor;
+  animation: icSparkFly 0.98s cubic-bezier(0.14, 0.85, 0.25, 1) forwards;
+}
+
+.ag-fx-slash {
+  position: absolute;
+  width: 340px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fde047, #ffffff, #f97316, transparent);
+  box-shadow: 0 0 26px #fde047;
+  transform: rotate(-28deg);
+  animation: agSlashSweep 0.42s ease-out forwards;
+}
+
+.ag-fx-callout {
+  position: relative;
+  z-index: 3;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+  animation: agCalloutPop 0.95s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.ag-fx-callout.is-win {
+  background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.55);
+}
+
+.ag-fx-callout.is-crit {
+  background: linear-gradient(135deg, #ef4444, #f97316, #facc15);
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.55);
+}
+
+.ag-fx-callout.is-streak {
+  background: linear-gradient(135deg, #7c3aed, #38bdf8);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.48);
+}
+
+@keyframes agCardDealIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes agWinGlow {
+  0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75); }
+  50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.25), 0 0 36px rgba(250, 204, 21, 0.5); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+@keyframes agArenaShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 4px); }
+  45% { transform: translate(6px, -4px); }
+  70% { transform: translate(-4px, -3px); }
+}
+
+@keyframes agSlashSweep {
+  0% { transform: rotate(-28deg) scaleX(0.1); opacity: 1; }
+  50% { transform: rotate(-28deg) scaleX(1.3); opacity: 1; }
+  100% { transform: rotate(-28deg) scaleX(1.8); opacity: 0; }
+}
+
+@keyframes agCalloutPop {
+  0% { opacity: 0; transform: scale(0.4) translateY(20px); }
+  25% { opacity: 1; transform: scale(1.12) translateY(-6px); }
+  70% { opacity: 1; transform: scale(1) translateY(-16px); }
+  100% { opacity: 0; transform: scale(0.95) translateY(-44px); }
+}

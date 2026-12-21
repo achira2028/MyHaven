@@ -108,7 +108,68 @@
     }
   }
 
+  function triggerArcadeVisualFx(type) {
+    const arcadeView = document.getElementById("view-arcade");
+    if (!arcadeView || !arcadeView.classList.contains("is-active")) return;
+    if (!["win", "crit", "streak", "hit", "lose"].includes(type)) return;
+
+    const host =
+      arcadeView.querySelector(".cg-arena-card") ||
+      arcadeView.querySelector(".bento-card") ||
+      document.getElementById("arcade-root");
+    if (!host) return;
+
+    // Trigger arena pulse / shake class
+    host.classList.remove("ag-fx-win-glow", "ag-fx-shake", "ag-fx-lose-flash");
+    void host.offsetWidth;
+    if (type === "win") host.classList.add("ag-fx-win-glow");
+    else if (type === "crit" || type === "hit") host.classList.add("ag-fx-shake");
+    else if (type === "lose") host.classList.add("ag-fx-lose-flash", "ag-fx-shake");
+
+    // Particle burst + floating callout overlay
+    let layer = document.getElementById("ag-global-fx-layer");
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "ag-global-fx-layer";
+      layer.className = "ag-global-fx-layer";
+      document.body.appendChild(layer);
+    }
+
+    const burst = document.createElement("div");
+    burst.className = `ag-fx-burst is-${type}`;
+    const count = type === "win" ? 26 : type === "crit" ? 18 : type === "streak" ? 12 : 0;
+    const colors =
+      type === "crit"
+        ? ["#facc15", "#f97316", "#ef4444", "#ffffff"]
+        : type === "streak"
+        ? ["#c084fc", "#38bdf8", "#fde047"]
+        : ["#fde047", "#f472b6", "#38bdf8", "#34d399", "#a855f7"];
+
+    const sparksHtml = Array.from({ length: count }, (_, i) => {
+      const ang = (360 / Math.max(1, count)) * i + (i % 3) * 5;
+      const dist = (type === "win" ? 120 : 85) + (i % 5) * 34;
+      const sym = i % 3 === 0 ? "✦" : i % 3 === 1 ? "★" : "•";
+      return `<span class="ag-fx-spark" style="--ang:${ang}deg;--dist:${dist}px;color:${colors[i % colors.length]};">${sym}</span>`;
+    }).join("");
+
+    const slashHtml = type === "crit" ? `<div class="ag-fx-slash"></div>` : "";
+    const bannerText =
+      type === "win"
+        ? "✨ VICTORY!! ✨"
+        : type === "crit"
+        ? "⚡ CRITICAL HIT!!"
+        : type === "streak"
+        ? "🔥 COMBO STREAK!!"
+        : "";
+    const bannerHtml = bannerText ? `<div class="ag-fx-callout is-${type}">${bannerText}</div>` : "";
+
+    burst.innerHTML = slashHtml + sparksHtml + bannerHtml;
+    layer.appendChild(burst);
+    setTimeout(() => burst.remove(), 1100);
+  }
+
   function playSfx(type) {
+    triggerArcadeVisualFx(type);
     const ctx = getAudioCtx();
     if (!ctx) return;
     const now = ctx.currentTime;
