@@ -74,18 +74,18 @@
     `;
   }
 
-  /* ==================== FALLBACK PHOTO CARDS ==================== */
+  /* ==================== FALLBACK PET CARDS ==================== */
   const FALLBACK_CARDS = [
-    { id: "card-jennie-ssr", name: "Jennie — Spotlight Queen", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/jennie-ssr.webp", ownedCount: 1 },
-    { id: "card-rose-ssr", name: "An Yujin — Spotlight Queen", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/rose-ssr.webp", ownedCount: 1 },
-    { id: "card-davika-ssr", name: "Jang Wonyoung — Golden Aura #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SSR", image: "assets/cards/davika-ssr.webp", ownedCount: 1 },
-    { id: "card-lisa-sr", name: "Jisoo — Stage Shimmer", subtitle: "BLACKPINK · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/lisa-sr.webp", ownedCount: 1 },
-    { id: "card-ryujin-sr", name: "Winter — Stage Shimmer", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/ryujin-sr.webp", ownedCount: 1 },
-    { id: "card-baifern-sr", name: "An Yujin — Chic Encore #2", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "SR", image: "assets/cards/baifern-sr.webp", ownedCount: 1 },
-    { id: "card-lia-r", name: "Cherprang — Sweet Melody", subtitle: "BNK48 · T-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/lia-r.webp", ownedCount: 1 },
-    { id: "card-matcha-r", name: "Ningning — Sweet Melody", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "R", image: "assets/cards/matcha-r.webp", ownedCount: 1 },
-    { id: "card-desk-n", name: "Giselle — Daily Snap", subtitle: "aespa · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/desk-n.webp", ownedCount: 1 },
-    { id: "card-sunset-n", name: "Jang Wonyoung — Daily Snap", subtitle: "IVE · K-Pop", set: "ธรรมดา", rarity: "N", image: "assets/cards/sunset-n.webp", ownedCount: 1 }
+    { id: "petcard-cozy-01-ssr", name: "Mochi Cat — Celestial Empress", subtitle: "Cozy Classic", set: "Cozy Classic", rarity: "SSR", petId: "mochi-cat", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#f472b6,#c084fc,#fde047)", ownedCount: 1 },
+    { id: "petcard-deity-01-ssr", name: "Solar Phoenix — Sunburst Supreme", subtitle: "Divine Deities", set: "Divine Deities", rarity: "SSR", petId: "solar-phoenix", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#991b1b,#f97316,#fde047)", ownedCount: 1 },
+    { id: "petcard-poke-04-ssr", name: "Rayquaza — Dragon Ascent", subtitle: "Pokémon Legends", set: "Pokémon Legends", rarity: "SSR", petId: "rayquaza", stage: 4, isShiny: true, bg: "linear-gradient(135deg,#064e3b,#10b981,#fde047)", ownedCount: 1 },
+    { id: "petcard-anime-01-ssr", name: "Goku — Ultra Instinct", subtitle: "Anime Heroes", set: "Anime Heroes", rarity: "SSR", petId: "goku", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#38bdf8,#e2e8f0)", ownedCount: 1 },
+    { id: "petcard-av-01-ssr", name: "Doctor Doom — God Emperor", subtitle: "Avengers: Doomsday", set: "Avengers: Doomsday", rarity: "SSR", petId: "doctor-doom", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#052e16,#16a34a,#fde047)", ownedCount: 1 },
+    { id: "petcard-cozy-05-sr", name: "Cosmic Slime — Nebula Core", subtitle: "Cozy Classic", set: "Cozy Classic", rarity: "SR", petId: "cosmic-slime", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#3b0764,#7c3aed,#22d3ee)", ownedCount: 1 },
+    { id: "petcard-mystic-05-sr", name: "Zen Panda — Jade Grandmaster", subtitle: "Mystic Fantasy", set: "Mystic Fantasy", rarity: "SR", petId: "zen-panda", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#065f46,#10b981,#a7f3d0)", ownedCount: 1 },
+    { id: "petcard-wood-01-ssr", name: "Sakura Deer — Eternal Spring", subtitle: "Woodland & Sky", set: "Woodland & Sky", rarity: "SSR", petId: "sakura-deer", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#f472b6,#fbcfe8,#fde047)", ownedCount: 1 },
+    { id: "petcard-deity2-01-ssr", name: "Chrono Dragon — Infinity God", subtitle: "Mythic Deities II", set: "Mythic Deities II", rarity: "SSR", petId: "chrono-dragon", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#0284c7,#fde047)", ownedCount: 1 },
+    { id: "petcard-cozy-09-r", name: "Star Fox — Neon Dash", subtitle: "Cozy Classic", set: "Cozy Classic", rarity: "R", petId: "star-fox", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#312e81,#4f46e5,#22d3ee)", ownedCount: 1 }
   ];
 
   /* ==================== WEB AUDIO SYNTH SFX ==================== */
@@ -239,7 +239,7 @@
 
   function getCardPool() {
     const raw = window.MyHavenGacha?.getAllCards?.() || [];
-    const usable = raw.filter((c) => c && c.image);
+    const usable = raw.filter((c) => c && (c.petId || c.image));
     return usable.length >= 6 ? usable : FALLBACK_CARDS;
   }
 
