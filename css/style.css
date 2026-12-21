@@ -16839,50 +16839,129 @@ body.is-pin-locked {
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.26));
 }
 
-/* Easy-Pick Responsive Gacha Banner Grid (No horizontal scrolling!) */
-.gacha-banner-strip {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  overflow: visible !important;
-  padding-bottom: 0 !important;
+/* ==================== AAA SPLIT-PANE GACHA STUDIO UX/UI ==================== */
+.gacha-aaa-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
 }
 
-.gacha-banner-grid-btn {
+.gacha-aaa-sidebar {
+  position: sticky;
+  top: 76px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.gacha-aaa-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.gacha-aaa-side-head small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gacha-aaa-banner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gacha-banner-aaa {
   width: 100%;
   min-width: 0 !important;
   padding: 8px 10px !important;
-  border-radius: 14px !important;
+  border-radius: 13px !important;
   justify-content: flex-start;
   text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.gacha-banner-grid-btn .gacha-banner-chip-thumb {
+.gacha-banner-aaa:hover {
+  transform: translateX(3px);
+}
+
+.gacha-banner-aaa.is-active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(245, 158, 11, 0.14)) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22);
+}
+
+.gacha-banner-aaa .gacha-banner-chip-thumb {
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
   flex-shrink: 0;
 }
 
-.gacha-banner-grid-btn .gacha-banner-chip-name {
-  font-size: 0.82rem;
+.gacha-banner-aaa .gacha-banner-chip-name {
+  font-size: 0.8rem;
+  font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.gacha-banner-grid-btn .gacha-banner-chip-tag {
-  font-size: 0.7rem;
+.gacha-banner-aaa .gacha-banner-chip-tag {
+  font-size: 0.68rem;
 }
 
-@media (max-width: 900px) {
-  .gacha-banner-strip {
+.gacha-aaa-mini-bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.gacha-aaa-mini-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #f59e0b);
+}
+
+.gacha-aaa-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .gacha-aaa-shell {
+    grid-template-columns: 1fr;
+  }
+  .gacha-aaa-sidebar {
+    position: static;
+    max-height: none;
+  }
+  .gacha-aaa-banner-list {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
-  .gacha-banner-strip {
+  .gacha-aaa-banner-list {
     grid-template-columns: 1fr;
   }
 }

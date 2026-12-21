@@ -4065,8 +4065,9 @@
         const lead = bInfo.featuredCards[0];
         const ownedInBanner = bInfo.pool.filter((c) => (state.owned[c.id] || 0) > 0).length;
         const shortName = String(b.name || "").replace(/ตู้คอลเลกชัน\s*/g, "").replace(/ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด\s*/g, "✨ รวมทั้งหมด ");
+        const pctOwned = Math.round((ownedInBanner / Math.max(1, bInfo.pool.length)) * 100);
         return `
-          <button type="button" class="gacha-banner-chip gacha-banner-v3 gacha-banner-grid-btn ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
+          <button type="button" class="gacha-banner-chip gacha-banner-v3 gacha-banner-aaa ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
             ${
               lead?.petId && window.MyHavenPetSvg?.renderPetSvg
                 ? `<div class="gacha-banner-chip-thumb gacha-pet-chip-svg" style="background:${escapeHtml(lead.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(lead.petId, "none", lead.stage || 1, Boolean(lead.isShiny))}</div>`
@@ -4077,6 +4078,7 @@
             <span class="gacha-banner-chip-text">
               <span class="gacha-banner-chip-name">${escapeHtml(shortName)}</span>
               <span class="gacha-banner-chip-tag">สะสม ${ownedInBanner}/${bInfo.pool.length} · SSR ${(b.rates?.SSR ?? 5)}%</span>
+              <span class="gacha-aaa-mini-bar"><i style="width:${pctOwned}%;"></i></span>
             </span>
           </button>
         `;
@@ -4266,13 +4268,19 @@
     const dailyStreakInfo = getDailyStreakInfo();
 
     return `
-      <div class="gacha-banner-strip" role="tablist" aria-label="เลือกตู้สุ่ม">
-        ${bannerTabsHtml}
-      </div>
+      <div class="gacha-aaa-shell">
+        <aside class="gacha-aaa-sidebar" aria-label="เลือกตู้สุ่ม">
+          <div class="gacha-aaa-side-head">
+            <span>🎰 คอลเลกชัน (${allBanners.length})</span>
+            <small>คลิกเปลี่ยนตู้ทันที</small>
+          </div>
+          <div class="gacha-aaa-banner-list" role="tablist">
+            ${bannerTabsHtml}
+          </div>
+        </aside>
 
-      ${renderDailyStreakBannerHtml()}
-
-      <div class="gacha-pull-layout">
+        <div class="gacha-aaa-main">
+          <div class="gacha-pull-layout">
         <article class="bento-card gacha-machine-card">
           <div class="gacha-top-strip">
             <div class="gacha-wallet-group">
@@ -4378,6 +4386,9 @@
             <ul class="gacha-history-list">${historyHtml}</ul>
           </div>
         </article>
+      </div>
+      ${renderDailyStreakBannerHtml()}
+        </div>
       </div>
     `;
   }
