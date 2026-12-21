@@ -294,6 +294,8 @@
   /* ==================== BATTLE STATE ==================== */
   let battle = {
     mode: "quick", // quick | tower | gym
+    consoleTab: "fight", // fight | party | bag
+    autoBattle: false,
     arenaId: "sakura",
     gymId: "gym1",
     towerFloor: 1,
@@ -469,12 +471,34 @@
     battle.logs = [`🔥 ${fighter.name} โดนไฟเผา -${burnDmg} HP!`, ...battle.logs].slice(0, 7);
   }
 
+  function spawnUltCutIn(fighter, move) {
+    const stage = document.getElementById("pb-arena-stage");
+    if (!stage || !fighter || !move) return;
+    const el = document.createElement("div");
+    el.className = "pb-ult-cutin";
+    el.innerHTML = `
+      <div class="pb-ult-cutin-inner">
+        <div class="pb-ult-cutin-art">${window.MyHavenPetSvg?.renderPetSvg(fighter.petId, fighter.acc, fighter.evoStage, fighter.isShiny) || ""}</div>
+        <div class="pb-ult-cutin-text">
+          <span>⚡ ULTIMATE MOVE!</span>
+          <strong>${move.icon} ${escapeHtml(move.name)}</strong>
+        </div>
+      </div>
+    `;
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+
   function executeMove(attackerSide, move) {
     const atkF = attackerSide === "player" ? getActivePlayer() : getActiveEnemy();
     const defF = attackerSide === "player" ? getActiveEnemy() : getActivePlayer();
     const defSide = attackerSide === "player" ? "enemy" : "player";
 
     if (!atkF || !defF) return;
+
+    if (move.isUlt) {
+      spawnUltCutIn(atkF, move);
+    }
 
     // Check Stun / Freeze skip turn
     if (atkF.status === "stun" || atkF.status === "freeze") {
@@ -579,7 +603,22 @@
     setTimeout(() => {
       battle.busy = false;
       renderPetBattle();
+      if (battle.autoBattle && !battle.finished) {
+        setTimeout(runAutoBattleStep, 420);
+      }
     }, 520);
+  }
+
+  function runAutoBattleStep() {
+    if (!battle.autoBattle || battle.busy || battle.finished || !battle.active) return;
+    const p = getActivePlayer();
+    if (!p) return;
+    const pSet = PET_SKILLS[p.petId] || PET_SKILLS["mochi-cat"];
+    let pick = pSet.moves[0];
+    if (p.sp >= 100) pick = pSet.moves[3];
+    else if (p.hp < p.maxHp * 0.35) pick = pSet.moves[2];
+    else pick = Math.random() < 0.65 ? pSet.moves[1] : pSet.moves[0];
+    handlePlayerMove(pick.id);
   }
 
   function handlePlayerMove(moveId) {
@@ -740,6 +779,17 @@
     if (eSp) eSp.style.width = `${e.sp}%`;
     const logBox = document.getElementById("pb-log-box");
     if (logBox) logBox.innerHTML = battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("");
+    const liveAnn = document.getElementById("pb-live-announcer");
+    if (liveAnn && battle.logs[0]) liveAnn.textContent = battle.logs[0];
+  }
+
+  function renderTeamBalls(team, activeIdx) {
+    return team
+      .map(
+        (m, i) =>
+          `<span class="pb-ball-dot ${m.hp <= 0 ? "is-fainted" : i === activeIdx ? "is-active-ball" : "is-alive"}" title="${escapeHtml(m.name)}"></span>`
+      )
+      .join("");
   }
 
   function renderPetBattle() {
@@ -759,42 +809,29 @@
     const typeAdv = getTypeMultiplier(pSkills.typeKey, eSkills.typeKey);
     const bal = window.MyHavenGacha?.getStardust?.() ?? 0;
     const stBadge = (st) => (st === "burn" ? "🔥Burn" : st === "freeze" ? "❄️Freeze" : st === "stun" ? "⚡Stun" : "");
+    const supremeIds = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"];
 
     host.innerHTML = `
-      <article class="bento-card cg-arena-card">
-        <div class="cg-top-bar">
-          <div class="card-title-group">
-            <span class="card-badge badge-peach">
-              ${battle.mode === "tower" ? `🗼 TOWER FLOOR ${battle.towerFloor}` : battle.mode === "gym" ? "🏅 GYM CHALLENGE" : "⚔️ 3v3 TEAM BATTLE"} · TURN ${battle.turn}
-            </span>
-            <h2 class="card-title">⚔️ Pokémon Pet Battle Arena</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">จัดทีม 3v3 สลับตัวแก้ทางธาตุ · ไต่หอคอย · ล่าเข็มกลัด 8 ยิม · ใช้ไอเทมกลางไฟต์ได้!</p>
+      <article class="bento-card pb-v2-shell">
+        <!-- Unified Sleek Header -->
+        <div class="pb-v2-topbar">
+          <div class="pb-v2-modes" role="tablist">
+            <button type="button" class="pb-mode-tab ${battle.mode === "quick" ? "is-active" : ""}" data-pb-mode="quick">⚔️ 3v3 Battle</button>
+            <button type="button" class="pb-mode-tab ${battle.mode === "tower" ? "is-active" : ""}" data-pb-mode="tower">🗼 Tower (${stats.bestTowerFloor || 0}F)</button>
+            <button type="button" class="pb-mode-tab ${battle.mode === "gym" ? "is-active" : ""}" data-pb-mode="gym">🏅 8 Gyms (${stats.badges.length}/8)</button>
           </div>
-          <div class="cg-top-controls">
-            <button type="button" class="pill-chip ${bgmEnabled ? "is-active" : ""}" id="pb-bgm-toggle">${bgmEnabled ? "🔊 BGM เปิด" : "🔇 เพลง BGM"}</button>
-            <span class="count-pill">🗼 Best ${stats.bestTowerFloor || 0}F</span>
-            <span class="count-pill">🏅 ${stats.badges.length}/8 ยิม</span>
+
+          <div class="pb-v2-tools">
+            <select id="pb-arena-select" class="pill-select pb-arena-select" aria-label="เลือกฉากสนาม">
+              ${ARENAS.map((a) => `<option value="${a.id}" ${battle.arenaId === a.id ? "selected" : ""}>${a.name}</option>`).join("")}
+            </select>
+            <button type="button" class="pill-chip ${battle.autoBattle ? "is-active" : ""}" id="pb-auto-toggle">${battle.autoBattle ? "🤖 Auto: ON" : "🤖 Auto"}</button>
+            <button type="button" class="pill-chip ${bgmEnabled ? "is-active" : ""}" id="pb-bgm-toggle">${bgmEnabled ? "🔊 BGM" : "🔇 BGM"}</button>
             <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
           </div>
         </div>
 
-        <!-- Mode Selector -->
-        <div class="cg-mode-strip">
-          <div class="cg-chip-group">
-            <span class="cg-strip-label">โหมด:</span>
-            <button type="button" class="pill-chip ${battle.mode === "quick" ? "is-active" : ""}" data-pb-mode="quick">⚔️ สู้ทีม 3v3</button>
-            <button type="button" class="pill-chip ${battle.mode === "tower" ? "is-active" : ""}" data-pb-mode="tower">🗼 หอคอยท้าทาย</button>
-            <button type="button" class="pill-chip ${battle.mode === "gym" ? "is-active" : ""}" data-pb-mode="gym">🏅 ล่า 8 เข็มกลัดยิม</button>
-          </div>
-          <div class="cg-chip-group">
-            <span class="cg-strip-label">ฉาก:</span>
-            ${ARENAS.map(
-              (a) => `<button type="button" class="pill-chip ${battle.arenaId === a.id ? "is-active" : ""}" data-pb-arena="${a.id}">${a.name}</button>`
-            ).join("")}
-          </div>
-        </div>
-
-        <!-- 8 Gym Badges Case (shown in Gym mode) -->
+        <!-- 8 Gym Badges Case (only in Gym mode) -->
         ${
           battle.mode === "gym"
             ? `<div class="pb-gym-case">
@@ -813,21 +850,17 @@
             : ""
         }
 
-        <!-- Type Advantage Hint -->
-        <div class="pb-type-hint ${typeAdv > 1 ? "is-super" : typeAdv < 1 ? "is-resist" : ""}">
-          <span>${pSkills.type} vs ${eSkills.type}</span>
-          <strong>${
-            typeAdv > 1
-              ? "⚡ ได้เปรียบธาตุ! โจมตีแรง ×1.5 (SUPER EFFECTIVE)"
-              : typeAdv < 1
-              ? "🛡️ เสียเปรียบธาตุ (×0.75) — ลองกดสลับตัวด้านล่าง!"
-              : "⚖️ ธาตุเสมอกัน (×1.0)"
-          }</strong>
-        </div>
+        <!-- Cinematic Pokémon Perspective Arena -->
+        <div class="pb-arena-stage pb-v2-stage arena-${battle.arenaId}" id="pb-arena-stage">
+          <!-- Floating Center Matchup Pill -->
+          <div class="pb-stage-pill ${typeAdv > 1 ? "is-super" : typeAdv < 1 ? "is-resist" : ""}">
+            <span>${battle.mode === "tower" ? `🗼 ชั้น ${battle.towerFloor}` : `TURN ${battle.turn}`}</span>
+            <span>·</span>
+            <strong>${typeAdv > 1 ? "⚡ SUPER ×1.5" : typeAdv < 1 ? "🛡️ RESIST ×0.75" : "⚖️ NEUTRAL"}</strong>
+          </div>
 
-        <!-- Illustrated Arena Stage -->
-        <div class="pb-arena-stage arena-${battle.arenaId}" id="pb-arena-stage">
-          <div class="pb-hud is-player">
+          <!-- Player HUD (Bottom-Left or Top-Left clean card) -->
+          <div class="pb-hud pb-v2-hud is-player">
             <div class="pb-hud-head">
               <strong>${escapeHtml(p.name)}${p.isShiny ? " ✨" : ""} <small>Lv.${p.level}</small></strong>
               <span class="pb-type-tag">${pSkills.type}</span>
@@ -835,12 +868,16 @@
             <div class="pb-hp-bar"><div class="pb-hp-fill" id="pb-p-hp-fill" data-tone="${pPct <= 25 ? "low" : pPct <= 55 ? "mid" : "high"}" style="width:${pPct}%;"></div></div>
             <div class="pb-hud-foot">
               <span id="pb-p-hp-txt">${p.hp} / ${p.maxHp}</span>
-              <span>SP ${p.sp}% ${stBadge(p.status)} ${p.critGuaranteed ? "💥CRIT" : ""}</span>
+              <span class="pb-balls-row">${renderTeamBalls(battle.playerTeam, battle.playerIdx)}</span>
             </div>
-            <div class="pb-sp-bar"><div class="pb-sp-fill is-player-sp" id="pb-p-sp-fill" style="width:${p.sp}%;"></div></div>
+            <div class="pb-sp-row">
+              <div class="pb-sp-bar"><div class="pb-sp-fill is-player-sp" id="pb-p-sp-fill" style="width:${p.sp}%;"></div></div>
+              <small>SP ${p.sp}% ${stBadge(p.status)} ${p.critGuaranteed ? "💥" : ""}</small>
+            </div>
           </div>
 
-          <div class="pb-hud is-enemy">
+          <!-- Enemy HUD (Top-Right) -->
+          <div class="pb-hud pb-v2-hud is-enemy">
             <div class="pb-hud-head">
               <strong>${escapeHtml(e.name)}${e.isShiny ? " ✨" : ""} <small>Lv.${e.level}</small></strong>
               <span class="pb-type-tag">${eSkills.type}</span>
@@ -848,95 +885,128 @@
             <div class="pb-hp-bar"><div class="pb-hp-fill" id="pb-e-hp-fill" data-tone="${ePct <= 25 ? "low" : ePct <= 55 ? "mid" : "high"}" style="width:${ePct}%;"></div></div>
             <div class="pb-hud-foot">
               <span id="pb-e-hp-txt">${e.hp} / ${e.maxHp}</span>
-              <span>เหลือ ${battle.enemyTeam.filter((x) => x.hp > 0).length}/${battle.enemyTeam.length} ตัว ${stBadge(e.status)}</span>
+              <span class="pb-balls-row">${renderTeamBalls(battle.enemyTeam, battle.enemyIdx)}</span>
             </div>
-            <div class="pb-sp-bar"><div class="pb-sp-fill" id="pb-e-sp-fill" style="width:${e.sp}%;"></div></div>
+            <div class="pb-sp-row">
+              <div class="pb-sp-bar"><div class="pb-sp-fill" id="pb-e-sp-fill" style="width:${e.sp}%;"></div></div>
+              <small>SP ${e.sp}% ${stBadge(e.status)}</small>
+            </div>
           </div>
 
-          <div class="pb-fighters-row">
+          <!-- Perspective Fighters (Player Foreground-Left, Enemy Background-Right) -->
+          <div class="pb-fighters-row pb-v2-perspective">
             <div class="pb-fighter-slot is-player-side" id="pb-player-slot">
-              <div class="pb-pet-figure ${p.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"].includes(p.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
+              <div class="pb-pet-figure ${p.evoStage >= 5 ? (supremeIds.includes(p.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(p.petId, p.acc, p.evoStage, p.isShiny) || ""}
               </div>
               <div class="pb-platform"></div>
             </div>
 
             <div class="pb-fighter-slot is-enemy-side" id="pb-enemy-slot">
-              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? (["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "pikachu"].includes(e.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
+              <div class="pb-pet-figure is-facing-left ${e.evoStage >= 5 ? (supremeIds.includes(e.petId) ? "is-supreme-form" : "is-secret-form") : ""}">
                 ${window.MyHavenPetSvg?.renderPetSvg(e.petId, e.acc, e.evoStage, e.isShiny) || ""}
               </div>
               <div class="pb-platform is-enemy-plat"></div>
             </div>
           </div>
-        </div>
 
-        <!-- 3v3 Switch Bar & Battle Items Bag -->
-        <div class="pb-tactics-bar">
-          <div class="pb-squad-strip">
-            <span class="cg-strip-label">🔄 สลับตัว (3v3):</span>
-            ${battle.playerTeam
-              .map((m, idx) => {
-                const dead = m.hp <= 0;
-                const active = idx === battle.playerIdx;
-                const mType = PET_SKILLS[m.petId]?.type || "";
-                return `
-                  <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pb-switch="${idx}" ${dead || active || battle.busy || battle.finished ? "disabled" : ""}>
-                    ${escapeHtml(m.name)} (${dead ? "💀" : `${Math.round((m.hp / m.maxHp) * 100)}%`}) ${mType.split(" ")[0]}
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
-
-          <div class="pb-items-strip">
-            <span class="cg-strip-label">🎒 ไอเทม:</span>
-            ${BATTLE_ITEMS.map(
-              (it) => `
-                <button type="button" class="pill-chip cg-bet-chip" data-pb-item="${it.id}" title="${escapeHtml(it.desc)}" ${battle.busy || battle.finished || bal < it.cost ? "disabled" : ""}>
-                  ${it.icon} ${it.name} (-${it.cost}✧)
-                </button>
-              `
-            ).join("")}
+          <!-- Classic Pokémon Live Dialogue Bar at Bottom of Stage -->
+          <div class="pb-stage-dialogue">
+            <span id="pb-live-announcer">${escapeHtml(battle.logs[0] || "เลือกคำสั่งด้านล่าง!")}</span>
           </div>
         </div>
 
+        <!-- Bottom Pokémon Command Console -->
         ${
           battle.finished
-            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}">
+            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}" style="margin-top:12px;">
                 <strong>${
                   battle.winner === "player"
                     ? battle.mode === "tower"
                       ? `🏆 พิชิตหอคอยชั้นที่ ${battle.towerFloor}! พร้อมลุยชั้นที่ ${battle.towerFloor + 1} ต่อเลย!`
-                      : `🏆 ชัยชนะ! ทีมของคุณคว้าชัยอย่างงดงาม!`
-                    : `💥 ทีมพ่ายแพ้รอบนี้ — ลองวางแผนธาตุหรืออัปเวลแล้วลุยใหม่!`
+                      : `🏆 ชัยชนะ! ทีมของคุณคว้าชัยอย่างงดงาม! (Win Streak ${stats.streak})`
+                    : `💥 ทีมพ่ายแพ้รอบนี้ — ลองสลับตัวแก้ทางธาตุหรือใช้ไอเทมแล้วลุยใหม่!`
                 }</strong>
-                ${
-                  battle.winner === "player" && battle.mode === "tower"
-                    ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pb-next-floor-btn">🗼 ลุยชั้นที่ ${battle.towerFloor + 1} →</button>`
-                    : `<button type="button" class="btn-pill btn-ink btn-sm" id="pb-rematch-btn">⚔️ ประลองรอบต่อไป</button>`
-                }
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${
+                    battle.winner === "player" && battle.mode === "tower"
+                      ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pb-next-floor-btn">🗼 ลุยชั้นที่ ${battle.towerFloor + 1} →</button>`
+                      : `<button type="button" class="btn-pill btn-ink btn-sm" id="pb-rematch-btn">⚔️ ประลองรอบต่อไป</button>`
+                  }
+                </div>
               </div>`
-            : `<div class="pb-skills-grid">
-                ${pSkills.moves
-                  .map((m) => {
-                    const lockedUlt = Boolean(m.spCost && p.sp < m.spCost);
-                    return `
-                      <button type="button" class="pb-skill-btn ${m.isUlt ? "is-ult" : ""} ${m.healPct && !m.power ? "is-heal" : ""}" data-pb-move="${m.id}" ${battle.busy || lockedUlt ? "disabled" : ""}>
-                        <div class="pb-skill-top">
-                          <span>${m.icon} <strong>${escapeHtml(m.name)}</strong></span>
-                          <span class="pb-skill-cost">${m.spCost ? (lockedUlt ? `${p.sp}/100 SP` : "⚡ READY!") : `+${m.spGain || 0} SP`}</span>
-                        </div>
-                        <small>${escapeHtml(m.desc)}</small>
-                      </button>
-                    `;
-                  })
-                  .join("")}
+            : `<div class="pb-console-wrap">
+                <div class="pb-console-tabs">
+                  <button type="button" class="pb-ctab ${battle.consoleTab === "fight" ? "is-active" : ""}" data-pb-ctab="fight">⚔️ FIGHT (สกิล 1–4)</button>
+                  <button type="button" class="pb-ctab ${battle.consoleTab === "party" ? "is-active" : ""}" data-pb-ctab="party">🔄 PARTY (ทีม ${battle.playerTeam.filter((x) => x.hp > 0).length}/${battle.playerTeam.length})</button>
+                  <button type="button" class="pb-ctab ${battle.consoleTab === "bag" ? "is-active" : ""}" data-pb-ctab="bag">🎒 BAG (ไอเทม)</button>
+                </div>
+
+                ${
+                  battle.consoleTab === "fight"
+                    ? `<div class="pb-skills-grid pb-v2-skills">
+                        ${pSkills.moves
+                          .map((m, idx) => {
+                            const lockedUlt = Boolean(m.spCost && p.sp < m.spCost);
+                            return `
+                              <button type="button" class="pb-skill-btn pb-v2-skill ${m.isUlt ? "is-ult" : ""} ${m.healPct && !m.power ? "is-heal" : ""}" data-pb-move="${m.id}" ${battle.busy || lockedUlt ? "disabled" : ""}>
+                                <div class="pb-skill-top">
+                                  <span><kbd class="pb-kbd">${idx + 1}</kbd> ${m.icon} <strong>${escapeHtml(m.name)}</strong></span>
+                                  <span class="pb-skill-cost">${m.spCost ? (lockedUlt ? `${p.sp}/100 SP` : "⚡ READY!") : `+${m.spGain || 0} SP`}</span>
+                                </div>
+                                <small>${escapeHtml(m.desc)}</small>
+                              </button>
+                            `;
+                          })
+                          .join("")}
+                      </div>`
+                    : battle.consoleTab === "party"
+                    ? `<div class="pb-party-grid">
+                        ${battle.playerTeam
+                          .map((m, idx) => {
+                            const dead = m.hp <= 0;
+                            const active = idx === battle.playerIdx;
+                            const mSkills = PET_SKILLS[m.petId] || PET_SKILLS["mochi-cat"];
+                            const adv = getTypeMultiplier(mSkills.typeKey, eSkills.typeKey);
+                            const mPct = Math.max(0, Math.round((m.hp / m.maxHp) * 100));
+                            return `
+                              <button type="button" class="pb-party-card ${active ? "is-active" : ""} ${dead ? "is-dead" : ""}" data-pb-switch="${idx}" ${dead || active || battle.busy ? "disabled" : ""}>
+                                <div class="pb-party-svg">${window.MyHavenPetSvg?.renderPetSvg(m.petId, m.acc, m.evoStage, m.isShiny) || ""}</div>
+                                <div class="pb-party-info">
+                                  <strong>${escapeHtml(m.name)} <small>${mSkills.type.split(" ")[0]}</small></strong>
+                                  <div class="pb-hp-bar"><div class="pb-hp-fill" data-tone="${mPct <= 25 ? "low" : mPct <= 55 ? "mid" : "high"}" style="width:${mPct}%;"></div></div>
+                                  <div class="pb-party-meta">
+                                    <span>${dead ? "💀 หมดแรง" : `${m.hp}/${m.maxHp}`}</span>
+                                    <span>${active ? "กำลังสู้" : adv > 1 ? "⚡ ได้เปรียบ!" : "กดสลับตัว"}</span>
+                                  </div>
+                                </div>
+                              </button>
+                            `;
+                          })
+                          .join("")}
+                      </div>`
+                    : `<div class="pb-bag-grid">
+                        ${BATTLE_ITEMS.map(
+                          (it) => `
+                            <button type="button" class="pb-bag-card" data-pb-item="${it.id}" ${battle.busy || bal < it.cost ? "disabled" : ""}>
+                              <span class="pb-bag-ico">${it.icon}</span>
+                              <strong>${it.name}</strong>
+                              <small>${escapeHtml(it.desc)}</small>
+                              <span class="pb-bag-cost">-${it.cost} ✧</span>
+                            </button>
+                          `
+                        ).join("")}
+                      </div>`
+                }
               </div>`
         }
 
-        <div class="cg-log-box" id="pb-log-box">
-          ${battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("")}
-        </div>
+        <details class="pb-log-details">
+          <summary>📜 ประวัติการต่อสู้ล่าสุด (${battle.logs.length})</summary>
+          <div class="cg-log-box" id="pb-log-box" style="margin-top:8px;">
+            ${battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("")}
+          </div>
+        </details>
       </article>
     `;
 
@@ -946,12 +1016,23 @@
       else stopBattleBgm();
       renderPetBattle();
     });
+    host.querySelector("#pb-auto-toggle")?.addEventListener("click", () => {
+      battle.autoBattle = !battle.autoBattle;
+      renderPetBattle();
+      if (battle.autoBattle && !battle.busy && !battle.finished) {
+        setTimeout(runAutoBattleStep, 260);
+      }
+    });
+    host.querySelector("#pb-arena-select")?.addEventListener("change", (ev) => {
+      battle.arenaId = ev.target.value;
+      renderPetBattle();
+    });
     host.querySelectorAll("[data-pb-mode]").forEach((b) =>
       b.addEventListener("click", () => startBattle(b.dataset.pbMode, false))
     );
-    host.querySelectorAll("[data-pb-arena]").forEach((b) =>
+    host.querySelectorAll("[data-pb-ctab]").forEach((b) =>
       b.addEventListener("click", () => {
-        battle.arenaId = b.dataset.pbArena;
+        battle.consoleTab = b.dataset.pbCtab;
         renderPetBattle();
       })
     );
@@ -962,7 +1043,10 @@
       })
     );
     host.querySelectorAll("[data-pb-switch]").forEach((b) =>
-      b.addEventListener("click", () => switchPlayerPet(Number(b.dataset.pbSwitch)))
+      b.addEventListener("click", () => {
+        battle.consoleTab = "fight";
+        switchPlayerPet(Number(b.dataset.pbSwitch));
+      })
     );
     host.querySelectorAll("[data-pb-item]").forEach((b) =>
       b.addEventListener("click", () => useBattleItem(b.dataset.pbItem))
@@ -976,6 +1060,22 @@
     });
     host.querySelector("#pb-rematch-btn")?.addEventListener("click", () => startBattle(battle.mode, false));
   }
+
+  // Keyboard shortcuts 1-4 for skills!
+  document.addEventListener("keydown", (e) => {
+    if (!battle.active || battle.busy || battle.finished) return;
+    if (!document.getElementById("pet-battle-root") || !document.getElementById("view-pet-room")?.classList.contains("is-active")) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (["1", "2", "3", "4"].includes(e.key)) {
+      const p = getActivePlayer();
+      const pSet = p ? PET_SKILLS[p.petId] : null;
+      const move = pSet?.moves?.[Number(e.key) - 1];
+      if (move) {
+        e.preventDefault();
+        handlePlayerMove(move.id);
+      }
+    }
+  });
 
   window.addEventListener("beforeunload", stopBattleBgm);
 
