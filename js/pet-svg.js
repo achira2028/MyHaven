@@ -2150,10 +2150,155 @@
     };
   }
 
+  /* ==================== BOSS-EXCLUSIVE 5: THANOS ==================== */
+  function renderThanos(accId, evoStage = 1) {
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Golden Titan Armor Body -->
+        <g class="pet-paw-left"><ellipse cx="76" cy="170" rx="15" ry="10" fill="#ca8a04" stroke="#713f12" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="124" cy="170" rx="15" ry="10" fill="#ca8a04" stroke="#713f12" stroke-width="2.4" /></g>
+        <path d="M58 112 Q100 104 142 112 L146 164 Q100 174 54 164 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="3" />
+        <path d="M68 112 L132 112 L124 144 L76 144 Z" fill="#eab308" stroke="#854d0e" stroke-width="2.2" />
+        <!-- Iconic Infinity Gauntlet with 6 Glowing Stones! -->
+        <g transform="translate(136,118)">
+          <rect x="0" y="0" width="28" height="34" rx="9" fill="#facc15" stroke="#854d0e" stroke-width="2.4" />
+          <circle cx="7" cy="10" r="3.4" fill="#a855f7" />
+          <circle cx="14" cy="8" r="3.4" fill="#3b82f6" />
+          <circle cx="21" cy="10" r="3.4" fill="#ef4444" />
+          <circle cx="23" cy="18" r="3.2" fill="#f97316" />
+          <circle cx="7" cy="20" r="3.2" fill="#22c55e" />
+          <circle cx="15" cy="19" r="4.2" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+        </g>
+        <g class="pet-part-head">
+          <!-- Purple Titan Head + Grooved Chin -->
+          <ellipse cx="100" cy="82" rx="38" ry="36" fill="#7e22ce" stroke="#4c1d95" stroke-width="2.8" />
+          <!-- Golden Ribbed Warlord Helmet -->
+          <path d="M62 76 C62 42, 138 42, 138 76 L132 64 L100 72 L68 64 Z" fill="#eab308" stroke="#854d0e" stroke-width="2.4" />
+          <rect x="95" y="42" width="10" height="28" rx="3" fill="#fde047" stroke="#854d0e" stroke-width="1.6" />
+          <!-- Grooved Chin Lines -->
+          <path d="M88 104 L88 116 M96 106 L96 118 M104 106 L104 118 M112 104 L112 116" stroke="#4c1d95" stroke-width="2" stroke-linecap="round" />
+          <!-- Fierce Glowing Eyes -->
+          <path d="M74 82 L92 86 L78 90 Z" fill="${isMega ? "#fde047" : "#38bdf8"}" />
+          <path d="M126 82 L108 86 L122 90 Z" fill="${isMega ? "#fde047" : "#38bdf8"}" />
+          <path d="M84 99 Q100 94 116 99" fill="none" stroke="#3b0764" stroke-width="2.8" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS-EXCLUSIVE 6: FRIEZA ==================== */
+  function renderFrieza(accId, evoStage = 1) {
+    const isGold = evoStage === 3;
+    const isBlack = evoStage >= 4;
+    const skin = isBlack ? "#1e293b" : isGold ? "#facc15" : "#f8fafc";
+    const gem = isBlack ? "#a855f7" : isGold ? "#7e22ce" : "#9333ea";
+    const stroke = isBlack ? "#c084fc" : isGold ? "#a16207" : "#64748b";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Long Whipping Frieza Tail -->
+        <g class="pet-part-tail">
+          <path d="M126 150 C170 156, 186 122, 168 96 C158 84, 146 98, 152 112" fill="none" stroke="${skin}" stroke-width="11" stroke-linecap="round" />
+          <path d="M126 150 C170 156, 186 122, 168 96" fill="none" stroke="${stroke}" stroke-width="2" />
+        </g>
+        <g class="pet-paw-left"><ellipse cx="82" cy="170" rx="12" ry="9" fill="${skin}" stroke="${stroke}" stroke-width="2.2" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="170" rx="12" ry="9" fill="${skin}" stroke="${stroke}" stroke-width="2.2" /></g>
+        <ellipse cx="100" cy="138" rx="34" ry="34" fill="${skin}" stroke="${stroke}" stroke-width="2.6" />
+        <ellipse cx="100" cy="134" rx="18" ry="14" fill="${gem}" />
+        <g class="pet-part-head">
+          <!-- Iconic Ear Vents -->
+          <circle cx="62" cy="84" r="8" fill="${skin}" stroke="${stroke}" stroke-width="2.2" />
+          <circle cx="138" cy="84" r="8" fill="${skin}" stroke="${stroke}" stroke-width="2.2" />
+          <!-- Sleek Head + Purple Crown Dome -->
+          <ellipse cx="100" cy="80" rx="36" ry="34" fill="${skin}" stroke="${stroke}" stroke-width="2.6" />
+          <ellipse cx="100" cy="58" rx="22" ry="13" fill="${gem}" stroke="#581c87" stroke-width="2" />
+          <!-- Purple Tear Lines & Crimson Emperor Eyes -->
+          <path d="M84 90 L84 102 M116 90 L116 102" stroke="${gem}" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M72 82 L92 86 L76 90 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4" />
+          <path d="M128 82 L108 86 L124 90 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4" />
+          <path d="M88 100 Q100 106 112 98" fill="none" stroke="#581c87" stroke-width="2.6" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS-EXCLUSIVE 7: KAIDO ==================== */
+  function renderKaido(accId, evoStage = 1) {
+    const isDragon = evoStage >= 4;
+    const skin = isDragon ? "#0284c7" : "#f5d0a9";
+    const stroke = isDragon ? "#0c4a6e" : "#78350f";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Wild Spiky Black Hair Mane -->
+        <path d="M44 128 L34 86 L56 62 L100 44 L144 62 L166 86 L156 128 Z" fill="#0f172a" />
+        <!-- Spiked Kanabo Club -->
+        <g transform="translate(148,74) rotate(18)">
+          <rect x="0" y="0" width="14" height="74" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="0" cy="16" r="3" fill="#e2e8f0" /><circle cx="14" cy="28" r="3" fill="#e2e8f0" /><circle cx="0" cy="42" r="3" fill="#e2e8f0" />
+        </g>
+        <g class="pet-paw-left"><ellipse cx="76" cy="170" rx="15" ry="10" fill="#1e293b" /></g>
+        <g class="pet-paw-right"><ellipse cx="124" cy="170" rx="15" ry="10" fill="#1e293b" /></g>
+        <!-- Muscular Torso + X-Shaped Chest Scar + Purple Sash -->
+        <ellipse cx="100" cy="136" rx="44" ry="34" fill="${skin}" stroke="${stroke}" stroke-width="2.8" />
+        <path d="M84 124 L112 146 M112 124 L84 146" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round" />
+        <rect x="60" y="150" width="80" height="14" rx="6" fill="#7c3aed" stroke="#fde047" stroke-width="2" />
+        <g class="pet-part-head">
+          <!-- Iconic Giant Curved Bull Horns -->
+          <path d="M68 64 C40 54, 28 30, 44 18 C48 34, 58 46, 76 52 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.4" />
+          <path d="M132 64 C160 54, 172 30, 156 18 C152 34, 142 46, 124 52 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.4" />
+          <ellipse cx="100" cy="82" rx="36" ry="32" fill="${skin}" stroke="${stroke}" stroke-width="2.8" />
+          <!-- Fierce Eyes -->
+          <path d="M74 78 L92 84 L76 88 Z" fill="#fde047" stroke="#0f172a" stroke-width="1.6" />
+          <path d="M126 78 L108 84 L124 88 Z" fill="#fde047" stroke="#0f172a" stroke-width="1.6" />
+          <!-- Iconic Long Flowing Black Mustache -->
+          <path d="M100 96 C84 96, 66 112, 54 128 M100 96 C116 96, 134 112, 146 128" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS-EXCLUSIVE 8: MADARA ==================== */
+  function renderMadara(accId, evoStage = 1) {
+    const isRinne = evoStage >= 3;
+    const isSusanoo = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isSusanoo ? `<path d="M36 168 C22 104, 50 40, 100 32 C150 40, 178 104, 164 168" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="14 6" opacity="0.85" />` : ""}
+        <!-- Wild Spiky Uchiha Black Hair -->
+        <path d="M40 124 L26 84 L50 56 L78 32 L100 44 L122 32 L150 56 L174 84 L160 124 Z" fill="#09090b" />
+        <g class="pet-paw-left"><ellipse cx="80" cy="170" rx="13" ry="9" fill="#18181b" /></g>
+        <g class="pet-paw-right"><ellipse cx="120" cy="170" rx="13" ry="9" fill="#18181b" /></g>
+        <!-- Crimson Uchiha Samurai Plate Armor -->
+        <path d="M62 114 Q100 106 138 114 L142 164 Q100 172 58 164 Z" fill="#991b1b" stroke="#18181b" stroke-width="2.8" />
+        <line x1="64" y1="130" x2="136" y2="130" stroke="#18181b" stroke-width="2.4" />
+        <line x1="62" y1="146" x2="138" y2="146" stroke="#18181b" stroke-width="2.4" />
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="82" rx="33" ry="31" fill="#fde6d2" stroke="#18181b" stroke-width="2.4" />
+          <!-- Hair Bangs -->
+          <path d="M68 72 L86 58 L98 76 L112 58 L132 72 L124 50 L76 50 Z" fill="#09090b" />
+          <!-- Glowing Sharingan / Rinnegan Eyes -->
+          <circle cx="84" cy="84" r="6.5" fill="${isRinne ? "#c084fc" : "#ef4444"}" stroke="#09090b" stroke-width="1.8" />
+          <circle cx="84" cy="84" r="2.2" fill="#09090b" />
+          <circle cx="116" cy="84" r="6.5" fill="${isRinne ? "#c084fc" : "#ef4444"}" stroke="#09090b" stroke-width="1.8" />
+          <circle cx="116" cy="84" r="2.2" fill="#09090b" />
+          <path d="M90 100 Q100 104 110 98" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -10)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (NEW_PET_THEMES[petId]) svg = renderNewCollectionPet(petId, accId, s);
+    if (petId === "thanos") svg = renderThanos(accId, s);
+    else if (petId === "frieza") svg = renderFrieza(accId, s);
+    else if (petId === "kaido") svg = renderKaido(accId, s);
+    else if (petId === "madara") svg = renderMadara(accId, s);
+    else if (NEW_PET_THEMES[petId]) svg = renderNewCollectionPet(petId, accId, s);
     else if (petId === "boba-shiba") svg = renderBobaShiba(accId, s);
     else if (petId === "star-fox") svg = renderStarFox(accId, s);
     else if (petId === "cosmic-slime") svg = renderCosmicSlime(accId, s);
