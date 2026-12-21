@@ -509,6 +509,124 @@
     }, 3650);
   }
 
+  function renderPlushieSvg(plushId) {
+    if (plushId === "bear") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plBear" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></radialGradient></defs>
+        <circle cx="22" cy="20" r="10" fill="#b45309" stroke="#78350f" stroke-width="2"/><circle cx="22" cy="20" r="5" fill="#fde68a"/>
+        <circle cx="58" cy="20" r="10" fill="#b45309" stroke="#78350f" stroke-width="2"/><circle cx="58" cy="20" r="5" fill="#fde68a"/>
+        <ellipse cx="40" cy="56" rx="20" ry="18" fill="url(#plBear)" stroke="#78350f" stroke-width="2"/>
+        <ellipse cx="40" cy="58" rx="11" ry="10" fill="#fef3c7" stroke="#d97706" stroke-dasharray="3 2" stroke-width="1.2"/>
+        <ellipse cx="22" cy="54" rx="7" ry="10" fill="#b45309" stroke="#78350f" stroke-width="1.8" transform="rotate(20 22 54)"/>
+        <ellipse cx="58" cy="54" rx="7" ry="10" fill="#b45309" stroke="#78350f" stroke-width="1.8" transform="rotate(-20 58 54)"/>
+        <circle cx="40" cy="34" r="19" fill="url(#plBear)" stroke="#78350f" stroke-width="2"/>
+        <ellipse cx="40" cy="39" rx="8" ry="6" fill="#fef3c7"/>
+        <ellipse cx="40" cy="36" rx="3.2" ry="2.2" fill="#451a03"/>
+        <circle cx="32" cy="31" r="3" fill="#18181b"/><circle cx="33" cy="30" r="1.1" fill="#fff"/>
+        <circle cx="48" cy="31" r="3" fill="#18181b"/><circle cx="49" cy="30" r="1.1" fill="#fff"/>
+        <ellipse cx="26" cy="36" rx="3.5" ry="2" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="54" cy="36" rx="3.5" ry="2" fill="#fb7185" opacity="0.65"/>
+        <path d="M32 49 L40 53 L48 49 L46 56 L40 53 L34 56 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+      </svg>`;
+    }
+    if (plushId === "bunny") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plBun" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#f9a8d4"/></radialGradient></defs>
+        <ellipse cx="26" cy="18" rx="6.5" ry="15" fill="url(#plBun)" stroke="#db2777" stroke-width="1.8" transform="rotate(-14 26 18)"/>
+        <ellipse cx="26" cy="18" rx="3" ry="10" fill="#fbcfe8" transform="rotate(-14 26 18)"/>
+        <ellipse cx="54" cy="18" rx="6.5" ry="15" fill="url(#plBun)" stroke="#db2777" stroke-width="1.8" transform="rotate(14 54 18)"/>
+        <ellipse cx="54" cy="18" rx="3" ry="10" fill="#fbcfe8" transform="rotate(14 54 18)"/>
+        <ellipse cx="40" cy="58" rx="18" ry="16" fill="url(#plBun)" stroke="#db2777" stroke-width="1.8"/>
+        <ellipse cx="40" cy="60" rx="10" ry="9" fill="#ffffff"/>
+        <circle cx="40" cy="38" r="18" fill="url(#plBun)" stroke="#db2777" stroke-width="1.8"/>
+        <circle cx="33" cy="36" r="3" fill="#18181b"/><circle cx="34" cy="35" r="1.1" fill="#fff"/>
+        <circle cx="47" cy="36" r="3" fill="#18181b"/><circle cx="48" cy="35" r="1.1" fill="#fff"/>
+        <polygon points="38,40 42,40 40,43" fill="#ec4899"/>
+        <ellipse cx="27" cy="41" rx="3.5" ry="2" fill="#f472b6" opacity="0.6"/>
+        <ellipse cx="53" cy="41" rx="3.5" ry="2" fill="#f472b6" opacity="0.6"/>
+      </svg>`;
+    }
+    if (plushId === "dino") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plDino" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#16a34a"/></radialGradient></defs>
+        <polygon points="32,12 37,22 27,22" fill="#fde047" stroke="#ca8a04" stroke-width="1.4"/>
+        <polygon points="46,10 52,21 41,21" fill="#fde047" stroke="#ca8a04" stroke-width="1.4"/>
+        <path d="M54 58 Q72 60 70 46 Q62 50 54 50 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.8"/>
+        <ellipse cx="38" cy="56" rx="19" ry="17" fill="url(#plDino)" stroke="#15803d" stroke-width="2"/>
+        <ellipse cx="36" cy="58" rx="11" ry="11" fill="#fef9c3"/>
+        <ellipse cx="38" cy="34" rx="19" ry="16" fill="url(#plDino)" stroke="#15803d" stroke-width="2"/>
+        <circle cx="31" cy="32" r="3" fill="#18181b"/><circle cx="32" cy="31" r="1.1" fill="#fff"/>
+        <circle cx="45" cy="32" r="3" fill="#18181b"/><circle cx="46" cy="31" r="1.1" fill="#fff"/>
+        <path d="M33 40 Q38 44 43 40" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (plushId === "cat") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plCat" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#eab308"/></radialGradient></defs>
+        <polygon points="22,30 18,12 34,22" fill="url(#plCat)" stroke="#a16207" stroke-width="1.8"/>
+        <polygon points="58,30 62,12 46,22" fill="url(#plCat)" stroke="#a16207" stroke-width="1.8"/>
+        <ellipse cx="40" cy="56" rx="19" ry="18" fill="url(#plCat)" stroke="#a16207" stroke-width="2"/>
+        <ellipse cx="58" cy="40" rx="6" ry="10" fill="url(#plCat)" stroke="#a16207" stroke-width="1.8" transform="rotate(24 58 40)"/>
+        <circle cx="40" cy="35" r="18" fill="url(#plCat)" stroke="#a16207" stroke-width="2"/>
+        <rect x="26" y="49" width="28" height="5" rx="2.5" fill="#dc2626"/>
+        <circle cx="40" cy="54" r="4.5" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+        <path d="M30 34 Q33 30 36 34 M44 34 Q47 30 50 34" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="26" cy="39" rx="3.2" ry="2" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="54" cy="39" rx="3.2" ry="2" fill="#fb7185" opacity="0.65"/>
+      </svg>`;
+    }
+    if (plushId === "alien") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plAl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6d28d9"/></radialGradient></defs>
+        <line x1="30" y1="22" x2="22" y2="10" stroke="#a855f7" stroke-width="2.5"/><circle cx="22" cy="10" r="4" fill="#22d3ee"/>
+        <line x1="50" y1="22" x2="58" y2="10" stroke="#a855f7" stroke-width="2.5"/><circle cx="58" cy="10" r="4" fill="#22d3ee"/>
+        <ellipse cx="40" cy="58" rx="17" ry="15" fill="url(#plAl)" stroke="#4c1d95" stroke-width="2"/>
+        <text x="34" y="62" font-size="12" fill="#fde047">★</text>
+        <ellipse cx="40" cy="36" rx="20" ry="17" fill="url(#plAl)" stroke="#4c1d95" stroke-width="2"/>
+        <circle cx="30" cy="35" r="4" fill="#fff"/><circle cx="30" cy="35" r="2" fill="#0f172a"/>
+        <circle cx="40" cy="31" r="4.2" fill="#fff"/><circle cx="40" cy="31" r="2.1" fill="#0f172a"/>
+        <circle cx="50" cy="35" r="4" fill="#fff"/><circle cx="50" cy="35" r="2" fill="#0f172a"/>
+        <path d="M35 44 Q40 48 45 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (plushId === "unicorn") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plUni" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0e7ff"/></radialGradient></defs>
+        <polygon points="40,6 45,24 35,24" fill="#fde047" stroke="#d97706" stroke-width="1.6"/>
+        <path d="M22 28 Q16 40 24 52" fill="none" stroke="#f472b6" stroke-width="7" stroke-linecap="round"/>
+        <path d="M58 28 Q64 40 56 52" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="40" cy="58" rx="18" ry="15" fill="url(#plUni)" stroke="#818cf8" stroke-width="1.8"/>
+        <circle cx="40" cy="37" r="18" fill="url(#plUni)" stroke="#818cf8" stroke-width="1.8"/>
+        <circle cx="33" cy="35" r="3" fill="#312e81"/><circle cx="34" cy="34" r="1.1" fill="#fff"/>
+        <circle cx="47" cy="35" r="3" fill="#312e81"/><circle cx="48" cy="34" r="1.1" fill="#fff"/>
+        <ellipse cx="27" cy="40" rx="3.5" ry="2" fill="#f472b6" opacity="0.6"/>
+        <ellipse cx="53" cy="40" rx="3.5" ry="2" fill="#f472b6" opacity="0.6"/>
+      </svg>`;
+    }
+    if (plushId === "crown") {
+      return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <defs><radialGradient id="plCap" cx="30%" cy="25%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="60%" stop-color="#fef08a" stop-opacity="0.45"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85"/></radialGradient></defs>
+        <circle cx="40" cy="42" r="28" fill="url(#plCap)" stroke="#f59e0b" stroke-width="2.5"/>
+        <path d="M12 42 A28 28 0 0 0 68 42 Z" fill="#f59e0b" opacity="0.45"/>
+        <path d="M26 48 L29 30 L36 39 L40 26 L44 39 L51 30 L54 48 Z" fill="#fde047" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="40" cy="26" r="2.8" fill="#ef4444"/>
+        <ellipse cx="28" cy="26" rx="7" ry="4" fill="#ffffff" opacity="0.7" transform="rotate(-30 28 26)"/>
+      </svg>`;
+    }
+    return `<svg class="ic-plush-svg" viewBox="0 0 80 80" aria-hidden="true">
+      <defs><radialGradient id="plDrag" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#065f46"/></radialGradient></defs>
+      <path d="M22 44 L8 30 L18 52 Z" fill="#fde047" stroke="#b45309" stroke-width="1.6"/>
+      <path d="M58 44 L72 30 L62 52 Z" fill="#fde047" stroke="#b45309" stroke-width="1.6"/>
+      <polygon points="28,22 22,10 35,18" fill="#fde047" stroke="#b45309" stroke-width="1.6"/>
+      <polygon points="52,22 58,10 45,18" fill="#fde047" stroke="#b45309" stroke-width="1.6"/>
+      <ellipse cx="40" cy="57" rx="18" ry="16" fill="url(#plDrag)" stroke="#064e3b" stroke-width="2"/>
+      <ellipse cx="40" cy="59" rx="10" ry="10" fill="#fef08a"/>
+      <circle cx="40" cy="35" r="18" fill="url(#plDrag)" stroke="#064e3b" stroke-width="2"/>
+      <circle cx="33" cy="34" r="3.2" fill="#fde047"/><circle cx="33" cy="34" r="1.5" fill="#18181b"/>
+      <circle cx="47" cy="34" r="3.2" fill="#fde047"/><circle cx="47" cy="34" r="1.5" fill="#18181b"/>
+    </svg>`;
+  }
+
   /* ==================== REALISTIC UFO CATCHER CLAW MACHINE LOGIC ==================== */
   const CLAW_DOLL_SLOTS = CLAW_PLUSHIES.map((p, idx) => ({
     ...p,
@@ -607,7 +725,7 @@
         arm.classList.add("is-clamping");
       }
       if (targetDollBtn) targetDollBtn.classList.add("is-lifted");
-      if (prizeSlot) prizeSlot.textContent = nearest.icon;
+      if (prizeSlot) prizeSlot.innerHTML = renderPlushieSvg(nearest.id);
       if (cabinet) triggerIslandBurstFx(cabinet, false);
     }, 680);
 
@@ -630,7 +748,7 @@
       if (!success) {
         if (arm) arm.classList.remove("is-clamping", "is-lifting");
         if (prizeSlot) {
-          prizeSlot.textContent = "";
+          prizeSlot.innerHTML = "";
           prizeSlot.classList.remove("is-slipping");
         }
         clawGrabbedIcon = "";
@@ -669,7 +787,7 @@
       }
       if (targetDollBtn) targetDollBtn.classList.remove("is-lifted");
       if (prizeSlot) {
-        prizeSlot.textContent = "";
+        prizeSlot.innerHTML = "";
         prizeSlot.classList.remove("is-chute-drop");
       }
 
@@ -1074,7 +1192,7 @@
             <div class="ic-claw-pile">
               ${CLAW_DOLL_SLOTS.map(
                 (p) =>
-                  `<button type="button" class="ic-claw-doll" data-ic-doll-id="${p.id}" data-ic-claw-pos="${p.slotX}" style="left:${p.slotX}%;bottom:${10 + p.layerY}px;" title="เล็งไปที่ ${escapeHtml(p.name)} (${p.dust} ✧)">${p.icon}</button>`
+                  `<button type="button" class="ic-claw-doll" data-ic-doll-id="${p.id}" data-ic-claw-pos="${p.slotX}" style="left:${p.slotX}%;bottom:${6 + p.layerY}px;" title="เล็งไปที่ ${escapeHtml(p.name)} (${p.dust} ✧)">${renderPlushieSvg(p.id)}</button>`
               ).join("")}
             </div>
           </div>
@@ -1101,7 +1219,7 @@
               const cnt = state.plushiesOwned[p.id] || 0;
               return `
                 <div class="ic-fish-dex-card is-${p.rarity.toLowerCase()} ${cnt ? "is-caught" : "is-locked"}">
-                  <span class="ic-fish-ico">${p.icon}</span>
+                  <div class="ic-shelf-plush">${renderPlushieSvg(p.id)}</div>
                   <strong>${escapeHtml(p.name)}</strong>
                   <small>${cnt ? `มีแล้ว ×${cnt}` : `${p.dust} ✧${p.tokens ? ` + ${p.tokens} ✦` : ""}`}</small>
                 </div>

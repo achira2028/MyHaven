@@ -15925,3 +15925,23 @@ body.is-pin-locked {
   0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
   100% { transform: translate(-50%, 175px) scale(0.85) rotate(-18deg); opacity: 0; }
 }
+
+.ic-plush-svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.34));
+}
+
+.ic-claw-cabinet.is-realistic .ic-claw-prize .ic-plush-svg {
+  width: 54px;
+  height: 54px;
+}
+
+.ic-shelf-plush {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
