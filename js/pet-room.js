@@ -250,6 +250,70 @@
         "ปิก้า~ ลูบแก้มแดงๆ เบาๆ นะ เดี๋ยวไฟช็อต! ✨",
         "ปิก้าจู! ขอบคุณแอดมินที่พามาอยู่ด้วยนะ!"
       ]
+    },
+    {
+      id: "charizard",
+      name: "Charizard",
+      icon: "🔥",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Pokémon: สเตตัส +22% & เปลวไฟ Blast Burn!",
+      lines: [
+        "ก๊าซ!! ลิซาร์ดอนยอมรับในฝีมือเจ้าแล้ว! 🔥",
+        "ไฟที่ปลายหางข้ากำลังลุกโชติช่วง พร้อมสู้เสมอ!",
+        "พาข้าลงสนามสิ เดี๋ยวพ่นไฟเผาให้เรียบ! 🐉"
+      ]
+    },
+    {
+      id: "gengar",
+      name: "Gengar",
+      icon: "👻",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Pokémon: สเตตัส +22% & ดูดเลือดเงามืด!",
+      lines: [
+        "เคี๊ยกๆ~ เก็งการ์พร้อมแกล้งศัตรูแล้ว! 👻",
+        "เงาของเจ้าน่ากอดดีนะ ขออยู่ด้วยคนสิ~ 🟣",
+        "Shadow Ball พร้อมยิงแล้ว ลุยเลย!"
+      ]
+    },
+    {
+      id: "mewtwo",
+      name: "Mewtwo",
+      icon: "🟣",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Pokémon: สเตตัส +28% & พลังจิต Psystrike!",
+      lines: [
+        "…เจ้าเอาชนะข้าได้ นับว่ามีพลังไม่ธรรมดา 🟣",
+        "พลังจิตของมิวทูจะช่วยปกป้องทีมของเจ้าเอง",
+        "ใครกล้าท้าทาย พาข้าไปจัดการได้เลย!"
+      ]
+    },
+    {
+      id: "rayquaza",
+      name: "Rayquaza",
+      icon: "🐉",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      bossOnly: true,
+      isDeity: true,
+      passive: "👹 Boss Pokémon: สเตตัส +32% & มังกรฟ้า Dragon Ascent!",
+      lines: [
+        "โฮก!! เร็คควอซาจ้าวแห่งฟากฟ้ามาอยู่เคียงข้างเจ้าแล้ว! 🐉✨",
+        "เหนือชั้นเมฆคืออาณาเขตของข้า!",
+        "พร้อมใช้ Dragon Ascent ถล่มทุกยิมแล้ว!"
+      ]
     }
   ];
 
@@ -1197,7 +1261,7 @@
     const cost = count === 5 ? 270 : 60;
     if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
 
-    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly);
+    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly);
     const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
     const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
     const results = [];
@@ -1310,10 +1374,38 @@
     return true;
   }
 
+  function unlockBossPet(petId) {
+    const def = CHIBI_PETS.find((p) => p.id === petId);
+    if (!def) return false;
+    const isNew = !state.unlockedPets.includes(petId);
+    if (isNew) {
+      state.unlockedPets.push(petId);
+      state.petEvoStages[petId] = 1;
+      state.petSelectedForm[petId] = 1;
+    }
+    state.mode = "pet";
+    state.activePetId = petId;
+    saveState();
+    playSfx("win");
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
+    const form = line[0] || { name: def.name, title: "👹 บอสโปเกมอน" };
+    speechText = `👹🎉 จับบอส "${form.name}" สำเร็จ!! นำมาเลี้ยงและลงทีมต่อสู้ได้แล้ว!`;
+    if (isNew) {
+      triggerMythicSummonOverlay(petId, `${form.name} (CAPTURED!)`, `👹 พิชิตบอสสำเร็จ! ปลดล็อกมาเล่นได้แล้ว!`, true);
+    }
+    syncScreenBuddyDom();
+    renderPetRoom();
+    return isNew;
+  }
+
   function selectOrUnlockPet(petId) {
     const def = CHIBI_PETS.find((p) => p.id === petId);
     if (!def) return;
     if (!state.unlockedPets.includes(petId)) {
+      if (def.bossOnly) {
+        toast(`👹 ${def.name} เป็นบอสโปเกมอน! ต้องไปตีชนะใน "⚔️ Pet Battle → 👹 Boss Raid" เพื่อจับมาเล่น`, "warn");
+        return;
+      }
       if (def.adminOnly) {
         toast(`⚡ ${def.name} เป็นสัตว์พิเศษ Exclusive! ต้องให้แอดมินแจกจากหน้า Admin เท่านั้น`, "warn");
         return;
@@ -1769,7 +1861,7 @@
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 สัตว์เลี้ยง (16 สายพันธุ์ · รวม 4 สัตว์เทพ 👑)</strong>
+              <strong>🐾 สัตว์เลี้ยง (21 สายพันธุ์ · รวม 4 บอสโปเกมอน 👹)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-hatch-egg-btn" ${bal < 50 ? "disabled" : ""}>🥚 ฟักไข่ (-50 ✧)</button>
                 ${
@@ -1797,7 +1889,7 @@
                       ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
                     </div>
                     <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.bossOnly ? "👹 ตีบอสจับมาเล่น" : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -2033,6 +2125,7 @@
       gainExp(amount);
     },
     grantAdminPet,
+    unlockBossPet,
     getUnlockedPets: () => [...state.unlockedPets],
     getDisplayFormStage,
     isPetShiny

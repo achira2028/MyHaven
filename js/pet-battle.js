@@ -207,8 +207,55 @@
         { id: "charge", name: "Volt Charge", icon: "💛", healPct: 0.4, buffAtk: true, spGain: 25, vfx: "heal", desc: "ชาร์จไฟฟ้า ฮีล 40% + ATK+30%" },
         { id: "ult", name: "10,000,000 Volt Thunderbolt", icon: "⚡", power: 2.75, status: "stun", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: สายฟ้าสิบล้านโวลต์!!" }
       ]
+    },
+    "charizard": {
+      typeKey: "shogun",
+      type: "🔥 Boss Fire",
+      moves: [
+        { id: "claw", name: "Dragon Claw", icon: "🔥", power: 1.14, spGain: 32, vfx: "slash", desc: "กรงเล็บมังกร (+32 SP)" },
+        { id: "flame", name: "Flamethrower", icon: "🌋", power: 1.48, status: "burn", statusChance: 0.5, spGain: 25, vfx: "beam", desc: "พ่นไฟร้อนแรง (50% 🔥Burn)" },
+        { id: "roost", name: "Blaze Roost", icon: "❤️‍🔥", healPct: 0.36, buffAtk: true, spGain: 22, vfx: "heal", desc: "ฟื้นเลือด 36% + ATK+30%" },
+        { id: "ult", name: "Blast Burn", icon: "💥", power: 2.62, status: "burn", statusChance: 0.9, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ระเบิดเพลิง Blast Burn!" }
+      ]
+    },
+    "gengar": {
+      typeKey: "void",
+      type: "👻 Boss Ghost",
+      moves: [
+        { id: "lick", name: "Shadow Lick", icon: "👻", power: 1.08, status: "stun", statusChance: 0.3, spGain: 34, vfx: "void", desc: "เลียเงาหลอน (30% ⚡Stun)" },
+        { id: "ball", name: "Shadow Ball", icon: "🟣", power: 1.46, lifesteal: 0.25, spGain: 25, vfx: "void", desc: "บอลเงาดูดเลือด 25%!" },
+        { id: "curse", name: "Phantom Veil", icon: "🌙", healPct: 0.38, buffDef: true, spGain: 22, vfx: "heal", desc: "ม่านเงา ฮีล 38% + เกราะ" },
+        { id: "ult", name: "G-Max Terror", icon: "💀", power: 2.58, lifesteal: 0.3, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: วิญญาณหลอนดูดเลือด!" }
+      ]
+    },
+    "mewtwo": {
+      typeKey: "void",
+      type: "🟣 Boss Psychic",
+      moves: [
+        { id: "wave", name: "Psychic Wave", icon: "🟣", power: 1.15, spGain: 35, vfx: "beam", desc: "คลื่นพลังจิต (+35 SP)" },
+        { id: "sball", name: "Aura Sphere", icon: "🔮", power: 1.5, critBonus: 0.28, spGain: 25, vfx: "beam", desc: "กระสุนออร่า CRIT สูง!" },
+        { id: "rec", name: "Psychic Recover", icon: "✨", healPct: 0.45, buffDef: true, spGain: 20, vfx: "heal", desc: "ฟื้นฟูพลังจิต +45% HP!" },
+        { id: "ult", name: "Psystrike", icon: "☄️", power: 2.68, status: "stun", statusChance: 0.65, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: Psystrike ถล่มมิติ!" }
+      ]
+    },
+    "rayquaza": {
+      typeKey: "dragon",
+      type: "🐉 Boss Sky",
+      moves: [
+        { id: "air", name: "Air Slash", icon: "🌪️", power: 1.16, spGain: 34, vfx: "slash", desc: "คลื่นลมเฉือน (+34 SP)" },
+        { id: "out", name: "Outrage", icon: "🐉", power: 1.54, critBonus: 0.22, spGain: 26, vfx: "meteor", desc: "มังกรคลั่ง ดาเมจมหาศาล!" },
+        { id: "dance", name: "Dragon Dance", icon: "✨", healPct: 0.34, buffAtk: true, buffDef: true, spGain: 24, vfx: "heal", desc: "ระบำมังกร ฮีล 34% + บัฟคู่!" },
+        { id: "ult", name: "Dragon Ascent", icon: "☄️", power: 2.75, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: พุ่งทะยาน Dragon Ascent!" }
+      ]
     }
   };
+
+  const POKEMON_BOSSES = [
+    { id: "charizard", name: "Charizard", title: "🔥 ลิซาร์ดอน", arena: "sunset", stage: 3, levelOffset: 2, mult: 1.25, dust: 120, tokens: 1 },
+    { id: "gengar", name: "Gengar", title: "👻 เก็งการ์", arena: "starlight", stage: 3, levelOffset: 3, mult: 1.32, dust: 150, tokens: 1 },
+    { id: "mewtwo", name: "Mewtwo", title: "🟣 มิวทู", arena: "cyber", stage: 4, levelOffset: 4, mult: 1.42, dust: 220, tokens: 2 },
+    { id: "rayquaza", name: "Rayquaza", title: "🐉 เร็คควอซา", arena: "sakura", stage: 4, levelOffset: 5, mult: 1.52, dust: 300, tokens: 2 }
+  ];
 
   const BATTLE_ITEMS = [
     { id: "potion", icon: "🧪", name: "Super Potion", cost: 15, desc: "ฟื้นเลือด +50% HP ทันที" },
@@ -233,9 +280,11 @@
     streak: 0,
     bestStreak: 0,
     bestTowerFloor: 0,
-    badges: []
+    badges: [],
+    defeatedBosses: []
   });
   if (!Array.isArray(stats.badges)) stats.badges = [];
+  if (!Array.isArray(stats.defeatedBosses)) stats.defeatedBosses = [];
 
   /* ==================== 8-BIT CHIPTUNE BATTLE BGM ==================== */
   let bgmEnabled = false;
@@ -293,11 +342,12 @@
 
   /* ==================== BATTLE STATE ==================== */
   let battle = {
-    mode: "quick", // quick | tower | gym
+    mode: "quick", // quick | tower | gym | boss
     consoleTab: "fight", // fight | party | bag
     autoBattle: false,
     arenaId: "sakura",
     gymId: "gym1",
+    bossId: "charizard",
     towerFloor: 1,
     active: false,
     busy: false,
@@ -322,7 +372,8 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId);
-    const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : 1.0;
+    const bossBonus = petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar"].includes(petId) ? 1.22 : 1.0;
+    const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
     const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * deityMult * mult);
@@ -385,6 +436,13 @@
         const pid = allIds[Math.floor(Math.random() * allIds.length)];
         enemyTeam.push(buildFighter(pid, Math.max(1, baseLvl + Math.floor(fl / 2) - 1), eStage, mult, isBossFloor && i === 0));
       }
+    } else if (battle.mode === "boss") {
+      const boss = POKEMON_BOSSES.find((b) => b.id === battle.bossId) || POKEMON_BOSSES[0];
+      battle.arenaId = boss.arena;
+      const bossFighter = buildFighter(boss.id, Math.max(5, baseLvl + boss.levelOffset), boss.stage, boss.mult, false);
+      bossFighter.maxHp = Math.round(bossFighter.maxHp * 1.45);
+      bossFighter.hp = bossFighter.maxHp;
+      enemyTeam = [bossFighter];
     } else if (battle.mode === "gym") {
       const gym = GYMS.find((g) => g.id === battle.gymId) || GYMS[0];
       battle.arenaId = gym.arena;
@@ -412,7 +470,9 @@
       enemyTeam,
       enemyIdx: 0,
       logs: [
-        battle.mode === "tower"
+        battle.mode === "boss"
+          ? `👹 BOSS RAID! บอสโปเกมอน ${(POKEMON_BOSSES.find((b) => b.id === battle.bossId) || POKEMON_BOSSES[0]).name} ปรากฏตัว!! ชนะแล้วจับมาเล่นได้ทันที!`
+          : battle.mode === "tower"
           ? `🗼 Battle Tower ชั้นที่ ${battle.towerFloor}! ศัตรู ${enemyTeam.length} ตัวปรากฏตัว!`
           : battle.mode === "gym"
           ? `🏅 ท้าชิง ${(GYMS.find((g) => g.id === battle.gymId) || GYMS[0]).name}!`
@@ -728,6 +788,17 @@
           p.status = null;
         });
         battle.logs = [`🏆 ผ่านหอคอยชั้น ${fl}! ทีมฟื้น 25% HP · รับ +${dust} ✧${tokens ? ` · +${tokens} ✦` : ""}`, ...battle.logs].slice(0, 7);
+      } else if (battle.mode === "boss") {
+        const boss = POKEMON_BOSSES.find((b) => b.id === battle.bossId) || POKEMON_BOSSES[0];
+        const firstClear = !stats.defeatedBosses.includes(boss.id);
+        if (firstClear) stats.defeatedBosses.push(boss.id);
+        window.MyHavenPetRoom?.grantBattleExp?.(100);
+        window.MyHavenGacha?.earnArcadeReward?.(boss.tokens, boss.dust, `จับบอส ${boss.name}!`);
+        window.MyHavenPetRoom?.unlockBossPet?.(boss.id);
+        battle.logs = [
+          `👹🏆 พิชิตบอส ${boss.name} สำเร็จ! ${firstClear ? `จับ ${boss.name} เข้า Pet Room แล้ว!` : `รับรางวัล +${boss.dust} ✧ · +${boss.tokens} ✦`}`,
+          ...battle.logs
+        ].slice(0, 7);
       } else if (battle.mode === "gym") {
         const gym = GYMS.find((g) => g.id === battle.gymId) || GYMS[0];
         const firstBadge = !stats.badges.includes(gym.id);
@@ -971,6 +1042,7 @@
         <div class="pb-v2-topbar">
           <div class="pb-v2-modes" role="tablist">
             <button type="button" class="pb-mode-tab ${battle.mode === "quick" ? "is-active" : ""}" data-pb-mode="quick">⚔️ 3v3 Battle</button>
+            <button type="button" class="pb-mode-tab ${battle.mode === "boss" ? "is-active" : ""}" data-pb-mode="boss">👹 Boss Raid (${stats.defeatedBosses.length}/4)</button>
             <button type="button" class="pb-mode-tab ${battle.mode === "tower" ? "is-active" : ""}" data-pb-mode="tower">🗼 Tower (${stats.bestTowerFloor || 0}F)</button>
             <button type="button" class="pb-mode-tab ${battle.mode === "gym" ? "is-active" : ""}" data-pb-mode="gym">🏅 8 Gyms (${stats.badges.length}/8)</button>
           </div>
@@ -984,6 +1056,25 @@
             <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
           </div>
         </div>
+
+        <!-- 4 Pokémon Boss Raid Selector (only in Boss mode) -->
+        ${
+          battle.mode === "boss"
+            ? `<div class="pb-gym-case">
+                ${POKEMON_BOSSES.map((b) => {
+                  const captured = stats.defeatedBosses.includes(b.id);
+                  const active = battle.bossId === b.id;
+                  return `
+                    <button type="button" class="pb-gym-card ${active ? "is-active" : ""} ${captured ? "is-won" : ""}" data-pb-boss="${b.id}">
+                      <div style="width:52px;height:52px;">${window.MyHavenPetSvg?.renderPetSvg(b.id, "none", b.stage, false) || ""}</div>
+                      <strong>${escapeHtml(b.name)}</strong>
+                      <small>${captured ? "✅ จับมาเล่นแล้ว!" : `👹 ตีชนะรับตัวนี้! (+${b.dust}✧)`}</small>
+                    </button>
+                  `;
+                }).join("")}
+              </div>`
+            : ""
+        }
 
         <!-- 8 Gym Badges Case (only in Gym mode) -->
         ${
@@ -1189,6 +1280,12 @@
       b.addEventListener("click", () => {
         battle.consoleTab = b.dataset.pbCtab;
         renderPetBattle();
+      })
+    );
+    host.querySelectorAll("[data-pb-boss]").forEach((b) =>
+      b.addEventListener("click", () => {
+        battle.bossId = b.dataset.pbBoss;
+        startBattle("boss", false);
       })
     );
     host.querySelectorAll("[data-pb-gym]").forEach((b) =>

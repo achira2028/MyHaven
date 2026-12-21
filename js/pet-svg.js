@@ -121,6 +121,30 @@
       { stage: 3, name: "Volt Pikachu", title: "⚡ พิคาชูแสนโวลต์", reqLevel: 10 },
       { stage: 4, name: "Mega Volt Pikachu", title: "🧬 เมก้าพิคาชูหมื่นโวลต์", reqLevel: 15, isMega: true },
       { stage: 5, name: "Gigantamax Thunder Pikachu", title: "👑⚡ พิคาชูเทพอัสนีสูงสุด", reqLevel: 20, isSupreme: true }
+    ],
+    "charizard": [
+      { stage: 1, name: "Charizard", title: "🔥 บอสลิซาร์ดอน", reqLevel: 1 },
+      { stage: 2, name: "Blaze Charizard", title: "🔥 ลิซาร์ดอนเพลิงคลั่ง", reqLevel: 5 },
+      { stage: 3, name: "Inferno Charizard", title: "🔥 ลิซาร์ดอนอเวจี", reqLevel: 10 },
+      { stage: 4, name: "Mega Charizard X", title: "🧬 เมก้าลิซาร์ดอน X (เพลิงฟ้า)", reqLevel: 15, isMega: true }
+    ],
+    "gengar": [
+      { stage: 1, name: "Gengar", title: "👻 บอสเก็งการ์", reqLevel: 1 },
+      { stage: 2, name: "Shadow Gengar", title: "👻 เก็งการ์เงามืด", reqLevel: 5 },
+      { stage: 3, name: "Phantom Gengar", title: "👻 เก็งการ์จอมหลอน", reqLevel: 10 },
+      { stage: 4, name: "Mega Gengar", title: "🧬 เมก้าเก็งการ์ (ตาที่ 3)", reqLevel: 15, isMega: true }
+    ],
+    "mewtwo": [
+      { stage: 1, name: "Mewtwo", title: "🟣 บอสมิวทู", reqLevel: 1 },
+      { stage: 2, name: "Armored Mewtwo", title: "🟣 มิวทูเกราะจิต", reqLevel: 5 },
+      { stage: 3, name: "Awakened Mewtwo", title: "🟣 มิวทูพลังจิตตื่น", reqLevel: 10 },
+      { stage: 4, name: "Mega Mewtwo Y", title: "🧬 เมก้ามิวทู Y", reqLevel: 15, isMega: true }
+    ],
+    "rayquaza": [
+      { stage: 1, name: "Rayquaza", title: "🐉 บอสเร็คควอซา", reqLevel: 1 },
+      { stage: 2, name: "Sky Rayquaza", title: "🐉 เร็คควอซาจ้าวเวหา", reqLevel: 5 },
+      { stage: 3, name: "Emerald Rayquaza", title: "🐉 เร็คควอซามรกต", reqLevel: 10 },
+      { stage: 4, name: "Mega Rayquaza", title: "🧬 เมก้าเร็คควอซาเดลต้า", reqLevel: 15, isMega: true }
     ]
   };
 
@@ -1214,6 +1238,135 @@
     `;
   }
 
+  /* ==================== BOSS 1: CHARIZARD (MEGA = CHARIZARD X) ==================== */
+  function renderCharizard(accId, evoStage = 1) {
+    const isMega = evoStage >= 4;
+    const body = isMega ? "#1e293b" : "#f97316";
+    const stroke = isMega ? "#38bdf8" : "#9a3412";
+    const belly = isMega ? "#38bdf8" : "#fef08a";
+    const wingIn = isMega ? "#0284c7" : "#0d9488";
+    const flame = isMega ? "#38bdf8" : "#ef4444";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="98" r="84" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="12 6" opacity="0.9" />` : ""}
+        <g class="pet-mega-wings">
+          <g class="pet-wing-left"><path d="M68 118 C14 86, 4 38, 34 26 C52 44, 62 72, 72 102 Z" fill="${wingIn}" stroke="${body}" stroke-width="4" /></g>
+          <g class="pet-wing-right"><path d="M132 118 C186 86, 196 38, 166 26 C148 44, 138 72, 128 102 Z" fill="${wingIn}" stroke="${body}" stroke-width="4" /></g>
+        </g>
+        <!-- Blazing Flame Tail -->
+        <g class="pet-part-tail">
+          <path d="M134 150 C168 152, 182 128, 174 106" fill="none" stroke="${body}" stroke-width="10" stroke-linecap="round" />
+          <path d="M174 106 C164 90, 174 74, 182 86 C192 92, 186 112, 174 106 Z" fill="${flame}" />
+          <circle cx="176" cy="96" r="5" fill="#fef08a" />
+        </g>
+        <g class="pet-paw-left"><ellipse cx="76" cy="170" rx="15" ry="10" fill="${body}" stroke="${stroke}" stroke-width="2.5" /></g>
+        <g class="pet-paw-right"><ellipse cx="124" cy="170" rx="15" ry="10" fill="${body}" stroke="${stroke}" stroke-width="2.5" /></g>
+        <ellipse cx="100" cy="136" rx="44" ry="38" fill="${body}" stroke="${stroke}" stroke-width="2.8" />
+        <ellipse cx="100" cy="142" rx="28" ry="26" fill="${belly}" />
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><path d="M74 54 L62 24 L86 48 Z" fill="${body}" stroke="${stroke}" stroke-width="2.5" /></g>
+          <g class="pet-ear-right"><path d="M126 54 L138 24 L114 48 Z" fill="${body}" stroke="${stroke}" stroke-width="2.5" /></g>
+          <ellipse cx="100" cy="82" rx="40" ry="34" fill="${body}" stroke="${stroke}" stroke-width="2.8" />
+          ${isMega ? `<path d="M62 94 L46 86 M138 94 L154 86" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" />` : ""}
+          ${renderEyesAndMouth(80, 96, isMega ? "#ef4444" : "#0f172a", "#ffffff")}
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS 2: GENGAR (MEGA = 3RD-EYE GENGAR) ==================== */
+  function renderGengar(accId, evoStage = 1) {
+    const isMega = evoStage >= 4;
+    const body = isMega ? "#6b21a8" : "#581c87";
+    const stroke = isMega ? "#f472b6" : "#3b0764";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="104" r="84" fill="none" stroke="#f472b6" stroke-width="3.4" stroke-dasharray="10 6" opacity="0.9" />` : ""}
+        <g class="pet-paw-left"><ellipse cx="72" cy="168" rx="15" ry="11" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+        <g class="pet-paw-right"><ellipse cx="128" cy="168" rx="15" ry="11" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+        <!-- Spiky Shadow Body -->
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><polygon points="58,72 34,26 84,54" fill="${body}" stroke="${stroke}" stroke-width="2.8" /></g>
+          <g class="pet-ear-right"><polygon points="142,72 166,26 116,54" fill="${body}" stroke="${stroke}" stroke-width="2.8" /></g>
+          <polygon points="82,48 92,28 100,46 108,28 118,48" fill="${body}" stroke="${stroke}" stroke-width="2.4" />
+          <ellipse cx="100" cy="110" rx="58" ry="54" fill="${body}" stroke="${stroke}" stroke-width="3" />
+          ${isMega ? `<ellipse cx="100" cy="68" rx="11" ry="8" fill="#fde047" stroke="#f43f5e" stroke-width="2.2" /><circle cx="100" cy="68" r="3.5" fill="#18181b" />` : ""}
+          <!-- Glowing Crimson Eyes -->
+          <g class="pet-eyes-normal"><g class="pet-eye-blink">
+            <path d="M64 88 L92 98 L68 104 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" />
+            <path d="M136 88 L108 98 L132 104 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" />
+            <g class="pet-pupils"><circle cx="78" cy="96" r="2.6" fill="#ffffff" /><circle cx="122" cy="96" r="2.6" fill="#ffffff" /></g>
+          </g></g>
+          <g class="pet-eyes-happy"><path d="M66 96 Q78 86 90 96 M110 96 Q122 86 134 96" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" /></g>
+          <g class="pet-eyes-sleep"><path d="M68 96 Q78 102 88 96 M112 96 Q122 102 132 96" fill="none" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round" /></g>
+          <!-- Mischievous Wide White Grin -->
+          <path d="M66 118 Q100 144 134 118 Q100 128 66 118 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.4" />
+          <line x1="84" y1="122" x2="84" y2="132" stroke="#18181b" stroke-width="2" />
+          <line x1="100" y1="124" x2="100" y2="135" stroke="#18181b" stroke-width="2" />
+          <line x1="116" y1="122" x2="116" y2="132" stroke="#18181b" stroke-width="2" />
+          ${renderAccessorySvg(accId, 4)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS 3: MEWTWO (MEGA = MEWTWO Y) ==================== */
+  function renderMewtwo(accId, evoStage = 1) {
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="94" r="84" fill="none" stroke="#c084fc" stroke-width="3.4" stroke-dasharray="14 6" opacity="0.92" />` : ""}
+        <g class="pet-orbit-stars"><circle cx="28" cy="76" r="10" fill="#a855f7" opacity="0.7" /><circle cx="172" cy="76" r="10" fill="#c084fc" opacity="0.7" /></g>
+        <!-- Thick Purple Psychic Tail -->
+        <g class="pet-part-tail">
+          <path d="M124 148 C168 156, 188 118, 168 92 C158 80, 146 94, 152 108 C158 122, 148 136, 126 138 Z" fill="#9333ea" stroke="#581c87" stroke-width="2.8" />
+        </g>
+        <g class="pet-paw-left"><ellipse cx="82" cy="168" rx="12" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="118" cy="168" rx="12" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.4" /></g>
+        <ellipse cx="100" cy="136" rx="34" ry="36" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.8" />
+        <ellipse cx="100" cy="144" rx="22" ry="22" fill="#a855f7" opacity="0.88" />
+        <g class="pet-part-head">
+          ${isMega ? `<path d="M100 44 C138 14, 178 24, 166 56 C150 42, 126 42, 100 54 Z" fill="#a855f7" stroke="#581c87" stroke-width="2.4" />` : ""}
+          <g class="pet-ear-left"><polygon points="74,56 64,26 88,48" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.6" /></g>
+          <g class="pet-ear-right"><polygon points="126,56 136,26 112,48" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.6" /></g>
+          <ellipse cx="100" cy="78" rx="36" ry="32" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.8" />
+          ${renderEyesAndMouth(78, 94, "#7e22ce", "#fde047")}
+          ${renderAccessorySvg(accId, -4)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== BOSS 4: RAYQUAZA (MEGA = DELTA RAYQUAZA) ==================== */
+  function renderRayquaza(accId, evoStage = 1) {
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="98" r="86" fill="none" stroke="#fde047" stroke-width="3.6" stroke-dasharray="16 6" opacity="0.94" />
+          <path class="pet-orbit-stars" d="M18 110 Q100 18 182 110" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" opacity="0.88" />` : ""}
+        <!-- Serpentine Emerald Dragon Body -->
+        <path d="M46 164 C24 128, 56 106, 98 118 C144 132, 174 108, 158 78" fill="none" stroke="#10b981" stroke-width="30" stroke-linecap="round" />
+        <path d="M46 164 C24 128, 56 106, 98 118 C144 132, 174 108, 158 78" fill="none" stroke="#065f46" stroke-width="34" stroke-linecap="round" opacity="0.28" />
+        <!-- Iconic Golden Ring Markings -->
+        <ellipse cx="52" cy="144" rx="8" ry="12" fill="none" stroke="#fde047" stroke-width="3.2" />
+        <ellipse cx="102" cy="120" rx="10" ry="8" fill="none" stroke="#fde047" stroke-width="3.2" />
+        <ellipse cx="152" cy="102" rx="8" ry="12" fill="none" stroke="#fde047" stroke-width="3.2" />
+        <!-- Red-Edged Sky Fins -->
+        <polygon points="34,114 14,98 42,102" fill="#10b981" stroke="#ef4444" stroke-width="2.2" />
+        <polygon points="166,112 188,96 160,100" fill="#10b981" stroke="#ef4444" stroke-width="2.2" />
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><path d="M70 58 L38 26 L84 48 Z" fill="#10b981" stroke="#ef4444" stroke-width="2.4" /></g>
+          <g class="pet-ear-right"><path d="M130 58 L162 26 L116 48 Z" fill="#10b981" stroke="#ef4444" stroke-width="2.4" /></g>
+          <ellipse cx="100" cy="74" rx="42" ry="30" fill="#10b981" stroke="#065f46" stroke-width="3" />
+          <path d="M72 86 Q100 96 128 86" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+          ${renderEyesAndMouth(70, 86, "#fde047", "#0f172a")}
+          ${renderAccessorySvg(accId, -8)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -1233,6 +1386,10 @@
     else if (petId === "abyssal-fenrir") svg = renderAbyssalFenrir(accId, s);
     else if (petId === "astral-leviathan") svg = renderAstralLeviathan(accId, s);
     else if (petId === "pikachu") svg = renderPikachu(accId, s);
+    else if (petId === "charizard") svg = renderCharizard(accId, s);
+    else if (petId === "gengar") svg = renderGengar(accId, s);
+    else if (petId === "mewtwo") svg = renderMewtwo(accId, s);
+    else if (petId === "rayquaza") svg = renderRayquaza(accId, s);
     else svg = renderMochiCat(accId, s);
 
     if (isShiny) {
