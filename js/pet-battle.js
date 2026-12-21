@@ -980,7 +980,7 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      if (atkF.petId === "god-emperor-doom" || atkF.petId === "doctor-doom") {
+      if (atkF.petId === "god-emperor-doom" && (atkF.transformed || atkF.evoStage >= 2)) {
         spawnDoomSignatureVfx(defSide, Boolean(move.isUlt));
       } else {
         spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
