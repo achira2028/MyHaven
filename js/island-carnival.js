@@ -137,7 +137,7 @@
   }
 
   let state = loadState();
-  let activeSubtab = "fishing"; // fishing | wheel | claw | scratch
+  let activeSubtab = "insaniquarium"; // insaniquarium | fishing | wheel | claw | scratch
   let selectedSpotId = "sakura";
 
   // Fishing transient
@@ -1006,7 +1006,9 @@
     const plushUnique = Object.keys(state.plushiesOwned).length;
 
     const bodyHtml =
-      activeSubtab === "wheel"
+      activeSubtab === "insaniquarium"
+        ? `<div id="island-insaniquarium-root"></div>`
+        : activeSubtab === "wheel"
         ? renderWheelSubtab()
         : activeSubtab === "claw"
         ? renderClawSubtab()
@@ -1033,6 +1035,7 @@
         </div>
 
         <div class="ic-nav-pills" role="tablist">
+          <button type="button" class="ic-nav-tab ${activeSubtab === "insaniquarium" ? "is-active" : ""}" data-ic-tab="insaniquarium">🐠 Insaniquarium (เลี้ยงปลา)</button>
           <button type="button" class="ic-nav-tab ${activeSubtab === "fishing" ? "is-active" : ""}" data-ic-tab="fishing">🎣 ตกปลา &amp; ตู้ปลา</button>
           <button type="button" class="ic-nav-tab ${activeSubtab === "wheel" ? "is-active" : ""}" data-ic-tab="wheel">🎡 วงล้อแจ็กพอต${freeWheelReady ? ` <span class="ic-free-dot">ฟรี!</span>` : ""}</button>
           <button type="button" class="ic-nav-tab ${activeSubtab === "claw" ? "is-active" : ""}" data-ic-tab="claw">🕹️ ตู้คีบตุ๊กตา</button>
@@ -1057,6 +1060,11 @@
         renderIslandView();
       })
     );
+
+    if (activeSubtab === "insaniquarium") {
+      window.MyHavenInsaniquarium?.render?.();
+      return;
+    }
 
     // Fishing bindings
     root.querySelectorAll("[data-ic-spot]").forEach((b) =>

@@ -15411,3 +15411,141 @@ body.is-pin-locked {
   from { opacity: 0.35; transform: rotate(var(--deg)) translateY(-132px) scale(0.85); }
   to { opacity: 1; transform: rotate(var(--deg)) translateY(-132px) scale(1.15); }
 }
+
+/* ==================== INSANIQUARIUM LIVE TANK ==================== */
+.inq-shop-bar,
+.inq-helpers-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.inq-helpers-bar {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.inq-tank-box {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 45%, #1e3a8a 82%, #172554 100%);
+  border: 3px solid rgba(56, 189, 248, 0.7);
+  box-shadow: inset 0 0 50px rgba(2, 132, 199, 0.55), 0 14px 32px rgba(15, 23, 42, 0.28);
+}
+
+.inq-tank-box.is-alien-alert {
+  border-color: #ef4444;
+  box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.45), 0 0 28px rgba(239, 68, 68, 0.55);
+}
+
+.inq-entities-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.inq-entity {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+
+.inq-fish {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.32));
+}
+
+.inq-king-crown {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+}
+
+.inq-pellet {
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.inq-coin {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 1.75rem;
+  filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.85));
+  transition: transform 0.12s ease;
+}
+
+.inq-coin:hover {
+  transform: translate(-50%, -50%) scale(1.28);
+}
+
+.inq-coin.is-diamond {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
+}
+
+.inq-helper {
+  font-size: 2rem;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.inq-mermaid {
+  font-size: 2.35rem;
+  animation: icBob 2.2s ease-in-out infinite;
+}
+
+.inq-alien {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.inq-alien-ico {
+  font-size: 3.4rem;
+  filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.9));
+  transition: transform 0.08s ease;
+}
+
+.inq-alien.is-hit .inq-alien-ico {
+  transform: scale(1.25);
+  filter: brightness(2) drop-shadow(0 0 24px #ffffff);
+}
+
+.inq-alien-hp {
+  width: 68px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+
+.inq-alien-hp span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.inq-float {
+  pointer-events: none;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
