@@ -317,6 +317,9 @@
     "apex-wanda": [
       { stage: 1, name: "Scarlet Witch", title: "🔮 ร่าง 1: แม่มดพลังเคออสสีแดง", reqLevel: 1, isMega: true },
       { stage: 2, name: "Chaos Nexus Scarlet Witch", title: "👑🔮❤️ ร่าง 2: สการ์เล็ตวิทช์เจ้าแห่งความจริง (APEX!)", reqLevel: 12, isSupreme: true }
+    ],
+    "iron-man-infinity": [
+      { stage: 1, name: "Iron Man Mark LXXXV (Infinity)", title: "👑🔴⚡ ADMIN EXCLUSIVE · แกร่งที่สุดในจักรวาล!", reqLevel: 1, isSupreme: true }
     ]
   };
 
@@ -2718,10 +2721,67 @@
     `;
   }
 
+  /* ==================== ADMIN-ONLY SUPREME: IRON MAN MARK LXXXV INFINITY (ULTRA-DETAIL) ==================== */
+  function renderIronManInfinity(accId) {
+    return `
+      <svg class="pet-live-svg evo-form-5 is-im85-supreme" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="im85Glow"><stop offset="0%" stop-color="#38bdf8"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+          <linearGradient id="im85Red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="50%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+          <linearGradient id="im85Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+        </defs>
+        <!-- Stark Hologram JARVIS HUD Rings -->
+        <circle cx="100" cy="100" r="94" fill="url(#im85Glow)" opacity="0.26" />
+        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="91" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="20 8 6 8" opacity="0.92" />
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#facc15" stroke-width="1.8" stroke-dasharray="10 10" opacity="0.78" />
+        <!-- Articulated Nanotech Wing Thrusters & Plasma Jets -->
+        <g class="pet-mega-wings">
+          <path d="M62 114 L6 38 L22 76 L8 96 L48 128 Z" fill="url(#im85Red)" stroke="url(#im85Gold)" stroke-width="2.4" />
+          <path d="M138 114 L194 38 L178 76 L192 96 L152 128 Z" fill="url(#im85Red)" stroke="url(#im85Gold)" stroke-width="2.4" />
+          <path d="M18 62 L54 106 M182 62 L146 106" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <!-- 6 Orbiting Infinity Stones Halo -->
+        <g class="pet-orbit-stars">
+          <circle cx="24" cy="64" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.2" />
+          <circle cx="176" cy="64" r="5" fill="#3b82f6" stroke="#fff" stroke-width="1.2" />
+          <circle cx="18" cy="112" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.2" />
+          <circle cx="182" cy="112" r="5" fill="#f97316" stroke="#fff" stroke-width="1.2" />
+          <circle cx="34" cy="154" r="5" fill="#22c55e" stroke="#fff" stroke-width="1.2" />
+          <circle cx="166" cy="154" r="5" fill="#fde047" stroke="#fff" stroke-width="1.2" />
+        </g>
+        <!-- Boot Thruster Flames -->
+        <polygon points="78,172 86,194 94,172" fill="#38bdf8" opacity="0.9" />
+        <polygon points="106,172 114,194 122,172" fill="#38bdf8" opacity="0.9" />
+        <!-- Sculpted Mark 85 Crimson & Gold Armor Torso -->
+        <path d="M60 112 Q100 102 140 112 L144 170 Q100 178 56 170 Z" fill="url(#im85Red)" stroke="#450a0a" stroke-width="2.4" />
+        <path d="M74 114 L126 114 L118 164 L82 164 Z" fill="url(#im85Gold)" stroke="#78350f" stroke-width="1.6" />
+        <path d="M80 118 L120 118 L114 146 L86 146 Z" fill="url(#im85Red)" />
+        <!-- Glowing Triangular Nano Arc Reactor -->
+        <polygon points="100,141 88,123 112,123" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.6" />
+        <polygon points="100,136 93,126 107,126" fill="#ffffff" />
+        <!-- Twin Palm Repulsor Glows -->
+        <circle cx="48" cy="146" r="10" fill="#38bdf8" opacity="0.85" /><circle cx="48" cy="146" r="5" fill="#ffffff" />
+        <circle cx="152" cy="146" r="10" fill="#38bdf8" opacity="0.85" /><circle cx="152" cy="146" r="5" fill="#ffffff" />
+        <!-- Sculpted Mark 85 Helmet & Gold Faceplate -->
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="80" rx="36" ry="34" fill="url(#im85Red)" stroke="#450a0a" stroke-width="2.6" />
+          <path d="M74 62 L100 54 L126 62 L122 102 Q100 112 78 102 Z" fill="url(#im85Gold)" stroke="#78350f" stroke-width="1.8" />
+          <path d="M88 56 L100 66 L112 56" fill="url(#im85Red)" />
+          <!-- Blazing Cyan-White Slit Eyes -->
+          <path d="M76 78 L95 82 L80 86 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4" />
+          <path d="M124 78 L105 82 L120 86 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4" />
+          <path d="M86 98 L114 98" stroke="#78350f" stroke-width="2.4" stroke-linecap="round" />
+          ${renderAccessorySvg(accId, -14)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (petId === "apex-cap") svg = renderApexCap(accId, s);
+    if (petId === "iron-man-infinity") svg = renderIronManInfinity(accId);
+    else if (petId === "apex-cap") svg = renderApexCap(accId, s);
     else if (petId === "apex-thor") svg = renderApexThor(accId, s);
     else if (petId === "apex-wanda") svg = renderApexWanda(accId, s);
     else if (petId === "cosmic-spider-man") svg = renderCosmicSpiderMan(accId, s);
@@ -2765,7 +2825,7 @@
     const evoFx = buildEvoStageOverlay(s, petId);
     svg = svg.replace(/(<svg[^>]*>)/, `$1${evoFx.back}<g transform="${evoFx.scale}">`).replace(/<\/svg>/, `</g>${evoFx.front}</svg>`);
 
-    if (isShiny && !["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(petId)) {
+    if (isShiny && !["iron-man-infinity", "god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(petId)) {
       svg = svg.replace('class="pet-live-svg ', 'class="pet-live-svg is-shiny-pet ');
     }
     return svg;

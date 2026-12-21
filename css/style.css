@@ -18109,6 +18109,123 @@ html[data-site-theme="sakura"] body {
   50% { transform: translateY(-7px); }
 }
 
+/* ==================== IRON MAN MARK 85 INFINITY (ADMIN EXCLUSIVE) 4 UNIQUE VFX ==================== */
+.is-im85-supreme {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 32px rgba(245, 158, 11, 0.45));
+}
+
+.pb-im85-vfx {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pb-im-laser {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff, #38bdf8, #fde047, #ffffff);
+  box-shadow: 0 0 26px #38bdf8, 0 0 50px #facc15;
+  animation: pbFlashFade 0.65s ease-out forwards;
+}
+.pb-im-laser.is-l1 { top: 44%; transform: rotate(-6deg); }
+.pb-im-laser.is-l2 { top: 56%; transform: rotate(6deg); animation-delay: 0.08s; }
+
+.pb-im-ring {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 5px solid #38bdf8;
+  box-shadow: 0 0 30px #38bdf8;
+  animation: pbAscRing 0.65s ease-out forwards;
+}
+
+.pb-im-mis {
+  position: absolute;
+  font-size: 2rem;
+  animation: pbMeteorDrop 0.62s ease-out forwards;
+}
+.pb-im-mis.m1 { left: 54%; top: 18%; }
+.pb-im-mis.m2 { left: 66%; top: 12%; animation-delay: 0.07s; }
+.pb-im-mis.m3 { left: 76%; top: 22%; animation-delay: 0.14s; }
+.pb-im-mis.m4 { left: 62%; top: 44%; animation-delay: 0.18s; }
+.pb-im-mis.m5 { left: 72%; top: 48%; animation-delay: 0.22s; }
+.pb-im-mis.m6 { left: 68%; top: 34%; animation-delay: 0.26s; }
+
+.pb-im-hud-ring {
+  position: absolute;
+  top: 52%;
+  left: 28%;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px dashed #38bdf8;
+  box-shadow: 0 0 28px #38bdf8, inset 0 0 28px rgba(56, 189, 248, 0.35);
+  animation: pbDoomSigilSpin 0.85s ease-out forwards;
+}
+
+.pb-im-hud-txt {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1.5px solid #38bdf8;
+  color: #7dd3fc;
+  font-size: 0.9rem;
+  font-weight: 900;
+  white-space: nowrap;
+  animation: pbDoomBannerPop 0.85s ease-out forwards;
+}
+
+.pb-im-snap-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff 10%, rgba(254, 240, 138, 0.92) 40%, rgba(239, 68, 68, 0.55) 75%, transparent);
+  animation: pbFlashFade 1.15s ease-out forwards;
+}
+
+.pb-im-stones {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 10px;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 14px #fff);
+  animation: pbDoomBannerPop 1.15s ease-out forwards;
+}
+
+.pb-im-snap-banner {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #991b1b, #ca8a04, #0284c7);
+  border: 2.5px solid #fef08a;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 42px rgba(250, 204, 21, 0.95);
+  white-space: nowrap;
+  animation: pbDoomBannerPop 1.2s ease-out forwards;
+}
+
 .hh-doom-center-glow {
   position: absolute;
   inset: 6%;

@@ -659,6 +659,22 @@
       isDeity: true,
       passive: "👑🔮❤️ APEX (+85% ทุกสเตตัส · แปลงร่าง Chaos Nexus กลางศึก!)",
       lines: ["No more enemies... 🔮❤️", "พลัง Chaos Magic จะบิดเบือนความจริงทั้งสนาม!"]
+    },
+    {
+      id: "iron-man-infinity",
+      name: "Iron Man Mark LXXXV (ADMIN)",
+      icon: "🔴",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      adminOnly: true,
+      isDeity: true,
+      passive: "👑🔴⚡ ADMIN EXCLUSIVE · แกร่งที่สุดในเกม (+120% ทุกสเตตัส · 4 เอฟเฟกต์สกิลไม่ซ้ำ!)",
+      lines: [
+        "I am Iron Man... Mark LXXXV Infinity พร้อมปฏิบัติการ! 🔴⚡",
+        "JARVIS เปิดระบบ Nanotech Wing Thrusters เต็มกำลัง 500%!",
+        "มณีอินฟินิตี้ครบ 6 เม็ด — ไม่มีใครในเกมนี้ต้านทานได้!"
+      ]
     }
   ];
 

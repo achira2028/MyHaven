@@ -522,6 +522,16 @@
         { id: "darkhold", name: "Chaos Nexus Regen", icon: "✨", healPct: 0.68, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "ฟื้นฟูเคออส ฮีล 68% + บัฟคู่!" },
         { id: "ult", name: "House of M: Chaos Erasure", icon: "💥", power: 3.65, status: "burn", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย APEX: ลบความจริงด้วย Chaos Magic!!" }
       ]
+    },
+    "iron-man-infinity": {
+      typeKey: "cyber",
+      type: "👑🔴 ADMIN INFINITY",
+      moves: [
+        { id: "im_repulsor", name: "Twin Nano Repulsor", icon: "🔵", power: 1.5, critBonus: 0.35, spGain: 45, vfx: "beam", desc: "ลำแสงรีพัลเซอร์คู่ (+45 SP · CRIT สูงสุด!)" },
+        { id: "im_missiles", name: "Mark 85 Missile Swarm", icon: "🚀", power: 1.98, status: "burn", statusChance: 0.75, spGain: 35, vfx: "meteor", desc: "มิสไซล์นาโน 6 ลูกถล่มเป้า (75% 🔥Burn)" },
+        { id: "im_overclock", name: "JARVIS Nano-Overclock", icon: "🛡️", healPct: 0.75, buffAtk: true, buffDef: true, spGain: 35, vfx: "heal", desc: "ฮีล 75% + เกราะนาโน + บัฟ ATK/DEF!" },
+        { id: "im_snap", name: "I AM IRON MAN (Infinity Snap)", icon: "🫰", power: 4.2, status: "stun", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุดในเกม: ดีดนิ้ว 6 มณีอินฟินิตี้!!" }
+      ]
     }
   };
 
@@ -684,7 +694,7 @@
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
     const APEX_IDS = ["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"];
-    const bossBonus = APEX_IDS.includes(petId) ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
+    const bossBonus = petId === "iron-man-infinity" ? 2.2 : APEX_IDS.includes(petId) ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
@@ -822,6 +832,33 @@
 
   function getActiveEnemy() {
     return battle.enemyTeam[battle.enemyIdx];
+  }
+
+  function spawnIronManUniqueVfx(moveId, targetSide) {
+    const stage = document.getElementById("pb-arena-stage");
+    if (!stage) return;
+    stage.classList.remove("is-pb-shake", "is-pb-shake-hard");
+    void stage.offsetWidth;
+    stage.classList.add("is-pb-shake-hard");
+    setTimeout(() => stage.classList.remove("is-pb-shake-hard"), 650);
+
+    const el = document.createElement("div");
+    el.className = `pb-im85-vfx is-${moveId} target-${targetSide}`;
+    if (moveId === "im_repulsor") {
+      el.innerHTML = `<div class="pb-im-laser is-l1"></div><div class="pb-im-laser is-l2"></div><div class="pb-im-ring"></div>`;
+    } else if (moveId === "im_missiles") {
+      el.innerHTML = `<span class="pb-im-mis m1">🚀</span><span class="pb-im-mis m2">🚀</span><span class="pb-im-mis m3">🚀</span><span class="pb-im-mis m4">💥</span><span class="pb-im-mis m5">🔥</span><span class="pb-im-mis m6">💥</span>`;
+    } else if (moveId === "im_overclock") {
+      el.innerHTML = `<div class="pb-im-hud-ring"></div><div class="pb-im-hud-txt">🤖 JARVIS: NANO-OVERCLOCK 500%</div>`;
+    } else {
+      el.innerHTML = `
+        <div class="pb-im-snap-flash"></div>
+        <div class="pb-im-stones"><span>🟣</span><span>🔵</span><span>🔴</span><span>🟠</span><span>🟢</span><span>🟡</span></div>
+        <div class="pb-im-snap-banner">🫰⚡ I AM IRON MAN!!</div>
+      `;
+    }
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), moveId === "im_snap" ? 1300 : 900);
   }
 
   function spawnDoomSignatureVfx(targetSide, isUlt = false) {
@@ -1021,7 +1058,9 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      if (["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(atkF.petId) && (atkF.transformed || atkF.evoStage >= 2)) {
+      if (atkF.petId === "iron-man-infinity") {
+        spawnIronManUniqueVfx(move.id, defSide);
+      } else if (["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(atkF.petId) && (atkF.transformed || atkF.evoStage >= 2)) {
         spawnDoomSignatureVfx(defSide, Boolean(move.isUlt));
       } else {
         spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
