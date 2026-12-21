@@ -15,19 +15,22 @@
       { stage: 1, name: "Mochikit", title: "ลูกแมวโมจิ", reqLevel: 1 },
       { stage: 2, name: "Mochineko", title: "แมวโมจิประกายดาว", reqLevel: 5 },
       { stage: 3, name: "Luna Mochi", title: "แมวจันทรา", reqLevel: 10 },
-      { stage: 4, name: "Mega Seraph Mochi", title: "🧬 เมก้าเทพธิดาแสงจันทร์", reqLevel: 15, isMega: true }
+      { stage: 4, name: "Mega Seraph Mochi", title: "🧬 เมก้าเทพธิดาแสงจันทร์", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Archangel Mochi", title: "🌌 ร่างลับ: อัครเทวทูต 6 ปีก", reqLevel: 20, isSecret: true }
     ],
     "boba-shiba": [
       { stage: 1, name: "Bobapup", title: "ลูกชิบะไข่มุก", reqLevel: 1 },
       { stage: 2, name: "Bobashiba", title: "อัศวินชิบะชานม", reqLevel: 5 },
       { stage: 3, name: "King Boba", title: "ราชาชิบะทองคำ", reqLevel: 10 },
-      { stage: 4, name: "Mega Shogun Boba", title: "🧬 เมก้าโชกุนซามูไร", reqLevel: 15, isMega: true }
+      { stage: 4, name: "Mega Shogun Boba", title: "🧬 เมก้าโชกุนซามูไร", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Oni Shogun Boba", title: "🌌 ร่างลับ: โชกุนอสูรเพลิง", reqLevel: 20, isSecret: true }
     ],
     "star-fox": [
       { stage: 1, name: "Kitstar", title: "ลูกจิ้งจอกดาว", reqLevel: 1 },
       { stage: 2, name: "Astral Fox", title: "จิ้งจอกสามหางดารา", reqLevel: 5 },
       { stage: 3, name: "Kitsune Nova", title: "จิ้งจอกห้าหางโนวา", reqLevel: 10 },
-      { stage: 4, name: "Mega Cyber Kitsune", title: "🧬 เมก้าไซเบอร์นีออน", reqLevel: 15, isMega: true }
+      { stage: 4, name: "Mega Cyber Kitsune", title: "🧬 เมก้าไซเบอร์นีออน", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Nine-Tail Cyber Goddess", title: "🌌 ร่างลับ: จิ้งจอก 9 หางไซเบอร์", reqLevel: 20, isSecret: true }
     ],
     "cosmic-slime": [
       { stage: 1, name: "Droplime", title: "สไลม์น้อยอวกาศ", reqLevel: 1 },
@@ -39,7 +42,8 @@
       { stage: 1, name: "Drakid", title: "ลูกมังกรฟ้า", reqLevel: 1 },
       { stage: 2, name: "Sky Drake", title: "มังกรเวหา", reqLevel: 5 },
       { stage: 3, name: "Azure Wyvern", title: "ไวเวิร์นคราม", reqLevel: 10 },
-      { stage: 4, name: "Mega Solar Dragon", title: "🧬 เมก้ามังกรสุริยัน", reqLevel: 15, isMega: true }
+      { stage: 4, name: "Mega Solar Dragon", title: "🧬 เมก้ามังกรสุริยัน", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Eternal Eclipse Dragon", title: "🌌 ร่างลับ: มังกรสุริยุปราคาอมตะ", reqLevel: 20, isSecret: true }
     ],
     "frost-penguin": [
       { stage: 1, name: "Pebblet", title: "ลูกเพนกวินหิมะ", reqLevel: 1 },
@@ -206,10 +210,27 @@
     const isEvo2 = evoStage >= 2;
     const isEvo3 = evoStage >= 3;
     const isMega = evoStage >= 4;
+    const isSecret = evoStage >= 5;
     return `
       <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         ${
-          isMega
+          isSecret
+            ? `<!-- Secret Archangel 6-Wing Seraphim & Divine Sun-Moon Ring -->
+               <circle class="pet-mega-aura-ring" cx="100" cy="96" r="88" fill="none" stroke="#fde047" stroke-width="3.2" stroke-dasharray="14 6 4 6" opacity="0.92" />
+               <g class="pet-mega-wings">
+                 <g class="pet-wing-left">
+                   <path d="M62 110 C10 72, -2 24, 24 12 C48 8, 64 52, 70 86 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="2.4" />
+                   <path d="M62 126 C12 98, 0 58, 22 44 C42 38, 60 72, 68 100 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.2" />
+                   <path d="M58 142 C20 132, 6 116, 20 102 C36 96, 50 116, 58 142 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" />
+                 </g>
+                 <g class="pet-wing-right">
+                   <path d="M138 110 C190 72, 202 24, 176 12 C152 8, 136 52, 130 86 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="2.4" />
+                   <path d="M138 126 C188 98, 200 58, 178 44 C158 38, 140 72, 132 100 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.2" />
+                   <path d="M142 142 C180 132, 194 116, 180 102 C164 96, 150 116, 142 142 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" />
+                 </g>
+               </g>
+               <path class="pet-orbit-stars" d="M14 146 Q100 192 186 146" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" opacity="0.88" />`
+            : isMega
             ? `<!-- Mega Seraph Sacred Back Halo & Double Feathered Angel Wings -->
                <circle class="pet-mega-aura-ring" cx="100" cy="96" r="78" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.75" />
                <g class="pet-mega-wings">
@@ -293,10 +314,25 @@
     const isEvo2 = evoStage >= 2;
     const isEvo3 = evoStage >= 3;
     const isMega = evoStage >= 4;
+    const isSecret = evoStage >= 5;
     return `
       <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         ${
-          isMega
+          isSecret
+            ? `<!-- Secret Oni Demon Shogun Aura, Dual Lightning Katanas & 3 Spirit Orbs -->
+               <circle class="pet-mega-aura-ring" cx="100" cy="96" r="86" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-dasharray="16 8" opacity="0.9" />
+               <g class="pet-orbit-stars">
+                 <circle cx="22" cy="52" r="10" fill="#18181b" stroke="#ef4444" stroke-width="2.5" /><text x="16" y="56" font-size="11" fill="#fde047">鬼</text>
+                 <circle cx="178" cy="52" r="10" fill="#18181b" stroke="#ef4444" stroke-width="2.5" /><text x="172" y="56" font-size="11" fill="#fde047">鬼</text>
+                 <circle cx="100" cy="14" r="10" fill="#7f1d1d" stroke="#fde047" stroke-width="2.5" /><text x="94" y="18" font-size="11" fill="#fde047">🔥</text>
+               </g>
+               <g class="pet-mega-wings">
+                 <line x1="16" y1="22" x2="184" y2="174" stroke="#18181b" stroke-width="10" stroke-linecap="round" />
+                 <line x1="16" y1="22" x2="184" y2="174" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+                 <line x1="184" y1="22" x2="16" y2="174" stroke="#18181b" stroke-width="10" stroke-linecap="round" />
+                 <line x1="184" y1="22" x2="16" y2="174" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+               </g>`
+            : isMega
             ? `<!-- Mega Shogun Crossed Glowing Katanas & Flame Aura -->
                <g class="pet-mega-wings">
                  <line x1="26" y1="32" x2="174" y2="164" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
@@ -386,10 +422,20 @@
     const isEvo2 = evoStage >= 2;
     const isEvo3 = evoStage >= 3;
     const isMega = evoStage >= 4;
+    const isSecret = evoStage >= 5;
     return `
       <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         ${
-          isMega
+          isSecret
+            ? `<!-- Secret Nine-Tailed Cyber Goddess Matrix Halo + Extra Fan Tails -->
+               <polygon class="pet-mega-aura-ring" points="100,6 182,52 182,148 100,194 18,148 18,52" fill="none" stroke="#e879f9" stroke-width="3.4" stroke-dasharray="12 5" opacity="0.92" />
+               <g class="pet-part-tail">
+                 <path d="M100 124 C74 44, 52 20, 74 36 C88 46, 94 84, 100 124 Z" fill="#fde047" stroke="#e879f9" stroke-width="2.2" />
+                 <path d="M100 124 C126 44, 148 20, 126 36 C112 46, 106 84, 100 124 Z" fill="#22d3ee" stroke="#fde047" stroke-width="2.2" />
+                 <path d="M100 128 C162 46, 198 54, 178 78 C160 98, 130 114, 100 128 Z" fill="#f43f5e" stroke="#22d3ee" stroke-width="2.2" />
+                 <path d="M100 128 C38 46, 2 54, 22 78 C40 98, 70 114, 100 128 Z" fill="#a855f7" stroke="#fde047" stroke-width="2.2" />
+               </g>`
+            : isMega
             ? `<!-- Mega Cyber Hex-Ring & Neon Plasma Halo -->
                <polygon class="pet-mega-aura-ring" points="100,12 174,56 174,144 100,188 26,144 26,56" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 6" opacity="0.82" />`
             : isEvo3
@@ -534,12 +580,21 @@
     const isEvo2 = evoStage >= 2;
     const isEvo3 = evoStage >= 3;
     const isMega = evoStage >= 4;
-    const bodyFill = isMega ? "#f59e0b" : "#38bdf8";
-    const stroke = isMega ? "#b45309" : "#0369a1";
-    const belly = isMega ? "#fef9c3" : "#e0f2fe";
+    const isSecret = evoStage >= 5;
+    const bodyFill = isSecret ? "#1e1b4b" : isMega ? "#f59e0b" : "#38bdf8";
+    const stroke = isSecret ? "#fbbf24" : isMega ? "#b45309" : "#0369a1";
+    const belly = isSecret ? "#fde047" : isMega ? "#fef9c3" : "#e0f2fe";
     return `
       <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="96" r="78" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 6" opacity="0.82" />` : ""}
+        ${
+          isSecret
+            ? `<!-- Secret Eternal Eclipse Dragon: Black Sun Corona behind! -->
+               <circle cx="100" cy="86" r="76" fill="#09090b" stroke="#fbbf24" stroke-width="5" opacity="0.88" />
+               <circle class="pet-mega-aura-ring" cx="100" cy="86" r="85" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-dasharray="14 6" opacity="0.95" />`
+            : isMega
+            ? `<circle class="pet-mega-aura-ring" cx="100" cy="96" r="78" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 6" opacity="0.82" />`
+            : ""
+        }
         <!-- Dragon Wings (grow bigger each Evo!) -->
         <g class="pet-mega-wings">
           <g class="pet-wing-left">
@@ -820,7 +875,7 @@
   }
 
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
-    const s = Math.max(1, Math.min(4, Number(evoStage) || 1));
+    const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
     if (petId === "boba-shiba") svg = renderBobaShiba(accId, s);
     else if (petId === "star-fox") svg = renderStarFox(accId, s);

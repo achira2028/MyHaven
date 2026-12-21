@@ -349,8 +349,10 @@
   }
 
   function getPetEvoStage(petId = state.activePetId) {
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
+    const maxStage = Math.max(4, line.length || 4);
     const raw = Number(state.petEvoStages?.[petId]) || 1;
-    return Math.max(1, Math.min(4, raw));
+    return Math.max(1, Math.min(maxStage, raw));
   }
 
   function getEvoInfo(petId = state.activePetId) {
@@ -363,21 +365,26 @@
     const curStage = getPetEvoStage(petId);
     const curForm = line[curStage - 1] || line[0];
     const nextForm = line[curStage] || null;
-    const stoneCost = curStage === 1 ? 80 : curStage === 2 ? 150 : 250;
+    const stoneCost = curStage === 1 ? 80 : curStage === 2 ? 150 : curStage === 3 ? 250 : 350;
     const isNextMega = Boolean(nextForm && nextForm.isMega);
+    const isNextSecret = Boolean(nextForm && nextForm.isSecret);
     const readyByLevel = Boolean(nextForm && state.level >= nextForm.reqLevel);
-    return { line, curStage, curForm, nextForm, stoneCost, isNextMega, readyByLevel };
+    return { line, curStage, maxStage: line.length, curForm, nextForm, stoneCost, isNextMega, isNextSecret, readyByLevel };
   }
 
   function triggerEvolution(useStone = false) {
     if (evolvingNow || state.mode !== "pet") return;
     const info = getEvoInfo(state.activePetId);
     if (!info.nextForm) {
-      toast("🧬 น้องอยู่ในร่างเมก้า (MEGA MAX) สูงสุดแล้ว!", "info");
+      toast("🌌 น้องอยู่ในร่างสูงสุดแล้ว!", "info");
       return;
     }
 
-    const stoneLabel = info.isNextMega ? "🧬 หินเมก้า (Mega Stone)" : "💎 หินวิวัฒนาการ";
+    const stoneLabel = info.isNextSecret
+      ? "🌌 คริสตัลร่างลับ (Secret Crystal)"
+      : info.isNextMega
+      ? "🧬 หินเมก้า (Mega Stone)"
+      : "💎 หินวิวัฒนาการ";
     if (!info.readyByLevel) {
       if (!useStone) {
         toast(`ต้องถึง Lv.${info.nextForm.reqLevel} ก่อน (หรือใช้ ${stoneLabel} -${info.stoneCost} ✧)`, "warn");
@@ -387,7 +394,9 @@
     }
 
     evolvingNow = true;
-    speechText = info.isNextMega
+    speechText = info.isNextSecret
+      ? `🌌 SECRET AWAKENING!! ร่างลับมิธิคในตำนานกำลังตื่นขึ้นในตัว ${info.curForm.name}!!`
+      : info.isNextMega
       ? `🧬 MEGA EVOLUTION!! พลังเมก้ากำลังตื่นขึ้นในตัว ${info.curForm.name}!!`
       : `✨ อะไรน่ะ!? ${info.curForm.name} กำลังจะวิวัฒนาการ!!`;
     playSfx("crit");
@@ -395,35 +404,42 @@
 
     const mover = document.getElementById("pet-mover-wrap");
     if (mover) {
-      mover.classList.add(info.isNextMega ? "is-mega-evolving" : "is-evolving");
+      mover.classList.add(info.isNextSecret || info.isNextMega ? "is-mega-evolving" : "is-evolving");
     }
 
     setTimeout(() => {
       state.petEvoStages[state.activePetId] = info.nextForm.stage;
       saveState();
       evolvingNow = false;
-      speechText = info.isNextMega
+      speechText = info.isNextSecret
+        ? `🌌 ปลุกพลังร่างลับสำเร็จ!! จุติเป็น "${info.nextForm.name}" (${info.nextForm.title}) ระดับตำนาน!! 👑`
+        : info.isNextMega
         ? `🧬 MEGA EVOLUTION สำเร็จ!! แปลงร่างเป็น "${info.nextForm.name}" (${info.nextForm.title}) สุดแกร่ง!! 🔥`
         : `🎉 ยินดีด้วย! วิวัฒนาการเป็น "${info.nextForm.name}" (${info.nextForm.title}) สำเร็จ! 🌟`;
-      setPetAction("happy", 2800);
+      setPetAction("happy", 3000);
       playSfx("win");
       toast(
-        `${info.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการสำเร็จ!"} ${info.curForm.name} → ${info.nextForm.name}`,
+        `${info.isNextSecret ? "🌌 SECRET AWAKENING!" : info.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการสำเร็จ!"} ${info.curForm.name} → ${info.nextForm.name}`,
         "success"
       );
       syncScreenBuddyDom();
       renderPetRoom();
       const stageEl = document.getElementById("pet-avatar-stage");
-      const burstIcons = info.isNextMega ? ["🧬", "🔥", "👑", "✨", "🌟", "💎"] : ["✨", "🌟", "👑", "💫"];
-      for (let i = 0; i < (info.isNextMega ? 10 : 6); i++) {
-        setTimeout(() => spawnHeartFloat(stageEl, burstIcons, 20 + Math.random() * 60), i * 80);
+      const burstIcons = info.isNextSecret
+        ? ["🌌", "👑", "✨", "🔥", "💎", "⚡"]
+        : info.isNextMega
+        ? ["🧬", "🔥", "👑", "✨", "🌟", "💎"]
+        : ["✨", "🌟", "👑", "💫"];
+      for (let i = 0; i < (info.isNextSecret ? 14 : info.isNextMega ? 10 : 6); i++) {
+        setTimeout(() => spawnHeartFloat(stageEl, burstIcons, 18 + Math.random() * 64), i * 75);
       }
-    }, info.isNextMega ? 2000 : 1650);
+    }, info.isNextSecret ? 2200 : info.isNextMega ? 2000 : 1650);
   }
 
   function getEvolutionInfo(level) {
     const curStage = state.mode === "pet" ? getPetEvoStage(state.activePetId) : level >= 15 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
-    if (curStage >= 4) return { stage: "mega", label: "🧬 ร่างเมก้า (MEGA)", badge: "🧬 MEGA EVOLUTION" };
+    if (curStage >= 5) return { stage: "secret", label: "🌌 ร่างลับมิธิค (SECRET)", badge: "🌌 SECRET MYTHIC FORM" };
+    if (curStage === 4) return { stage: "mega", label: "🧬 ร่างเมก้า (MEGA)", badge: "🧬 MEGA EVOLUTION" };
     if (curStage === 3) return { stage: "royal", label: "👑 ร่าง 3 (Final)", badge: "STAGE 3 · FINAL" };
     if (curStage === 2) return { stage: "star", label: "✨ ร่าง 2 (Evolved)", badge: "STAGE 2 · EVOLVED" };
     return { stage: "baby", label: "🥚 ร่างต้น (Stage 1)", badge: "STAGE 1" };
@@ -1047,24 +1063,24 @@
 
           ${
             state.mode === "pet" && evoInfo.nextForm
-              ? `<div class="pet-evo-banner ${evoInfo.isNextMega ? "is-mega-ready" : ""} ${evoInfo.readyByLevel ? "is-ready" : ""}">
+              ? `<div class="pet-evo-banner ${evoInfo.isNextSecret ? "is-secret-ready" : evoInfo.isNextMega ? "is-mega-ready" : ""} ${evoInfo.readyByLevel ? "is-ready" : ""}">
                   <div>
-                    <strong>${evoInfo.isNextMega ? "🧬 ปลดล็อกร่างเมก้า:" : "✨ วิวัฒนาการขั้นต่อไป:"} ${escapeHtml(evoInfo.nextForm.name)} (${escapeHtml(evoInfo.nextForm.title)})</strong>
+                    <strong>${evoInfo.isNextSecret ? "🌌 ปลุกพลังร่างลับพิเศษ:" : evoInfo.isNextMega ? "🧬 ปลดล็อกร่างเมก้า:" : "✨ วิวัฒนาการขั้นต่อไป:"} ${escapeHtml(evoInfo.nextForm.name)} (${escapeHtml(evoInfo.nextForm.title)})</strong>
                     <div class="quiet-meta">${
                       evoInfo.readyByLevel
                         ? "พร้อมแปลงร่างฟรีแล้ว! กดปุ่มเลย!"
-                        : `ปลดล็อกฟรีที่ Lv.${evoInfo.nextForm.reqLevel} (ตอนนี้ Lv.${state.level}) หรือใช้ ${evoInfo.isNextMega ? "🧬 หินเมก้า" : "💎 หินวิวัฒนาการ"} ได้เลย`
+                        : `ปลดล็อกฟรีที่ Lv.${evoInfo.nextForm.reqLevel} (ตอนนี้ Lv.${state.level}) หรือใช้ ${evoInfo.isNextSecret ? "🌌 คริสตัลร่างลับ" : evoInfo.isNextMega ? "🧬 หินเมก้า" : "💎 หินวิวัฒนาการ"} ได้เลย`
                     }</div>
                   </div>
                   ${
                     evoInfo.readyByLevel
-                      ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-evolve-free-btn" ${evolvingNow ? "disabled" : ""}>${evoInfo.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการเลย!"}</button>`
-                      : `<button type="button" class="btn-pill ${evoInfo.isNextMega ? "btn-gacha-gold" : "btn-gacha-violet"} btn-sm" id="pet-evolve-stone-btn" ${evolvingNow || bal < evoInfo.stoneCost ? "disabled" : ""}>${evoInfo.isNextMega ? "🧬 ใช้หินเมก้า" : "💎 หินวิวัฒนาการ"} (-${evoInfo.stoneCost} ✧)</button>`
+                      ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-evolve-free-btn" ${evolvingNow ? "disabled" : ""}>${evoInfo.isNextSecret ? "🌌 SECRET AWAKEN!" : evoInfo.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการเลย!"}</button>`
+                      : `<button type="button" class="btn-pill ${evoInfo.isNextSecret || evoInfo.isNextMega ? "btn-gacha-gold" : "btn-gacha-violet"} btn-sm" id="pet-evolve-stone-btn" ${evolvingNow || bal < evoInfo.stoneCost ? "disabled" : ""}>${evoInfo.isNextSecret ? "🌌 คริสตัลร่างลับ" : evoInfo.isNextMega ? "🧬 ใช้หินเมก้า" : "💎 หินวิวัฒนาการ"} (-${evoInfo.stoneCost} ✧)</button>`
                   }
                 </div>`
               : state.mode === "pet"
               ? `<div class="pet-evo-banner is-max">
-                  <strong>🧬 ${escapeHtml(evoInfo.curForm.name)} — ร่างเมก้าสูงสุดแล้ว! (+45% รางวัลหาสมบัติ)</strong>
+                  <strong>${evoInfo.curStage >= 5 ? "🌌" : "🧬"} ${escapeHtml(evoInfo.curForm.name)} — ร่างสูงสุดแล้ว! (+${(evoInfo.curStage - 1) * 15}% รางวัลหาสมบัติ)</strong>
                 </div>`
               : ""
           }
@@ -1124,21 +1140,21 @@
             state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
               ? `<article class="bento-card">
                   <div class="rm-panel-head">
-                    <strong>📖 สายวิวัฒนาการ &amp; ร่างเมก้า (Evo Dex)</strong>
-                    <span class="count-pill">${evoInfo.curStage === 4 ? "🧬 MEGA" : `Stage ${evoInfo.curStage} / 4`}</span>
+                    <strong>📖 สายวิวัฒนาการ &amp; ร่างพิเศษ (Evo Dex)</strong>
+                    <span class="count-pill">${evoInfo.curStage === 5 ? "🌌 SECRET" : evoInfo.curStage === 4 ? "🧬 MEGA" : `Stage ${evoInfo.curStage} / ${evoInfo.maxStage}`}</span>
                   </div>
-                  <div class="pet-evodex-grid is-4col">
+                  <div class="pet-evodex-grid ${evoInfo.maxStage >= 5 ? "is-5col" : "is-4col"}">
                     ${evoInfo.line
                       .map((f) => {
                         const unlocked = evoInfo.curStage >= f.stage;
                         const isCurrent = evoInfo.curStage === f.stage;
                         return `
-                          <div class="pet-evodex-card ${f.isMega ? "is-mega-slot" : ""} ${isCurrent ? "is-current" : ""} ${!unlocked ? "is-locked" : ""}">
+                          <div class="pet-evodex-card ${f.isSecret ? "is-secret-slot" : f.isMega ? "is-mega-slot" : ""} ${isCurrent ? "is-current" : ""} ${!unlocked ? "is-locked" : ""}">
                             <div class="pet-evodex-art">
                               ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, "none", f.stage)}
                             </div>
-                            <strong>${unlocked ? escapeHtml(f.name) : f.isMega ? "🧬 ???" : "???"}</strong>
-                            <small>${unlocked ? escapeHtml(f.title) : `Lv.${f.reqLevel} / ${f.isMega ? "🧬 Mega Stone" : "💎 Stone"}`}</small>
+                            <strong>${unlocked ? escapeHtml(f.name) : f.isSecret ? "🌌 ???" : f.isMega ? "🧬 ???" : "???"}</strong>
+                            <small>${unlocked ? escapeHtml(f.title) : `Lv.${f.reqLevel} / ${f.isSecret ? "🌌 Crystal" : f.isMega ? "🧬 Stone" : "💎 Stone"}`}</small>
                           </div>
                         `;
                       })

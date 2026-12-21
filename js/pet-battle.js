@@ -265,8 +265,8 @@
 
   function buildFighter(petId, level, evoStage, mult = 1.0, isShiny = false, acc = "none") {
     const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
-    const form = line[Math.max(0, Math.min(3, evoStage - 1))] || { name: petId, title: "Pet" };
-    const evoMult = 1 + (evoStage - 1) * 0.24;
+    const form = line[Math.max(0, Math.min(line.length - 1, evoStage - 1))] || { name: petId, title: "Pet" };
+    const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
@@ -303,7 +303,7 @@
     // Put active pet first, then up to 2 more unlocked pets (3v3 squad!)
     const ordered = [activeId, ...unlocked.filter((id) => id !== activeId)].slice(0, 3);
     return ordered.map((pid, idx) => {
-      const stage = Math.max(1, Math.min(4, Number(raw.petEvoStages?.[pid]) || 1));
+      const stage = Math.max(1, Math.min(5, Number(raw.petEvoStages?.[pid]) || 1));
       const shiny = Boolean(window.MyHavenPetRoom?.isPetShiny?.(pid));
       return buildFighter(pid, level, stage, 1.0, shiny, idx === 0 ? acc : "none");
     });

@@ -12774,3 +12774,38 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --- Stage 5 Secret Mythic Forms --- */
+.pet-evodex-grid.is-5col {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pet-evodex-card.is-secret-slot {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(124, 58, 237, 0.45), rgba(245, 158, 11, 0.35));
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.pet-evodex-card.is-secret-slot small {
+  color: #fde68a;
+}
+
+.pet-evo-banner.is-secret-ready {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(139, 92, 246, 0.45), rgba(244, 63, 94, 0.35));
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.pet-evo-banner.is-secret-ready .quiet-meta {
+  color: #e2e8f0;
+}
+
+.pet-roam-stage.evo-secret .pet-live-char-btn {
+  filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 36px rgba(244, 63, 94, 0.55));
+}
+
+@media (max-width: 768px) {
+  .pet-evodex-grid.is-5col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
