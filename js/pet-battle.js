@@ -17,7 +17,7 @@
 
   let savedSquadIds = storage.get(BATTLE_SQUAD_KEY, []);
   if (!Array.isArray(savedSquadIds)) savedSquadIds = [];
-  let showSquadPicker = false;
+  let showSquadPicker = true;
 
   const ARENAS = [
     { id: "sakura", name: "🌸 ศาลเจ้าซากุระ", badge: "SAKURA SHRINE" },
@@ -1588,8 +1588,11 @@
             : ""
         }
 
-        <!-- One-Screen Side-by-Side Arena + Command Console -->
-        <div class="pb-onescreen-grid">
+        <!-- One-Screen Side-by-Side Arena + Command Console (hidden while prepping team) -->
+        ${
+          showSquadPicker
+            ? ""
+            : `<div class="pb-onescreen-grid">
         <!-- Cinematic Pokémon Perspective Arena -->
         <div class="pb-arena-stage pb-v2-stage arena-${battle.arenaId}" id="pb-arena-stage">
           ${renderArenaSceneSvg(battle.arenaId)}
@@ -1771,7 +1774,8 @@
               </div>`
         }
         </div>
-        </div>
+        </div>`
+        }
 
         <details class="pb-log-details">
           <summary>📜 ประวัติการต่อสู้ล่าสุด (${battle.logs.length})</summary>
@@ -1839,7 +1843,10 @@
       renderPetBattle();
     });
     host.querySelectorAll("[data-pb-mode]").forEach((b) =>
-      b.addEventListener("click", () => startBattle(b.dataset.pbMode, false))
+      b.addEventListener("click", () => {
+        showSquadPicker = true;
+        startBattle(b.dataset.pbMode, false);
+      })
     );
     host.querySelectorAll("[data-pb-ctab]").forEach((b) =>
       b.addEventListener("click", () => {
