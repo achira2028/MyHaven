@@ -1,82 +1,127 @@
 /**
- * MyHaven — Fishing & Carnival Island (Replaces Vault)
- * ----------------------------------------------------
- * 1. Cozy Fishing & Live Animated Personal Aquarium (3 Spots, 16 Fish, Timing Bar)
- * 2. Lucky Spin Wheel (8 Segments, Daily Free Spin + Paid Spins)
- * 3. Interactive Claw Machine (Move Left/Right, Drop Claw, Plushie Collection)
- * 4. 3x3 Lucky Scratch Card (Match 3 to Win Stardust / Gacha Tokens)
+ * MyHaven — Fishing & Carnival Island v2 (Deluxe UX/UI & Systems)
+ * ----------------------------------------------------------------
+ * 1. Cozy Fishing & Live Animated Personal Aquarium:
+ *    - 3 Illustrated Scenic Spots (Sakura Pond, Deep Ocean, Cosmic Sea)
+ *    - Timing Bar Minigame (Spacebar supported) + PERFECT Streak Multiplier
+ *    - 5-Level Fishing Rod Upgrades (wider sweet spot, rarer fish, higher sell price)
+ *    - Fish Weight (kg) & King Size (1.8x value)
+ *    - Live Aquarium with swaying kelp, caustics, clickable fish & Passive Stardust Income!
+ * 2. Neon Carnival Lucky Wheel:
+ *    - 16 blinking LED rim bulbs, 8 segments, Daily Free Spin, & 5-Spin 2x FEVER Boost!
+ * 3. Arcade Claw Machine:
+ *    - Neon marquee cabinet, smooth live claw movement (Arrow keys + Space),
+ *      4-Play SUPER GRIP 100% guarantee, & 8 Collectible Plushies!
+ * 4. Metallic Scratch Cards:
+ *    - Classic Gold Card (25 ✧) & VIP Diamond Card (75 ✧, 3x Prizes up to +1,500 ✧ / +12 ✦)!
  */
 (function () {
   const { storage, escapeHtml, toast } = window.MyHaven;
 
   const STORAGE_KEY = "myhaven_island_carnival_v1";
 
+  const ROD_LEVELS = [
+    { lv: 1, name: "คันเบ็ดไม้ไผ่", icon: "🎋", cost: 0, sweetWidth: 20, rareBonus: 1.0, priceMult: 1.0 },
+    { lv: 2, name: "คันเบ็ดคาร์บอนโปร", icon: "🎣", cost: 120, sweetWidth: 24, rareBonus: 1.35, priceMult: 1.15 },
+    { lv: 3, name: "คันเบ็ดทองคำ", icon: "✨", cost: 280, sweetWidth: 28, rareBonus: 1.75, priceMult: 1.35 },
+    { lv: 4, name: "คันเบ็ดดาราจักร", icon: "🌌", cost: 520, sweetWidth: 32, rareBonus: 2.3, priceMult: 1.6 },
+    { lv: 5, name: "คันเบ็ดเทพโพไซดอน", icon: "🔱", cost: 900, sweetWidth: 38, rareBonus: 3.2, priceMult: 2.0 }
+  ];
+
   const FISHING_SPOTS = [
-    { id: "sakura", name: "🌸 บึงซากุระ", cost: 0, rareMult: 1, desc: "ตกฟรีชิลๆ · ปลาสวยงาม & ปลาคราฟทอง", bg: "linear-gradient(180deg, #fbcfe8 0%, #38bdf8 48%, #0284c7 100%)" },
-    { id: "deep", name: "🌊 ทะเลลึก", cost: 15, rareMult: 2.2, desc: "-15 ✧ / ครั้ง · โอกาสเจอปลา SR/SSR ×2!", bg: "linear-gradient(180deg, #0ea5e9 0%, #0369a1 48%, #1e1b4b 100%)" },
-    { id: "cosmic", name: "🌌 ทะเลดวงดาว", cost: 40, rareMult: 4.2, desc: "-40 ✧ / ครั้ง · แหล่งปลา MYTHIC & วาฬดารา!", bg: "linear-gradient(180deg, #312e81 0%, #6d28d9 48%, #090617 100%)" }
+    {
+      id: "sakura",
+      name: "🌸 บึงซากุระ",
+      cost: 0,
+      rareMult: 1,
+      desc: "ตกฟรีชิลๆ · ปลาสวยงาม & ปลาคราฟทอง",
+      speed: 1.45
+    },
+    {
+      id: "deep",
+      name: "🌊 ทะเลลึก",
+      cost: 15,
+      rareMult: 2.2,
+      desc: "-15 ✧ / ครั้ง · โอกาสปลา SR/SSR ×2.2!",
+      speed: 1.85
+    },
+    {
+      id: "cosmic",
+      name: "🌌 ทะเลดวงดาว",
+      cost: 40,
+      rareMult: 4.5,
+      desc: "-40 ✧ / ครั้ง · แหล่งปลา MYTHIC & วาฬดารา!",
+      speed: 2.25
+    }
   ];
 
   const FISH_DEX = [
-    { id: "goldfish", name: "ปลาทองซากุระ", icon: "🐠", rarity: "N", price: 14, spots: ["sakura", "deep"] },
-    { id: "guppy", name: "ปลาหางนกยูงสีรุ้ง", icon: "🐟", rarity: "N", price: 12, spots: ["sakura"] },
-    { id: "shrimp", name: "กุ้งคริสตัล", icon: "🦐", rarity: "N", price: 15, spots: ["sakura", "deep"] },
-    { id: "crab", name: "ปูเสฉวนเปลือกมุก", icon: "🦀", rarity: "N", price: 18, spots: ["sakura", "deep"] },
-    { id: "puffer", name: "ปลาปักเป้าแก้มป่อง", icon: "🐡", rarity: "R", price: 32, spots: ["sakura", "deep", "cosmic"] },
-    { id: "squid", name: "หมึกเรืองแสง", icon: "🦑", rarity: "R", price: 38, spots: ["deep", "cosmic"] },
-    { id: "octopus", name: "หมึกยักษ์สายรุ้ง", icon: "🐙", rarity: "R", price: 42, spots: ["deep", "cosmic"] },
-    { id: "turtle", name: "เต่าทะเลมรกต", icon: "🐢", rarity: "R", price: 46, spots: ["sakura", "deep"] },
-    { id: "koi", name: "ปลาคราฟทองนำโชค", icon: "🎏", rarity: "SR", price: 85, spots: ["sakura", "deep", "cosmic"] },
-    { id: "dolphin", name: "โลมาสีชมพู", icon: "🐬", rarity: "SR", price: 95, spots: ["deep", "cosmic"] },
-    { id: "shark", name: "ฉลามคริสตัล", icon: "🦈", rarity: "SR", price: 110, spots: ["deep", "cosmic"] },
-    { id: "jelly", name: "แมงกะพรุนกาแล็กซี", icon: "🪼", rarity: "SR", price: 115, spots: ["cosmic"] },
-    { id: "whale", name: "วาฬสีน้ำเงินยักษ์", icon: "🐋", rarity: "SSR", price: 190, spots: ["deep", "cosmic"] },
-    { id: "seadragon", name: "มังกรสมุทรสีทอง", icon: "🐉", rarity: "SSR", price: 240, spots: ["deep", "cosmic"] },
-    { id: "starwhale", name: "วาฬดาราจักรนิรันดร์", icon: "🌌", rarity: "MYTHIC", price: 360, spots: ["cosmic"] },
-    { id: "seaking", name: "เจ้าทะเลแห่งแกรนด์ไลน์", icon: "👑", rarity: "MYTHIC", price: 420, spots: ["cosmic"] }
+    { id: "goldfish", name: "ปลาทองซากุระ", icon: "🐠", rarity: "N", price: 14, minKg: 0.2, maxKg: 1.1, tankRate: 1, spots: ["sakura", "deep"] },
+    { id: "guppy", name: "ปลาหางนกยูงสีรุ้ง", icon: "🐟", rarity: "N", price: 12, minKg: 0.1, maxKg: 0.6, tankRate: 1, spots: ["sakura"] },
+    { id: "shrimp", name: "กุ้งคริสตัล", icon: "🦐", rarity: "N", price: 16, minKg: 0.2, maxKg: 0.9, tankRate: 1, spots: ["sakura", "deep"] },
+    { id: "crab", name: "ปูเสฉวนเปลือกมุก", icon: "🦀", rarity: "N", price: 18, minKg: 0.5, maxKg: 2.2, tankRate: 1, spots: ["sakura", "deep"] },
+    { id: "puffer", name: "ปลาปักเป้าแก้มป่อง", icon: "🐡", rarity: "R", price: 34, minKg: 1.0, maxKg: 4.5, tankRate: 2, spots: ["sakura", "deep", "cosmic"] },
+    { id: "squid", name: "หมึกเรืองแสง", icon: "🦑", rarity: "R", price: 40, minKg: 1.5, maxKg: 6.0, tankRate: 2, spots: ["deep", "cosmic"] },
+    { id: "octopus", name: "หมึกยักษ์สายรุ้ง", icon: "🐙", rarity: "R", price: 44, minKg: 2.0, maxKg: 9.0, tankRate: 2, spots: ["deep", "cosmic"] },
+    { id: "turtle", name: "เต่าทะเลมรกต", icon: "🐢", rarity: "R", price: 48, minKg: 4.0, maxKg: 18.0, tankRate: 3, spots: ["sakura", "deep"] },
+    { id: "koi", name: "ปลาคราฟทองนำโชค", icon: "🎏", rarity: "SR", price: 90, minKg: 3.0, maxKg: 12.0, tankRate: 5, spots: ["sakura", "deep", "cosmic"] },
+    { id: "dolphin", name: "โลมาสีชมพู", icon: "🐬", rarity: "SR", price: 100, minKg: 35.0, maxKg: 120.0, tankRate: 5, spots: ["deep", "cosmic"] },
+    { id: "shark", name: "ฉลามคริสตัล", icon: "🦈", rarity: "SR", price: 115, minKg: 80.0, maxKg: 340.0, tankRate: 6, spots: ["deep", "cosmic"] },
+    { id: "jelly", name: "แมงกะพรุนกาแล็กซี", icon: "🪼", rarity: "SR", price: 120, minKg: 1.2, maxKg: 5.5, tankRate: 6, spots: ["cosmic"] },
+    { id: "whale", name: "วาฬสีน้ำเงินยักษ์", icon: "🐋", rarity: "SSR", price: 200, minKg: 400.0, maxKg: 1800.0, tankRate: 10, spots: ["deep", "cosmic"] },
+    { id: "seadragon", name: "มังกรสมุทรสีทอง", icon: "🐉", rarity: "SSR", price: 250, minKg: 120.0, maxKg: 680.0, tankRate: 12, spots: ["deep", "cosmic"] },
+    { id: "starwhale", name: "วาฬดาราจักรนิรันดร์", icon: "🌌", rarity: "MYTHIC", price: 380, minKg: 900.0, maxKg: 4200.0, tankRate: 18, spots: ["cosmic"] },
+    { id: "seaking", name: "เจ้าทะเลแห่งแกรนด์ไลน์", icon: "👑", rarity: "MYTHIC", price: 450, minKg: 1500.0, maxKg: 7500.0, tankRate: 22, spots: ["cosmic"] }
   ];
 
   const WHEEL_SEGMENTS = [
-    { label: "+25 ✧", color: "#38bdf8", dust: 25 },
+    { label: "+30 ✧", color: "#38bdf8", dust: 30 },
     { label: "✦ +1 เหรียญ", color: "#a855f7", tokens: 1 },
-    { label: "+60 ✧", color: "#34d399", dust: 60 },
+    { label: "+70 ✧", color: "#34d399", dust: 70 },
     { label: "🎟️ ตั๋วคีบฟรี", color: "#f472b6", clawTicket: 1 },
-    { label: "+150 ✧", color: "#fb923c", dust: 150 },
-    { label: "🍬 +80 EXP", color: "#60a5fa", exp: 80 },
-    { label: "✦ +3 เหรียญ", color: "#8b5cf6", tokens: 3 },
+    { label: "+160 ✧", color: "#fb923c", dust: 160 },
+    { label: "🍬 +90 EXP", color: "#60a5fa", exp: 90 },
+    { label: "✦ +3 เหรียญ", color: "#7c3aed", tokens: 3 },
     { label: "👑 +500 ✧", color: "#facc15", dust: 500, isJackpot: true }
   ];
 
   const CLAW_PLUSHIES = [
-    { id: "bear", icon: "🧸", name: "ตุ๊กตาหมีน้ำผึ้ง", dust: 35 },
-    { id: "bunny", icon: "🐰", name: "ตุ๊กตากระต่ายโมจิ", dust: 40 },
-    { id: "cat", icon: "🐱", name: "ตุ๊กตาแมวกวักทอง", dust: 55 },
-    { id: "dino", icon: "🦖", name: "ตุ๊กตาไดโนน้อย", dust: 45 },
-    { id: "unicorn", icon: "🦄", name: "ตุ๊กตายูนิคอร์นรุ้ง", dust: 75 },
-    { id: "alien", icon: "👾", name: "ตุ๊กตาเอเลี่ยนอาร์เคด", dust: 65 },
-    { id: "crown", icon: "👑", name: "แคปซูลมงกุฎทอง", tokens: 2, dust: 80 },
-    { id: "dragon", icon: "🐲", name: "ตุ๊กตามังกรเทพ", tokens: 3, dust: 120 }
+    { id: "bear", icon: "🧸", name: "หมีน้ำผึ้ง", dust: 38, rarity: "N" },
+    { id: "bunny", icon: "🐰", name: "กระต่ายโมจิ", dust: 42, rarity: "N" },
+    { id: "dino", icon: "🦖", name: "ไดโนน้อย", dust: 48, rarity: "R" },
+    { id: "cat", icon: "🐱", name: "แมวกวักทอง", dust: 58, rarity: "R" },
+    { id: "alien", icon: "👾", name: "เอเลี่ยนอาร์เคด", dust: 70, rarity: "SR" },
+    { id: "unicorn", icon: "🦄", name: "ยูนิคอร์นรุ้ง", dust: 85, rarity: "SR" },
+    { id: "crown", icon: "👑", name: "แคปซูลมงกุฎ", tokens: 2, dust: 90, rarity: "SSR" },
+    { id: "dragon", icon: "🐲", name: "มังกรเทพงานวัด", tokens: 3, dust: 140, rarity: "SSR" }
   ];
 
   const SCRATCH_SYMBOLS = [
-    { sym: "👑", name: "JACKPOT +450 ✧", dust: 450, weight: 6 },
-    { sym: "✦", name: "+4 เหรียญกาชา!", tokens: 4, weight: 10 },
-    { sym: "💎", name: "+180 ✧", dust: 180, weight: 18 },
-    { sym: "🐟", name: "+90 ✧ & ตั๋วคีบฟรี!", dust: 90, clawTicket: 1, weight: 24 },
-    { sym: "⭐", name: "+55 ✧", dust: 55, weight: 32 },
-    { sym: "🍀", name: "+40 ✧", dust: 40, weight: 36 }
+    { sym: "👑", name: "JACKPOT", dust: 450, weight: 6 },
+    { sym: "✦", name: "เหรียญกาชา", tokens: 4, weight: 10 },
+    { sym: "💎", name: "เพชรประกาย", dust: 180, weight: 18 },
+    { sym: "🐟", name: "ปลาทอง + ตั๋วคีบ", dust: 90, clawTicket: 1, weight: 24 },
+    { sym: "⭐", name: "ดาวนำโชค", dust: 55, weight: 32 },
+    { sym: "🍀", name: "ใบโคลเวอร์", dust: 40, weight: 36 }
   ];
 
   function loadState() {
     const def = {
-      fishCaught: {}, // { fishId: count }
-      fishBag: [], // [{ uid, fishId }] sellable caught fish
-      aquarium: [], // [fishId] up to 10 swimming fish
+      rodLevel: 1,
+      fishCaught: {},
+      fishBestKg: {},
+      fishBag: [],
+      aquarium: [],
+      lastTankClaimAt: Date.now(),
       totalFishCaught: 0,
+      perfectStreak: 0,
       lastFreeWheelDate: "",
+      wheelFeverCount: 0,
       clawTickets: 2,
-      plushiesOwned: {}, // { plushId: count }
-      totalSpins: 0
+      clawPity: 0,
+      plushiesOwned: {},
+      totalSpins: 0,
+      sfxEnabled: true
     };
     const saved = storage.get(STORAGE_KEY, null);
     if (!saved || typeof saved !== "object") return def;
@@ -84,6 +129,7 @@
       ...def,
       ...saved,
       fishCaught: { ...(saved.fishCaught || {}) },
+      fishBestKg: { ...(saved.fishBestKg || {}) },
       fishBag: Array.isArray(saved.fishBag) ? saved.fishBag : [],
       aquarium: Array.isArray(saved.aquarium) ? saved.aquarium.slice(0, 10) : [],
       plushiesOwned: { ...(saved.plushiesOwned || {}) }
@@ -94,26 +140,27 @@
   let activeSubtab = "fishing"; // fishing | wheel | claw | scratch
   let selectedSpotId = "sakura";
 
-  // Fishing minigame transient state
+  // Fishing transient
   let fishPhase = "idle"; // idle | biting
   let barPos = 50;
   let barDir = 1;
   let barRaf = null;
   let lastCatch = null;
 
-  // Wheel transient state
+  // Wheel transient
   let wheelAngle = 0;
   let wheelSpinning = false;
   let lastWheelResult = "";
 
-  // Claw transient state
-  let clawX = 50; // 10..90%
+  // Claw transient
+  let clawX = 50;
   let clawDropping = false;
   let clawGrabbedIcon = "";
   let lastClawMsg = "";
 
-  // Scratch card transient state
-  let scratchCard = null; // { cells: [{ sym, revealed }], resolved: false, prizeText: "" }
+  // Scratch transient
+  let scratchTier = "classic"; // classic (25) | vip (75)
+  let scratchCard = null;
 
   function saveState() {
     storage.set(STORAGE_KEY, state);
@@ -147,12 +194,70 @@
     }
   }
 
+  function playIslandSfx(kind) {
+    if (!state.sfxEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!window.__myhavenIslandAudio) window.__myhavenIslandAudio = new Ctx();
+      const ctx = window.__myhavenIslandAudio;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+
+      const beep = (freq, dur, delay = 0, type = "sine", vol = 0.09) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        g.gain.setValueAtTime(0.001, now + delay);
+        g.gain.linearRampToValueAtTime(vol, now + delay + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur + 0.02);
+      };
+
+      if (kind === "cast") {
+        beep(360, 0.12, 0, "triangle");
+        beep(520, 0.14, 0.09, "sine");
+      } else if (kind === "perfect" || kind === "jackpot") {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => beep(f, 0.25, i * 0.06, "triangle", 0.11));
+      } else if (kind === "catch") {
+        beep(440, 0.12, 0, "triangle");
+        beep(659.25, 0.18, 0.08, "triangle");
+      } else if (kind === "scratch" || kind === "tick") {
+        beep(680 + Math.random() * 180, 0.05, 0, "square", 0.04);
+      } else if (kind === "claw") {
+        beep(240, 0.15, 0, "sawtooth", 0.05);
+        beep(320, 0.15, 0.14, "sawtooth", 0.05);
+      } else if (kind === "coin") {
+        beep(987.77, 0.09, 0, "sine", 0.09);
+        beep(1318.5, 0.2, 0.07, "sine", 0.09);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   }
 
-  /* ==================== FISHING LOGIC ==================== */
+  function getRodMeta() {
+    return ROD_LEVELS.find((r) => r.lv === (state.rodLevel || 1)) || ROD_LEVELS[0];
+  }
+
+  function getAquariumPendingDust() {
+    if (!state.aquarium.length) return { pending: 0, perMin: 0 };
+    const perMin = state.aquarium.reduce((s, fid) => s + (FISH_DEX.find((f) => f.id === fid)?.tankRate || 1), 0);
+    const elapsedMin = Math.max(0, (Date.now() - (state.lastTankClaimAt || Date.now())) / 60000);
+    const pending = Math.min(400, Math.floor(elapsedMin * perMin));
+    return { pending, perMin };
+  }
+
+  /* ==================== FISHING & AQUARIUM LOGIC ==================== */
   function stopBarLoop() {
     if (barRaf) {
       cancelAnimationFrame(barRaf);
@@ -160,21 +265,47 @@
     }
   }
 
+  function upgradeRod() {
+    const curLv = state.rodLevel || 1;
+    const next = ROD_LEVELS.find((r) => r.lv === curLv + 1);
+    if (!next) return;
+    if (!spendDust(next.cost, `อัปเกรด ${next.name}`)) return;
+    state.rodLevel = next.lv;
+    saveState();
+    playIslandSfx("perfect");
+    toast(`✨ อัปเกรดสำเร็จ! ได้รับ ${next.icon} ${next.name} (Lv.${next.lv})!`, "success");
+    renderIslandView();
+  }
+
+  function claimAquariumIncome() {
+    const { pending } = getAquariumPendingDust();
+    if (pending <= 0) {
+      toast("ยังไม่มีรายได้จากตู้ปลา รอปลาน้อยว่ายผลิต Stardust สักครู่นะ!", "warn");
+      return;
+    }
+    state.lastTankClaimAt = Date.now();
+    saveState();
+    playIslandSfx("coin");
+    rewardPlayer({ dust: pending, reason: "🐠 รายได้จากตู้ปลาส่วนตัว" });
+    toast(`💧 เก็บรายได้จากตู้ปลาส่วนตัว +${pending.toLocaleString()} ✧!`, "success");
+    renderIslandView();
+  }
+
   function startFishingCast() {
     if (fishPhase === "biting") return;
     const spot = FISHING_SPOTS.find((s) => s.id === selectedSpotId) || FISHING_SPOTS[0];
     if (spot.cost > 0 && !spendDust(spot.cost, `🎣 ตกปลาที่ ${spot.name}`)) return;
 
+    playIslandSfx("cast");
     fishPhase = "biting";
-    barPos = 10;
+    barPos = 8;
     barDir = 1;
     lastCatch = null;
     renderIslandView();
 
-    const speed = spot.id === "cosmic" ? 2.4 : spot.id === "deep" ? 1.9 : 1.5;
     const tick = () => {
       if (fishPhase !== "biting") return;
-      barPos += barDir * speed;
+      barPos += barDir * spot.speed;
       if (barPos >= 96) {
         barPos = 96;
         barDir = -1;
@@ -195,17 +326,26 @@
     fishPhase = "idle";
 
     const spot = FISHING_SPOTS.find((s) => s.id === selectedSpotId) || FISHING_SPOTS[0];
+    const rod = getRodMeta();
+    const halfSweet = rod.sweetWidth / 2;
     const distFromCenter = Math.abs(barPos - 50);
-    const isPerfect = distFromCenter <= 12;
-    const isGood = distFromCenter <= 25;
+    const isPerfect = distFromCenter <= halfSweet;
+    const isGood = distFromCenter <= halfSweet + 16;
+
+    if (isPerfect) {
+      state.perfectStreak = (state.perfectStreak || 0) + 1;
+    } else {
+      state.perfectStreak = 0;
+    }
 
     const pool = FISH_DEX.filter((f) => f.spots.includes(spot.id));
+    const totalRareMult = spot.rareMult * rod.rareBonus * (isPerfect ? 1.75 : isGood ? 1.15 : 1);
     const weights = {
-      N: 55,
-      R: 28 * (isGood ? 1.15 : 1),
-      SR: 13 * spot.rareMult * (isPerfect ? 1.6 : 1),
-      SSR: 4.5 * spot.rareMult * (isPerfect ? 2.0 : 1),
-      MYTHIC: 1.5 * spot.rareMult * (isPerfect ? 2.4 : 1)
+      N: 52,
+      R: 28 * (isGood ? 1.2 : 1),
+      SR: 13 * totalRareMult,
+      SSR: 4.5 * totalRareMult,
+      MYTHIC: 1.6 * totalRareMult
     };
 
     const weighted = pool.map((f) => ({ fish: f, w: weights[f.rarity] || 10 }));
@@ -220,25 +360,38 @@
       }
     }
 
+    // Weight & King Size roll
+    const isKingSize = Math.random() < (isPerfect ? 0.28 : 0.1);
+    const rawKg = picked.minKg + Math.random() * (picked.maxKg - picked.minKg) * (isKingSize ? 1.45 : 1);
+    const weightKg = Number(rawKg.toFixed(2));
+    const sellPrice = Math.round(picked.price * rod.priceMult * (isKingSize ? 1.8 : 1));
+
     const isNew = !state.fishCaught[picked.id];
     state.fishCaught[picked.id] = (state.fishCaught[picked.id] || 0) + 1;
+    if (!state.fishBestKg[picked.id] || weightKg > state.fishBestKg[picked.id]) {
+      state.fishBestKg[picked.id] = weightKg;
+    }
     state.totalFishCaught += 1;
-    state.fishBag.unshift({ uid: `f_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, fishId: picked.id });
+    state.fishBag.unshift({
+      uid: `f_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      fishId: picked.id,
+      price: sellPrice,
+      weightKg,
+      isKingSize
+    });
     if (state.aquarium.length < 10 && !state.aquarium.includes(picked.id)) {
       state.aquarium.push(picked.id);
     }
 
-    const bonusDust = isPerfect ? Math.round(picked.price * 0.4) : 0;
+    const streakMult = state.perfectStreak >= 5 ? 1.0 : state.perfectStreak >= 3 ? 0.65 : 0.4;
+    const bonusDust = isPerfect ? Math.round(sellPrice * streakMult) : 0;
     if (bonusDust > 0) {
-      rewardPlayer({ dust: bonusDust, reason: `🎣 PERFECT Catch ${picked.name}!` });
+      rewardPlayer({ dust: bonusDust, reason: `🎣 PERFECT ×${state.perfectStreak} ${picked.name}!` });
     }
     saveState();
 
-    lastCatch = { fish: picked, isNew, isPerfect, isGood, bonusDust };
-    toast(
-      `${isPerfect ? "🌟 PERFECT! " : ""}ตกได้ ${picked.icon} ${picked.name} [${picked.rarity}]${isNew ? " (NEW!)" : ""}!`,
-      picked.rarity === "MYTHIC" || picked.rarity === "SSR" ? "success" : "info"
-    );
+    playIslandSfx(isPerfect || picked.rarity === "MYTHIC" || picked.rarity === "SSR" ? "perfect" : "catch");
+    lastCatch = { fish: picked, isNew, isPerfect, isKingSize, weightKg, sellPrice, bonusDust, streak: state.perfectStreak };
     renderIslandView();
   }
 
@@ -250,11 +403,11 @@
     let total = 0;
     const count = state.fishBag.length;
     state.fishBag.forEach((b) => {
-      const f = FISH_DEX.find((x) => x.id === b.fishId);
-      if (f) total += f.price;
+      total += Number(b.price) || FISH_DEX.find((x) => x.id === b.fishId)?.price || 12;
     });
     state.fishBag = [];
     saveState();
+    playIslandSfx("coin");
     rewardPlayer({ dust: total, reason: `🐟 ขายปลา ${count} ตัว` });
     toast(`💰 ขายปลาทั้งหมด ${count} ตัว รับ +${total.toLocaleString()} ✧!`, "success");
     renderIslandView();
@@ -282,75 +435,100 @@
     const isFree = state.lastFreeWheelDate !== todayStr();
     if (!isFree && !spendDust(30, "🎡 หมุนวงล้อแจ็กพอต")) return;
 
-    if (isFree) {
-      state.lastFreeWheelDate = todayStr();
-    }
+    if (isFree) state.lastFreeWheelDate = todayStr();
+    const isFeverSpin = (state.wheelFeverCount || 0) >= 4;
+    state.wheelFeverCount = isFeverSpin ? 0 : (state.wheelFeverCount || 0) + 1;
     state.totalSpins = (state.totalSpins || 0) + 1;
     saveState();
 
     wheelSpinning = true;
     const chosenIdx = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
     const segAngle = 360 / WHEEL_SEGMENTS.length;
-    // Land pointer (top = 0deg) in the middle of chosenIdx
     const targetMod = (360 - (chosenIdx * segAngle + segAngle / 2) + 360) % 360;
     const curMod = ((wheelAngle % 360) + 360) % 360;
     const delta = (targetMod - curMod + 360) % 360;
-    wheelAngle += 360 * 5 + delta;
+    wheelAngle += 360 * 6 + delta;
+
+    // Tick sound cadence during spin
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => playIslandSfx("tick"), i * (140 + i * 18));
+    }
 
     renderIslandView();
 
     setTimeout(() => {
       wheelSpinning = false;
       const prize = WHEEL_SEGMENTS[chosenIdx];
-      lastWheelResult = `🎉 ยินดีด้วย! คุณหมุนได้ ${prize.label}!`;
+      const mult = isFeverSpin ? 2 : 1;
+      const rewardDesc = isFeverSpin ? `🔥 FEVER ×2! ${prize.label} (คูณสอง!)` : prize.label;
+      lastWheelResult = `🎉 ยินดีด้วย! คุณหมุนได้ ${rewardDesc}`;
+      playIslandSfx(prize.isJackpot || isFeverSpin ? "jackpot" : "coin");
       rewardPlayer({
-        dust: prize.dust || 0,
-        tokens: prize.tokens || 0,
-        exp: prize.exp || 0,
-        clawTicket: prize.clawTicket || 0,
-        reason: `🎡 Lucky Wheel: ${prize.label}`
+        dust: (prize.dust || 0) * mult,
+        tokens: (prize.tokens || 0) * mult,
+        exp: (prize.exp || 0) * mult,
+        clawTicket: (prize.clawTicket || 0) * mult,
+        reason: `🎡 Lucky Wheel: ${rewardDesc}`
       });
-      toast(lastWheelResult, prize.isJackpot ? "success" : "info");
+      toast(lastWheelResult, prize.isJackpot || isFeverSpin ? "success" : "info");
       renderIslandView();
-    }, 3600);
+    }, 3650);
   }
 
   /* ==================== CLAW MACHINE LOGIC ==================== */
+  function moveClawLive(nextX) {
+    if (clawDropping) return;
+    clawX = Math.max(8, Math.min(92, nextX));
+    const arm = document.getElementById("ic-claw-arm");
+    if (arm) arm.style.left = `${clawX}%`;
+  }
+
   function dropClaw() {
     if (clawDropping) return;
     const useTicket = (state.clawTickets || 0) > 0;
     if (useTicket) {
       state.clawTickets -= 1;
-      saveState();
     } else if (!spendDust(25, "🕹️ เล่นตู้คีบตุ๊กตา")) {
       return;
     }
 
+    const isSuperGrip = (state.clawPity || 0) >= 3;
+    state.clawPity = isSuperGrip ? 0 : (state.clawPity || 0) + 1;
+    saveState();
+
+    playIslandSfx("claw");
     clawDropping = true;
     clawGrabbedIcon = "";
-    lastClawMsg = "⬇️ กำลังหย่อนขาคีบ...";
+    lastClawMsg = isSuperGrip ? "⚡ SUPER GRIP!! กำลังหย่อนขาคีบพลังสูงสุด!" : "⬇️ กำลังหย่อนขาคีบ...";
     renderIslandView();
 
     setTimeout(() => {
-      const success = Math.random() < 0.72;
+      const success = isSuperGrip || Math.random() < 0.74;
       if (success) {
         const idx = Math.min(CLAW_PLUSHIES.length - 1, Math.floor((clawX / 100) * CLAW_PLUSHIES.length));
-        const plush = Math.random() < 0.65 ? CLAW_PLUSHIES[idx] : CLAW_PLUSHIES[Math.floor(Math.random() * CLAW_PLUSHIES.length)];
+        const rarePool = CLAW_PLUSHIES.filter((p) => p.rarity === "SSR" || p.rarity === "SR");
+        const plush =
+          isSuperGrip && Math.random() < 0.55
+            ? rarePool[Math.floor(Math.random() * rarePool.length)]
+            : Math.random() < 0.7
+            ? CLAW_PLUSHIES[idx]
+            : CLAW_PLUSHIES[Math.floor(Math.random() * CLAW_PLUSHIES.length)];
         clawGrabbedIcon = plush.icon;
         state.plushiesOwned[plush.id] = (state.plushiesOwned[plush.id] || 0) + 1;
         saveState();
+        playIslandSfx(plush.rarity === "SSR" ? "jackpot" : "catch");
         rewardPlayer({
           dust: plush.dust || 0,
           tokens: plush.tokens || 0,
-          exp: 25,
+          exp: 30,
           reason: `🕹️ คีบได้ ${plush.name}!`
         });
         lastClawMsg = `🎉 คีบติดแล้ว!! ได้ ${plush.icon} ${plush.name} (+${plush.dust || 0} ✧${plush.tokens ? ` · +${plush.tokens} ✦` : ""})!`;
         toast(lastClawMsg, "success");
       } else {
         clawGrabbedIcon = "";
-        rewardPlayer({ dust: 10, reason: "🕹️ โบนัสปลอบใจตู้คีบ" });
-        lastClawMsg = "😅 หลุดมือนิดเดียว! รับโบนัสปลอบใจ +10 ✧ ลองขยับขาคีบใหม่อีกทีนะ!";
+        rewardPlayer({ dust: 12, reason: "🕹️ โบนัสปลอบใจตู้คีบ" });
+        lastClawMsg = "😅 หลุดมือนิดเดียว! รับโบนัสปลอบใจ +12 ✧ (อีกไม่กี่ครั้งติด SUPER GRIP 100%!)";
       }
       clawDropping = false;
       renderIslandView();
@@ -358,9 +536,13 @@
   }
 
   /* ==================== SCRATCH CARD LOGIC ==================== */
-  function buyScratchCard() {
-    if (!spendDust(25, "🎫 ซื้อบัตรขูดลุ้นโชค")) return;
+  function buyScratchCard(tier = scratchTier) {
+    scratchTier = tier;
+    const isVip = tier === "vip";
+    const cost = isVip ? 75 : 25;
+    if (!spendDust(cost, isVip ? "💎 ซื้อบัตรขูด VIP Diamond" : "🎫 ซื้อบัตรขูด Classic")) return;
 
+    playIslandSfx("cast");
     const totalW = SCRATCH_SYMBOLS.reduce((s, x) => s + x.weight, 0);
     const pickSym = () => {
       let r = Math.random() * totalW;
@@ -372,8 +554,7 @@
     };
 
     const cells = Array.from({ length: 9 }, () => ({ sym: pickSym(), revealed: false }));
-    // 55% chance to ensure at least one winning triple for fun pacing!
-    if (Math.random() < 0.55) {
+    if (Math.random() < (isVip ? 0.65 : 0.58)) {
       const winSym = pickSym();
       const idxs = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5).slice(0, 3);
       idxs.forEach((i) => {
@@ -381,12 +562,13 @@
       });
     }
 
-    scratchCard = { cells, resolved: false, prizeText: "" };
+    scratchCard = { tier, mult: isVip ? 3 : 1, cells, resolved: false, winSym: "", prizeText: "" };
     renderIslandView();
   }
 
   function revealScratchCell(idx) {
     if (!scratchCard || scratchCard.resolved) return;
+    playIslandSfx("scratch");
     if (idx === "all") {
       scratchCard.cells.forEach((c) => {
         c.revealed = true;
@@ -402,7 +584,6 @@
       scratchCard.cells.forEach((c) => {
         counts[c.sym] = (counts[c.sym] || 0) + 1;
       });
-      // Find best triple match
       let bestWin = null;
       for (const s of SCRATCH_SYMBOLS) {
         if ((counts[s.sym] || 0) >= 3) {
@@ -410,117 +591,215 @@
           break;
         }
       }
+      const mult = scratchCard.mult || 1;
       if (bestWin) {
-        scratchCard.prizeText = `🎉 ชนะแล้ว! เรียง ${bestWin.sym}${bestWin.sym}${bestWin.sym} รับ ${bestWin.name}!`;
-        rewardPlayer({
-          dust: bestWin.dust || 0,
-          tokens: bestWin.tokens || 0,
-          clawTicket: bestWin.clawTicket || 0,
-          reason: `🎫 บัตรขูด: ${bestWin.name}`
-        });
+        scratchCard.winSym = bestWin.sym;
+        const winDust = (bestWin.dust || 0) * mult;
+        const winTok = (bestWin.tokens || 0) * mult;
+        const winTick = (bestWin.clawTicket || 0) * mult;
+        const parts = [];
+        if (winDust) parts.push(`+${winDust.toLocaleString()} ✧`);
+        if (winTok) parts.push(`+${winTok} ✦ เหรียญกาชา`);
+        if (winTick) parts.push(`+${winTick} 🎟️ ตั๋วคีบ`);
+        scratchCard.prizeText = `🎉 ชนะแล้ว! เรียง ${bestWin.sym}${bestWin.sym}${bestWin.sym} รับ ${parts.join(" · ")}!`;
+        playIslandSfx(bestWin.sym === "👑" || bestWin.sym === "✦" ? "jackpot" : "coin");
+        rewardPlayer({ dust: winDust, tokens: winTok, clawTicket: winTick, reason: `🎫 บัตรขูด (${scratchCard.tier})` });
         toast(scratchCard.prizeText, "success");
       } else {
-        scratchCard.prizeText = "😅 ยังไม่ครบ 3 ช่องเหมือน — รับโบนัสปลอบใจ +8 ✧!";
-        rewardPlayer({ dust: 8, reason: "🎫 โบนัสปลอบใจบัตรขูด" });
+        const consolation = 10 * mult;
+        scratchCard.prizeText = `😅 ยังไม่ครบ 3 ช่องเหมือน — รับโบนัสปลอบใจ +${consolation} ✧!`;
+        rewardPlayer({ dust: consolation, reason: "🎫 โบนัสปลอบใจบัตรขูด" });
       }
     }
     renderIslandView();
   }
 
+  /* ==================== SCENIC SVG BACKDROPS ==================== */
+  function renderPondSceneSvg(spotId) {
+    if (spotId === "cosmic") {
+      return `
+        <svg class="ic-pond-svg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="icCosSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090617"/><stop offset="55%" stop-color="#3b0764"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+            <linearGradient id="icCosWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c1d95" stop-opacity="0.88"/><stop offset="100%" stop-color="#020617"/></linearGradient>
+          </defs>
+          <rect width="600" height="220" fill="url(#icCosSky)"/>
+          <circle cx="480" cy="48" r="30" fill="#fef08a" opacity="0.9"/>
+          <path d="M0 90 Q150 45 300 80 T600 65 L600 120 L0 120 Z" fill="#22d3ee" opacity="0.18"/>
+          <g fill="#ffffff" opacity="0.85">
+            <circle cx="70" cy="34" r="2"/><circle cx="150" cy="22" r="2.5"/><circle cx="240" cy="46" r="1.8"/><circle cx="340" cy="28" r="2.2"/><circle cx="410" cy="54" r="1.6"/><circle cx="550" cy="30" r="2"/>
+          </g>
+          <rect y="112" width="600" height="108" fill="url(#icCosWater)"/>
+          <path d="M0 132 Q120 124 240 132 T480 132 T600 132" stroke="#c084fc" stroke-width="2" fill="none" opacity="0.45"/>
+          <path d="M0 165 Q140 158 280 165 T600 165" stroke="#38bdf8" stroke-width="1.8" fill="none" opacity="0.35"/>
+        </svg>
+      `;
+    }
+    if (spotId === "deep") {
+      return `
+        <svg class="ic-pond-svg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="icDeepSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+            <linearGradient id="icDeepSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+          </defs>
+          <rect width="600" height="118" fill="url(#icDeepSky)"/>
+          <circle cx="110" cy="48" r="28" fill="#fef08a" opacity="0.92"/>
+          <path d="M0 116 L70 86 L150 116 Z" fill="#0c4a6e" opacity="0.4"/>
+          <path d="M430 116 L520 74 L600 116 Z" fill="#0c4a6e" opacity="0.5"/>
+          <rect y="112" width="600" height="108" fill="url(#icDeepSea)"/>
+          <path d="M0 128 Q100 120 200 128 T400 128 T600 128" stroke="#7dd3fc" stroke-width="2.2" fill="none" opacity="0.5"/>
+          <path d="M0 162 Q130 154 260 162 T600 162" stroke="#38bdf8" stroke-width="1.6" fill="none" opacity="0.35"/>
+        </svg>
+      `;
+    }
+    return `
+      <svg class="ic-pond-svg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="icSakSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient>
+          <linearGradient id="icSakWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+        </defs>
+        <rect width="600" height="116" fill="url(#icSakSky)"/>
+        <circle cx="300" cy="84" r="34" fill="#fffbeb" opacity="0.9"/>
+        <path d="M160 116 L280 56 L320 56 L440 116 Z" fill="#a855f7" opacity="0.28"/>
+        <circle cx="24" cy="24" r="44" fill="#f9a8d4" opacity="0.9"/>
+        <circle cx="576" cy="26" r="46" fill="#f9a8d4" opacity="0.9"/>
+        <rect y="112" width="600" height="108" fill="url(#icSakWater)"/>
+        <ellipse cx="300" cy="142" rx="140" ry="12" fill="#fef08a" opacity="0.35"/>
+        <path d="M0 156 Q120 148 240 156 T600 156" stroke="#ffffff" stroke-width="1.8" fill="none" opacity="0.45"/>
+      </svg>
+    `;
+  }
+
   /* ==================== RENDERERS ==================== */
   function renderFishingSubtab() {
     const spot = FISHING_SPOTS.find((s) => s.id === selectedSpotId) || FISHING_SPOTS[0];
+    const rod = getRodMeta();
+    const nextRod = ROD_LEVELS.find((r) => r.lv === rod.lv + 1);
+    const bal = getDust();
     const caughtUnique = Object.keys(state.fishCaught).length;
-    const bagValue = state.fishBag.reduce((sum, b) => sum + (FISH_DEX.find((f) => f.id === b.fishId)?.price || 0), 0);
+    const bagValue = state.fishBag.reduce((sum, b) => sum + (Number(b.price) || FISH_DEX.find((f) => f.id === b.fishId)?.price || 12), 0);
+    const { pending: tankPending, perMin: tankPerMin } = getAquariumPendingDust();
+    const sweetLeft = 50 - rod.sweetWidth / 2;
 
     const aquariumHtml = state.aquarium.length
       ? state.aquarium
           .map((fid, i) => {
             const f = FISH_DEX.find((x) => x.id === fid);
             if (!f) return "";
-            const top = 16 + ((i * 19) % 66);
-            const dur = 6 + (i % 5) * 2.2;
+            const top = 14 + ((i * 19) % 62);
+            const dur = 6.5 + (i % 5) * 2.1;
             const rev = i % 2 === 1 ? "is-rev" : "";
-            return `<span class="ic-swim-fish ${rev}" style="top:${top}%;animation-duration:${dur}s;animation-delay:-${i * 1.1}s;" title="${escapeHtml(f.name)}">${f.icon}</span>`;
+            return `<button type="button" class="ic-swim-fish ${rev}" data-ic-pet-fish="${escapeHtml(f.name)}" style="top:${top}%;animation-duration:${dur}s;animation-delay:-${i * 1.1}s;" title="คลิกทักทาย ${escapeHtml(f.name)}">${f.icon}</button>`;
           })
           .join("")
-      : `<div class="ic-tank-empty">🐟 ตู้ปลายังว่างอยู่ — ลองโยนเบ็ดตกปลาตัวแรกเลย!</div>`;
+      : `<div class="ic-tank-empty">🐟 ตู้ปลายังว่างอยู่ — โยนเบ็ดตกปลาตัวแรกมาปล่อยลงตู้เลย!</div>`;
 
     return `
       <div class="ic-two-col">
-        <!-- Left: Fishing Pond & Timing Minigame -->
-        <article class="bento-card">
-          <div class="rm-panel-head">
-            <strong>🎣 เลือกบ่อตกปลา</strong>
-            <span class="count-pill">จับแล้ว ${state.totalFishCaught} ตัว</span>
-          </div>
-          <div class="cg-chip-group" style="margin-bottom:12px;">
-            ${FISHING_SPOTS.map(
-              (s) =>
-                `<button type="button" class="pill-chip ${s.id === selectedSpotId ? "is-active" : ""}" data-ic-spot="${s.id}" ${fishPhase === "biting" ? "disabled" : ""}>${s.name}${s.cost ? ` (-${s.cost} ✧)` : " (ฟรี)"}</button>`
-            ).join("")}
-          </div>
+        <!-- Left: Illustrated Pond + Timing Bar + Rod Upgrades -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <article class="bento-card ic-glass-card">
+            <div class="rm-panel-head">
+              <strong>🎣 บ่อตกปลา &amp; แถบจังหวะ</strong>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${state.perfectStreak > 0 ? `<span class="ic-streak-pill">🔥 PERFECT ×${state.perfectStreak}</span>` : ""}
+                <span class="count-pill">จับแล้ว ${state.totalFishCaught} ตัว</span>
+              </div>
+            </div>
 
-          <div class="ic-pond-stage" style="background:${spot.bg};">
-            <div class="ic-pond-sky-label">${spot.name} · ${spot.desc}</div>
-            <div class="ic-bobber ${fishPhase === "biting" ? "is-biting" : ""}">
-              ${fishPhase === "biting" ? "❗🎣" : "🎣"}
+            <div class="cg-chip-group" style="margin-bottom:12px;">
+              ${FISHING_SPOTS.map(
+                (s) =>
+                  `<button type="button" class="pill-chip ${s.id === selectedSpotId ? "is-active" : ""}" data-ic-spot="${s.id}" ${fishPhase === "biting" ? "disabled" : ""}>${s.name}${s.cost ? ` (-${s.cost} ✧)` : " (ฟรี)"}</button>`
+              ).join("")}
+            </div>
+
+            <div class="ic-pond-stage">
+              ${renderPondSceneSvg(spot.id)}
+              <div class="ic-pond-sky-label">${spot.name} · ${spot.desc}</div>
+              <div class="ic-bobber ${fishPhase === "biting" ? "is-biting" : ""}">
+                ${fishPhase === "biting" ? "❗🎣" : "🎣"}
+              </div>
+              ${
+                lastCatch
+                  ? `<div class="ic-catch-toast is-${lastCatch.fish.rarity.toLowerCase()}">
+                      <span class="ic-catch-ico">${lastCatch.fish.icon}</span>
+                      <div style="flex:1;min-width:0;">
+                        <strong>${lastCatch.isPerfect ? "🌟 PERFECT! " : ""}${lastCatch.isKingSize ? "👑 KING SIZE! " : ""}${escapeHtml(lastCatch.fish.name)} [${lastCatch.fish.rarity}]</strong>
+                        <small>⚖️ ${lastCatch.weightKg} kg · มูลค่า ${lastCatch.sellPrice} ✧${lastCatch.bonusDust ? ` (+${lastCatch.bonusDust} ✧ โบนัส!)` : ""}${lastCatch.isNew ? " · ✨ NEW!" : ""}</small>
+                      </div>
+                    </div>`
+                  : ""
+              }
+            </div>
+
+            ${
+              fishPhase === "biting"
+                ? `<div class="ic-timing-wrap">
+                    <div class="ic-timing-track">
+                      <div class="ic-timing-good" style="left:${Math.max(0, sweetLeft - 16)}%;width:${Math.min(100, rod.sweetWidth + 32)}%;"></div>
+                      <div class="ic-timing-perfect" style="left:${sweetLeft}%;width:${rod.sweetWidth}%;"></div>
+                      <div class="ic-timing-cursor" id="ic-fish-cursor" style="left:${barPos}%;"></div>
+                    </div>
+                    <button type="button" class="btn-pill btn-gacha-gold btn-full pet-evo-pulse" id="ic-fish-reel-btn">⚡ ดึงเบ็ดตอนนี้เลย!! (หรือกด Space)</button>
+                  </div>`
+                : `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" class="btn-pill btn-gacha-violet" id="ic-fish-cast-btn">🎣 โยนเบ็ดตกปลา${spot.cost ? ` (-${spot.cost} ✧)` : " (ฟรี!)"} <kbd class="pb-kbd">Space</kbd></button>
+                    <button type="button" class="btn-pill btn-lime" id="ic-fish-sell-btn" ${state.fishBag.length === 0 ? "disabled" : ""}>💰 ขายปลาในถัง ${state.fishBag.length} ตัว (+${bagValue.toLocaleString()} ✧)</button>
+                  </div>`
+            }
+          </article>
+
+          <!-- Fishing Rod Upgrade Bar -->
+          <article class="bento-card ic-rod-card">
+            <div class="rm-panel-head">
+              <strong>${rod.icon} ${escapeHtml(rod.name)} (Lv.${rod.lv}/5)</strong>
+              <span class="count-pill">เรทแรร์ ×${rod.rareBonus} · ราคาขาย ×${rod.priceMult}</span>
             </div>
             ${
-              lastCatch
-                ? `<div class="ic-catch-toast is-${lastCatch.fish.rarity.toLowerCase()}">
-                    <span>${lastCatch.fish.icon}</span>
-                    <div>
-                      <strong>${lastCatch.isPerfect ? "🌟 PERFECT! " : ""}${escapeHtml(lastCatch.fish.name)} [${lastCatch.fish.rarity}]</strong>
-                      <small>มูลค่า ${lastCatch.fish.price} ✧${lastCatch.bonusDust ? ` (+${lastCatch.bonusDust} ✧ โบนัส!)` : ""}</small>
-                    </div>
+              nextRod
+                ? `<div class="ic-rod-upgrade-row">
+                    <div class="quiet-meta">ขั้นถัดไป: <strong>${nextRod.icon} ${escapeHtml(nextRod.name)}</strong> (โซนทองกว้างขึ้น + เรทแรร์ ×${nextRod.rareBonus} + ขายแพงขึ้น ×${nextRod.priceMult})</div>
+                    <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="ic-rod-upgrade-btn" ${bal < nextRod.cost ? "disabled" : ""}>⬆️ อัปเกรด (-${nextRod.cost} ✧)</button>
                   </div>`
-                : ""
+                : `<div class="quiet-meta">👑 อัปเกรดคันเบ็ดถึงระดับสูงสุด **โพไซดอน** แล้ว!</div>`
             }
-          </div>
+          </article>
+        </div>
 
-          ${
-            fishPhase === "biting"
-              ? `<div class="ic-timing-wrap">
-                  <div class="ic-timing-track">
-                    <div class="ic-timing-good"></div>
-                    <div class="ic-timing-perfect"></div>
-                    <div class="ic-timing-cursor" id="ic-fish-cursor" style="left:${barPos}%;"></div>
-                  </div>
-                  <button type="button" class="btn-pill btn-gacha-gold btn-full pet-evo-pulse" id="ic-fish-reel-btn">⚡ ดึงเบ็ดตอนนี้เลย!! (กดตรงกลางได้ PERFECT)</button>
-                </div>`
-              : `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-                  <button type="button" class="btn-pill btn-gacha-violet" id="ic-fish-cast-btn">🎣 โยนเบ็ดตกปลา${spot.cost ? ` (-${spot.cost} ✧)` : " (ฟรี!)"}</button>
-                  <button type="button" class="btn-pill btn-lime" id="ic-fish-sell-btn" ${state.fishBag.length === 0 ? "disabled" : ""}>💰 ขายปลาในถัง ${state.fishBag.length} ตัว (+${bagValue.toLocaleString()} ✧)</button>
-                </div>`
-          }
-        </article>
-
-        <!-- Right: Live Animated Personal Aquarium -->
-        <article class="bento-card">
+        <!-- Right: Live Aquarium + Passive Income + Fish Dex -->
+        <article class="bento-card ic-glass-card">
           <div class="rm-panel-head">
             <strong>🐠 ตู้ปลาส่วนตัว (Live Aquarium)</strong>
-            <span class="count-pill">${state.aquarium.length}/10 ตัว</span>
+            <span class="count-pill">${state.aquarium.length}/10 ตัว · +${tankPerMin} ✧/นาที</span>
           </div>
+
           <div class="ic-aquarium-tank">
-            <div class="ic-tank-bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="ic-tank-caustics" aria-hidden="true"></div>
+            <div class="ic-tank-bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             ${aquariumHtml}
-            <div class="ic-tank-sand" aria-hidden="true">🌿 🪨 🪸 🐚 🌿</div>
+            <div class="ic-tank-sand" aria-hidden="true">🌿 🪨 🪸 🐚 🌿 🪸</div>
+          </div>
+
+          <div class="ic-tank-income-bar">
+            <span class="quiet-meta">💧 รายได้สะสมจากปลาในตู้: <strong>+${tankPending} ✧</strong></span>
+            <button type="button" class="btn-pill btn-lime btn-sm" id="ic-tank-claim-btn" ${tankPending <= 0 ? "disabled" : ""}>💧 เก็บรายได้ (+${tankPending} ✧)</button>
           </div>
 
           <div class="rm-panel-head" style="margin-top:14px;">
-            <strong>📖 สมุดสะสมปลา (กดเพื่อปล่อย/นำออกจากตู้)</strong>
+            <strong>📖 สมุดสะสมปลา (กดปล่อย/เอาออกจากตู้)</strong>
             <span class="count-pill">${caughtUnique}/${FISH_DEX.length} ชนิด</span>
           </div>
           <div class="ic-fish-dex-grid">
             ${FISH_DEX.map((f) => {
               const cnt = state.fishCaught[f.id] || 0;
+              const bestKg = state.fishBestKg[f.id] || 0;
               const inTank = state.aquarium.includes(f.id);
               return `
                 <button type="button" class="ic-fish-dex-card is-${f.rarity.toLowerCase()} ${cnt ? "is-caught" : "is-locked"} ${inTank ? "is-in-tank" : ""}" data-ic-tank-fish="${f.id}" ${cnt ? "" : "disabled"}>
                   <span class="ic-fish-ico">${cnt ? f.icon : "❓"}</span>
                   <strong>${cnt ? escapeHtml(f.name) : "???"}</strong>
-                  <small>${cnt ? `${f.rarity} · ×${cnt}${inTank ? " · 🐠 ในตู้" : ""}` : `${f.rarity} · ${f.price} ✧`}</small>
+                  <small>${cnt ? `${f.rarity} · ${bestKg}kg${inTank ? " · 🐠" : ""}` : `${f.rarity} · ${f.price} ✧`}</small>
                 </button>
               `;
             }).join("")}
@@ -533,23 +812,27 @@
   function renderWheelSubtab() {
     const isFree = state.lastFreeWheelDate !== todayStr();
     const bal = getDust();
+    const feverCount = state.wheelFeverCount || 0;
+    const nextIsFever = feverCount >= 4;
     const segAngle = 360 / WHEEL_SEGMENTS.length;
     const gradStops = WHEEL_SEGMENTS.map((s, i) => `${s.color} ${i * segAngle}deg ${(i + 1) * segAngle}deg`).join(", ");
+    const bulbsHtml = Array.from({ length: 16 }, (_, i) => `<span class="ic-led-bulb" style="--deg:${i * 22.5}deg;animation-delay:${(i % 2) * 0.35}s;"></span>`).join("");
 
     return `
       <div class="ic-two-col">
-        <article class="bento-card" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <article class="bento-card ic-carnival-card" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
           <div class="rm-panel-head" style="width:100%;">
-            <strong>🎡 วงล้อแจ็กพอตงานวัด (Lucky Wheel)</strong>
-            <span class="count-pill">หมุนไปแล้ว ${state.totalSpins || 0} ครั้ง</span>
+            <strong>🎡 วงล้อแจ็กพอตงานวัด</strong>
+            <span class="count-pill ${nextIsFever ? "ic-fever-pill" : ""}">${nextIsFever ? "🔥 รอบหน้า FEVER ×2!!" : `🔥 Fever ${feverCount}/4`}</span>
           </div>
 
           <div class="ic-wheel-stage">
             <div class="ic-wheel-pointer">▼</div>
+            <div class="ic-wheel-rim-lights" aria-hidden="true">${bulbsHtml}</div>
             <div class="ic-wheel-disc" style="background:conic-gradient(${gradStops});transform:rotate(${wheelAngle}deg);">
               ${WHEEL_SEGMENTS.map((s, i) => {
                 const mid = i * segAngle + segAngle / 2;
-                return `<span class="ic-wheel-label" style="transform:rotate(${mid}deg) translateY(-92px);">${escapeHtml(s.label)}</span>`;
+                return `<span class="ic-wheel-label" style="transform:rotate(${mid}deg) translateY(-90px);">${escapeHtml(s.label)}</span>`;
               }).join("")}
               <div class="ic-wheel-hub">★</div>
             </div>
@@ -557,19 +840,20 @@
 
           ${lastWheelResult ? `<div class="pet-speech-bubble" style="text-align:center;">${escapeHtml(lastWheelResult)}</div>` : ""}
 
-          <button type="button" class="btn-pill btn-gacha-gold" id="ic-wheel-spin-btn" ${wheelSpinning || (!isFree && bal < 30) ? "disabled" : ""}>
-            ${wheelSpinning ? "🎡 กำลังหมุนวงล้อ..." : isFree ? "🎁 หมุนฟรีประจำวัน! (ฟรี)" : "🎡 หมุนวงล้อแจ็กพอต (-30 ✧)"}
+          <button type="button" class="btn-pill btn-gacha-gold ${nextIsFever ? "pet-evo-pulse" : ""}" id="ic-wheel-spin-btn" ${wheelSpinning || (!isFree && bal < 30) ? "disabled" : ""}>
+            ${wheelSpinning ? "🎡 กำลังหมุนวงล้อ..." : isFree ? "🎁 หมุนฟรีประจำวัน! (ฟรี)" : nextIsFever ? "🔥 หมุน FEVER ×2 รางวัล! (-30 ✧)" : "🎡 หมุนวงล้อแจ็กพอต (-30 ✧)"}
           </button>
         </article>
 
-        <article class="bento-card">
+        <article class="bento-card ic-glass-card">
           <div class="rm-panel-head">
             <strong>🎁 รางวัลบนวงล้อทั้ง 8 ช่อง</strong>
+            <span class="quiet-meta">ทุกครั้งที่ 5 รางวัลคูณ 2!</span>
           </div>
           <div class="ic-prize-list">
             ${WHEEL_SEGMENTS.map(
               (s) =>
-                `<div class="ic-prize-row"><span class="ic-prize-dot" style="background:${s.color};"></span><strong>${escapeHtml(s.label)}</strong><span class="quiet-meta">12.5%</span></div>`
+                `<div class="ic-prize-row ${s.isJackpot ? "is-jackpot-row" : ""}"><span class="ic-prize-dot" style="background:${s.color};"></span><strong>${escapeHtml(s.label)}</strong><span class="quiet-meta">12.5%</span></div>`
             ).join("")}
           </div>
         </article>
@@ -581,25 +865,32 @@
     const bal = getDust();
     const tickets = state.clawTickets || 0;
     const ownedUnique = Object.keys(state.plushiesOwned).length;
+    const pity = state.clawPity || 0;
+    const superGrip = pity >= 3;
 
     return `
       <div class="ic-two-col">
-        <article class="bento-card">
+        <article class="bento-card ic-carnival-card">
           <div class="rm-panel-head">
-            <strong>🕹️ ตู้คีบตุ๊กตางานวัด (Claw Machine)</strong>
-            <span class="count-pill">🎟️ ตั๋วคีบฟรี: ${tickets}</span>
+            <strong>🕹️ ตู้คีบตุ๊กตาอาร์เคด</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="count-pill ${superGrip ? "ic-fever-pill" : ""}">${superGrip ? "⚡ SUPER GRIP 100%!" : `⚡ Grip ${pity}/3`}</span>
+              <span class="count-pill">🎟️ ตั๋วฟรี: ${tickets}</span>
+            </div>
           </div>
 
           <div class="ic-claw-cabinet">
+            <div class="ic-claw-marquee">★ MYHAVEN CLAW ARCADE ★</div>
+            <div class="ic-claw-glass-sheen" aria-hidden="true"></div>
             <div class="ic-claw-rail"></div>
-            <div class="ic-claw-arm ${clawDropping ? "is-dropping" : ""}" style="left:${clawX}%;">
+            <div class="ic-claw-arm ${clawDropping ? "is-dropping" : ""}" id="ic-claw-arm" style="left:${clawX}%;">
               <div class="ic-claw-cable"></div>
               <div class="ic-claw-head">🪝${clawGrabbedIcon ? `<span class="ic-claw-prize">${clawGrabbedIcon}</span>` : ""}</div>
             </div>
             <div class="ic-claw-floor">
               ${CLAW_PLUSHIES.map(
                 (p, idx) =>
-                  `<button type="button" class="ic-claw-doll" data-ic-claw-pos="${Math.round(10 + idx * 11.4)}" title="คลิกเพื่อเลื่อนขาคีบมาตรง ${escapeHtml(p.name)}">${p.icon}</button>`
+                  `<button type="button" class="ic-claw-doll" data-ic-claw-pos="${Math.round(9 + idx * 11.7)}" title="คลิกเพื่อเลื่อนขาคีบมาตรง ${escapeHtml(p.name)}">${p.icon}</button>`
               ).join("")}
             </div>
           </div>
@@ -607,15 +898,16 @@
           ${lastClawMsg ? `<div class="pet-speech-bubble" style="margin-top:10px;">${escapeHtml(lastClawMsg)}</div>` : ""}
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-left" ${clawDropping ? "disabled" : ""}>⬅️ เลื่อนซ้าย</button>
-            <button type="button" class="btn-pill btn-gacha-gold" id="ic-claw-drop" ${clawDropping || (tickets === 0 && bal < 25) ? "disabled" : ""}>
-              ${clawDropping ? "🪝 กำลังคีบ..." : tickets > 0 ? "⬇️ หย่อนขาคีบ (ใช้ 🎟️ ตั๋วฟรี!)" : "⬇️ หย่อนขาคีบ (-25 ✧)"}
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-left" ${clawDropping ? "disabled" : ""}>⬅️ ซ้าย</button>
+            <button type="button" class="btn-pill btn-gacha-gold ${superGrip ? "pet-evo-pulse" : ""}" id="ic-claw-drop" ${clawDropping || (tickets === 0 && bal < 25) ? "disabled" : ""}>
+              ${clawDropping ? "🪝 กำลังคีบ..." : tickets > 0 ? "⬇️ หย่อนขาคีบ (ใช้ 🎟️ ฟรี!)" : "⬇️ หย่อนขาคีบ (-25 ✧)"}
             </button>
-            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-right" ${clawDropping ? "disabled" : ""}>เลื่อนขวา ➡️</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" id="ic-claw-right" ${clawDropping ? "disabled" : ""}>ขวา ➡️</button>
           </div>
+          <div class="quiet-meta" style="text-align:center;margin-top:6px;">💡 คลิกที่ตุ๊กตาโดยตรง หรือใช้ปุ่มลูกศร ⬅️ ➡️ + Spacebar ได้เลย!</div>
         </article>
 
-        <article class="bento-card">
+        <article class="bento-card ic-glass-card">
           <div class="rm-panel-head">
             <strong>🧸 หิ้งสะสมตุ๊กตาที่คีบได้</strong>
             <span class="count-pill">${ownedUnique}/${CLAW_PLUSHIES.length} แบบ</span>
@@ -624,10 +916,10 @@
             ${CLAW_PLUSHIES.map((p) => {
               const cnt = state.plushiesOwned[p.id] || 0;
               return `
-                <div class="ic-fish-dex-card ${cnt ? "is-caught is-sr" : "is-locked"}">
+                <div class="ic-fish-dex-card is-${p.rarity.toLowerCase()} ${cnt ? "is-caught" : "is-locked"}">
                   <span class="ic-fish-ico">${p.icon}</span>
                   <strong>${escapeHtml(p.name)}</strong>
-                  <small>${cnt ? `มีแล้ว ×${cnt}` : `รางวัล ${p.dust} ✧${p.tokens ? ` + ${p.tokens} ✦` : ""}`}</small>
+                  <small>${cnt ? `มีแล้ว ×${cnt}` : `${p.dust} ✧${p.tokens ? ` + ${p.tokens} ✦` : ""}`}</small>
                 </div>
               `;
             }).join("")}
@@ -639,24 +931,30 @@
 
   function renderScratchSubtab() {
     const bal = getDust();
+    const isVip = scratchTier === "vip";
+    const mult = isVip ? 3 : 1;
+
     return `
       <div class="ic-two-col">
-        <article class="bento-card" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <article class="bento-card ic-carnival-card" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
           <div class="rm-panel-head" style="width:100%;">
-            <strong>🎫 บัตรขูดลุ้นโชค (3×3 Scratch Card)</strong>
-            <span class="count-pill">25 ✧ / ใบ</span>
+            <strong>🎫 บัตรขูดลุ้นโชค (3×3)</strong>
+            <div class="cg-chip-group">
+              <button type="button" class="pill-chip ${!isVip ? "is-active" : ""}" data-ic-sc-tier="classic">🎫 Classic (25 ✧)</button>
+              <button type="button" class="pill-chip ${isVip ? "is-active" : ""}" data-ic-sc-tier="vip">💎 VIP ×3 (75 ✧)</button>
+            </div>
           </div>
 
           ${
             scratchCard
-              ? `<div class="ic-scratch-grid">
+              ? `<div class="ic-scratch-grid ${scratchCard.tier === "vip" ? "is-vip" : ""}">
                   ${scratchCard.cells
-                    .map(
-                      (c, i) =>
-                        `<button type="button" class="ic-scratch-cell ${c.revealed ? "is-open" : ""}" data-ic-scratch="${i}" ${c.revealed ? "disabled" : ""}>
-                          ${c.revealed ? `<span>${c.sym}</span>` : `<span>?</span>`}
-                        </button>`
-                    )
+                    .map((c, i) => {
+                      const isWinnerCell = scratchCard.resolved && scratchCard.winSym && c.sym === scratchCard.winSym;
+                      return `<button type="button" class="ic-scratch-cell ${c.revealed ? "is-open" : ""} ${isWinnerCell ? "is-winner" : ""}" data-ic-scratch="${i}" ${c.revealed ? "disabled" : ""}>
+                        ${c.revealed ? `<span>${c.sym}</span>` : `<span>${scratchCard.tier === "vip" ? "💎" : "✦"}</span>`}
+                      </button>`;
+                    })
                     .join("")}
                 </div>
                 ${scratchCard.prizeText ? `<div class="pet-speech-bubble" style="text-align:center;">${escapeHtml(scratchCard.prizeText)}</div>` : ""}
@@ -664,23 +962,34 @@
                   ${
                     !scratchCard.resolved
                       ? `<button type="button" class="btn-pill btn-gacha-violet btn-sm" id="ic-scratch-all">✨ ขูดทั้งหมดทีเดียว</button>`
-                      : `<button type="button" class="btn-pill btn-gacha-gold" id="ic-scratch-buy" ${bal < 25 ? "disabled" : ""}>🎫 ซื้อใบใหม่ (-25 ✧)</button>`
+                      : `<button type="button" class="btn-pill btn-gacha-gold" id="ic-scratch-buy" ${bal < (isVip ? 75 : 25) ? "disabled" : ""}>${isVip ? "💎 ซื้อบัตร VIP ใหม่ (-75 ✧)" : "🎫 ซื้อบัตร Classic ใหม่ (-25 ✧)"}</button>`
                   }
                 </div>`
-              : `<div style="text-align:center;padding:24px 10px;">
-                  <div style="font-size:3rem;margin-bottom:8px;">🎫✨</div>
-                  <p class="view-subtitle" style="margin:0 0 14px;">ขูดให้เจอสัญลักษณ์เหมือนกัน <strong>3 ช่อง</strong> รับสูงสุด <strong>+450 ✧</strong> หรือ <strong>+4 เหรียญกาชา!</strong></p>
-                  <button type="button" class="btn-pill btn-gacha-gold" id="ic-scratch-buy" ${bal < 25 ? "disabled" : ""}>🎫 ซื้อบัตรขูด (-25 ✧)</button>
+              : `<div style="text-align:center;padding:22px 10px;">
+                  <div style="font-size:3.2rem;margin-bottom:8px;">${isVip ? "💎✨" : "🎫✨"}</div>
+                  <p class="view-subtitle" style="margin:0 0 14px;">
+                    ขูดให้เจอสัญลักษณ์เหมือนกัน <strong>3 ช่อง</strong> รับสูงสุด
+                    <strong>+${(450 * mult).toLocaleString()} ✧</strong> หรือ <strong>+${4 * mult} เหรียญกาชา!</strong>
+                  </p>
+                  <button type="button" class="btn-pill btn-gacha-gold" id="ic-scratch-buy" ${bal < (isVip ? 75 : 25) ? "disabled" : ""}>
+                    ${isVip ? "💎 ซื้อบัตร VIP Diamond (-75 ✧)" : "🎫 ซื้อบัตร Classic Gold (-25 ✧)"}
+                  </button>
                 </div>`
           }
         </article>
 
-        <article class="bento-card">
-          <div class="rm-panel-head"><strong>🏆 ตารางรางวัลบัตรขูด (เรียงครบ 3 ช่อง)</strong></div>
+        <article class="bento-card ic-glass-card">
+          <div class="rm-panel-head">
+            <strong>🏆 ตารางรางวัล (${isVip ? "💎 VIP ×3" : "🎫 Classic"})</strong>
+          </div>
           <div class="ic-prize-list">
-            ${SCRATCH_SYMBOLS.map(
-              (s) => `<div class="ic-prize-row"><span style="font-size:1.2rem;">${s.sym}${s.sym}${s.sym}</span><strong>${escapeHtml(s.name)}</strong></div>`
-            ).join("")}
+            ${SCRATCH_SYMBOLS.map((s) => {
+              const parts = [];
+              if (s.dust) parts.push(`+${(s.dust * mult).toLocaleString()} ✧`);
+              if (s.tokens) parts.push(`+${s.tokens * mult} ✦ เหรียญ`);
+              if (s.clawTicket) parts.push(`+${s.clawTicket * mult} 🎟️ ตั๋วคีบ`);
+              return `<div class="ic-prize-row"><span style="font-size:1.2rem;">${s.sym}${s.sym}${s.sym}</span><strong>${parts.join(" · ")}</strong></div>`;
+            }).join("")}
           </div>
         </article>
       </div>
@@ -691,6 +1000,10 @@
     const root = document.getElementById("island-root");
     if (!root) return;
     const bal = getDust();
+    const rod = getRodMeta();
+    const freeWheelReady = state.lastFreeWheelDate !== todayStr();
+    const caughtUnique = Object.keys(state.fishCaught).length;
+    const plushUnique = Object.keys(state.plushiesOwned).length;
 
     const bodyHtml =
       activeSubtab === "wheel"
@@ -702,21 +1015,39 @@
         : renderFishingSubtab();
 
     root.innerHTML = `
-      <div class="view-header">
-        <div>
-          <h1 class="view-title">🏝️ Fishing &amp; Carnival Island</h1>
-          <p class="view-subtitle">ตกปลาสะสมลงตู้ปลาส่วนตัว หมุนวงล้อแจ็กพอต คีบตุ๊กตา และขูดบัตรลุ้น Stardust &amp; เหรียญกาชา!</p>
+      <div class="ic-hero-banner">
+        <div class="ic-hero-top">
+          <div>
+            <span class="ic-hero-badge">🌴 MYHAVEN RESORT &amp; CARNIVAL</span>
+            <h1 class="ic-hero-title">🏝️ Fishing &amp; Carnival Island</h1>
+            <p class="ic-hero-sub">ตกปลาอัปเกรดคันเบ็ด เลี้ยงปลาสร้างรายได้ในตู้ปลา หมุนวงล้อแจ็กพอต คีบตุ๊กตา และขูดบัตร VIP!</p>
+          </div>
+          <div class="ic-hero-stats">
+            <span class="ic-stat-chip">${rod.icon} คันเบ็ด Lv.${rod.lv}</span>
+            <span class="ic-stat-chip">🐠 ปลา ${caughtUnique}/${FISH_DEX.length}</span>
+            <span class="ic-stat-chip">🧸 ตุ๊กตา ${plushUnique}/${CLAW_PLUSHIES.length}</span>
+            <span class="ic-stat-chip">🎟️ ตั๋ว ${state.clawTickets || 0}</span>
+            <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
+            <button type="button" class="pill-chip" id="ic-sfx-toggle">${state.sfxEnabled ? "🔊 เสียง" : "🔇 ปิดเสียง"}</button>
+          </div>
         </div>
-        <div class="cg-top-controls">
-          <button type="button" class="pill-chip ${activeSubtab === "fishing" ? "is-active" : ""}" data-ic-tab="fishing">🎣 ตกปลา &amp; ตู้ปลา</button>
-          <button type="button" class="pill-chip ${activeSubtab === "wheel" ? "is-active" : ""}" data-ic-tab="wheel">🎡 วงล้อแจ็กพอต</button>
-          <button type="button" class="pill-chip ${activeSubtab === "claw" ? "is-active" : ""}" data-ic-tab="claw">🕹️ ตู้คีบตุ๊กตา</button>
-          <button type="button" class="pill-chip ${activeSubtab === "scratch" ? "is-active" : ""}" data-ic-tab="scratch">🎫 บัตรขูด</button>
-          <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
+
+        <div class="ic-nav-pills" role="tablist">
+          <button type="button" class="ic-nav-tab ${activeSubtab === "fishing" ? "is-active" : ""}" data-ic-tab="fishing">🎣 ตกปลา &amp; ตู้ปลา</button>
+          <button type="button" class="ic-nav-tab ${activeSubtab === "wheel" ? "is-active" : ""}" data-ic-tab="wheel">🎡 วงล้อแจ็กพอต${freeWheelReady ? ` <span class="ic-free-dot">ฟรี!</span>` : ""}</button>
+          <button type="button" class="ic-nav-tab ${activeSubtab === "claw" ? "is-active" : ""}" data-ic-tab="claw">🕹️ ตู้คีบตุ๊กตา</button>
+          <button type="button" class="ic-nav-tab ${activeSubtab === "scratch" ? "is-active" : ""}" data-ic-tab="scratch">🎫 บัตรขูด VIP</button>
         </div>
       </div>
+
       ${bodyHtml}
     `;
+
+    root.querySelector("#ic-sfx-toggle")?.addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      saveState();
+      renderIslandView();
+    });
 
     root.querySelectorAll("[data-ic-tab]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -737,38 +1068,66 @@
     root.querySelector("#ic-fish-cast-btn")?.addEventListener("click", startFishingCast);
     root.querySelector("#ic-fish-reel-btn")?.addEventListener("click", reelInFish);
     root.querySelector("#ic-fish-sell-btn")?.addEventListener("click", sellAllBagFish);
+    root.querySelector("#ic-rod-upgrade-btn")?.addEventListener("click", upgradeRod);
+    root.querySelector("#ic-tank-claim-btn")?.addEventListener("click", claimAquariumIncome);
     root.querySelectorAll("[data-ic-tank-fish]").forEach((b) =>
       b.addEventListener("click", () => toggleFishInAquarium(b.dataset.icTankFish))
+    );
+    root.querySelectorAll("[data-ic-pet-fish]").forEach((b) =>
+      b.addEventListener("click", () => {
+        playIslandSfx("tick");
+        toast(`🐠 ${b.dataset.icPetFish} ว่ายมาทักทายคุณ! 💖`, "info");
+      })
     );
 
     // Wheel bindings
     root.querySelector("#ic-wheel-spin-btn")?.addEventListener("click", spinLuckyWheel);
 
     // Claw bindings
-    root.querySelector("#ic-claw-left")?.addEventListener("click", () => {
-      clawX = Math.max(10, clawX - 12);
-      renderIslandView();
-    });
-    root.querySelector("#ic-claw-right")?.addEventListener("click", () => {
-      clawX = Math.min(90, clawX + 12);
-      renderIslandView();
-    });
+    root.querySelector("#ic-claw-left")?.addEventListener("click", () => moveClawLive(clawX - 11));
+    root.querySelector("#ic-claw-right")?.addEventListener("click", () => moveClawLive(clawX + 11));
     root.querySelectorAll("[data-ic-claw-pos]").forEach((b) =>
-      b.addEventListener("click", () => {
-        if (clawDropping) return;
-        clawX = Number(b.dataset.icClawPos) || 50;
-        renderIslandView();
-      })
+      b.addEventListener("click", () => moveClawLive(Number(b.dataset.icClawPos) || 50))
     );
     root.querySelector("#ic-claw-drop")?.addEventListener("click", dropClaw);
 
     // Scratch bindings
-    root.querySelector("#ic-scratch-buy")?.addEventListener("click", buyScratchCard);
+    root.querySelectorAll("[data-ic-sc-tier]").forEach((b) =>
+      b.addEventListener("click", () => {
+        scratchTier = b.dataset.icScTier;
+        if (scratchCard && scratchCard.resolved) scratchCard = null;
+        renderIslandView();
+      })
+    );
+    root.querySelector("#ic-scratch-buy")?.addEventListener("click", () => buyScratchCard(scratchTier));
     root.querySelector("#ic-scratch-all")?.addEventListener("click", () => revealScratchCell("all"));
     root.querySelectorAll("[data-ic-scratch]").forEach((b) =>
       b.addEventListener("click", () => revealScratchCell(Number(b.dataset.icScratch)))
     );
   }
+
+  // Keyboard shortcuts when Island tab is active
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("view-island")?.classList.contains("is-active")) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+
+    if (activeSubtab === "fishing" && e.code === "Space") {
+      e.preventDefault();
+      if (fishPhase === "biting") reelInFish();
+      else startFishingCast();
+    } else if (activeSubtab === "claw") {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        moveClawLive(clawX - 10);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        moveClawLive(clawX + 10);
+      } else if (e.code === "Space" || e.key === "ArrowDown") {
+        e.preventDefault();
+        dropClaw();
+      }
+    }
+  });
 
   window.addEventListener("myhaven:walletchange", () => {
     if (document.getElementById("view-island")?.classList.contains("is-active")) {
