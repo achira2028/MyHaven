@@ -2431,7 +2431,7 @@
     // STAGE 2: GOD EMPEROR DOOM (White & Gold Imperial Robes + Seraphic Light Wings + Multiverse Shards + Platinum Mask!)
     if (isGod) {
       return `
-        <svg class="pet-live-svg evo-form-5 is-shiny-pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="pet-live-svg evo-form-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="gedAura"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="transparent"/></radialGradient>
             <linearGradient id="gedGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
@@ -2512,7 +2512,7 @@
     // STAGE 2: COSMIC CAPTAIN UNIVERSE SPIDER-MAN (Starfield Galaxy Suit + White Cosmic Torso + Enigma Force Halo & Wings!)
     if (isCosmic) {
       return `
-        <svg class="pet-live-svg evo-form-5 is-shiny-pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="pet-live-svg evo-form-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="cspAura"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="transparent"/></radialGradient>
             <linearGradient id="cspGalaxy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#020617"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
@@ -2578,93 +2578,140 @@
     `;
   }
 
-  /* ==================== APEX TRINITY 1: WORTHY CAPTAIN AMERICA ==================== */
+  /* ==================== APEX TRINITY 1: WORTHY CAPTAIN AMERICA (HIGH-DETAIL) ==================== */
   function renderApexCap(accId, evoStage = 1) {
     const isWorthy = evoStage >= 2;
     return `
-      <svg class="pet-live-svg evo-form-${isWorthy ? 5 : 4} ${isWorthy ? "is-shiny-pet" : ""}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="88" fill="none" stroke="${isWorthy ? "#38bdf8" : "#ef4444"}" stroke-width="3.8" stroke-dasharray="18 6" opacity="0.92" />
-        ${isWorthy ? `<g class="pet-mega-wings"><path d="M58 112 L8 42 L26 112 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.4" /><path d="M142 112 L192 42 L174 112 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.4" /></g>` : ""}
-        <!-- Vibranium Shield on Left Arm -->
-        <g transform="translate(36,134)">
-          <circle cx="0" cy="0" r="24" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
-          <circle cx="0" cy="0" r="17" fill="#f8fafc" />
-          <circle cx="0" cy="0" r="11" fill="#1d4ed8" />
-          <polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#ffffff" />
+      <svg class="pet-live-svg evo-form-${isWorthy ? 5 : 4}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="capSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+          <radialGradient id="capShield"><stop offset="0%" stop-color="#3b82f6"/><stop offset="45%" stop-color="#1d4ed8"/><stop offset="62%" stop-color="#f8fafc"/><stop offset="78%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
+        </defs>
+        ${isWorthy ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-dasharray="16 6" opacity="0.92" />
+          <path d="M22 68 L48 84 L32 98 L56 114" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
+          <path d="M178 68 L152 84 L168 98 L144 114" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />` : ""}
+        <!-- Sculpted Tactical Navy-Scale Armor + Leather Harness -->
+        <path d="M58 112 Q100 102 142 112 L146 172 Q100 180 54 172 Z" fill="url(#capSuit)" stroke="#60a5fa" stroke-width="2.2" />
+        <path d="M72 148 L128 148 L126 168 L74 168 Z" fill="#dc2626" />
+        <rect x="82" y="148" width="10" height="20" fill="#f8fafc" /><rect x="108" y="148" width="10" height="20" fill="#f8fafc" />
+        <!-- Brown Tactical Straps & Belt -->
+        <path d="M74 110 L82 148 M126 110 L118 148" stroke="#78350f" stroke-width="4.5" stroke-linecap="round" />
+        <rect x="64" y="146" width="72" height="7" rx="3" fill="#78350f" stroke="#451a03" stroke-width="1.4" />
+        <!-- Metallic Silver Chest Star -->
+        <polygon points="100,115 103.5,124 113,124 105.5,129.5 108,139 100,133.5 92,139 94.5,129.5 87,124 96.5,124" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+        <!-- High-Detail 3D Vibranium Shield -->
+        <g transform="translate(38,136)">
+          <circle cx="0" cy="0" r="27" fill="url(#capShield)" stroke="#450a0a" stroke-width="2" />
+          <polygon points="0,-9 2.5,-2.5 9,-2.5 3.8,1.5 5.8,8 0,4 -5.8,8 -3.8,1.5 -9,-2.5 -2.5,-2.5" fill="#ffffff" />
+          <path d="M-18,-14 Q0,-24 18,-14" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-linecap="round" />
         </g>
-        <!-- Worthy Mjolnir on Right Arm (Stage 2!) -->
-        ${isWorthy ? `<g transform="translate(154,116) rotate(18)"><rect x="-14" y="-12" width="28" height="18" rx="4" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2.6" /><rect x="-3" y="6" width="6" height="24" rx="2" fill="#78350f" /></g>` : ""}
-        <!-- Tactical Star Suit -->
-        <path d="M62 112 Q100 104 138 112 L142 170 Q100 178 58 170 Z" fill="#1e3a8a" stroke="#f8fafc" stroke-width="2.4" />
-        <path d="M74 146 L126 146 L124 166 L76 166 Z" fill="#dc2626" />
-        <polygon points="100,118 103,126 112,126 105,131 107,139 100,134 93,139 95,131 88,126 97,126" fill="#ffffff" />
+        <!-- Worthy Mjolnir with Crackling Lightning (Stage 2) -->
+        ${isWorthy ? `<g transform="translate(158,116) rotate(16)">
+          <rect x="-17" y="-14" width="34" height="22" rx="4" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2.6" />
+          <line x1="-10" y1="-14" x2="-10" y2="8" stroke="#64748b" stroke-width="1.6" />
+          <line x1="10" y1="-14" x2="10" y2="8" stroke="#64748b" stroke-width="1.6" />
+          <rect x="-3.5" y="8" width="7" height="26" rx="2.5" fill="#78350f" stroke="#451a03" stroke-width="1.4" />
+        </g>` : ""}
         <g class="pet-part-head">
-          <ellipse cx="100" cy="82" rx="35" ry="33" fill="#fde6d2" stroke="#1e293b" stroke-width="2.2" />
-          <!-- Iconic Blue Winged Helmet + A -->
-          <path d="M64 84 C62 44, 138 44, 136 84 L124 74 L76 74 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.4" />
-          <text x="93" y="68" font-size="14" font-weight="900" fill="#ffffff">A</text>
-          <path d="M78 86 L92 88 L80 92 Z" fill="${isWorthy ? "#38bdf8" : "#1e293b"}" />
-          <path d="M122 86 L108 88 L120 92 Z" fill="${isWorthy ? "#38bdf8" : "#1e293b"}" />
-          <path d="M90 102 Q100 106 110 102" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round" />
+          <ellipse cx="100" cy="82" rx="34" ry="33" fill="#fde6d2" stroke="#92400e" stroke-width="2" />
+          <!-- Winged Tactical Helmet + Chinstrap -->
+          <path d="M64 86 C62 42, 138 42, 136 86 L126 74 L112 78 L100 72 L88 78 L74 74 Z" fill="url(#capSuit)" stroke="#0f172a" stroke-width="2.4" />
+          <path d="M68 86 L74 106 M132 86 L126 106" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round" />
+          <path d="M63 66 L48 56 L66 74 Z M137 66 L152 56 L134 74 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="93" y="67" font-size="14" font-weight="900" fill="#ffffff">A</text>
+          <!-- Fierce Eyes -->
+          <path d="M77 84 L93 87 L80 91 Z" fill="${isWorthy ? "#38bdf8" : "#1e293b"}" />
+          <path d="M123 84 L107 87 L120 91 Z" fill="${isWorthy ? "#38bdf8" : "#1e293b"}" />
+          <path d="M89 102 Q100 105 111 102" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" />
           ${renderAccessorySvg(accId, -12)}
         </g>
       </svg>
     `;
   }
 
-  /* ==================== APEX TRINITY 2: RUNE KING THOR ==================== */
+  /* ==================== APEX TRINITY 2: RUNE KING THOR (HIGH-DETAIL) ==================== */
   function renderApexThor(accId, evoStage = 1) {
     const isRune = evoStage >= 2;
     return `
-      <svg class="pet-live-svg evo-form-${isRune ? 5 : 4} ${isRune ? "is-shiny-pet" : ""}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="88" fill="none" stroke="${isRune ? "#fde047" : "#38bdf8"}" stroke-width="4" stroke-dasharray="18 6" opacity="0.94" />
-        ${isRune ? `<g class="pet-mega-wings"><path d="M60 112 L4 34 L22 114 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.6" /><path d="M140 112 L196 34 L178 114 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.6" /></g>` : ""}
-        <!-- Crimson / Royal Gold Cape -->
-        <path d="M52 110 Q100 98 148 110 L162 178 Q100 186 38 178 Z" fill="${isRune ? "#ca8a04" : "#b91c1c"}" stroke="${isRune ? "#fef08a" : "#7f1d1d"}" stroke-width="2.8" />
-        <!-- Stormbreaker Axe -->
-        <g transform="translate(156,112) rotate(14)">
-          <rect x="-3" y="-26" width="6" height="68" rx="3" fill="#78350f" />
-          <path d="M-16,-24 L18,-28 L14,-6 L-12,-10 Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.4" />
+      <svg class="pet-live-svg evo-form-${isRune ? 5 : 4}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="thorCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${isRune ? "#f59e0b" : "#dc2626"}"/><stop offset="100%" stop-color="${isRune ? "#78350f" : "#450a0a"}"/></linearGradient>
+          <linearGradient id="thorArmor" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${isRune ? "#f8fafc" : "#334155"}"/><stop offset="100%" stop-color="${isRune ? "#cbd5e1" : "#0f172a"}"/></linearGradient>
+        </defs>
+        ${isRune ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="18 6" opacity="0.94" />` : ""}
+        <!-- Flowing Royal Cape -->
+        <path d="M46 110 Q100 96 154 110 L170 182 Q100 190 30 182 Z" fill="url(#thorCape)" stroke="${isRune ? "#fef08a" : "#7f1d1d"}" stroke-width="2.4" />
+        <!-- Sculpted Asgardian Armor + 6 Glowing Chest Discs -->
+        <path d="M64 112 Q100 104 136 112 L132 170 Q100 176 68 170 Z" fill="url(#thorArmor)" stroke="#facc15" stroke-width="2.2" />
+        <g fill="${isRune ? "#fde047" : "#38bdf8"}" stroke="#0f172a" stroke-width="1.4">
+          <circle cx="80" cy="124" r="5.5" /><circle cx="120" cy="124" r="5.5" />
+          <circle cx="82" cy="142" r="5" /><circle cx="118" cy="142" r="5" />
+          <circle cx="86" cy="158" r="4.5" /><circle cx="114" cy="158" r="4.5" />
         </g>
-        <path d="M68 114 L132 114 L126 168 L74 168 Z" fill="${isRune ? "#f8fafc" : "#1e293b"}" stroke="#fde047" stroke-width="2.2" />
-        <circle cx="84" cy="128" r="5" fill="#38bdf8" /><circle cx="116" cy="128" r="5" fill="#38bdf8" />
+        <!-- Detailed Stormbreaker Axe with Glowing Uru Runes -->
+        <g transform="translate(158,108) rotate(14)">
+          <rect x="-3.5" y="-30" width="7" height="78" rx="3" fill="#78350f" stroke="#451a03" stroke-width="1.4" />
+          <path d="M-20,-26 L22,-32 L18,-4 L-14,-10 Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.6" />
+          <path d="M-8,-18 L10,-20 M-4,-12 L8,-14" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+        </g>
         <g class="pet-part-head">
-          <path d="M62 110 L56 64 L100 44 L144 64 L138 110 Z" fill="#facc15" />
-          <ellipse cx="100" cy="82" rx="33" ry="31" fill="#fde6d2" stroke="#78350f" stroke-width="2.2" />
-          <!-- Winged Asgardian Helmet -->
-          <path d="M66 72 C66 44, 134 44, 134 72 Z" fill="${isRune ? "#facc15" : "#cbd5e1"}" stroke="#854d0e" stroke-width="2.2" />
-          <path d="M66 64 L44 38 L74 56 Z M134 64 L156 38 L126 56 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
-          <circle cx="84" cy="84" r="5.5" fill="#38bdf8" /><circle cx="116" cy="84" r="5.5" fill="#38bdf8" />
-          <path d="M88 100 Q100 105 112 100" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Flowing Golden Asgardian Hair -->
+          <path d="M58 118 L52 62 C62 36, 138 36, 148 62 L142 118 Z" fill="#eab308" stroke="#a16207" stroke-width="2" />
+          <ellipse cx="100" cy="82" rx="32" ry="31" fill="#fde6d2" stroke="#92400e" stroke-width="2" />
+          <!-- Royal Beard -->
+          <path d="M74 96 Q100 120 126 96 L118 110 Q100 118 82 110 Z" fill="#ca8a04" />
+          <!-- Ornate Winged Helmet -->
+          <path d="M66 74 C66 42, 134 42, 134 74 L120 66 L100 72 L80 66 Z" fill="${isRune ? "#facc15" : "#cbd5e1"}" stroke="#854d0e" stroke-width="2.2" />
+          <path d="M64 66 L36 34 L72 56 Z M136 66 L164 34 L128 56 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+          <!-- Blazing Lightning Eyes -->
+          <path d="M78 82 L94 85 L80 89 Z" fill="#38bdf8" />
+          <path d="M122 82 L106 85 L120 89 Z" fill="#38bdf8" />
           ${renderAccessorySvg(accId, -12)}
         </g>
       </svg>
     `;
   }
 
-  /* ==================== APEX TRINITY 3: SCARLET WITCH ==================== */
+  /* ==================== APEX TRINITY 3: SCARLET WITCH (HIGH-DETAIL) ==================== */
   function renderApexWanda(accId, evoStage = 1) {
     const isNexus = evoStage >= 2;
     return `
-      <svg class="pet-live-svg evo-form-${isNexus ? 5 : 4} ${isNexus ? "is-shiny-pet" : ""}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="88" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="16 6" opacity="0.94" />
-        ${isNexus ? `<g class="pet-mega-wings"><path d="M60 112 L4 36 L24 114 Z" fill="#f43f5e" stroke="#fde047" stroke-width="2.4" opacity="0.88" /><path d="M140 112 L196 36 L176 114 Z" fill="#f43f5e" stroke="#fde047" stroke-width="2.4" opacity="0.88" /></g>` : ""}
-        <!-- Twin Spinning Red Chaos Magic Hex Orbs -->
-        <circle cx="28" cy="126" r="16" fill="rgba(239,68,68,0.45)" stroke="#f43f5e" stroke-width="2.8" />
-        <circle cx="172" cy="126" r="16" fill="rgba(239,68,68,0.45)" stroke="#f43f5e" stroke-width="2.8" />
-        <!-- Crimson Chaos Cloak & Corset -->
-        <path d="M54 112 Q100 102 146 112 L156 178 Q100 186 44 178 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.8" />
-        <path d="M74 114 L126 114 L118 166 L82 166 Z" fill="#dc2626" stroke="#18181b" stroke-width="2" />
+      <svg class="pet-live-svg evo-form-${isNexus ? 5 : 4}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="wandaCloak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#991b1b"/><stop offset="100%" stop-color="#2a0606"/></linearGradient>
+          <radialGradient id="chaosOrb"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#ef4444"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        ${isNexus ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="16 6" opacity="0.94" />` : ""}
+        <!-- Swirling Chaos Magic Wings (Stage 2) -->
+        ${isNexus ? `<g class="pet-mega-wings"><path d="M60 112 L6 32 L26 116 Z" fill="rgba(239,68,68,0.65)" stroke="#fde047" stroke-width="2" /><path d="M140 112 L194 32 L174 116 Z" fill="rgba(239,68,68,0.65)" stroke="#fde047" stroke-width="2" /></g>` : ""}
+        <!-- Layered Flowing Auburn Hair Back -->
+        <path d="M44 136 C38 82, 52 38, 100 36 C148 38, 162 82, 156 136 Z" fill="#7c2d12" stroke="#431407" stroke-width="2" />
+        <!-- Ornate Burgundy Chaos Cloak & Gold-Trimmed Corset -->
+        <path d="M52 112 Q100 100 148 112 L160 180 Q100 188 40 180 Z" fill="url(#wandaCloak)" stroke="#ef4444" stroke-width="2.4" />
+        <path d="M74 114 L126 114 L118 168 L82 168 Z" fill="#dc2626" stroke="#fde047" stroke-width="1.8" />
+        <path d="M84 124 L116 124 M86 138 L114 138 M88 152 L112 152" stroke="#450a0a" stroke-width="2" />
+        <!-- Twin Spinning Red Chaos Hex Mandalas -->
+        <g transform="translate(28,128)">
+          <circle cx="0" cy="0" r="22" fill="url(#chaosOrb)" />
+          <circle cx="0" cy="0" r="16" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="5 3" />
+          <polygon points="0,-13 11,7 -11,7" fill="none" stroke="#fde047" stroke-width="1.6" />
+        </g>
+        <g transform="translate(172,128)">
+          <circle cx="0" cy="0" r="22" fill="url(#chaosOrb)" />
+          <circle cx="0" cy="0" r="16" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="5 3" />
+          <polygon points="0,-13 11,7 -11,7" fill="none" stroke="#fde047" stroke-width="1.6" />
+        </g>
         <g class="pet-part-head">
-          <!-- Flowing Auburn Hair -->
-          <path d="M50 124 L48 68 C54 38, 146 38, 152 68 L150 124 Z" fill="#9a3412" stroke="#431407" stroke-width="2" />
-          <ellipse cx="100" cy="82" rx="32" ry="30" fill="#fde6d2" stroke="#7c2d12" stroke-width="2" />
-          <!-- Iconic Scarlet Witch M-Crown Tiara! -->
-          <path d="M68 68 L78 38 L94 60 L100 44 L106 60 L122 38 L132 68 L100 62 Z" fill="${isNexus ? "#fde047" : "#dc2626"}" stroke="#7f1d1d" stroke-width="2.2" />
-          <!-- Glowing Red Chaos Eyes -->
-          <circle cx="84" cy="84" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4" />
-          <circle cx="116" cy="84" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4" />
-          <path d="M92 99 Q100 104 108 99" fill="none" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round" />
+          <ellipse cx="100" cy="82" rx="31" ry="30" fill="#fde6d2" stroke="#9a3412" stroke-width="1.8" />
+          <!-- Hair Bangs Framing Face -->
+          <path d="M68 74 Q82 54 100 60 Q118 54 132 74 L126 52 L74 52 Z" fill="#9a3412" />
+          <!-- Sculpted Scarlet Witch M-Crown Tiara + Forehead Gem -->
+          <path d="M66 72 L76 34 L94 60 L100 42 L106 60 L124 34 L134 72 L116 64 L100 70 L84 64 Z" fill="${isNexus ? "#facc15" : "#dc2626"}" stroke="#7f1d1d" stroke-width="2.2" />
+          <polygon points="100,52 104,60 100,66 96,60" fill="#ef4444" stroke="#fef08a" stroke-width="1.2" />
+          <!-- Glowing Scarlet Chaos Eyes -->
+          <path d="M78 82 Q85 78 92 84 Q85 88 78 82 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2" />
+          <path d="M122 82 Q115 78 108 84 Q115 88 122 82 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2" />
+          <path d="M92 99 Q100 104 108 99" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" />
           ${renderAccessorySvg(accId, -14)}
         </g>
       </svg>
@@ -2718,7 +2765,7 @@
     const evoFx = buildEvoStageOverlay(s, petId);
     svg = svg.replace(/(<svg[^>]*>)/, `$1${evoFx.back}<g transform="${evoFx.scale}">`).replace(/<\/svg>/, `</g>${evoFx.front}</svg>`);
 
-    if (isShiny) {
+    if (isShiny && !["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(petId)) {
       svg = svg.replace('class="pet-live-svg ', 'class="pet-live-svg is-shiny-pet ');
     }
     return svg;
