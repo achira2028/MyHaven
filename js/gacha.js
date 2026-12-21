@@ -167,12 +167,22 @@
       isBuiltin: true
     },
     {
+      id: "avengers-endgame",
+      name: "♾️ ตู้คอลเลกชัน Avengers: Endgame",
+      tag: "ENDGAME",
+      desc: "คอลเลกชันพิเศษ Avengers: Endgame 12 ใบไม่ซ้ำ! (I Am Iron Man, Worthy Thor, Instant Kill Spider-Man, Endgame Assemble) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Avengers: Endgame",
+      featuredIds: ["petcard-endgame-01-ssr", "petcard-endgame-02-ssr", "petcard-endgame-03-ssr", "petcard-endgame-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
       name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
-      tag: "ALL 168 CARDS",
-      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 168 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      tag: "ALL 180 CARDS",
+      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 180 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: ["petcard-deity2-01-ssr", "petcard-cosmic-01-ssr", "petcard-cyber-01-ssr", "petcard-edo-01-ssr"],
+      featuredIds: ["petcard-endgame-01-ssr", "petcard-endgame-02-ssr", "petcard-deity2-01-ssr", "petcard-cosmic-01-ssr"],
       isBuiltin: true
     }
   ];
@@ -345,6 +355,15 @@
         ["frost-penguin", "Frost Penguin — Santa King"], ["cloud-sheep", "Cloud Sheep — Snowball"], ["storm-pegasus", "Storm Pegasus — Reindeer"], ["chrono-dragon", "Chrono Dragon — New Year"],
         ["sakura-deer", "Sakura Deer — Rudolph"], ["crystal-whale", "Crystal Whale — Glacier"], ["pikachu", "Pikachu — Winter Scarf"], ["star-unicorn", "Star Unicorn — Aurora"],
         ["boba-shiba", "Boba Shiba — Hot Cocoa"], ["zen-panda", "Zen Panda — Snowman"], ["coral-turtle", "Coral Turtle — Ice Skate"], ["emerald-griffin", "Emerald Griffin — Pine"]
+      ]
+    },
+    {
+      prefix: "endgame", set: "Avengers: Endgame", acc: "av_cap_shield",
+      bgs: ["linear-gradient(135deg,#1e1b4b,#7c3aed,#facc15)", "linear-gradient(135deg,#991b1b,#eab308,#38bdf8)", "linear-gradient(135deg,#0f172a,#3b82f6,#ef4444)"],
+      pets: [
+        ["iron-man", "Iron Man — I Am Iron Man (Snap)"], ["thor", "Thor — Worthy Mjolnir & Stormbreaker"], ["spider-man", "Spider-Man — Instant Kill Endgame"], ["thanos", "Thanos — I Am Inevitable"],
+        ["iron-man", "Iron Man — Quantum Time Suit"], ["thor", "Thor — King of New Asgard"], ["spider-man", "Spider-Man — Gauntlet Runner"], ["doctor-doom", "Doctor Doom — Portal Sorcerer"],
+        ["iron-man", "Iron Man — Rescue Mark 85"], ["thor", "Thor — Bifrost Arrival"], ["spider-man", "Spider-Man — Hey Queens!"], ["thanos", "Thanos — Sanctuary II Warlord"]
       ]
     }
   ];
@@ -757,7 +776,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 10;
+  const CATALOG_VERSION = 11;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;
