@@ -2029,6 +2029,95 @@
     `;
   }
 
+  function buildEvoStageOverlay(s, petId) {
+    const isDark = ["cosmic-slime", "abyssal-fenrir", "gengar", "mewtwo", "doctor-doom", "void-seraph", "chrono-dragon"].includes(petId);
+    const c1 = isDark ? "#c084fc" : "#f59e0b";
+    const c2 = isDark ? "#38bdf8" : "#ec4899";
+
+    if (s === 1) {
+      return {
+        back: `<ellipse cx="100" cy="176" rx="34" ry="8" fill="rgba(0,0,0,0.12)" />`,
+        front: `<g opacity="0.85"><circle cx="152" cy="52" r="3" fill="#fde047" /><circle cx="48" cy="64" r="2.2" fill="#f9a8d4" /></g>`,
+        scale: "translate(16, 22) scale(0.84)"
+      };
+    }
+    if (s === 2) {
+      return {
+        back: `
+          <ellipse cx="100" cy="178" rx="44" ry="9" fill="rgba(0,0,0,0.16)" />
+          <circle cx="100" cy="108" r="68" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="8 8" opacity="0.45" />
+        `,
+        front: `
+          <g opacity="0.92">
+            <path d="M74 114 Q100 128 126 114" fill="none" stroke="${c2}" stroke-width="5" stroke-linecap="round" />
+            <circle cx="100" cy="122" r="5.5" fill="#fde047" stroke="#b45309" stroke-width="1.5" />
+          </g>
+        `,
+        scale: "translate(5, 6) scale(0.95)"
+      };
+    }
+    if (s === 3) {
+      return {
+        back: `
+          <ellipse cx="100" cy="180" rx="52" ry="10" fill="rgba(0,0,0,0.2)" />
+          <circle cx="100" cy="102" r="78" fill="${c1}" opacity="0.12" />
+          <circle class="pet-mega-aura-ring" cx="100" cy="102" r="76" fill="none" stroke="${c1}" stroke-width="2.6" stroke-dasharray="14 8" opacity="0.72" />
+        `,
+        front: `
+          <g class="pet-orbit-stars">
+            <circle cx="28" cy="84" r="6.5" fill="${c1}" stroke="#fff" stroke-width="1.6" />
+            <circle cx="172" cy="84" r="6.5" fill="${c2}" stroke="#fff" stroke-width="1.6" />
+            <polygon points="100,40 105,50 100,56 95,50" fill="#fde047" stroke="#b45309" stroke-width="1.2" />
+          </g>
+        `,
+        scale: "translate(-2, -2) scale(1.02)"
+      };
+    }
+    if (s === 4) {
+      return {
+        back: `
+          <ellipse cx="100" cy="182" rx="58" ry="11" fill="rgba(0,0,0,0.24)" />
+          <circle cx="100" cy="100" r="86" fill="${c2}" opacity="0.14" />
+          <circle class="pet-mega-aura-ring" cx="100" cy="100" r="85" fill="none" stroke="${c2}" stroke-width="3.6" stroke-dasharray="18 6" opacity="0.88" />
+          <circle cx="100" cy="100" r="72" fill="none" stroke="${c1}" stroke-width="2" stroke-dasharray="6 6" opacity="0.7" />
+          <path d="M58 112 L8 62 L24 120 Z" fill="${c2}" opacity="0.45" />
+          <path d="M142 112 L192 62 L176 120 Z" fill="${c2}" opacity="0.45" />
+        `,
+        front: `
+          <g class="pet-orbit-stars">
+            <circle cx="24" cy="64" r="7.5" fill="${c2}" stroke="#fff" stroke-width="1.8" />
+            <circle cx="176" cy="64" r="7.5" fill="${c1}" stroke="#fff" stroke-width="1.8" />
+            <path d="M88 32 L100 18 L112 32 L100 38 Z" fill="#38bdf8" stroke="#fff" stroke-width="1.5" />
+          </g>
+        `,
+        scale: "translate(-5, -5) scale(1.05)"
+      };
+    }
+    // Stage 5: Supreme / Secret God-Tier!
+    return {
+      back: `
+        <ellipse cx="100" cy="184" rx="64" ry="12" fill="rgba(245,158,11,0.3)" />
+        <circle cx="100" cy="100" r="92" fill="url(#supGlow)" opacity="0.22" />
+        <defs><radialGradient id="supGlow"><stop offset="0%" stop-color="#fde047"/><stop offset="60%" stop-color="${c2}"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+        <circle class="pet-mega-aura-ring" cx="100" cy="100" r="90" fill="none" stroke="#fde047" stroke-width="4.2" stroke-dasharray="20 6" opacity="0.95" />
+        <circle cx="100" cy="100" r="78" fill="none" stroke="${c2}" stroke-width="2.6" stroke-dasharray="10 6" opacity="0.85" />
+        <path d="M54 108 L4 44 L22 124 Z" fill="#fde047" opacity="0.52" />
+        <path d="M146 108 L196 44 L178 124 Z" fill="#fde047" opacity="0.52" />
+      `,
+      front: `
+        <g class="pet-orbit-stars">
+          <ellipse cx="100" cy="18" rx="34" ry="7" fill="none" stroke="#fde047" stroke-width="3.6" />
+          <polygon points="100,4 104,13 114,14 106,20 109,29 100,24 91,29 94,20 86,14 96,13" fill="#fde047" stroke="#b45309" stroke-width="1.2" />
+          <circle cx="20" cy="54" r="6" fill="#fde047" />
+          <circle cx="180" cy="54" r="6" fill="#fde047" />
+          <circle cx="24" cy="146" r="5" fill="${c2}" />
+          <circle cx="176" cy="146" r="5" fill="${c2}" />
+        </g>
+      `,
+      scale: "translate(-7, -6) scale(1.07)"
+    };
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
@@ -2061,6 +2150,10 @@
     else if (petId === "mewtwo") svg = renderMewtwo(accId, s);
     else if (petId === "rayquaza") svg = renderRayquaza(accId, s);
     else svg = renderMochiCat(accId, s);
+
+    // Inject distinct 5-Stage Evolution visual transformation (scale + aura + crest + wings + crown-halo)
+    const evoFx = buildEvoStageOverlay(s, petId);
+    svg = svg.replace(/(<svg[^>]*>)/, `$1${evoFx.back}<g transform="${evoFx.scale}">`).replace(/<\/svg>/, `</g>${evoFx.front}</svg>`);
 
     if (isShiny) {
       svg = svg.replace('class="pet-live-svg ', 'class="pet-live-svg is-shiny-pet ');
