@@ -1114,7 +1114,20 @@
     p.status = null;
 
     spawnUltCutIn(p, { icon: "👑", name: "ASCENSION: GOD EMPEROR DOOM!" });
-    spawnArenaVfx("beam", "player", true);
+    spawnDoomSignatureVfx("player", true);
+    const stage = document.getElementById("pb-arena-stage");
+    if (stage) {
+      const asc = document.createElement("div");
+      asc.className = "pb-ascension-vfx";
+      asc.innerHTML = `
+        <div class="pb-asc-pillar"></div>
+        <div class="pb-asc-ring is-r1"></div>
+        <div class="pb-asc-ring is-r2"></div>
+        <div class="pb-asc-text">👑⚡ GOD EMPEROR ASCENSION!!</div>
+      `;
+      stage.appendChild(asc);
+      setTimeout(() => asc.remove(), 1200);
+    }
     spawnFloatText("player", "👑 GOD FORM! +45% STATS!", "is-crit");
     playSfx("win");
     toast("👑⚡ แปลงร่างเป็น God Emperor Doom! (+45% ATK/DEF · +40% HP · +50% SP)", "success");
