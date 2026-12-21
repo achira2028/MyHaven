@@ -67,6 +67,112 @@
         "ให้อาหารเยอะๆ นะ อยากอัปเวลไวๆ! 🚀",
         "บลุ๊บๆ วันนี้สนุกจังเลย~ 💜"
       ]
+    },
+    {
+      id: "sky-dragon",
+      name: "Sky Dragon",
+      icon: "🐉",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 150,
+      passive: "พลังโจมตี Pet Battle +12% & ขุดสมบัติแรง!",
+      lines: [
+        "ก๊าซ~ มังกรฟ้าพร้อมบินสู่ท้องฟ้าแล้ว! 🐉",
+        "ปีกฉันเริ่มใหญ่ขึ้นแล้วนะ ลองพาไปสู้ดูสิ! 🔥",
+        "ขออาหารอร่อยๆ หน่อย เดี๋ยวพ่นไฟโชว์! ✨",
+        "ร่างเมก้าสุริยันต้องเท่สุดๆ แน่เลย!"
+      ]
+    },
+    {
+      id: "frost-penguin",
+      name: "Frost Penguin",
+      icon: "🐧",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 130,
+      passive: "เกราะป้องกัน Pet Battle +15% & แช่แข็งศัตรู!",
+      lines: [
+        "ปิ๊บๆ~ เพนกวินหิมะรายงานตัวครับ! 🐧❄️",
+        "อากาศเย็นๆ แบบนี้สไลด์พุงสนุกมาก~ 🧊",
+        "ถ้าใครมาแกล้ง เดี๋ยวแช่แข็งให้เลย!",
+        "ขอกินปลากับซูชิหน่อยน้า~ 🍣"
+      ]
+    },
+    {
+      id: "moon-bunny",
+      name: "Moon Bunny",
+      icon: "🐰",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 110,
+      passive: "ฮีลแรงขึ้น + ฟื้นฟูไวใน Pet Battle!",
+      lines: [
+        "กระดึ๊บๆ~ กระต่ายแสงจันทร์มาแล้ว! 🐰🌙",
+        "หูยาวๆ นุ่มมากเลยนะ ลูบได้~ 💖",
+        "คืนนี้พระจันทร์สวยจัง ออกไปหาสมบัติกันเถอะ!"
+      ]
+    },
+    {
+      id: "zen-panda",
+      name: "Zen Panda",
+      icon: "🐼",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 120,
+      passive: "สายกังฟู ATK & HP สมดุลสุดแกร่ง!",
+      lines: [
+        "ฮึบ! แพนด้ากังฟูพร้อมฝึกวิชาแล้ว! 🐼🎋",
+        "มีไผ่หรือขนมให้กินมั้ย~ 🍪",
+        "ร่างเมก้าหยกแข็งแกร่งไร้เทียมทาน!"
+      ]
+    },
+    {
+      id: "arcane-owl",
+      name: "Arcane Owl",
+      icon: "🦉",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 140,
+      passive: "สะสมเกจ SP ไว + โอกาสช็อตศัตรู!",
+      lines: [
+        "ฮูก~ เวทมนตร์แห่งดวงดาวพร้อมร่ายแล้ว! 🦉✨",
+        "ฉันมองเห็นอนาคตว่าคุณจะสุ่มได้ SSR นะ!",
+        "หมวกพ่อมดใบนี้เท่ใช่ไหมล่ะ~ 🎩"
+      ]
+    },
+    {
+      id: "star-unicorn",
+      name: "Star Unicorn",
+      icon: "🦄",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 160,
+      passive: "โอกาส CRIT พุ่งสูง + ขุดสมบัติสายรุ้ง!",
+      lines: [
+        "วิบวับ~ ยูนิคอร์นเขาทองพร้อมโบยบิน! 🦄🌈",
+        "เขาทองของฉันนำโชคมาให้ทุกวันเลย ✨",
+        "อยากแปลงร่างเป็นเพกาซัสสายรุ้งแล้ว!"
+      ]
+    },
+    {
+      id: "coral-turtle",
+      name: "Coral Turtle",
+      icon: "🐢",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 125,
+      passive: "สายแทงก์ถึกสุดๆ กระดองกันดาเมจ!",
+      lines: [
+        "ค่อยๆ เดินแต่มั่นคงนะ~ 🐢🌊",
+        "กระดองปะการังแข็งแกร่งมาก ไม่มีใครเจาะเข้า!",
+        "กลิ่นทะเลสดชื่นจังเลย~ 🏖️"
+      ]
+    },
+    {
+      id: "sun-lion",
+      name: "Sun Lion",
+      icon: "🦁",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 170,
+      passive: "ดาเมจไฟเผาแรงสุดในสนามประลอง!",
+      lines: [
+        "โฮก!! ราชสีห์สุริยะพร้อมคำรามแล้ว! 🦁🔥",
+        "แผงคอเพลิงของฉันสว่างยิ่งกว่าดวงอาทิตย์!",
+        "พาไปลุยยิมลีดเดอร์กันเถอะ เดี๋ยวจัดการเอง!"
+      ]
     }
   ];
 
@@ -115,6 +221,8 @@
       activeRoom: "cozy",
       ownedRooms: ["cozy"],
       petEvoStages: {},
+      shinyUnlocked: {},
+      shinyActive: {},
       screenBuddyEnabled: false,
       hunt: null
     };
@@ -122,10 +230,13 @@
 
   let state = { ...createDefaultState(), ...(storage.get(PET_STATE_KEY, {}) || {}) };
   if (!state.petEvoStages || typeof state.petEvoStages !== "object") state.petEvoStages = {};
+  if (!state.shinyUnlocked || typeof state.shinyUnlocked !== "object") state.shinyUnlocked = {};
+  if (!state.shinyActive || typeof state.shinyActive !== "object") state.shinyActive = {};
   let evolvingNow = false;
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
+  let activePetSubtab = "room"; // room | battle
   let huntTicker = null;
 
   /* ==================== LIVE ROAMING MOTION ENGINE ==================== */
@@ -177,6 +288,64 @@
 
   function getExpNeeded(level) {
     return 60 + (level - 1) * 40;
+  }
+
+  function isPetShiny(petId = state.activePetId) {
+    return Boolean(state.shinyUnlocked?.[petId] && state.shinyActive?.[petId]);
+  }
+
+  function hatchPetEgg() {
+    const cost = 50;
+    if (!spendDust(cost, "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ")) return;
+
+    const locked = CHIBI_PETS.filter((p) => !state.unlockedPets.includes(p.id));
+    const shinyRoll = Math.random() < 0.18;
+
+    if (locked.length > 0 && Math.random() < 0.6) {
+      const picked = locked[Math.floor(Math.random() * locked.length)];
+      state.unlockedPets.push(picked.id);
+      if (shinyRoll) {
+        state.shinyUnlocked[picked.id] = true;
+        state.shinyActive[picked.id] = true;
+      }
+      state.mode = "pet";
+      state.activePetId = picked.id;
+      saveState();
+      playSfx("win");
+      speechText = shinyRoll
+        ? `✨🥚 SHINY HATCH!! ฟักได้ ${picked.icon} ${picked.name} ร่างสีพิเศษหายาก!!`
+        : `🥚 ฟักไข่สำเร็จ! ได้น้องใหม่ ${picked.icon} ${picked.name} เข้าทีมแล้ว!`;
+      toast(speechText, "success");
+      syncScreenBuddyDom();
+      renderPetRoom();
+      return;
+    }
+
+    // Roll Shiny for an already owned pet
+    const nonShinyOwned = state.unlockedPets.filter((id) => !state.shinyUnlocked[id]);
+    if (nonShinyOwned.length > 0 && (shinyRoll || locked.length === 0 && Math.random() < 0.35)) {
+      const targetId = nonShinyOwned[Math.floor(Math.random() * nonShinyOwned.length)];
+      const def = CHIBI_PETS.find((p) => p.id === targetId) || CHIBI_PETS[0];
+      state.shinyUnlocked[targetId] = true;
+      state.shinyActive[targetId] = true;
+      state.mode = "pet";
+      state.activePetId = targetId;
+      saveState();
+      playSfx("win");
+      speechText = `✨🌟 แจ็กพอต SHINY!! ปลดล็อกร่างสีพิเศษของ ${def.icon} ${def.name} แล้ว!!`;
+      toast(speechText, "success");
+      syncScreenBuddyDom();
+      renderPetRoom();
+      return;
+    }
+
+    // Otherwise grant Super EXP Egg Candy + partial Stardust refund!
+    gainExp(65);
+    addDust(20, "", false);
+    playSfx("streak");
+    speechText = "🥚 ฟักได้ลูกอม Rare Candy! น้องรับ +65 EXP และคืน +20 ✧!";
+    toast("🥚 ฟักได้ Rare Candy (+65 Pet EXP · +20 ✧)!", "success");
+    renderPetRoom();
   }
 
   function getPetEvoStage(petId = state.activePetId) {
@@ -427,14 +596,15 @@
     }
 
     const evoStage = getPetEvoStage(state.activePetId);
-    const rigKey = useSvgRig ? `svg:${state.activePetId}:${state.activeAccessory}:${evoStage}` : `img:${idMeta.image}:${state.activeAccessory}`;
+    const shinyFlag = isPetShiny(state.activePetId);
+    const rigKey = useSvgRig ? `svg:${state.activePetId}:${state.activeAccessory}:${evoStage}:${shinyFlag ? 1 : 0}` : `img:${idMeta.image}:${state.activeAccessory}`;
     if (screenBuddy.el.dataset.rigKey !== rigKey) {
       screenBuddy.el.dataset.rigKey = rigKey;
       screenBuddy.el.classList.toggle("is-svg-buddy", useSvgRig);
       const bodySpan = screenBuddy.el.querySelector(".sb-body");
       if (bodySpan) {
         bodySpan.innerHTML = useSvgRig
-          ? window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoStage)
+          ? window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoStage, shinyFlag)
           : `${accMeta.id !== "none" ? `<span class="sb-acc" aria-hidden="true">${accMeta.icon}</span>` : ""}<img src="${escapeHtml(idMeta.image)}" alt="MyHaven Buddy" />`;
       }
     }
@@ -827,18 +997,22 @@
       <div class="view-header">
         <div>
           <h1 class="view-title">🐾 Pet &amp; Idol Buddy Room</h1>
-          <p class="view-subtitle">น้องเดินเล่นได้จริงในห้อง! แตะพื้นให้น้องวิ่งตาม · โยนขนมให้น้องวิ่งงับ · หรือเปิดโหมดพาน้องเดินเล่นทุกแท็บ</p>
+          <p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Pet Battle รับ EXP + Stardust!</p>
         </div>
         <div class="cg-top-controls">
+          <button type="button" class="pill-chip ${activePetSubtab === "room" ? "is-active" : ""}" data-pet-subtab="room">🏠 ห้องเลี้ยง &amp; Evo</button>
+          <button type="button" class="pill-chip ${activePetSubtab === "battle" ? "is-active" : ""}" data-pet-subtab="battle">⚔️ Pet Battle Arena</button>
           <button type="button" class="pill-chip ${state.screenBuddyEnabled ? "is-active" : ""}" id="pet-screen-buddy-toggle">
-            🐾 ${state.screenBuddyEnabled ? "กำลังเดินเล่นทุกหน้า (เปิดอยู่)" : "พาน้องเที่ยวทุกหน้า"}
+            🐾 ${state.screenBuddyEnabled ? "เที่ยวทุกหน้า (เปิด)" : "พาน้องเที่ยวทุกหน้า"}
           </button>
           <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
-          <span class="count-pill">Lv.${state.level} · ${evo.label}</span>
         </div>
       </div>
 
-      <div class="pet-layout-grid">
+      ${
+        activePetSubtab === "battle"
+          ? `<div id="pet-battle-root"></div>`
+          : `<div class="pet-layout-grid">
         <!-- Main Interactive Roaming Stage -->
         <article class="bento-card pet-stage-card room-theme-${state.activeRoom}">
           <div class="pet-stage-top">
@@ -859,7 +1033,7 @@
               ${
                 state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
                   ? `<button type="button" class="pet-live-char-btn" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
-                       ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.curStage)}
+                       ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.curStage, isPetShiny(state.activePetId))}
                      </button>`
                   : `<button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
                        ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
@@ -977,25 +1151,35 @@
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
             <div class="rm-panel-head">
-              <strong>🐾 เลือกสัตว์เลี้ยง Chibi หรือ Idol Buddy</strong>
+              <strong>🐾 สัตว์เลี้ยง (12 สายพันธุ์) · 🥚 ฟักไข่ &amp; ✨ Shiny</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="pill-chip ${showBuddyPicker ? "is-active" : ""}" id="pet-toggle-buddy-btn">🌟 ใช้การ์ดไอดอล</button>
+                <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-hatch-egg-btn" ${bal < 50 ? "disabled" : ""}>🥚 ฟักไข่ (-50 ✧)</button>
+                ${
+                  state.shinyUnlocked?.[state.activePetId]
+                    ? `<button type="button" class="pill-chip ${isPetShiny(state.activePetId) ? "is-active" : ""}" id="pet-toggle-shiny-btn">✨ Shiny ${isPetShiny(state.activePetId) ? "ON" : "OFF"}</button>`
+                    : ""
+                }
+                <button type="button" class="pill-chip ${showBuddyPicker ? "is-active" : ""}" id="pet-toggle-buddy-btn">🌟 การ์ดไอดอล</button>
                 <label class="pill-chip" style="cursor:pointer;">
-                  📸 อัปโหลดรูปเอง
+                  📸 อัปโหลดรูป
                   <input type="file" id="pet-upload-photo" accept="image/*" hidden />
                 </label>
               </div>
             </div>
 
-            <div class="pet-roster-grid">
+            <div class="pet-roster-grid is-6pets">
               ${CHIBI_PETS.map((p) => {
                 const unlocked = state.unlockedPets.includes(p.id);
                 const active = state.mode === "pet" && state.activePetId === p.id;
+                const pStage = getPetEvoStage(p.id);
+                const pShiny = isPetShiny(p.id);
                 return `
                   <button type="button" class="pet-roster-card ${active ? "is-active" : ""} ${!unlocked ? "is-locked" : ""}" data-pet-pick="${p.id}">
-                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
-                    <strong>${p.icon} ${escapeHtml(p.name)}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? "เลือกตัวนี้" : `ปลดล็อก ${p.unlockCost} ✧`}</small>
+                    <div class="pet-roster-svg">
+                      ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
+                    </div>
+                    <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -1056,8 +1240,27 @@
             </div>
           </article>
         </div>
-      </div>
+      </div>`
+      }
     `;
+
+    host.querySelectorAll("[data-pet-subtab]").forEach((b) =>
+      b.addEventListener("click", () => {
+        activePetSubtab = b.dataset.petSubtab;
+        renderPetRoom();
+      })
+    );
+
+    if (activePetSubtab === "battle") {
+      host.querySelector("#pet-screen-buddy-toggle")?.addEventListener("click", () => {
+        state.screenBuddyEnabled = !state.screenBuddyEnabled;
+        saveState();
+        syncScreenBuddyDom();
+        renderPetRoom();
+      });
+      window.MyHavenPetBattle?.render?.();
+      return;
+    }
 
     renderTreatDom();
 
@@ -1124,6 +1327,15 @@
     host.querySelector("#pet-hunt-claim-btn")?.addEventListener("click", claimTreasureHunt);
     host.querySelector("#pet-hunt-speed-btn")?.addEventListener("click", speedUpHunt);
 
+    host.querySelector("#pet-hatch-egg-btn")?.addEventListener("click", hatchPetEgg);
+    host.querySelector("#pet-toggle-shiny-btn")?.addEventListener("click", () => {
+      const id = state.activePetId;
+      if (!state.shinyUnlocked?.[id]) return;
+      state.shinyActive[id] = !state.shinyActive[id];
+      saveState();
+      syncScreenBuddyDom();
+      renderPetRoom();
+    });
     host.querySelectorAll("[data-pet-pick]").forEach((b) =>
       b.addEventListener("click", () => selectOrUnlockPet(b.dataset.petPick))
     );
@@ -1179,7 +1391,12 @@
   });
 
   window.MyHavenPetRoom = {
-    render: renderPetRoom
+    render: renderPetRoom,
+    grantBattleExp(amount) {
+      gainExp(amount);
+    },
+    getUnlockedPets: () => [...state.unlockedPets],
+    isPetShiny
   };
 
   document.addEventListener("DOMContentLoaded", () => {

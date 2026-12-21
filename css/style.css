@@ -12278,3 +12278,499 @@ body.is-pin-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==================== POKÉMON-STYLE PET BATTLE ARENA ==================== */
+.pb-arena-stage {
+  position: relative;
+  min-height: 310px;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 16px 20px 22px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 -40px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* 4 Custom Arena Backgrounds */
+.pb-arena-stage.arena-sakura {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 241, 242, 0.9), transparent 40%),
+    linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 38%, #fde68a 62%, #86efac 63%, #4ade80 100%);
+}
+
+.pb-arena-stage.arena-cyber {
+  background:
+    repeating-linear-gradient(90deg, rgba(34, 211, 238, 0.12) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(180deg, rgba(232, 121, 249, 0.12) 0 1px, transparent 1px 36px),
+    linear-gradient(180deg, #090d24 0%, #1e1b4b 58%, #312e81 60%, #0f172a 100%);
+}
+
+.pb-arena-stage.arena-starlight {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(253, 224, 71, 0.55), transparent 22%),
+    radial-gradient(circle at 22% 30%, rgba(168, 85, 247, 0.45), transparent 36%),
+    linear-gradient(180deg, #0f172a 0%, #3b0764 58%, #4c1d95 60%, #1e1b4b 100%);
+}
+
+.pb-arena-stage.arena-sunset {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(254, 240, 138, 0.85), rgba(251, 146, 60, 0.2) 34%, transparent 55%),
+    linear-gradient(180deg, #fb7185 0%, #fb923c 44%, #38bdf8 58%, #0ea5e9 70%, #fde68a 72%, #f59e0b 100%);
+}
+
+.pb-hud {
+  position: absolute;
+  top: 14px;
+  width: 230px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 5;
+}
+
+.pb-hud.is-player { left: 16px; }
+.pb-hud.is-enemy { right: 16px; }
+
+.pb-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+  margin-bottom: 5px;
+}
+
+.pb-hud-head small {
+  opacity: 0.78;
+  font-weight: 600;
+}
+
+.pb-type-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pb-hp-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.pb-hp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.32s ease, background 0.3s ease;
+}
+
+.pb-hp-fill[data-tone="mid"] {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.pb-hp-fill[data-tone="low"] {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.pb-hud-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.pb-sp-bar {
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.pb-sp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  transition: width 0.28s ease;
+}
+
+.pb-sp-fill.is-player-sp {
+  background: linear-gradient(90deg, #fbbf24, #f43f5e);
+}
+
+.pb-fighters-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 86px 28px 6px;
+  position: relative;
+  z-index: 3;
+}
+
+.pb-fighter-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 170px;
+}
+
+.pb-pet-figure {
+  width: 158px;
+  height: 158px;
+  position: relative;
+  z-index: 2;
+  animation: petBreath 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.28));
+}
+
+.pb-pet-figure.is-facing-left .pet-live-svg {
+  transform: scaleX(-1);
+}
+
+.pb-platform {
+  width: 150px;
+  height: 26px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.45) 0%, rgba(15, 23, 42, 0.35) 75%);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Fighter Combat Animations */
+.pb-fighter-slot.is-lunge-right .pb-pet-figure {
+  animation: pbLungeRight 0.42s ease !important;
+}
+
+.pb-fighter-slot.is-lunge-left .pb-pet-figure {
+  animation: pbLungeLeft 0.42s ease !important;
+}
+
+.pb-fighter-slot.is-hurt .pb-pet-figure {
+  animation: pbHurtShake 0.42s ease !important;
+}
+
+.pb-fighter-slot.is-heal-pop .pb-pet-figure {
+  animation: petHappyHop 0.44s ease !important;
+}
+
+@keyframes pbLungeRight {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(84px) scale(1.08); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes pbLungeLeft {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(-84px) scale(1.08); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes pbHurtShake {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  20% { transform: translateX(-10px); filter: brightness(2.8); }
+  45% { transform: translateX(10px); filter: brightness(2); }
+  70% { transform: translateX(-6px); filter: brightness(1.4); }
+}
+
+/* Floating Damage & Heal Numbers */
+.pb-float-num {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.35rem;
+  font-weight: 900;
+  white-space: nowrap;
+  z-index: 12;
+  pointer-events: none;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  animation: pbFloatUp 0.92s ease-out forwards;
+}
+
+.pb-float-num.is-dmg { color: #fca5a5; }
+.pb-float-num.is-crit { color: #fde047; font-size: 1.6rem; }
+.pb-float-num.is-heal { color: #6ee7b7; }
+
+@keyframes pbFloatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+  30% { opacity: 1; transform: translate(-50%, -22px) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+}
+
+/* Skill VFX Overlays */
+.pb-vfx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pb-vfx.target-enemy { justify-content: flex-end; padding-right: 12%; }
+.pb-vfx.target-player { justify-content: flex-start; padding-left: 12%; }
+
+.pb-vfx-slash-line {
+  width: 140px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ffffff, #fbbf24, #ef4444);
+  box-shadow: 0 0 24px #fbbf24;
+  transform: rotate(-34deg);
+  animation: pbSlashPop 0.45s ease-out forwards;
+}
+
+@keyframes pbSlashPop {
+  0% { opacity: 0; transform: rotate(-34deg) scaleX(0.1); }
+  35% { opacity: 1; transform: rotate(-34deg) scaleX(1.2); }
+  100% { opacity: 0; transform: rotate(-34deg) scaleX(1.4); }
+}
+
+.pb-vfx.is-beam {
+  justify-content: center;
+  padding: 0;
+}
+
+.pb-vfx-beam-bar {
+  width: 72%;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee, #ffffff, #e879f9);
+  box-shadow: 0 0 28px #22d3ee, 0 0 42px #e879f9;
+  animation: pbBeamShoot 0.5s ease-out forwards;
+}
+
+@keyframes pbBeamShoot {
+  0% { opacity: 0; transform: scaleX(0.15) scaleY(0.4); }
+  40% { opacity: 1; transform: scaleX(1.05) scaleY(1.2); }
+  100% { opacity: 0; transform: scaleX(1) scaleY(0.1); }
+}
+
+.pb-vfx.is-meteor,
+.pb-vfx.is-heal {
+  gap: 10px;
+  font-size: 2.2rem;
+  animation: pbMeteorDrop 0.58s ease-out forwards;
+}
+
+@keyframes pbMeteorDrop {
+  0% { opacity: 0; transform: translateY(-44px) scale(0.7); }
+  50% { opacity: 1; transform: translateY(4px) scale(1.25); }
+  100% { opacity: 0; transform: translateY(18px) scale(0.9); }
+}
+
+.pb-vfx-void-ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 6px solid #a855f7;
+  box-shadow: 0 0 28px #f43f5e, inset 0 0 22px #4c1d95;
+  animation: pbVoidPulse 0.55s ease-out forwards;
+}
+
+@keyframes pbVoidPulse {
+  0% { opacity: 1; transform: scale(0.25); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* Skill Buttons Grid */
+.pb-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pb-skill-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.1));
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  color: var(--text-main, #18181b);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pb-skill-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #8b5cf6;
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.16);
+}
+
+.pb-skill-btn.is-heal {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.pb-skill-btn.is-ult:not(:disabled) {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(236, 72, 153, 0.2));
+  border-color: #f59e0b;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+}
+
+.pb-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.pb-skill-cost {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--accent-violet, #7c3aed);
+}
+
+.pb-skill-btn small {
+  font-size: 0.76rem;
+  color: var(--text-muted, #6b7280);
+}
+
+@media (max-width: 768px) {
+  .pb-hud {
+    width: 148px;
+    padding: 7px 9px;
+  }
+  .pb-fighters-row {
+    padding: 96px 6px 4px;
+  }
+  .pb-fighter-slot {
+    width: 130px;
+  }
+  .pb-pet-figure {
+    width: 118px;
+    height: 118px;
+  }
+  .pb-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== SHINY PET FX, 6-PET ROSTER, 8 GYMS & 3v3 TACTICS ==================== */
+.pet-live-svg.is-shiny-pet {
+  filter: hue-rotate(48deg) saturate(1.38) brightness(1.06) drop-shadow(0 0 12px rgba(251, 191, 36, 0.72));
+}
+
+.pet-roster-grid.is-6pets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pet-roster-svg {
+  width: 62px;
+  height: 62px;
+}
+
+.pet-roster-card.is-locked .pet-roster-svg {
+  filter: grayscale(0.85) opacity(0.65);
+}
+
+.pb-type-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.pb-type-hint.is-super {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.pb-type-hint.is-resist {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .pb-type-hint.is-super { color: #34d399; }
+[data-theme="dark"] .pb-type-hint.is-resist { color: #fbbf24; }
+
+.pb-gym-case {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.pb-gym-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  border: 2px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  color: var(--text-main, #18181b);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.pb-gym-card.is-active {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.pb-gym-card.is-won {
+  border-color: #f59e0b;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.pb-gym-ico {
+  font-size: 1.35rem;
+}
+
+.pb-tactics-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  margin-bottom: 12px;
+}
+
+.pb-squad-strip,
+.pb-items-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .pet-roster-grid.is-6pets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pb-gym-case {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

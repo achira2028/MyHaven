@@ -1,0 +1,934 @@
+/**
+ * MyHaven — Ultimate Pokémon-Style Pet Battle Arena
+ * Features:
+ *   1. Elemental Type Chart (SUPER EFFECTIVE ×1.5 / RESIST ×0.75) + Status Effects (Burn, Stun, Freeze)
+ *   2. Endless Battle Tower (Persistent HP across floors, Boss every 5F, Best Floor record)
+ *   3. Supports all 6 Pets (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime, Sky Dragon, Frost Penguin) + Shiny FX
+ *   4. Battle Items Bag (Potion, SP Elixir, Crit Candy) bought & used mid-battle with Stardust
+ *   5. 8-bit Chiptune Battle BGM (Web Audio API toggleable synth soundtrack)
+ *   6. 3v3 Team Battle with Mid-Battle Pet Switching (🔄 สลับตัว)
+ *   8. 8 Gym Leaders & Collectible Pokémon Badge Case!
+ */
+(function () {
+  const { storage, escapeHtml, toast } = window.MyHaven;
+
+  const BATTLE_STATS_KEY = "myhaven_pet_battle_stats_v2";
+
+  const ARENAS = [
+    { id: "sakura", name: "🌸 ศาลเจ้าซากุระ", badge: "SAKURA SHRINE" },
+    { id: "cyber", name: "🌆 สนามไซเบอร์นีออน", badge: "CYBER STADIUM" },
+    { id: "starlight", name: "🌌 ลานดูดาวคริสตัล", badge: "STARLIGHT ARENA" },
+    { id: "sunset", name: "🏖️ โคลอสเซียมริมทะเล", badge: "SUNSET BEACH" }
+  ];
+
+  // Elemental Type Effectiveness Matrix
+  const TYPE_BEATS = {
+    fairy: ["void", "dragon"],
+    shogun: ["frost", "fairy"],
+    cyber: ["shogun", "frost"],
+    void: ["cyber", "fairy"],
+    dragon: ["shogun", "cyber"],
+    frost: ["dragon", "void"]
+  };
+
+  function getTypeMultiplier(atkType, defType) {
+    if (TYPE_BEATS[atkType]?.includes(defType)) return 1.5;
+    if (TYPE_BEATS[defType]?.includes(atkType)) return 0.75;
+    return 1.0;
+  }
+
+  const PET_SKILLS = {
+    "mochi-cat": {
+      typeKey: "fairy",
+      type: "✨ Fairy",
+      moves: [
+        { id: "slap", name: "Mochi Slap", icon: "🐾", power: 1.0, spGain: 30, vfx: "slash", desc: "ตบอุ้งเท้ารัวๆ (+30 SP)" },
+        { id: "moonbeam", name: "Moonbeam Ray", icon: "🌙", power: 1.35, critBonus: 0.25, spGain: 25, vfx: "beam", desc: "ลำแสงจันทรา CRIT สูง!" },
+        { id: "heal", name: "Purr Blessing", icon: "💖", healPct: 0.35, buffDef: true, spGain: 20, vfx: "heal", desc: "ฮีล 35% + ตั้งเกราะ" },
+        { id: "ult", name: "Celestial Starfall", icon: "🌟", power: 2.25, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ฝนดาวตกศักดิ์สิทธิ์!" }
+      ]
+    },
+    "boba-shiba": {
+      typeKey: "shogun",
+      type: "🔥 Shogun",
+      moves: [
+        { id: "boba", name: "Boba Splash", icon: "🧋", power: 1.05, spGain: 30, vfx: "meteor", desc: "ปาไข่มุกระเบิด (+30 SP)" },
+        { id: "slash", name: "Flame Katana", icon: "⚔️", power: 1.4, status: "burn", statusChance: 0.4, spGain: 25, vfx: "slash", desc: "ฟันดาบเพลิง (40% ติด 🔥Burn)" },
+        { id: "guard", name: "Samurai Spirit", icon: "🛡️", healPct: 0.24, buffAtk: true, spGain: 25, vfx: "heal", desc: "ฮีล 24% + เพิ่ม ATK +30%" },
+        { id: "ult", name: "Crimson Katana Storm", icon: "🔥", power: 2.38, status: "burn", statusChance: 0.85, spCost: 100, vfx: "slash", isUlt: true, desc: "ท่าไม้ตาย: พายุดาบเพลิง + Burn!" }
+      ]
+    },
+    "star-fox": {
+      typeKey: "cyber",
+      type: "⚡ Cyber",
+      moves: [
+        { id: "dash", name: "Star Dash", icon: "✨", power: 1.05, spGain: 35, vfx: "slash", desc: "พุ่งชนความเร็วแสง (+35 SP)" },
+        { id: "bolt", name: "Neon Plasma", icon: "⚡", power: 1.32, status: "stun", statusChance: 0.32, spGain: 25, vfx: "beam", desc: "สายฟ้าพลาสมา (32% ⚡Stun)" },
+        { id: "mirage", name: "Astral Mirage", icon: "🌌", healPct: 0.26, buffDef: true, buffAtk: true, spGain: 20, vfx: "heal", desc: "ฮีล 26% + บัฟ ATK & DEF!" },
+        { id: "ult", name: "Cyber Nova Beam", icon: "☄️", power: 2.32, status: "stun", statusChance: 0.55, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: เลเซอร์โนวาไซเบอร์!" }
+      ]
+    },
+    "cosmic-slime": {
+      typeKey: "void",
+      type: "🌑 Void",
+      moves: [
+        { id: "bounce", name: "Jelly Drain", icon: "🫧", power: 1.0, lifesteal: 0.32, spGain: 30, vfx: "void", desc: "กระโดดดูดเลือด 32% (+30 SP)" },
+        { id: "crush", name: "Gravity Crush", icon: "🌑", power: 1.42, spGain: 25, vfx: "void", desc: "แรงโน้มถ่วงบดขยี้ แรงจัด!" },
+        { id: "barrier", name: "Nebula Barrier", icon: "🔮", healPct: 0.36, buffDef: true, spGain: 20, vfx: "heal", desc: "ฮีล 36% + โล่เนบิวลา" },
+        { id: "ult", name: "Void Supernova", icon: "🕳️", power: 2.35, lifesteal: 0.28, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: ระเบิดหลุมดำดูดเลือด!" }
+      ]
+    },
+    "sky-dragon": {
+      typeKey: "dragon",
+      type: "🐉 Dragon",
+      moves: [
+        { id: "claw", name: "Sky Claw", icon: "🐉", power: 1.1, spGain: 30, vfx: "slash", desc: "กรงเล็บมังกร (+30 SP)" },
+        { id: "breath", name: "Solar Breath", icon: "🔥", power: 1.42, status: "burn", statusChance: 0.38, spGain: 25, vfx: "beam", desc: "ลมหายใจสุริยัน (38% 🔥Burn)" },
+        { id: "roar", name: "Dragon Roar", icon: "👑", healPct: 0.22, buffAtk: true, spGain: 28, vfx: "heal", desc: "คำรามฮีล 22% + ATK +30%" },
+        { id: "ult", name: "Draco Meteor", icon: "☄️", power: 2.45, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: อุกกาบาตมังกร!" }
+      ]
+    },
+    "frost-penguin": {
+      typeKey: "frost",
+      type: "❄️ Frost",
+      moves: [
+        { id: "slide", name: "Ice Slide", icon: "🐧", power: 1.02, spGain: 30, vfx: "slash", desc: "สไลด์น้ำแข็ง (+30 SP)" },
+        { id: "blizzard", name: "Blizzard Beam", icon: "❄️", power: 1.32, status: "freeze", statusChance: 0.34, spGain: 25, vfx: "beam", desc: "พายุหิมะ (34% ❄️Freeze)" },
+        { id: "igloo", name: "Glacier Guard", icon: "🧊", healPct: 0.34, buffDef: true, spGain: 22, vfx: "heal", desc: "ฮีล 34% + เกราะน้ำแข็ง" },
+        { id: "ult", name: "Absolute Zero", icon: "💎", power: 2.3, status: "freeze", statusChance: 0.65, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: เยือกแข็งศูนย์องศา!" }
+      ]
+    },
+    "moon-bunny": {
+      typeKey: "fairy",
+      type: "✨ Fairy",
+      moves: [
+        { id: "hop", name: "Lunar Kick", icon: "🐰", power: 1.04, spGain: 32, vfx: "slash", desc: "ลูกเตะแสงจันทร์ (+32 SP)" },
+        { id: "crescent", name: "Crescent Lance", icon: "🌙", power: 1.38, critBonus: 0.24, spGain: 25, vfx: "slash", desc: "หอกพระจันทร์เสี้ยว CRIT สูง!" },
+        { id: "moonlight", name: "Moonlight Wish", icon: "💖", healPct: 0.4, buffDef: true, spGain: 20, vfx: "heal", desc: "ฮีลแรง 40% + ตั้งเกราะ" },
+        { id: "ult", name: "Eclipse Valkyrie", icon: "🌌", power: 2.34, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: พิพากษาจันทรคราส!" }
+      ]
+    },
+    "zen-panda": {
+      typeKey: "shogun",
+      type: "🔥 Shogun",
+      moves: [
+        { id: "palm", name: "Bamboo Palm", icon: "🐼", power: 1.08, spGain: 30, vfx: "slash", desc: "ฝ่ามือไผ่หยก (+30 SP)" },
+        { id: "jade", name: "Jade Impact", icon: "💚", power: 1.4, status: "stun", statusChance: 0.3, spGain: 25, vfx: "void", desc: "คลื่นพลังหยก (30% ⚡Stun)" },
+        { id: "meditate", name: "Zen Focus", icon: "🧘", healPct: 0.3, buffAtk: true, spGain: 25, vfx: "heal", desc: "ทำสมาธิฮีล 30% + ATK+30%" },
+        { id: "ult", name: "Dragon Jade Fist", icon: "🔥", power: 2.4, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: หมัดมังกรหยก!" }
+      ]
+    },
+    "arcane-owl": {
+      typeKey: "cyber",
+      type: "⚡ Cyber",
+      moves: [
+        { id: "rune", name: "Rune Spark", icon: "🦉", power: 1.02, spGain: 38, vfx: "beam", desc: "ประกายรูน (+38 SP ไวมาก!)" },
+        { id: "thunder", name: "Arcane Storm", icon: "⚡", power: 1.35, status: "stun", statusChance: 0.36, spGain: 25, vfx: "beam", desc: "พายุเวทสายฟ้า (36% ⚡Stun)" },
+        { id: "ward", name: "Astral Ward", icon: "🔮", healPct: 0.28, buffDef: true, spGain: 25, vfx: "heal", desc: "เกราะเวทมนตร์ ฮีล 28%" },
+        { id: "ult", name: "Grand Starfall", icon: "☄️", power: 2.38, status: "stun", statusChance: 0.5, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: มหาเวทดาราถล่ม!" }
+      ]
+    },
+    "star-unicorn": {
+      typeKey: "dragon",
+      type: "🐉 Dragon",
+      moves: [
+        { id: "horn", name: "Golden Horn", icon: "🦄", power: 1.08, critBonus: 0.18, spGain: 30, vfx: "slash", desc: "พุ่งแทงเขาทอง (+30 SP)" },
+        { id: "prism", name: "Rainbow Beam", icon: "🌈", power: 1.4, critBonus: 0.25, spGain: 25, vfx: "beam", desc: "ลำแสงสายรุ้ง CRIT สูง!" },
+        { id: "blessing", name: "Star Blessing", icon: "✨", healPct: 0.32, buffAtk: true, spGain: 22, vfx: "heal", desc: "พรแห่งดาว ฮีล 32% + ATK+" },
+        { id: "ult", name: "Pegasus Supernova", icon: "🌟", power: 2.45, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: พุ่งชนเพกาซัสสายรุ้ง!" }
+      ]
+    },
+    "coral-turtle": {
+      typeKey: "frost",
+      type: "❄️ Frost",
+      moves: [
+        { id: "wave", name: "Coral Wave", icon: "🐢", power: 1.02, spGain: 30, vfx: "void", desc: "คลื่นปะการัง (+30 SP)" },
+        { id: "hydro", name: "Frost Tsunami", icon: "🌊", power: 1.34, status: "freeze", statusChance: 0.34, spGain: 25, vfx: "beam", desc: "สึนามิน้ำแข็ง (34% ❄️Freeze)" },
+        { id: "fortress", name: "Atlantis Shell", icon: "🛡️", healPct: 0.42, buffDef: true, spGain: 20, vfx: "heal", desc: "กระดองแอตแลนติส ฮีล 42%!" },
+        { id: "ult", name: "Tidal Titan", icon: "💎", power: 2.32, lifesteal: 0.25, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: มหาสมุทรไททัน!" }
+      ]
+    },
+    "sun-lion": {
+      typeKey: "shogun",
+      type: "🔥 Shogun",
+      moves: [
+        { id: "fang", name: "Solar Fang", icon: "🦁", power: 1.12, spGain: 30, vfx: "slash", desc: "เขี้ยวสุริยะ แรงจัด! (+30 SP)" },
+        { id: "flare", name: "Blaze Roar", icon: "🔥", power: 1.44, status: "burn", statusChance: 0.45, spGain: 25, vfx: "meteor", desc: "คำรามเพลิง (45% 🔥Burn)" },
+        { id: "sun", name: "Helios Pride", icon: "☀️", healPct: 0.24, buffAtk: true, spGain: 26, vfx: "heal", desc: "ฮีล 24% + เพิ่ม ATK+30%" },
+        { id: "ult", name: "Supernova Corona", icon: "☀️", power: 2.5, status: "burn", statusChance: 0.9, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: ระเบิดสุริยันโคโรนา!" }
+      ]
+    }
+  };
+
+  const BATTLE_ITEMS = [
+    { id: "potion", icon: "🧪", name: "Super Potion", cost: 15, desc: "ฟื้นเลือด +50% HP ทันที" },
+    { id: "elixir", icon: "⚡", name: "SP Elixir", cost: 25, desc: "เติมเกจ SP เต็ม 100% ทันที" },
+    { id: "candy", icon: "💥", name: "Crit Candy", cost: 20, desc: "การันตี CRIT ×1.6 + ATK+ ตานี้" }
+  ];
+
+  const GYMS = [
+    { id: "gym1", badge: "🌸", name: "Sakura Gym", leader: "Mina", arena: "sakura", team: ["mochi-cat", "frost-penguin"], stage: 1, mult: 0.9, dust: 50, tokens: 1 },
+    { id: "gym2", badge: "🔥", name: "Shogun Dojo", leader: "Kenji", arena: "sunset", team: ["boba-shiba", "sky-dragon"], stage: 2, mult: 0.98, dust: 70, tokens: 1 },
+    { id: "gym3", badge: "⚡", name: "Cyber Grid", leader: "Nova", arena: "cyber", team: ["star-fox", "cosmic-slime"], stage: 2, mult: 1.04, dust: 90, tokens: 1 },
+    { id: "gym4", badge: "❄️", name: "Glacier Peak", leader: "Yuki", arena: "starlight", team: ["frost-penguin", "mochi-cat", "sky-dragon"], stage: 2, mult: 1.08, dust: 110, tokens: 1 },
+    { id: "gym5", badge: "🌑", name: "Void Sanctum", leader: "Raven", arena: "starlight", team: ["cosmic-slime", "star-fox", "boba-shiba"], stage: 3, mult: 1.14, dust: 140, tokens: 2 },
+    { id: "gym6", badge: "🐉", name: "Dragon Spire", leader: "Ryu", arena: "sunset", team: ["sky-dragon", "boba-shiba", "frost-penguin"], stage: 3, mult: 1.2, dust: 170, tokens: 2 },
+    { id: "gym7", badge: "✨", name: "Celestial Hall", leader: "Luna", arena: "sakura", team: ["mochi-cat", "star-fox", "cosmic-slime"], stage: 4, mult: 1.26, dust: 220, tokens: 2 },
+    { id: "gym8", badge: "👑", name: "Champion League", leader: "Grand Master", arena: "cyber", team: ["sky-dragon", "boba-shiba", "cosmic-slime"], stage: 4, mult: 1.35, dust: 350, tokens: 3 }
+  ];
+
+  let stats = storage.get(BATTLE_STATS_KEY, {
+    wins: 0,
+    losses: 0,
+    streak: 0,
+    bestStreak: 0,
+    bestTowerFloor: 0,
+    badges: []
+  });
+  if (!Array.isArray(stats.badges)) stats.badges = [];
+
+  /* ==================== 8-BIT CHIPTUNE BATTLE BGM ==================== */
+  let bgmEnabled = false;
+  let bgmTimer = null;
+  let bgmCtx = null;
+  let bgmStep = 0;
+
+  const BGM_MELODY = [330, 392, 440, 523, 494, 440, 392, 330, 349, 440, 523, 587, 523, 494, 440, 392];
+  const BGM_BASS = [165, 165, 220, 220, 196, 196, 165, 165, 175, 175, 220, 220, 196, 196, 247, 196];
+
+  function stopBattleBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function startBattleBgm() {
+    stopBattleBgm();
+    if (!bgmEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!bgmCtx) bgmCtx = new Ctx();
+      if (bgmCtx.state === "suspended") bgmCtx.resume().catch(() => {});
+
+      bgmTimer = setInterval(() => {
+        const visible = document.getElementById("pet-battle-root") && document.getElementById("view-pet-room")?.classList.contains("is-active");
+        if (!bgmEnabled || !visible || document.hidden) {
+          if (!visible) stopBattleBgm();
+          return;
+        }
+        const now = bgmCtx.currentTime;
+        const mFreq = BGM_MELODY[bgmStep % BGM_MELODY.length];
+        const bFreq = BGM_BASS[bgmStep % BGM_BASS.length];
+        bgmStep += 1;
+
+        const playCh = (freq, type, vol, dur) => {
+          const o = bgmCtx.createOscillator();
+          const g = bgmCtx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g);
+          g.connect(bgmCtx.destination);
+          o.start(now);
+          o.stop(now + dur);
+        };
+        playCh(mFreq, "square", 0.028, 0.14);
+        playCh(bFreq, "triangle", 0.036, 0.16);
+      }, 175);
+    } catch {}
+  }
+
+  /* ==================== BATTLE STATE ==================== */
+  let battle = {
+    mode: "quick", // quick | tower | gym
+    arenaId: "sakura",
+    gymId: "gym1",
+    towerFloor: 1,
+    active: false,
+    busy: false,
+    finished: false,
+    winner: null,
+    turn: 1,
+    playerTeam: [],
+    playerIdx: 0,
+    enemyTeam: [],
+    enemyIdx: 0,
+    logs: ["เลือกโหมด (⚔️ 3v3 · 🗼 Battle Tower · 🏅 8 ยิม) แล้วลุยเลย!"]
+  };
+
+  function playSfx(type) {
+    window.MyHavenCardGames?.playSfx?.(type);
+  }
+
+  function buildFighter(petId, level, evoStage, mult = 1.0, isShiny = false, acc = "none") {
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
+    const form = line[Math.max(0, Math.min(3, evoStage - 1))] || { name: petId, title: "Pet" };
+    const evoMult = 1 + (evoStage - 1) * 0.24;
+    const shinyMult = isShiny ? 1.08 : 1.0;
+    const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
+    const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
+    const maxHp = Math.round((250 + level * 26) * evoMult * shinyMult * mult);
+    const atk = Math.round((48 + level * 6.6) * evoMult * shinyMult * speciesAtk * mult);
+    const def = Math.round((25 + level * 3.2) * evoMult * shinyMult * speciesDef * mult);
+    return {
+      petId,
+      name: form.name,
+      title: form.title,
+      level,
+      evoStage,
+      isShiny,
+      acc,
+      maxHp,
+      hp: maxHp,
+      atk,
+      def,
+      sp: 25,
+      atkBuff: false,
+      defBuff: false,
+      critGuaranteed: false,
+      status: null // burn | stun | freeze
+    };
+  }
+
+  function buildPlayerSquad() {
+    const raw = storage.get("myhaven_pet_room_state_v1", {}) || {};
+    const unlocked = window.MyHavenPetRoom?.getUnlockedPets?.() || raw.unlockedPets || ["mochi-cat"];
+    const activeId = raw.activePetId || unlocked[0] || "mochi-cat";
+    const level = Math.max(1, Number(raw.level) || 1);
+    const acc = raw.activeAccessory || "none";
+
+    // Put active pet first, then up to 2 more unlocked pets (3v3 squad!)
+    const ordered = [activeId, ...unlocked.filter((id) => id !== activeId)].slice(0, 3);
+    return ordered.map((pid, idx) => {
+      const stage = Math.max(1, Math.min(4, Number(raw.petEvoStages?.[pid]) || 1));
+      const shiny = Boolean(window.MyHavenPetRoom?.isPetShiny?.(pid));
+      return buildFighter(pid, level, stage, 1.0, shiny, idx === 0 ? acc : "none");
+    });
+  }
+
+  function startBattle(modeOverride = null, keepTowerTeam = false) {
+    if (modeOverride) battle.mode = modeOverride;
+    const allIds = Object.keys(PET_SKILLS);
+    const playerTeam = keepTowerTeam && battle.playerTeam.length > 0 ? battle.playerTeam : buildPlayerSquad();
+    const baseLvl = playerTeam[0]?.level || 1;
+    let enemyTeam = [];
+
+    if (battle.mode === "tower") {
+      if (!keepTowerTeam) battle.towerFloor = 1;
+      const fl = battle.towerFloor;
+      const isBossFloor = fl % 5 === 0;
+      const count = isBossFloor ? 3 : fl >= 3 ? 2 : 1;
+      const eStage = Math.min(4, 1 + Math.floor((fl - 1) / 3));
+      const mult = 0.8 + fl * 0.08 + (isBossFloor ? 0.14 : 0);
+      battle.arenaId = ARENAS[(fl - 1) % ARENAS.length].id;
+      for (let i = 0; i < count; i++) {
+        const pid = allIds[Math.floor(Math.random() * allIds.length)];
+        enemyTeam.push(buildFighter(pid, Math.max(1, baseLvl + Math.floor(fl / 2) - 1), eStage, mult, isBossFloor && i === 0));
+      }
+    } else if (battle.mode === "gym") {
+      const gym = GYMS.find((g) => g.id === battle.gymId) || GYMS[0];
+      battle.arenaId = gym.arena;
+      enemyTeam = gym.team.map((pid, i) =>
+        buildFighter(pid, Math.max(2, baseLvl + gym.stage - 1), gym.stage, gym.mult, gym.stage === 4 && i === 0)
+      );
+    } else {
+      // Quick 3v3 Battle!
+      const enemyCount = Math.min(3, Math.max(2, playerTeam.length));
+      const avgStage = Math.max(1, Math.round(playerTeam.reduce((a, p) => a + p.evoStage, 0) / playerTeam.length));
+      const shuffled = [...allIds].sort(() => Math.random() - 0.5).slice(0, enemyCount);
+      enemyTeam = shuffled.map((pid) => buildFighter(pid, baseLvl, avgStage, 0.96, Math.random() < 0.1));
+    }
+
+    const firstAliveIdx = Math.max(0, playerTeam.findIndex((p) => p.hp > 0));
+    battle = {
+      ...battle,
+      active: true,
+      busy: false,
+      finished: false,
+      winner: null,
+      turn: 1,
+      playerTeam,
+      playerIdx: firstAliveIdx,
+      enemyTeam,
+      enemyIdx: 0,
+      logs: [
+        battle.mode === "tower"
+          ? `🗼 Battle Tower ชั้นที่ ${battle.towerFloor}! ศัตรู ${enemyTeam.length} ตัวปรากฏตัว!`
+          : battle.mode === "gym"
+          ? `🏅 ท้าชิง ${(GYMS.find((g) => g.id === battle.gymId) || GYMS[0]).name}!`
+          : `⚔️ เริ่มศึกทีม ${playerTeam.length}v${enemyTeam.length}! กดสกิลหรือสลับตัวแก้ทางธาตุได้เลย!`
+      ]
+    };
+
+    playSfx("flip");
+    if (bgmEnabled) startBattleBgm();
+    renderPetBattle();
+  }
+
+  function getActivePlayer() {
+    return battle.playerTeam[battle.playerIdx];
+  }
+
+  function getActiveEnemy() {
+    return battle.enemyTeam[battle.enemyIdx];
+  }
+
+  function spawnArenaVfx(vfxType, targetSide) {
+    const stage = document.getElementById("pb-arena-stage");
+    if (!stage) return;
+    const fx = document.createElement("div");
+    fx.className = `pb-vfx is-${vfxType} target-${targetSide}`;
+    if (vfxType === "slash") fx.innerHTML = `<span class="pb-vfx-slash-line"></span>`;
+    else if (vfxType === "beam") fx.innerHTML = `<span class="pb-vfx-beam-bar"></span>`;
+    else if (vfxType === "meteor") fx.innerHTML = `<span>🌟</span><span>☄️</span><span>✨</span>`;
+    else if (vfxType === "heal") fx.innerHTML = `<span>💖</span><span>✨</span><span>💚</span>`;
+    else if (vfxType === "void") fx.innerHTML = `<span class="pb-vfx-void-ring"></span>`;
+    stage.appendChild(fx);
+    setTimeout(() => fx.remove(), 620);
+  }
+
+  function spawnFloatText(side, text, cls = "is-dmg") {
+    const slot = document.getElementById(side === "player" ? "pb-player-slot" : "pb-enemy-slot");
+    if (!slot) return;
+    const el = document.createElement("span");
+    el.className = `pb-float-num ${cls}`;
+    el.textContent = text;
+    slot.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  }
+
+  function pulseSlotAnim(side, animClass) {
+    const slot = document.getElementById(side === "player" ? "pb-player-slot" : "pb-enemy-slot");
+    if (!slot) return;
+    slot.classList.remove("is-lunge-right", "is-lunge-left", "is-hurt", "is-heal-pop");
+    void slot.offsetWidth;
+    slot.classList.add(animClass);
+    setTimeout(() => slot.classList.remove(animClass), 460);
+  }
+
+  function applyEndOfTurnBurn(fighter, side) {
+    if (!fighter || fighter.hp <= 0 || fighter.status !== "burn") return;
+    const burnDmg = Math.max(10, Math.round(fighter.maxHp * 0.08));
+    fighter.hp = Math.max(0, fighter.hp - burnDmg);
+    spawnFloatText(side, `🔥 -${burnDmg}`, "is-dmg");
+    battle.logs = [`🔥 ${fighter.name} โดนไฟเผา -${burnDmg} HP!`, ...battle.logs].slice(0, 7);
+  }
+
+  function executeMove(attackerSide, move) {
+    const atkF = attackerSide === "player" ? getActivePlayer() : getActiveEnemy();
+    const defF = attackerSide === "player" ? getActiveEnemy() : getActivePlayer();
+    const defSide = attackerSide === "player" ? "enemy" : "player";
+
+    if (!atkF || !defF) return;
+
+    // Check Stun / Freeze skip turn
+    if (atkF.status === "stun" || atkF.status === "freeze") {
+      const stIcon = atkF.status === "freeze" ? "❄️ แช่แข็ง" : "⚡ ช็อตมึน";
+      atkF.status = null;
+      spawnFloatText(attackerSide, stIcon, "is-dmg");
+      battle.logs = [`${stIcon}! ${atkF.name} ขยับไม่ได้ในเทิร์นนี้!`, ...battle.logs].slice(0, 7);
+      return;
+    }
+
+    if (move.spCost) atkF.sp = Math.max(0, atkF.sp - move.spCost);
+    else if (move.spGain) atkF.sp = Math.min(100, atkF.sp + move.spGain);
+
+    if (move.healPct && !move.power) {
+      const healAmt = Math.round(atkF.maxHp * move.healPct);
+      atkF.hp = Math.min(atkF.maxHp, atkF.hp + healAmt);
+      if (move.buffAtk) atkF.atkBuff = true;
+      if (move.buffDef) atkF.defBuff = true;
+      pulseSlotAnim(attackerSide, "is-heal-pop");
+      spawnArenaVfx("heal", attackerSide);
+      spawnFloatText(attackerSide, `+${healAmt} HP`, "is-heal");
+      playSfx("guard");
+      battle.logs = [`${move.icon} ${atkF.name} ใช้ ${move.name} ฟื้น +${healAmt} HP!`, ...battle.logs].slice(0, 7);
+      return;
+    }
+
+    const atkType = PET_SKILLS[atkF.petId]?.typeKey || "fairy";
+    const defType = PET_SKILLS[defF.petId]?.typeKey || "fairy";
+    const typeMult = getTypeMultiplier(atkType, defType);
+    const atkVal = atkF.atk * (atkF.atkBuff ? 1.3 : 1.0);
+    const defMit = defF.defBuff ? 0.65 : 1.0;
+    const isCrit = atkF.critGuaranteed || Math.random() < 0.16 + (move.critBonus || 0) + (move.isUlt ? 0.25 : 0);
+    const variance = 0.92 + Math.random() * 0.16;
+    const rawDmg = Math.max(18, (atkVal * (move.power || 1) - defF.def * 0.32) * defMit * typeMult * variance);
+    const finalDmg = Math.max(14, Math.round(rawDmg * (isCrit ? 1.55 : 1.0)));
+
+    defF.hp = Math.max(0, defF.hp - finalDmg);
+    defF.defBuff = false;
+    atkF.atkBuff = false;
+    atkF.critGuaranteed = false;
+
+    let statusNote = "";
+    if (move.status && defF.hp > 0 && Math.random() < (move.statusChance || 0.35)) {
+      defF.status = move.status;
+      statusNote = move.status === "burn" ? " · ติด 🔥Burn!" : move.status === "freeze" ? " · ติด ❄️Freeze!" : " · ติด ⚡Stun!";
+    }
+
+    pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
+    setTimeout(() => {
+      pulseSlotAnim(defSide, "is-hurt");
+      spawnArenaVfx(move.vfx || "slash", defSide);
+      const effLabel = typeMult > 1 ? " SUPER!" : typeMult < 1 ? " (ต้าน)" : "";
+      spawnFloatText(
+        defSide,
+        isCrit ? `💥 -${finalDmg} CRIT!${effLabel}` : `-${finalDmg}${effLabel}`,
+        isCrit || typeMult > 1 ? "is-crit" : "is-dmg"
+      );
+    }, 130);
+
+    if (move.lifesteal) {
+      const drain = Math.max(8, Math.round(finalDmg * move.lifesteal));
+      atkF.hp = Math.min(atkF.maxHp, atkF.hp + drain);
+      setTimeout(() => spawnFloatText(attackerSide, `+${drain}`, "is-heal"), 220);
+    }
+
+    playSfx(move.isUlt || isCrit || typeMult > 1 ? "crit" : "hit");
+    const effLog = typeMult > 1 ? " [⚡ SUPER EFFECTIVE ×1.5!]" : typeMult < 1 ? " [🛡️ แพ้ทาง ×0.75]" : "";
+    battle.logs = [`${move.icon} ${atkF.name} ใช้ ${move.name} ดาเมจ ${finalDmg}${isCrit ? " 💥CRIT" : ""}${effLog}${statusNote}`, ...battle.logs].slice(0, 7);
+  }
+
+  function handleEnemyTurn() {
+    const enemy = getActiveEnemy();
+    const player = getActivePlayer();
+    if (!enemy || !player || enemy.hp <= 0) return;
+
+    const eSet = PET_SKILLS[enemy.petId] || PET_SKILLS["mochi-cat"];
+    let eMove = eSet.moves[0];
+    if (enemy.sp >= 100 && Math.random() < 0.85) eMove = eSet.moves[3];
+    else if (enemy.hp < enemy.maxHp * 0.4 && Math.random() < 0.42) eMove = eSet.moves[2];
+    else eMove = Math.random() < 0.58 ? eSet.moves[1] : eSet.moves[0];
+
+    executeMove("enemy", eMove);
+    applyEndOfTurnBurn(player, "player");
+    updateHudQuick();
+
+    if (player.hp <= 0) {
+      const nextAlive = battle.playerTeam.findIndex((p) => p.hp > 0);
+      if (nextAlive >= 0) {
+        battle.playerIdx = nextAlive;
+        battle.logs = [`🔄 ${battle.playerTeam[nextAlive].name} ลงสนามแทน!`, ...battle.logs].slice(0, 7);
+        setTimeout(() => {
+          battle.busy = false;
+          renderPetBattle();
+        }, 620);
+      } else {
+        setTimeout(() => finishBattle("enemy"), 620);
+      }
+      return;
+    }
+
+    battle.turn += 1;
+    setTimeout(() => {
+      battle.busy = false;
+      renderPetBattle();
+    }, 520);
+  }
+
+  function handlePlayerMove(moveId) {
+    if (!battle.active || battle.busy || battle.finished) return;
+    const p = getActivePlayer();
+    const e = getActiveEnemy();
+    if (!p || !e) return;
+
+    const skillSet = PET_SKILLS[p.petId] || PET_SKILLS["mochi-cat"];
+    const move = skillSet.moves.find((m) => m.id === moveId);
+    if (!move) return;
+    if (move.spCost && p.sp < move.spCost) {
+      toast(`SP ยังไม่เต็ม (${p.sp}/100%)`, "warn");
+      return;
+    }
+
+    battle.busy = true;
+    executeMove("player", move);
+    applyEndOfTurnBurn(e, "enemy");
+    updateHudQuick();
+
+    if (e.hp <= 0) {
+      const nextE = battle.enemyTeam.findIndex((x) => x.hp > 0);
+      if (nextE >= 0) {
+        battle.enemyIdx = nextE;
+        battle.logs = [`⚠️ ศัตรูส่ง ${battle.enemyTeam[nextE].name} ลงสนาม!`, ...battle.logs].slice(0, 7);
+        setTimeout(() => {
+          battle.busy = false;
+          renderPetBattle();
+        }, 650);
+      } else {
+        setTimeout(() => finishBattle("player"), 620);
+      }
+      return;
+    }
+
+    setTimeout(handleEnemyTurn, 760);
+  }
+
+  function switchPlayerPet(newIdx) {
+    if (battle.busy || battle.finished) return;
+    if (newIdx === battle.playerIdx) return;
+    const target = battle.playerTeam[newIdx];
+    if (!target || target.hp <= 0) return;
+
+    battle.playerIdx = newIdx;
+    battle.logs = [`🔄 สลับตัว! ส่ง ${target.name} ลงสนาม!`, ...battle.logs].slice(0, 7);
+    playSfx("flip");
+    renderPetBattle();
+  }
+
+  function useBattleItem(itemId) {
+    if (battle.busy || battle.finished) return;
+    const item = BATTLE_ITEMS.find((x) => x.id === itemId);
+    const p = getActivePlayer();
+    if (!item || !p || p.hp <= 0) return;
+    if (!window.MyHavenGacha?.spendStardust?.(item.cost, `ใช้ไอเทม ${item.name}`, { silent: true })) return;
+
+    if (item.id === "potion") {
+      const heal = Math.round(p.maxHp * 0.5);
+      p.hp = Math.min(p.maxHp, p.hp + heal);
+      p.status = null;
+      pulseSlotAnim("player", "is-heal-pop");
+      spawnArenaVfx("heal", "player");
+      spawnFloatText("player", `+${heal} HP`, "is-heal");
+      battle.logs = [`🧪 ใช้ Super Potion! ฟื้น +${heal} HP และล้างสถานะผิดปกติ!`, ...battle.logs].slice(0, 7);
+    } else if (item.id === "elixir") {
+      p.sp = 100;
+      pulseSlotAnim("player", "is-heal-pop");
+      spawnFloatText("player", "⚡ SP 100%!", "is-crit");
+      battle.logs = [`⚡ ใช้ SP Elixir! เกจท่าไม้ตายเต็ม 100% พร้อมปล่อย!`, ...battle.logs].slice(0, 7);
+    } else if (item.id === "candy") {
+      p.critGuaranteed = true;
+      p.atkBuff = true;
+      pulseSlotAnim("player", "is-heal-pop");
+      spawnFloatText("player", "💥 CRIT READY!", "is-crit");
+      battle.logs = [`💥 ใช้ Crit Candy! โจมตีครั้งถัดไปการันตี CRIT + ATK+30%!`, ...battle.logs].slice(0, 7);
+    }
+    playSfx("streak");
+    renderPetBattle();
+  }
+
+  function finishBattle(winnerSide) {
+    battle.finished = true;
+    battle.busy = false;
+    battle.winner = winnerSide;
+
+    if (winnerSide === "player") {
+      stats.wins += 1;
+      stats.streak += 1;
+      stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
+
+      if (battle.mode === "tower") {
+        const fl = battle.towerFloor;
+        stats.bestTowerFloor = Math.max(stats.bestTowerFloor || 0, fl);
+        const dust = 30 + fl * 12;
+        const tokens = fl % 5 === 0 ? 2 : fl % 2 === 0 ? 1 : 0;
+        window.MyHavenPetRoom?.grantBattleExp?.(35 + fl * 8);
+        if (tokens > 0) window.MyHavenGacha?.earnArcadeReward?.(tokens, dust, `Battle Tower ชั้น ${fl}`);
+        else window.MyHavenGacha?.addStardust?.(dust, `🗼 ผ่าน Battle Tower ชั้น ${fl}`, { sfx: "SR" });
+        // Heal 25% HP between tower floors
+        battle.playerTeam.forEach((p) => {
+          if (p.hp > 0) p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.25));
+          p.status = null;
+        });
+        battle.logs = [`🏆 ผ่านหอคอยชั้น ${fl}! ทีมฟื้น 25% HP · รับ +${dust} ✧${tokens ? ` · +${tokens} ✦` : ""}`, ...battle.logs].slice(0, 7);
+      } else if (battle.mode === "gym") {
+        const gym = GYMS.find((g) => g.id === battle.gymId) || GYMS[0];
+        const firstBadge = !stats.badges.includes(gym.id);
+        if (firstBadge) stats.badges.push(gym.id);
+        window.MyHavenPetRoom?.grantBattleExp?.(60 + gym.stage * 20);
+        window.MyHavenGacha?.earnArcadeReward?.(gym.tokens, gym.dust, `${gym.name} Badge ${gym.badge}`);
+        battle.logs = [
+          `🏅 ชนะ ${gym.name}! ${firstBadge ? `ได้รับเข็มกลัด ${gym.badge} ใหม่!` : "ชนะซ้ำรับรางวัลเต็ม!"} (+${gym.dust} ✧ · +${gym.tokens} ✦)`,
+          ...battle.logs
+        ].slice(0, 7);
+      } else {
+        const dust = 45 + Math.min(35, (stats.streak - 1) * 5);
+        window.MyHavenPetRoom?.grantBattleExp?.(50);
+        window.MyHavenGacha?.earnArcadeReward?.(1, dust, "3v3 Pet Battle");
+        battle.logs = [`🏆 ชัยชนะ 3v3! รับ +50 Pet EXP · +${dust} ✧ · +1 ✦`, ...battle.logs].slice(0, 7);
+      }
+      playSfx("win");
+    } else {
+      stats.losses += 1;
+      stats.streak = 0;
+      window.MyHavenPetRoom?.grantBattleExp?.(15);
+      battle.logs = [`💥 ทีมพ่ายแพ้! รับปลอบใจ +15 Pet EXP — ลองใช้ไอเทมหรือวิวัฒนาการแล้วลุยใหม่!`, ...battle.logs].slice(0, 7);
+      playSfx("lose");
+    }
+
+    storage.set(BATTLE_STATS_KEY, stats);
+    renderPetBattle();
+  }
+
+  function updateHudQuick() {
+    const p = getActivePlayer();
+    const e = getActiveEnemy();
+    if (!p || !e) return;
+    const pPct = Math.max(0, Math.round((p.hp / p.maxHp) * 100));
+    const ePct = Math.max(0, Math.round((e.hp / e.maxHp) * 100));
+    const setFill = (id, pct) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.width = `${pct}%`;
+        el.dataset.tone = pct <= 25 ? "low" : pct <= 55 ? "mid" : "high";
+      }
+    };
+    setFill("pb-p-hp-fill", pPct);
+    setFill("pb-e-hp-fill", ePct);
+    const pTxt = document.getElementById("pb-p-hp-txt");
+    const eTxt = document.getElementById("pb-e-hp-txt");
+    if (pTxt) pTxt.textContent = `${p.hp} / ${p.maxHp}`;
+    if (eTxt) eTxt.textContent = `${e.hp} / ${e.maxHp}`;
+    const pSp = document.getElementById("pb-p-sp-fill");
+    const eSp = document.getElementById("pb-e-sp-fill");
+    if (pSp) pSp.style.width = `${p.sp}%`;
+    if (eSp) eSp.style.width = `${e.sp}%`;
+    const logBox = document.getElementById("pb-log-box");
+    if (logBox) logBox.innerHTML = battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("");
+  }
+
+  function renderPetBattle() {
+    const host = document.getElementById("pet-battle-root");
+    if (!host) return;
+    if (!battle.active || !battle.playerTeam.length || !battle.enemyTeam.length) {
+      startBattle("quick", false);
+      return;
+    }
+
+    const p = getActivePlayer();
+    const e = getActiveEnemy();
+    const pPct = Math.max(0, Math.round((p.hp / p.maxHp) * 100));
+    const ePct = Math.max(0, Math.round((e.hp / e.maxHp) * 100));
+    const pSkills = PET_SKILLS[p.petId] || PET_SKILLS["mochi-cat"];
+    const eSkills = PET_SKILLS[e.petId] || PET_SKILLS["mochi-cat"];
+    const typeAdv = getTypeMultiplier(pSkills.typeKey, eSkills.typeKey);
+    const bal = window.MyHavenGacha?.getStardust?.() ?? 0;
+    const stBadge = (st) => (st === "burn" ? "🔥Burn" : st === "freeze" ? "❄️Freeze" : st === "stun" ? "⚡Stun" : "");
+
+    host.innerHTML = `
+      <article class="bento-card cg-arena-card">
+        <div class="cg-top-bar">
+          <div class="card-title-group">
+            <span class="card-badge badge-peach">
+              ${battle.mode === "tower" ? `🗼 TOWER FLOOR ${battle.towerFloor}` : battle.mode === "gym" ? "🏅 GYM CHALLENGE" : "⚔️ 3v3 TEAM BATTLE"} · TURN ${battle.turn}
+            </span>
+            <h2 class="card-title">⚔️ Pokémon Pet Battle Arena</h2>
+            <p class="view-subtitle" style="margin:2px 0 0;">จัดทีม 3v3 สลับตัวแก้ทางธาตุ · ไต่หอคอย · ล่าเข็มกลัด 8 ยิม · ใช้ไอเทมกลางไฟต์ได้!</p>
+          </div>
+          <div class="cg-top-controls">
+            <button type="button" class="pill-chip ${bgmEnabled ? "is-active" : ""}" id="pb-bgm-toggle">${bgmEnabled ? "🔊 BGM เปิด" : "🔇 เพลง BGM"}</button>
+            <span class="count-pill">🗼 Best ${stats.bestTowerFloor || 0}F</span>
+            <span class="count-pill">🏅 ${stats.badges.length}/8 ยิม</span>
+            <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
+          </div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="cg-mode-strip">
+          <div class="cg-chip-group">
+            <span class="cg-strip-label">โหมด:</span>
+            <button type="button" class="pill-chip ${battle.mode === "quick" ? "is-active" : ""}" data-pb-mode="quick">⚔️ สู้ทีม 3v3</button>
+            <button type="button" class="pill-chip ${battle.mode === "tower" ? "is-active" : ""}" data-pb-mode="tower">🗼 หอคอยท้าทาย</button>
+            <button type="button" class="pill-chip ${battle.mode === "gym" ? "is-active" : ""}" data-pb-mode="gym">🏅 ล่า 8 เข็มกลัดยิม</button>
+          </div>
+          <div class="cg-chip-group">
+            <span class="cg-strip-label">ฉาก:</span>
+            ${ARENAS.map(
+              (a) => `<button type="button" class="pill-chip ${battle.arenaId === a.id ? "is-active" : ""}" data-pb-arena="${a.id}">${a.name}</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <!-- 8 Gym Badges Case (shown in Gym mode) -->
+        ${
+          battle.mode === "gym"
+            ? `<div class="pb-gym-case">
+                ${GYMS.map((g) => {
+                  const won = stats.badges.includes(g.id);
+                  const active = battle.gymId === g.id;
+                  return `
+                    <button type="button" class="pb-gym-card ${active ? "is-active" : ""} ${won ? "is-won" : ""}" data-pb-gym="${g.id}">
+                      <span class="pb-gym-ico">${g.badge}</span>
+                      <strong>${escapeHtml(g.name)}</strong>
+                      <small>${won ? "✅ ผ่านแล้ว" : `Stage ${g.stage} · +${g.dust}✧`}</small>
+                    </button>
+                  `;
+                }).join("")}
+              </div>`
+            : ""
+        }
+
+        <!-- Type Advantage Hint -->
+        <div class="pb-type-hint ${typeAdv > 1 ? "is-super" : typeAdv < 1 ? "is-resist" : ""}">
+          <span>${pSkills.type} vs ${eSkills.type}</span>
+          <strong>${
+            typeAdv > 1
+              ? "⚡ ได้เปรียบธาตุ! โจมตีแรง ×1.5 (SUPER EFFECTIVE)"
+              : typeAdv < 1
+              ? "🛡️ เสียเปรียบธาตุ (×0.75) — ลองกดสลับตัวด้านล่าง!"
+              : "⚖️ ธาตุเสมอกัน (×1.0)"
+          }</strong>
+        </div>
+
+        <!-- Illustrated Arena Stage -->
+        <div class="pb-arena-stage arena-${battle.arenaId}" id="pb-arena-stage">
+          <div class="pb-hud is-player">
+            <div class="pb-hud-head">
+              <strong>${escapeHtml(p.name)}${p.isShiny ? " ✨" : ""} <small>Lv.${p.level}</small></strong>
+              <span class="pb-type-tag">${pSkills.type}</span>
+            </div>
+            <div class="pb-hp-bar"><div class="pb-hp-fill" id="pb-p-hp-fill" data-tone="${pPct <= 25 ? "low" : pPct <= 55 ? "mid" : "high"}" style="width:${pPct}%;"></div></div>
+            <div class="pb-hud-foot">
+              <span id="pb-p-hp-txt">${p.hp} / ${p.maxHp}</span>
+              <span>SP ${p.sp}% ${stBadge(p.status)} ${p.critGuaranteed ? "💥CRIT" : ""}</span>
+            </div>
+            <div class="pb-sp-bar"><div class="pb-sp-fill is-player-sp" id="pb-p-sp-fill" style="width:${p.sp}%;"></div></div>
+          </div>
+
+          <div class="pb-hud is-enemy">
+            <div class="pb-hud-head">
+              <strong>${escapeHtml(e.name)}${e.isShiny ? " ✨" : ""} <small>Lv.${e.level}</small></strong>
+              <span class="pb-type-tag">${eSkills.type}</span>
+            </div>
+            <div class="pb-hp-bar"><div class="pb-hp-fill" id="pb-e-hp-fill" data-tone="${ePct <= 25 ? "low" : ePct <= 55 ? "mid" : "high"}" style="width:${ePct}%;"></div></div>
+            <div class="pb-hud-foot">
+              <span id="pb-e-hp-txt">${e.hp} / ${e.maxHp}</span>
+              <span>เหลือ ${battle.enemyTeam.filter((x) => x.hp > 0).length}/${battle.enemyTeam.length} ตัว ${stBadge(e.status)}</span>
+            </div>
+            <div class="pb-sp-bar"><div class="pb-sp-fill" id="pb-e-sp-fill" style="width:${e.sp}%;"></div></div>
+          </div>
+
+          <div class="pb-fighters-row">
+            <div class="pb-fighter-slot is-player-side" id="pb-player-slot">
+              <div class="pb-pet-figure">
+                ${window.MyHavenPetSvg?.renderPetSvg(p.petId, p.acc, p.evoStage, p.isShiny) || ""}
+              </div>
+              <div class="pb-platform"></div>
+            </div>
+
+            <div class="pb-fighter-slot is-enemy-side" id="pb-enemy-slot">
+              <div class="pb-pet-figure is-facing-left">
+                ${window.MyHavenPetSvg?.renderPetSvg(e.petId, e.acc, e.evoStage, e.isShiny) || ""}
+              </div>
+              <div class="pb-platform is-enemy-plat"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3v3 Switch Bar & Battle Items Bag -->
+        <div class="pb-tactics-bar">
+          <div class="pb-squad-strip">
+            <span class="cg-strip-label">🔄 สลับตัว (3v3):</span>
+            ${battle.playerTeam
+              .map((m, idx) => {
+                const dead = m.hp <= 0;
+                const active = idx === battle.playerIdx;
+                const mType = PET_SKILLS[m.petId]?.type || "";
+                return `
+                  <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pb-switch="${idx}" ${dead || active || battle.busy || battle.finished ? "disabled" : ""}>
+                    ${escapeHtml(m.name)} (${dead ? "💀" : `${Math.round((m.hp / m.maxHp) * 100)}%`}) ${mType.split(" ")[0]}
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <div class="pb-items-strip">
+            <span class="cg-strip-label">🎒 ไอเทม:</span>
+            ${BATTLE_ITEMS.map(
+              (it) => `
+                <button type="button" class="pill-chip cg-bet-chip" data-pb-item="${it.id}" title="${escapeHtml(it.desc)}" ${battle.busy || battle.finished || bal < it.cost ? "disabled" : ""}>
+                  ${it.icon} ${it.name} (-${it.cost}✧)
+                </button>
+              `
+            ).join("")}
+          </div>
+        </div>
+
+        ${
+          battle.finished
+            ? `<div class="cg-result-banner is-${battle.winner === "player" ? "win" : "lose"}">
+                <strong>${
+                  battle.winner === "player"
+                    ? battle.mode === "tower"
+                      ? `🏆 พิชิตหอคอยชั้นที่ ${battle.towerFloor}! พร้อมลุยชั้นที่ ${battle.towerFloor + 1} ต่อเลย!`
+                      : `🏆 ชัยชนะ! ทีมของคุณคว้าชัยอย่างงดงาม!`
+                    : `💥 ทีมพ่ายแพ้รอบนี้ — ลองวางแผนธาตุหรืออัปเวลแล้วลุยใหม่!`
+                }</strong>
+                ${
+                  battle.winner === "player" && battle.mode === "tower"
+                    ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pb-next-floor-btn">🗼 ลุยชั้นที่ ${battle.towerFloor + 1} →</button>`
+                    : `<button type="button" class="btn-pill btn-ink btn-sm" id="pb-rematch-btn">⚔️ ประลองรอบต่อไป</button>`
+                }
+              </div>`
+            : `<div class="pb-skills-grid">
+                ${pSkills.moves
+                  .map((m) => {
+                    const lockedUlt = Boolean(m.spCost && p.sp < m.spCost);
+                    return `
+                      <button type="button" class="pb-skill-btn ${m.isUlt ? "is-ult" : ""} ${m.healPct && !m.power ? "is-heal" : ""}" data-pb-move="${m.id}" ${battle.busy || lockedUlt ? "disabled" : ""}>
+                        <div class="pb-skill-top">
+                          <span>${m.icon} <strong>${escapeHtml(m.name)}</strong></span>
+                          <span class="pb-skill-cost">${m.spCost ? (lockedUlt ? `${p.sp}/100 SP` : "⚡ READY!") : `+${m.spGain || 0} SP`}</span>
+                        </div>
+                        <small>${escapeHtml(m.desc)}</small>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>`
+        }
+
+        <div class="cg-log-box" id="pb-log-box">
+          ${battle.logs.map((l) => `<div class="cg-log-line">• ${escapeHtml(l)}</div>`).join("")}
+        </div>
+      </article>
+    `;
+
+    host.querySelector("#pb-bgm-toggle")?.addEventListener("click", () => {
+      bgmEnabled = !bgmEnabled;
+      if (bgmEnabled) startBattleBgm();
+      else stopBattleBgm();
+      renderPetBattle();
+    });
+    host.querySelectorAll("[data-pb-mode]").forEach((b) =>
+      b.addEventListener("click", () => startBattle(b.dataset.pbMode, false))
+    );
+    host.querySelectorAll("[data-pb-arena]").forEach((b) =>
+      b.addEventListener("click", () => {
+        battle.arenaId = b.dataset.pbArena;
+        renderPetBattle();
+      })
+    );
+    host.querySelectorAll("[data-pb-gym]").forEach((b) =>
+      b.addEventListener("click", () => {
+        battle.gymId = b.dataset.pbGym;
+        startBattle("gym", false);
+      })
+    );
+    host.querySelectorAll("[data-pb-switch]").forEach((b) =>
+      b.addEventListener("click", () => switchPlayerPet(Number(b.dataset.pbSwitch)))
+    );
+    host.querySelectorAll("[data-pb-item]").forEach((b) =>
+      b.addEventListener("click", () => useBattleItem(b.dataset.pbItem))
+    );
+    host.querySelectorAll("[data-pb-move]").forEach((b) =>
+      b.addEventListener("click", () => handlePlayerMove(b.dataset.pbMove))
+    );
+    host.querySelector("#pb-next-floor-btn")?.addEventListener("click", () => {
+      battle.towerFloor += 1;
+      startBattle("tower", true);
+    });
+    host.querySelector("#pb-rematch-btn")?.addEventListener("click", () => startBattle(battle.mode, false));
+  }
+
+  window.addEventListener("beforeunload", stopBattleBgm);
+
+  window.MyHavenPetBattle = {
+    render: renderPetBattle,
+    startBattle
+  };
+})();

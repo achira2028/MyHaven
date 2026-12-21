@@ -34,6 +34,54 @@
       { stage: 2, name: "Nebula Slime", title: "สไลม์วงแหวนดาวเสาร์", reqLevel: 5 },
       { stage: 3, name: "Galaxy Slime", title: "สไลม์กาแล็กซี", reqLevel: 10 },
       { stage: 4, name: "Mega Void Emperor", title: "🧬 เมก้าจอมมารหลุมดำ", reqLevel: 15, isMega: true }
+    ],
+    "sky-dragon": [
+      { stage: 1, name: "Drakid", title: "ลูกมังกรฟ้า", reqLevel: 1 },
+      { stage: 2, name: "Sky Drake", title: "มังกรเวหา", reqLevel: 5 },
+      { stage: 3, name: "Azure Wyvern", title: "ไวเวิร์นคราม", reqLevel: 10 },
+      { stage: 4, name: "Mega Solar Dragon", title: "🧬 เมก้ามังกรสุริยัน", reqLevel: 15, isMega: true }
+    ],
+    "frost-penguin": [
+      { stage: 1, name: "Pebblet", title: "ลูกเพนกวินหิมะ", reqLevel: 1 },
+      { stage: 2, name: "Frostuin", title: "เพนกวินน้ำแข็ง", reqLevel: 5 },
+      { stage: 3, name: "Glacier King", title: "ราชาธารน้ำแข็ง", reqLevel: 10 },
+      { stage: 4, name: "Mega Crystal Emperor", title: "🧬 เมก้าจักรพรรดิคริสตัล", reqLevel: 15, isMega: true }
+    ],
+    "moon-bunny": [
+      { stage: 1, name: "Bunpuff", title: "ลูกกระต่ายปุยเมฆ", reqLevel: 1 },
+      { stage: 2, name: "Moonbun", title: "กระต่ายแสงจันทร์", reqLevel: 5 },
+      { stage: 3, name: "Lunar Hare", title: "อัศวินกระต่ายจันทรา", reqLevel: 10 },
+      { stage: 4, name: "Mega Lunar Valkyrie", title: "🧬 เมก้าวาลคีรีแสงจันทร์", reqLevel: 15, isMega: true }
+    ],
+    "zen-panda": [
+      { stage: 1, name: "Pankid", title: "ลูกแพนด้าจอมซน", reqLevel: 1 },
+      { stage: 2, name: "Zenpanda", title: "แพนด้ากังฟู", reqLevel: 5 },
+      { stage: 3, name: "Bamboo Monk", title: "ปรมาจารย์ไผ่หยก", reqLevel: 10 },
+      { stage: 4, name: "Mega Jade Master", title: "🧬 เมก้าจ้าวยุทธจักรหยก", reqLevel: 15, isMega: true }
+    ],
+    "arcane-owl": [
+      { stage: 1, name: "Owlet", title: "ลูกนกฮูกน้อย", reqLevel: 1 },
+      { stage: 2, name: "Runeowl", title: "นกฮูกอักษรรูน", reqLevel: 5 },
+      { stage: 3, name: "Mystic Owl", title: "นกฮูกจอมเวท", reqLevel: 10 },
+      { stage: 4, name: "Mega Astral Sage", title: "🧬 เมก้ามหาปราชญ์ดารา", reqLevel: 15, isMega: true }
+    ],
+    "star-unicorn": [
+      { stage: 1, name: "Foalstar", title: "ลูกยูนิคอร์นดาว", reqLevel: 1 },
+      { stage: 2, name: "Unihorn", title: "ยูนิคอร์นเขาทอง", reqLevel: 5 },
+      { stage: 3, name: "Staricorn", title: "อาชาประกายดาว", reqLevel: 10 },
+      { stage: 4, name: "Mega Rainbow Pegasus", title: "🧬 เมก้าเพกาซัสสายรุ้ง", reqLevel: 15, isMega: true }
+    ],
+    "coral-turtle": [
+      { stage: 1, name: "Shelly", title: "ลูกเต่าปะการัง", reqLevel: 1 },
+      { stage: 2, name: "Reeftle", title: "เต่าแนวปะการัง", reqLevel: 5 },
+      { stage: 3, name: "Coral Tortoise", title: "ราชันย์เต่าคริสตัล", reqLevel: 10 },
+      { stage: 4, name: "Mega Atlantis Titan", title: "🧬 เมก้าไททันแอตแลนติส", reqLevel: 15, isMega: true }
+    ],
+    "sun-lion": [
+      { stage: 1, name: "Cubflare", title: "ลูกสิงโตเพลิง", reqLevel: 1 },
+      { stage: 2, name: "Solion", title: "สิงโตสุริยะ", reqLevel: 5 },
+      { stage: 3, name: "Blaze Mane", title: "ราชสีห์แผงคอเพลิง", reqLevel: 10 },
+      { stage: 4, name: "Mega Helios King", title: "🧬 เมก้าราชันย์เฮลิออส", reqLevel: 15, isMega: true }
     ]
   };
 
@@ -481,12 +529,316 @@
     `;
   }
 
-  function renderPetSvg(petId, accId = "none", evoStage = 1) {
+  /* ==================== 5. SKY DRAGON (MEGA = SOLAR DRAGON) ==================== */
+  function renderSkyDragon(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    const bodyFill = isMega ? "#f59e0b" : "#38bdf8";
+    const stroke = isMega ? "#b45309" : "#0369a1";
+    const belly = isMega ? "#fef9c3" : "#e0f2fe";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="96" r="78" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 6" opacity="0.82" />` : ""}
+        <!-- Dragon Wings (grow bigger each Evo!) -->
+        <g class="pet-mega-wings">
+          <g class="pet-wing-left">
+            <path d="M66 124 C${isEvo3 ? "14 96, 6 52, 30 42" : "34 104, 24 76, 44 70"} C54 66, 64 88, 68 106 Z" fill="${isMega ? "#ef4444" : "#0284c7"}" stroke="${stroke}" stroke-width="2.6" />
+          </g>
+          <g class="pet-wing-right">
+            <path d="M134 124 C${isEvo3 ? "186 96, 194 52, 170 42" : "166 104, 176 76, 156 70"} C146 66, 136 88, 132 106 Z" fill="${isMega ? "#ef4444" : "#0284c7"}" stroke="${stroke}" stroke-width="2.6" />
+          </g>
+        </g>
+        ${isEvo2 ? renderOrbitingStars(isMega ? "#fde047" : "#38bdf8") : ""}
+
+        <g class="pet-part-tail">
+          <path d="M134 148 C172 150, 184 122, 174 102 L182 94 L162 98 C164 118, 154 134, 132 138 Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.8" />
+          ${isMega ? `<text x="166" y="102" font-size="16">🔥</text>` : ""}
+        </g>
+
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="14" ry="11" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.6" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="14" ry="11" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.6" /></g>
+
+        <ellipse cx="100" cy="138" rx="44" ry="36" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.8" />
+        <ellipse cx="100" cy="144" rx="26" ry="24" fill="${belly}" />
+
+        <g class="pet-paw-right"><ellipse cx="83" cy="164" rx="11" ry="9.5" fill="${belly}" stroke="${stroke}" stroke-width="2.4" /></g>
+        <g class="pet-paw-left"><ellipse cx="117" cy="164" rx="11" ry="9.5" fill="${belly}" stroke="${stroke}" stroke-width="2.4" /></g>
+
+        <g class="pet-part-head">
+          <!-- Dragon Horns -->
+          <g class="pet-ear-left">
+            <path d="M68 56 L50 ${isEvo2 ? "18" : "28"} L82 46 Z" fill="${isMega ? "#fde047" : "#fef08a"}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round" />
+          </g>
+          <g class="pet-ear-right">
+            <path d="M132 56 L150 ${isEvo2 ? "18" : "28"} L118 46 Z" fill="${isMega ? "#fde047" : "#fef08a"}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round" />
+          </g>
+
+          <ellipse cx="100" cy="84" rx="48" ry="40" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.8" />
+          ${isEvo2 ? `<polygon points="100,48 108,58 100,67 92,58" fill="${isMega ? "#ef4444" : "#fde047"}" stroke="#ffffff" stroke-width="1.8" />` : ""}
+          ${renderEyesAndMouth(84, 99, isMega ? "#450a0a" : "#0c4a6e", isMega ? "#fde047" : "#ffffff")}
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 6. FROST PENGUIN (MEGA = CRYSTAL EMPEROR) ==================== */
+  function renderFrostPenguin(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    const coat = isMega ? "#0284c7" : "#334155";
+    const stroke = isMega ? "#38bdf8" : "#0f172a";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${
+          isMega
+            ? `<!-- Mega Crystal Ice Shards & Snowflake Ring -->
+               <g class="pet-mega-wings">
+                 <g class="pet-wing-left"><polygon points="56,120 12,78 36,64 60,96" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4" /></g>
+                 <g class="pet-wing-right"><polygon points="144,120 188,78 164,64 140,96" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4" /></g>
+               </g>
+               <circle class="pet-mega-aura-ring" cx="100" cy="98" r="78" fill="none" stroke="#7dd3fc" stroke-width="2.8" stroke-dasharray="6 8" opacity="0.85" />`
+            : ""
+        }
+        ${isEvo2 ? renderOrbitingStars("#7dd3fc") : ""}
+
+        <!-- Feet -->
+        <g class="pet-paw-left"><ellipse cx="80" cy="170" rx="16" ry="9" fill="#fb923c" stroke="#c2410c" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="120" cy="170" rx="16" ry="9" fill="#fb923c" stroke="#c2410c" stroke-width="2.4" /></g>
+
+        <!-- Flippers -->
+        <g class="pet-paw-right"><ellipse cx="52" cy="134" rx="12" ry="26" transform="rotate(18 52 134)" fill="${coat}" stroke="${stroke}" stroke-width="2.6" /></g>
+        <g class="pet-paw-left"><ellipse cx="148" cy="134" rx="12" ry="26" transform="rotate(-18 148 134)" fill="${coat}" stroke="${stroke}" stroke-width="2.6" /></g>
+
+        <!-- Round Penguin Body -->
+        <ellipse cx="100" cy="134" rx="46" ry="40" fill="${coat}" stroke="${stroke}" stroke-width="2.8" />
+        <ellipse cx="100" cy="140" rx="32" ry="30" fill="#f8fafc" />
+
+        <!-- Cozy Winter Scarf on Stage 2+ -->
+        ${
+          isEvo2
+            ? `<path d="M62 114 Q100 130 138 114 L142 128 Q100 140 58 128 Z" fill="${isMega ? "#38bdf8" : "#ef4444"}" stroke="#ffffff" stroke-width="2" />`
+            : ""
+        }
+
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="82" rx="46" ry="40" fill="${coat}" stroke="${stroke}" stroke-width="2.8" />
+          <path d="M62 84 Q80 62 100 76 Q120 62 138 84 Q138 118 100 118 Q62 118 62 84 Z" fill="#f8fafc" />
+
+          <!-- Ice Crystal Crown on Stage 3+ -->
+          ${
+            isEvo3
+              ? `<path d="M76 48 L84 26 L94 40 L100 20 L106 40 L116 26 L124 48 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round" />`
+              : ""
+          }
+
+          ${renderEyesAndMouth(82, 99, "#0f172a", isMega ? "#7dd3fc" : "#ffffff")}
+          <!-- Cute Orange Beak -->
+          <polygon points="92,90 108,90 100,101" fill="#fb923c" stroke="#c2410c" stroke-width="2" stroke-linejoin="round" />
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 7. MOON BUNNY (MEGA = LUNAR VALKYRIE) ==================== */
+  function renderMoonBunny(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `${renderStage3Wings("#ddd6fe", "#7c3aed")}<circle class="pet-mega-aura-ring" cx="100" cy="96" r="78" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-dasharray="9 6" opacity="0.85" />` : ""}
+        ${isEvo2 ? renderOrbitingStars("#e9d5ff") : ""}
+        <g class="pet-part-tail"><circle cx="144" cy="148" r="14" fill="#ffffff" stroke="#c4b5fd" stroke-width="2.6" /></g>
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="15" ry="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2.5" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="15" ry="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2.5" /></g>
+        <ellipse cx="100" cy="138" rx="42" ry="35" fill="#ffffff" stroke="#a78bfa" stroke-width="2.8" />
+        ${isEvo2 ? `<path d="M66 120 Q100 138 134 120 L138 134 Q100 146 62 134 Z" fill="${isMega ? "#7c3aed" : "#c084fc"}" stroke="#fde047" stroke-width="2" />` : ""}
+        ${isMega ? `<path d="M156 54 Q176 74 156 94 Q164 74 156 54 Z" fill="#fde047" stroke="#d97706" stroke-width="2" /><line x1="158" y1="74" x2="148" y2="164" stroke="#a855f7" stroke-width="4" stroke-linecap="round" />` : ""}
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><ellipse cx="76" cy="34" rx="11" ry="30" transform="rotate(-12 76 34)" fill="#ffffff" stroke="#a78bfa" stroke-width="2.8" /><ellipse cx="76" cy="36" rx="5.5" ry="20" transform="rotate(-12 76 36)" fill="${isEvo3 ? "#fde047" : "#fbcfe8"}" /></g>
+          <g class="pet-ear-right"><ellipse cx="124" cy="34" rx="11" ry="30" transform="rotate(12 124 34)" fill="#ffffff" stroke="#a78bfa" stroke-width="2.8" /><ellipse cx="124" cy="36" rx="5.5" ry="20" transform="rotate(12 124 36)" fill="${isEvo3 ? "#fde047" : "#fbcfe8"}" /></g>
+          <ellipse cx="100" cy="86" rx="46" ry="39" fill="#ffffff" stroke="#a78bfa" stroke-width="2.8" />
+          ${isEvo2 ? `<text x="93" y="64" font-size="14" fill="#fbbf24">🌙</text>` : ""}
+          <polygon points="97,93 103,93 100,97" fill="#f472b6" />
+          ${renderEyesAndMouth(85, 99, "#4c1d95", isMega ? "#fde047" : "#ffffff")}
+          ${renderAccessorySvg(accId, 2)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 8. ZEN PANDA (MEGA = JADE MASTER) ==================== */
+  function renderZenPanda(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="98" r="78" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="14 8" opacity="0.85" />
+          <g class="pet-orbit-stars"><circle cx="24" cy="76" r="9" fill="#34d399" stroke="#065f46" stroke-width="2" /><circle cx="176" cy="76" r="9" fill="#34d399" stroke="#065f46" stroke-width="2" /><circle cx="100" cy="18" r="8" fill="#fbbf24" stroke="#b45309" stroke-width="2" /></g>` : ""}
+        <g class="pet-paw-left"><ellipse cx="76" cy="168" rx="16" ry="11" fill="#18181b" /></g>
+        <g class="pet-paw-right"><ellipse cx="124" cy="168" rx="16" ry="11" fill="#18181b" /></g>
+        <ellipse cx="100" cy="136" rx="48" ry="38" fill="#ffffff" stroke="#27272a" stroke-width="3" />
+        <path d="M56 124 Q100 138 144 124 L146 142 Q100 152 54 142 Z" fill="#18181b" />
+        ${isEvo3 ? `<path d="M58 134 Q100 146 142 134 L144 146 Q100 156 56 146 Z" fill="${isMega ? "#10b981" : "#ef4444"}" stroke="#fde047" stroke-width="2" />` : ""}
+        <g class="pet-paw-right"><ellipse cx="64" cy="138" rx="13" ry="18" transform="rotate(24 64 138)" fill="#18181b" /></g>
+        <g class="pet-paw-left"><ellipse cx="136" cy="138" rx="13" ry="18" transform="rotate(-24 136 138)" fill="#18181b" /></g>
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><circle cx="62" cy="50" r="15" fill="#18181b" /></g>
+          <g class="pet-ear-right"><circle cx="138" cy="50" r="15" fill="#18181b" /></g>
+          <ellipse cx="100" cy="84" rx="48" ry="41" fill="#ffffff" stroke="#27272a" stroke-width="3" />
+          <ellipse cx="79" cy="84" rx="14" ry="12" transform="rotate(-14 79 84)" fill="#18181b" />
+          <ellipse cx="121" cy="84" rx="14" ry="12" transform="rotate(14 121 84)" fill="#18181b" />
+          ${isEvo2 ? `<path d="M54 64 Q100 54 146 64 L146 72 Q100 62 54 72 Z" fill="${isMega ? "#10b981" : "#ef4444"}" stroke="#fde047" stroke-width="1.8" />` : ""}
+          <ellipse cx="100" cy="92" rx="5" ry="3.5" fill="#18181b" />
+          ${renderEyesAndMouth(83, 98, "#ffffff", isMega ? "#34d399" : "#18181b")}
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 9. ARCANE OWL (MEGA = ASTRAL SAGE) ==================== */
+  function renderArcaneOwl(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    const body = isMega ? "#312e81" : "#92400e";
+    const stroke = isMega ? "#38bdf8" : "#451a03";
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<polygon class="pet-mega-aura-ring" points="100,12 174,56 174,144 100,188 26,144 26,56" fill="none" stroke="#fde047" stroke-width="2.8" stroke-dasharray="8 6" opacity="0.85" />` : ""}
+        <g class="pet-mega-wings">
+          <g class="pet-wing-left"><ellipse cx="52" cy="128" rx="16" ry="34" transform="rotate(20 52 128)" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+          <g class="pet-wing-right"><ellipse cx="148" cy="128" rx="16" ry="34" transform="rotate(-20 148 128)" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+        </g>
+        <g class="pet-paw-left"><ellipse cx="84" cy="170" rx="12" ry="7" fill="#f59e0b" stroke="#92400e" stroke-width="2" /></g>
+        <g class="pet-paw-right"><ellipse cx="116" cy="170" rx="12" ry="7" fill="#f59e0b" stroke="#92400e" stroke-width="2" /></g>
+        <ellipse cx="100" cy="124" rx="48" ry="46" fill="${body}" stroke="${stroke}" stroke-width="2.8" />
+        <ellipse cx="100" cy="136" rx="30" ry="28" fill="${isMega ? "#e0e7ff" : "#fef3c7"}" />
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><polygon points="62,64 52,36 82,56" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+          <g class="pet-ear-right"><polygon points="138,64 148,36 118,56" fill="${body}" stroke="${stroke}" stroke-width="2.6" /></g>
+          <ellipse cx="100" cy="84" rx="44" ry="34" fill="${body}" stroke="${stroke}" stroke-width="2.6" />
+          <circle cx="81" cy="84" r="16" fill="#fffbeb" stroke="${stroke}" stroke-width="2" />
+          <circle cx="119" cy="84" r="16" fill="#fffbeb" stroke="${stroke}" stroke-width="2" />
+          ${renderEyesAndMouth(84, 100, "#1e1b4b", isMega ? "#38bdf8" : "#ffffff")}
+          <polygon points="94,91 106,91 100,101" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+          ${isEvo2 ? `<path d="M56 54 L144 54 L120 48 L100 ${isEvo3 ? "8" : "18"} L80 48 Z" fill="${isMega ? "#4f46e5" : "#6d28d9"}" stroke="#fde047" stroke-width="2.5" stroke-linejoin="round" />` : ""}
+          ${renderAccessorySvg(accId, -4)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 10. STAR UNICORN (MEGA = RAINBOW PEGASUS) ==================== */
+  function renderStarUnicorn(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isEvo3 ? renderStage3Wings(isMega ? "#f472b6" : "#fbcfe8", isMega ? "#38bdf8" : "#db2777") : ""}
+        ${isMega ? renderOrbitingStars("#fde047") : ""}
+        <g class="pet-part-tail">
+          <path d="M138 144 C174 142, 184 114, 168 96 C158 106, 152 126, 134 134 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+          ${isEvo2 ? `<path d="M142 152 C178 156, 188 134, 174 120 C162 128, 154 140, 136 144 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.2" />` : ""}
+        </g>
+        <g class="pet-paw-left"><ellipse cx="76" cy="168" rx="12" ry="11" fill="#fde047" stroke="#d97706" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="124" cy="168" rx="12" ry="11" fill="#fde047" stroke="#d97706" stroke-width="2.4" /></g>
+        <ellipse cx="100" cy="138" rx="44" ry="34" fill="#ffffff" stroke="#e879f9" stroke-width="2.8" />
+        <g class="pet-part-head">
+          <g class="pet-ear-left"><polygon points="62,64 56,34 82,50" fill="#ffffff" stroke="#e879f9" stroke-width="2.5" /></g>
+          <g class="pet-ear-right"><polygon points="138,64 144,34 118,50" fill="#ffffff" stroke="#e879f9" stroke-width="2.5" /></g>
+          <!-- Rainbow Mane -->
+          <path d="M62 56 Q100 34 138 56 Q120 48 100 54 Q80 48 62 56 Z" fill="${isMega ? "#38bdf8" : "#f472b6"}" />
+          <ellipse cx="100" cy="84" rx="46" ry="39" fill="#ffffff" stroke="#e879f9" stroke-width="2.8" />
+          <!-- Golden Spiral Horn -->
+          <polygon points="93,50 107,50 100,${isMega ? "8" : isEvo2 ? "14" : "22"}" fill="#fde047" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" />
+          ${renderEyesAndMouth(84, 99, "#701a75", isMega ? "#fde047" : "#ffffff")}
+          ${renderAccessorySvg(accId, 4)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 11. CORAL TURTLE (MEGA = ATLANTIS TITAN) ==================== */
+  function renderCoralTurtle(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="112" r="78" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-dasharray="12 6" opacity="0.85" />` : ""}
+        <g class="pet-paw-left"><ellipse cx="72" cy="168" rx="15" ry="10" fill="#34d399" stroke="#047857" stroke-width="2.5" /></g>
+        <g class="pet-paw-right"><ellipse cx="128" cy="168" rx="15" ry="10" fill="#34d399" stroke="#047857" stroke-width="2.5" /></g>
+        <!-- Ocean Crystal Shell -->
+        <path d="M44 146 C44 92, 156 92, 156 146 Z" fill="${isMega ? "#0284c7" : "#0ea5e9"}" stroke="#0369a1" stroke-width="3" />
+        <ellipse cx="100" cy="146" rx="58" ry="16" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" />
+        ${isEvo2 ? `<polygon points="82,102 92,76 100,98 108,72 118,102" fill="${isMega ? "#f43f5e" : "#fb7185"}" stroke="#be123c" stroke-width="2.2" />` : ""}
+        ${isEvo3 ? renderOrbitingStars("#38bdf8") : ""}
+        <g class="pet-part-head">
+          <ellipse cx="100" cy="96" rx="38" ry="32" fill="#6ee7b7" stroke="#047857" stroke-width="2.8" />
+          ${isMega ? `<path d="M76 70 L84 48 L100 62 L116 48 L124 70 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.2" />` : ""}
+          ${renderEyesAndMouth(94, 108, "#064e3b", isMega ? "#7dd3fc" : "#ffffff")}
+          ${renderAccessorySvg(accId, 14)}
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ==================== 12. SUN LION (MEGA = HELIOS KING) ==================== */
+  function renderSunLion(accId, evoStage = 1) {
+    const isEvo2 = evoStage >= 2;
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="94" r="80" fill="none" stroke="#f97316" stroke-width="3.5" stroke-dasharray="10 5" opacity="0.88" />` : ""}
+        <g class="pet-part-tail"><path d="M138 148 C170 144, 178 118, 166 104" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" /><circle cx="166" cy="102" r="9" fill="${isMega ? "#ef4444" : "#ea580c"}" /></g>
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="14" ry="11" fill="#fbbf24" stroke="#b45309" stroke-width="2.6" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="14" ry="11" fill="#fbbf24" stroke="#b45309" stroke-width="2.6" /></g>
+        <ellipse cx="100" cy="138" rx="44" ry="35" fill="#fbbf24" stroke="#b45309" stroke-width="2.8" />
+        <ellipse cx="100" cy="144" rx="26" ry="22" fill="#fef3c7" />
+        <g class="pet-part-head">
+          <!-- Flaming Sun Mane -->
+          <circle cx="100" cy="84" r="${isMega ? "58" : isEvo2 ? "53" : "48"}" fill="${isMega ? "#dc2626" : isEvo3 ? "#ea580c" : "#f97316"}" stroke="#9a3412" stroke-width="2.8" />
+          <g class="pet-ear-left"><circle cx="64" cy="52" r="12" fill="#fbbf24" stroke="#b45309" stroke-width="2.5" /></g>
+          <g class="pet-ear-right"><circle cx="136" cy="52" r="12" fill="#fbbf24" stroke="#b45309" stroke-width="2.5" /></g>
+          <ellipse cx="100" cy="86" rx="40" ry="35" fill="#fcd34d" stroke="#b45309" stroke-width="2.6" />
+          <polygon points="95,91 105,91 100,97" fill="#9a3412" />
+          ${renderEyesAndMouth(83, 99, "#451a03", isMega ? "#fde047" : "#ffffff")}
+          ${isMega ? renderAccessorySvg("crown", -2) : ""}
+          ${renderAccessorySvg(accId, 0)}
+        </g>
+      </svg>
+    `;
+  }
+
+  function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(4, Number(evoStage) || 1));
-    if (petId === "boba-shiba") return renderBobaShiba(accId, s);
-    if (petId === "star-fox") return renderStarFox(accId, s);
-    if (petId === "cosmic-slime") return renderCosmicSlime(accId, s);
-    return renderMochiCat(accId, s);
+    let svg = "";
+    if (petId === "boba-shiba") svg = renderBobaShiba(accId, s);
+    else if (petId === "star-fox") svg = renderStarFox(accId, s);
+    else if (petId === "cosmic-slime") svg = renderCosmicSlime(accId, s);
+    else if (petId === "sky-dragon") svg = renderSkyDragon(accId, s);
+    else if (petId === "frost-penguin") svg = renderFrostPenguin(accId, s);
+    else if (petId === "moon-bunny") svg = renderMoonBunny(accId, s);
+    else if (petId === "zen-panda") svg = renderZenPanda(accId, s);
+    else if (petId === "arcane-owl") svg = renderArcaneOwl(accId, s);
+    else if (petId === "star-unicorn") svg = renderStarUnicorn(accId, s);
+    else if (petId === "coral-turtle") svg = renderCoralTurtle(accId, s);
+    else if (petId === "sun-lion") svg = renderSunLion(accId, s);
+    else svg = renderMochiCat(accId, s);
+
+    if (isShiny) {
+      svg = svg.replace('class="pet-live-svg ', 'class="pet-live-svg is-shiny-pet ');
+    }
+    return svg;
   }
 
   window.MyHavenPetSvg = {
