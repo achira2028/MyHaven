@@ -2483,7 +2483,11 @@
           return `
             <button type="button" class="gacha-details-item rarity-${rLower} ${ownedCnt > 0 ? "is-owned" : ""}" data-bd-card="${escapeHtml(c.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
               <div class="gacha-details-thumb">
-                <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                ${
+                  c.petId && window.MyHavenPetSvg?.renderPetSvg
+                    ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, "none", c.stage || 1, Boolean(c.isShiny))}</div>`
+                    : `<img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
+                }
                 <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
                 ${isFeat ? `<span class="gacha-details-up-badge">★ UP ×2</span>` : ""}
               </div>
@@ -4078,7 +4082,11 @@
       .join("");
 
     const leadCard = bannerPool.featuredCards[0];
-    const stageBgStyle = leadCard?.image ? `style="--banner-bg:url('${escapeHtml(leadCard.image)}');"` : "";
+    const stageBgStyle = leadCard?.bg
+      ? `style="--banner-grad:${escapeHtml(leadCard.bg)};"`
+      : leadCard?.image
+      ? `style="--banner-bg:url('${escapeHtml(leadCard.image)}');"`
+      : "";
 
     let stageContent = "";
     if (pendingRip) {
@@ -4164,7 +4172,11 @@
           return `
             <button type="button" class="gacha-featured-card-mini rarity-${rLower}" data-gacha-preview="${escapeHtml(c.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
               <div class="gacha-featured-mini-art">
-                <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                ${
+                  c.petId && window.MyHavenPetSvg?.renderPetSvg
+                    ? `<div class="gacha-pet-mini-thumb gacha-feat-pet-art" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, "none", c.stage || 1, Boolean(c.isShiny))}</div>`
+                    : `<img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
+                }
                 <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
                 ${isUp ? `<span class="gacha-featured-up-pill">★ UP</span>` : ""}
               </div>
