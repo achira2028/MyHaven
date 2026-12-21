@@ -15549,3 +15549,80 @@ body.is-pin-locked {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
   white-space: nowrap;
 }
+
+/* ==================== WHEEL & CLAW ENHANCED ANIMATIONS & FX ==================== */
+.ic-wheel-stage.is-spinning .ic-wheel-pointer {
+  animation: icPointerTick 0.16s ease-in-out infinite alternate;
+}
+
+.ic-wheel-stage.is-spinning .ic-led-bulb {
+  animation-duration: 0.2s;
+  background: #f472b6;
+  box-shadow: 0 0 14px #fde047, 0 0 20px #ec4899;
+}
+
+.ic-wheel-stage.is-spinning .ic-wheel-disc {
+  box-shadow: 0 0 36px rgba(250, 204, 21, 0.55), 0 14px 36px rgba(15, 23, 42, 0.4);
+}
+
+.ic-wheel-stage.is-landed .ic-wheel-disc {
+  animation: icWheelPop 0.45s ease-out;
+}
+
+.ic-claw-arm.is-clamping .ic-claw-head {
+  animation: icClawClamp 0.3s ease-in-out;
+}
+
+.ic-claw-prize.is-slipping {
+  animation: icPrizeSlip 0.5s ease-in forwards;
+}
+
+.ic-fx-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.ic-fx-spark {
+  position: absolute;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-shadow: 0 0 10px currentColor;
+  animation: icSparkFly 0.95s cubic-bezier(0.14, 0.85, 0.25, 1) forwards;
+}
+
+.ic-fx-burst.is-big .ic-fx-spark {
+  font-size: 1.45rem;
+}
+
+@keyframes icPointerTick {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes icWheelPop {
+  0% { filter: brightness(1); }
+  40% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes icClawClamp {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-10deg); }
+  70% { transform: scale(0.92) rotate(8deg); }
+}
+
+@keyframes icPrizeSlip {
+  0% { transform: translate(-50%, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, 120px) rotate(45deg); opacity: 0; }
+}
+
+@keyframes icSparkFly {
+  0% { transform: rotate(var(--ang)) translateX(0) scale(0.4); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: rotate(var(--ang)) translateX(var(--dist)) scale(1.25); opacity: 0; }
+}

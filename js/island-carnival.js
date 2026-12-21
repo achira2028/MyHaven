@@ -429,6 +429,23 @@
     renderIslandView();
   }
 
+  function triggerIslandBurstFx(containerEl, isBig = false) {
+    if (!containerEl) return;
+    const burst = document.createElement("div");
+    burst.className = `ic-fx-burst ${isBig ? "is-big" : ""}`;
+    const count = isBig ? 24 : 14;
+    burst.innerHTML = Array.from({ length: count }, (_, i) => {
+      const ang = (360 / count) * i + (i % 3) * 6;
+      const dist = (isBig ? 90 : 60) + (i % 4) * 28;
+      const sym = i % 3 === 0 ? "✦" : i % 3 === 1 ? "★" : "✨";
+      const colors = ["#fde047", "#f472b6", "#38bdf8", "#a855f7", "#34d399"];
+      const col = colors[i % colors.length];
+      return `<span class="ic-fx-spark" style="--ang:${ang}deg;--dist:${dist}px;color:${col};">${sym}</span>`;
+    }).join("");
+    containerEl.appendChild(burst);
+    setTimeout(() => burst.remove(), 1100);
+  }
+
   /* ==================== LUCKY WHEEL LOGIC ==================== */
   function spinLuckyWheel() {
     if (wheelSpinning) return;
@@ -449,12 +466,24 @@
     const delta = (targetMod - curMod + 360) % 360;
     wheelAngle += 360 * 6 + delta;
 
-    // Tick sound cadence during spin
-    for (let i = 0; i < 12; i++) {
-      setTimeout(() => playIslandSfx("tick"), i * (140 + i * 18));
+    // Animate EXISTING wheel DOM directly so CSS transition plays smoothly!
+    const stageEl = document.getElementById("ic-wheel-stage");
+    const discEl = document.getElementById("ic-wheel-disc");
+    const spinBtn = document.getElementById("ic-wheel-spin-btn");
+    if (stageEl) stageEl.classList.add("is-spinning");
+    if (spinBtn) {
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🎡 กำลังหมุนวงล้อ...";
+    }
+    if (discEl) {
+      requestAnimationFrame(() => {
+        discEl.style.transform = `rotate(${wheelAngle}deg)`;
+      });
     }
 
-    renderIslandView();
+    // Realistic decelerating tick SFX
+    const tickTimes = [80, 170, 270, 380, 510, 660, 840, 1060, 1320, 1640, 2020, 2480, 2980, 3360];
+    tickTimes.forEach((ms) => setTimeout(() => playIslandSfx("tick"), ms));
 
     setTimeout(() => {
       wheelSpinning = false;
@@ -463,6 +492,11 @@
       const rewardDesc = isFeverSpin ? `🔥 FEVER ×2! ${prize.label} (คูณสอง!)` : prize.label;
       lastWheelResult = `🎉 ยินดีด้วย! คุณหมุนได้ ${rewardDesc}`;
       playIslandSfx(prize.isJackpot || isFeverSpin ? "jackpot" : "coin");
+      if (stageEl) {
+        stageEl.classList.remove("is-spinning");
+        stageEl.classList.add("is-landed");
+        triggerIslandBurstFx(stageEl, Boolean(prize.isJackpot || isFeverSpin));
+      }
       rewardPlayer({
         dust: (prize.dust || 0) * mult,
         tokens: (prize.tokens || 0) * mult,
@@ -471,7 +505,7 @@
         reason: `🎡 Lucky Wheel: ${rewardDesc}`
       });
       toast(lastWheelResult, prize.isJackpot || isFeverSpin ? "success" : "info");
-      renderIslandView();
+      setTimeout(() => renderIslandView(), 850);
     }, 3650);
   }
 
@@ -500,23 +534,66 @@
     clawDropping = true;
     clawGrabbedIcon = "";
     lastClawMsg = isSuperGrip ? "⚡ SUPER GRIP!! กำลังหย่อนขาคีบพลังสูงสุด!" : "⬇️ กำลังหย่อนขาคีบ...";
-    renderIslandView();
 
+    const arm = document.getElementById("ic-claw-arm");
+    const cabinet = document.getElementById("ic-claw-cabinet");
+    const prizeSlot = document.getElementById("ic-claw-prize-slot");
+    const dropBtn = document.getElementById("ic-claw-drop");
+    if (dropBtn) {
+      dropBtn.disabled = true;
+      dropBtn.textContent = "🪝 กำลังหย่อนขาคีบ...";
+    }
+    if (prizeSlot) prizeSlot.textContent = "";
+
+    // Stage 1: Smoothly lower cable & open claw
+    if (arm) {
+      arm.classList.remove("is-clamping", "is-lifting");
+      arm.classList.add("is-dropping");
+    }
+
+    const success = isSuperGrip || Math.random() < 0.76;
+    const idx = Math.min(CLAW_PLUSHIES.length - 1, Math.floor((clawX / 100) * CLAW_PLUSHIES.length));
+    const rarePool = CLAW_PLUSHIES.filter((p) => p.rarity === "SSR" || p.rarity === "SR");
+    const plush =
+      isSuperGrip && Math.random() < 0.55
+        ? rarePool[Math.floor(Math.random() * rarePool.length)]
+        : Math.random() < 0.72
+        ? CLAW_PLUSHIES[idx]
+        : CLAW_PLUSHIES[Math.floor(Math.random() * CLAW_PLUSHIES.length)];
+
+    // Stage 2: Clamp at bottom (620ms)
     setTimeout(() => {
-      const success = isSuperGrip || Math.random() < 0.74;
+      playIslandSfx("tick");
+      if (arm) arm.classList.add("is-clamping");
+      if (prizeSlot) prizeSlot.textContent = plush.icon;
+      if (cabinet) triggerIslandBurstFx(cabinet, false);
+    }, 620);
+
+    // Stage 3: Lift back up (960ms)
+    setTimeout(() => {
+      if (arm) {
+        arm.classList.remove("is-dropping");
+        arm.classList.add("is-lifting");
+      }
+      if (!success && prizeSlot) {
+        // Slips out partway up!
+        setTimeout(() => {
+          prizeSlot.classList.add("is-slipping");
+        }, 220);
+      }
+    }, 960);
+
+    // Stage 4: Resolve & celebrate (1650ms)
+    setTimeout(() => {
+      if (arm) arm.classList.remove("is-dropping", "is-clamping", "is-lifting");
+      if (prizeSlot) prizeSlot.classList.remove("is-slipping");
+
       if (success) {
-        const idx = Math.min(CLAW_PLUSHIES.length - 1, Math.floor((clawX / 100) * CLAW_PLUSHIES.length));
-        const rarePool = CLAW_PLUSHIES.filter((p) => p.rarity === "SSR" || p.rarity === "SR");
-        const plush =
-          isSuperGrip && Math.random() < 0.55
-            ? rarePool[Math.floor(Math.random() * rarePool.length)]
-            : Math.random() < 0.7
-            ? CLAW_PLUSHIES[idx]
-            : CLAW_PLUSHIES[Math.floor(Math.random() * CLAW_PLUSHIES.length)];
         clawGrabbedIcon = plush.icon;
         state.plushiesOwned[plush.id] = (state.plushiesOwned[plush.id] || 0) + 1;
         saveState();
         playIslandSfx(plush.rarity === "SSR" ? "jackpot" : "catch");
+        if (cabinet) triggerIslandBurstFx(cabinet, plush.rarity === "SSR" || isSuperGrip);
         rewardPlayer({
           dust: plush.dust || 0,
           tokens: plush.tokens || 0,
@@ -531,8 +608,8 @@
         lastClawMsg = "😅 หลุดมือนิดเดียว! รับโบนัสปลอบใจ +12 ✧ (อีกไม่กี่ครั้งติด SUPER GRIP 100%!)";
       }
       clawDropping = false;
-      renderIslandView();
-    }, 1250);
+      setTimeout(() => renderIslandView(), 500);
+    }, 1650);
   }
 
   /* ==================== SCRATCH CARD LOGIC ==================== */
@@ -826,10 +903,10 @@
             <span class="count-pill ${nextIsFever ? "ic-fever-pill" : ""}">${nextIsFever ? "🔥 รอบหน้า FEVER ×2!!" : `🔥 Fever ${feverCount}/4`}</span>
           </div>
 
-          <div class="ic-wheel-stage">
+          <div class="ic-wheel-stage" id="ic-wheel-stage">
             <div class="ic-wheel-pointer">▼</div>
             <div class="ic-wheel-rim-lights" aria-hidden="true">${bulbsHtml}</div>
-            <div class="ic-wheel-disc" style="background:conic-gradient(${gradStops});transform:rotate(${wheelAngle}deg);">
+            <div class="ic-wheel-disc" id="ic-wheel-disc" style="background:conic-gradient(${gradStops});transform:rotate(${wheelAngle}deg);">
               ${WHEEL_SEGMENTS.map((s, i) => {
                 const mid = i * segAngle + segAngle / 2;
                 return `<span class="ic-wheel-label" style="transform:rotate(${mid}deg) translateY(-90px);">${escapeHtml(s.label)}</span>`;
@@ -879,13 +956,13 @@
             </div>
           </div>
 
-          <div class="ic-claw-cabinet">
+          <div class="ic-claw-cabinet" id="ic-claw-cabinet">
             <div class="ic-claw-marquee">★ MYHAVEN CLAW ARCADE ★</div>
             <div class="ic-claw-glass-sheen" aria-hidden="true"></div>
             <div class="ic-claw-rail"></div>
             <div class="ic-claw-arm ${clawDropping ? "is-dropping" : ""}" id="ic-claw-arm" style="left:${clawX}%;">
               <div class="ic-claw-cable"></div>
-              <div class="ic-claw-head">🪝${clawGrabbedIcon ? `<span class="ic-claw-prize">${clawGrabbedIcon}</span>` : ""}</div>
+              <div class="ic-claw-head">🪝<span class="ic-claw-prize" id="ic-claw-prize-slot">${clawGrabbedIcon}</span></div>
             </div>
             <div class="ic-claw-floor">
               ${CLAW_PLUSHIES.map(
