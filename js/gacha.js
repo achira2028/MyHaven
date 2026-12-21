@@ -2632,7 +2632,7 @@
               <div class="gacha-details-thumb">
                 ${
                   c.petId && window.MyHavenPetSvg?.renderPetSvg
-                    ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, "none", c.stage || 1, Boolean(c.isShiny))}</div>`
+                    ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, c.acc || "none", c.stage || 1, Boolean(c.isShiny))}</div>`
                     : `<img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
                 }
                 <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
@@ -3938,7 +3938,7 @@
           <button type="button" class="home-bias-slot is-filled rarity-${rLower}" data-home-preview="${escapeHtml(card.id)}" title="${escapeHtml(card.name)}">
             ${
               card.petId && window.MyHavenPetSvg?.renderPetSvg
-                ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+                ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, card.acc || "none", card.stage || 1, Boolean(card.isShiny))}</div>`
                 : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />`
             }
             <span class="home-bias-tag rarity-${rLower}">${escapeHtml(card.rarity)}</span>
@@ -4217,7 +4217,7 @@
           <button type="button" class="gacha-banner-chip gacha-banner-v3 gacha-banner-aaa ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
             ${
               lead?.petId && window.MyHavenPetSvg?.renderPetSvg
-                ? `<div class="gacha-banner-chip-thumb gacha-pet-chip-svg" style="background:${escapeHtml(lead.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(lead.petId, "none", lead.stage || 1, Boolean(lead.isShiny))}</div>`
+                ? `<div class="gacha-banner-chip-thumb gacha-pet-chip-svg" style="background:${escapeHtml(lead.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(lead.petId, lead.acc || "none", lead.stage || 1, Boolean(lead.isShiny))}</div>`
                 : lead
                 ? `<img src="${escapeHtml(lead.image || "")}" alt="" class="gacha-banner-chip-thumb" loading="lazy" decoding="async" />`
                 : ""
@@ -4325,7 +4325,7 @@
               <div class="gacha-featured-mini-art">
                 ${
                   c.petId && window.MyHavenPetSvg?.renderPetSvg
-                    ? `<div class="gacha-pet-mini-thumb gacha-feat-pet-art" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, "none", c.stage || 1, Boolean(c.isShiny))}</div>`
+                    ? `<div class="gacha-pet-mini-thumb gacha-feat-pet-art" style="background:${escapeHtml(c.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(c.petId, c.acc || "none", c.stage || 1, Boolean(c.isShiny))}</div>`
                     : `<img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />`
                 }
                 <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
@@ -5095,7 +5095,7 @@
                 <div class="gacha-exp-pick-thumb">
                   ${
                     card.petId && window.MyHavenPetSvg?.renderPetSvg
-                      ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
+                      ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(card.petId, card.acc || "none", card.stage || 1, Boolean(card.isShiny))}</div>`
                       : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';" />`
                   }
                   <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(card.rarity)}</span>
