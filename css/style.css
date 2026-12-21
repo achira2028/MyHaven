@@ -14691,3 +14691,470 @@ body.is-pin-locked {
   60% { transform: translate(-5px, -4px); }
   80% { transform: translate(5px, 4px); }
 }
+
+/* ==================== FISHING & CARNIVAL ISLAND ==================== */
+.ic-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .ic-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ic-pond-stage {
+  position: relative;
+  height: 210px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 -24px 40px rgba(0, 0, 0, 0.24);
+}
+
+.ic-pond-sky-label {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.ic-bobber {
+  font-size: 2.6rem;
+  animation: icBob 1.8s ease-in-out infinite;
+}
+
+.ic-bobber.is-biting {
+  animation: icBite 0.22s ease-in-out infinite;
+}
+
+.ic-catch-toast {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.ic-catch-toast.is-mythic,
+.ic-catch-toast.is-ssr {
+  border-color: #fde047;
+}
+
+.ic-catch-toast span {
+  font-size: 1.8rem;
+}
+
+.ic-catch-toast strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.ic-catch-toast small {
+  font-size: 0.72rem;
+  color: #fde047;
+}
+
+.ic-timing-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ic-timing-track {
+  position: relative;
+  height: 24px;
+  border-radius: 999px;
+  background: #1e293b;
+  overflow: hidden;
+  border: 2px solid var(--border-soft);
+}
+
+.ic-timing-good {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  background: rgba(56, 189, 248, 0.35);
+}
+
+.ic-timing-perfect {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38%;
+  width: 24%;
+  background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+}
+
+.ic-timing-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  margin-left: -4px;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 10px #ffffff;
+}
+
+/* Live Personal Aquarium */
+.ic-aquarium-tank {
+  position: relative;
+  height: 185px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 55%, #1e1b4b 100%);
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  box-shadow: inset 0 0 32px rgba(2, 132, 199, 0.5);
+}
+
+.ic-tank-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 16px;
+  text-align: center;
+}
+
+.ic-swim-fish {
+  position: absolute;
+  font-size: 1.85rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  animation: icSwimLR 9s linear infinite;
+}
+
+.ic-swim-fish.is-rev {
+  animation-name: icSwimRL;
+}
+
+.ic-tank-sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(180deg, #d97706, #92400e);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.ic-tank-bubbles span {
+  position: absolute;
+  bottom: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  animation: icBubbleRise 4s linear infinite;
+}
+
+.ic-tank-bubbles span:nth-child(1) { left: 16%; animation-delay: 0s; }
+.ic-tank-bubbles span:nth-child(2) { left: 42%; animation-delay: 1.3s; width: 6px; height: 6px; }
+.ic-tank-bubbles span:nth-child(3) { left: 68%; animation-delay: 2.1s; }
+.ic-tank-bubbles span:nth-child(4) { left: 84%; animation-delay: 0.7s; width: 10px; height: 10px; }
+
+.ic-fish-dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ic-fish-dex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-page);
+  color: var(--text-main);
+  text-align: center;
+  cursor: pointer;
+}
+
+.ic-fish-dex-card.is-locked {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ic-fish-dex-card.is-in-tank {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
+.ic-fish-dex-card.is-mythic,
+.ic-fish-dex-card.is-ssr {
+  border-color: #f59e0b;
+}
+
+.ic-fish-ico {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.ic-fish-dex-card strong {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.ic-fish-dex-card small {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+/* Lucky Wheel */
+.ic-wheel-stage {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ic-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  z-index: 5;
+  font-size: 1.6rem;
+  color: #ef4444;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+}
+
+.ic-wheel-disc {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  border-radius: 50%;
+  border: 6px solid #fef08a;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+  transition: transform 3.5s cubic-bezier(0.14, 0.85, 0.18, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ic-wheel-label {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #111827;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+.ic-wheel-hub {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 3px solid #fde047;
+  z-index: 2;
+}
+
+.ic-prize-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ic-prize-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  font-size: 0.82rem;
+}
+
+.ic-prize-row .quiet-meta {
+  margin-left: auto;
+}
+
+.ic-prize-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Claw Machine */
+.ic-claw-cabinet {
+  position: relative;
+  height: 225px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fce7f3 0%, #ede9fe 65%, #c4b5fd 100%);
+  border: 3px solid #ec4899;
+}
+
+[data-theme="dark"] .ic-claw-cabinet {
+  background: linear-gradient(180deg, #3b0764 0%, #1e1b4b 70%, #0f172a 100%);
+}
+
+.ic-claw-rail {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #64748b;
+}
+
+.ic-claw-arm {
+  position: absolute;
+  top: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.25s ease;
+}
+
+.ic-claw-cable {
+  width: 3px;
+  height: 26px;
+  background: #475569;
+  transition: height 0.55s ease-in-out;
+}
+
+.ic-claw-arm.is-dropping .ic-claw-cable {
+  height: 126px;
+}
+
+.ic-claw-head {
+  position: relative;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.ic-claw-prize {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+}
+
+.ic-claw-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.ic-claw-doll {
+  background: none;
+  border: none;
+  font-size: 1.85rem;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.ic-claw-doll:hover {
+  transform: scale(1.2);
+}
+
+/* Scratch Card */
+.ic-scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 86px);
+  gap: 10px;
+}
+
+.ic-scratch-cell {
+  height: 86px;
+  border-radius: 14px;
+  border: 2px solid #f59e0b;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #78350f;
+  font-size: 2rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.ic-scratch-cell:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.ic-scratch-cell.is-open {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  cursor: default;
+}
+
+@keyframes icBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes icBite {
+  0%, 100% { transform: translateY(0) scale(1.05); }
+  50% { transform: translateY(12px) scale(0.95); }
+}
+
+@keyframes icSwimLR {
+  0% { left: -10%; transform: scaleX(-1); }
+  49% { left: 95%; transform: scaleX(-1); }
+  50% { left: 95%; transform: scaleX(1); }
+  100% { left: -10%; transform: scaleX(1); }
+}
+
+@keyframes icSwimRL {
+  0% { left: 95%; transform: scaleX(1); }
+  49% { left: -10%; transform: scaleX(1); }
+  50% { left: -10%; transform: scaleX(-1); }
+  100% { left: 95%; transform: scaleX(-1); }
+}
+
+@keyframes icBubbleRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0.7; }
+  100% { transform: translateY(-160px) scale(1.2); opacity: 0; }
+}

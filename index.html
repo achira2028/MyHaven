@@ -29,7 +29,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=summonfx1" />
+  <link rel="stylesheet" href="css/style.css?v=island1" />
 </head>
 <body>
   <div class="app-shell">
@@ -79,11 +79,12 @@
             </svg>
             <span>Card Game</span>
           </button>
-          <button class="nav-pill" type="button" role="tab" data-tab="vault" aria-selected="false">
+          <button class="nav-pill" type="button" role="tab" data-tab="island" aria-selected="false">
             <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.2h6a2.5 2.5 0 0 1 2.5 2.5v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5V7.5Z" />
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" />
             </svg>
-            <span>Vault</span>
+            <span>Island</span>
           </button>
           <button class="nav-pill" type="button" role="tab" data-tab="gacha" aria-selected="false">
             <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -342,31 +343,9 @@
         <div id="arcade-root"></div>
       </section>
 
-      <!-- ==================== VAULT VIEW ==================== -->
-      <section class="view-section" id="view-vault" data-view="vault">
-        <div class="view-header">
-          <div>
-            <h1 class="view-title">
-              <span class="ico-badge is-lg tone-amber" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3.5 7.5a2.5 2.5 0 0 1 2.5-2.5h4l2 2.2h6a2.5 2.5 0 0 1 2.5 2.5v7.8a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5V7.5Z" fill="currentColor" fill-opacity="0.18" />
-                  <path d="M9.5 13.5h5" />
-                </svg>
-              </span>
-              Vault
-            </h1>
-            <p class="view-subtitle">คลังรวมลิสต์หนัง ซีรีส์ เกม ความทรงจำ และไฟล์ข้ามเครื่อง</p>
-          </div>
-          <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Vault">
-            <button type="button" class="pill-chip is-active" data-vault-subtab="backlog">Backlog</button>
-            <button type="button" class="pill-chip" data-vault-subtab="memories">Memories</button>
-            <button type="button" class="pill-chip" data-vault-subtab="file-drop">File Drop</button>
-          </div>
-        </div>
-
-        <div id="vault-backlog-panel" class="vault-subpanel is-active"></div>
-        <div id="vault-memories-panel" class="vault-subpanel"></div>
-        <div id="vault-filedrop-panel" class="vault-subpanel"></div>
+      <!-- ==================== ISLAND & CARNIVAL VIEW ==================== -->
+      <section class="view-section" id="view-island" data-view="island">
+        <div id="island-root"></div>
       </section>
 
       <!-- ==================== GACHA VIEW ==================== -->
@@ -413,11 +392,12 @@
         </svg>
         <span>Game</span>
       </button>
-      <button class="mob-nav-item" type="button" data-tab="vault" aria-selected="false">
+      <button class="mob-nav-item" type="button" data-tab="island" aria-selected="false">
         <svg class="mob-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.2h6a2.5 2.5 0 0 1 2.5 2.5v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5V7.5Z" />
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4v16M4 12h16" />
         </svg>
-        <span>Vault</span>
+        <span>Island</span>
       </button>
       <button class="mob-nav-item" type="button" data-tab="gacha" aria-selected="false">
         <svg class="mob-nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -486,12 +466,12 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
 
   <script src="js/firebase-config.js?v=pin2"></script>
-  <script src="js/app.js?v=pet1"></script>
+  <script src="js/app.js?v=island1"></script>
   <script src="js/pin-auth.js?v=pin1"></script>
   <script src="js/admin.js?v=anime1"></script>
   <script src="js/storage-adapters.js"></script>
   <script src="js/home.js"></script>
-  <script src="js/vault.js"></script>
+  <script src="js/island-carnival.js?v=island1"></script>
   <script src="js/hangout.js"></script>
   <script src="js/holo-foil.js?v=mega1"></script>
   <script src="js/gacha.js?v=conjure1"></script>
