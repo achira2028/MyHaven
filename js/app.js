@@ -3,7 +3,7 @@
  */
 (function () {
   const ACTIVE_TAB_KEY = "myhaven_active_tab";
-  const VALID_TABS = ["home", "watch-party", "chat", "arcade", "vault", "gacha", "admin"];
+  const VALID_TABS = ["home", "pet-room", "chat", "arcade", "vault", "gacha", "admin"];
 
   const storage = {
     get(key, fallback) {
@@ -80,6 +80,9 @@
     });
 
     storage.set(ACTIVE_TAB_KEY, target);
+    if (target === "pet-room") {
+      window.MyHavenPetRoom?.render?.();
+    }
   }
 
   function getUrlParams() {
