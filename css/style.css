@@ -16838,3 +16838,51 @@ body.is-pin-locked {
   padding: 8px;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.26));
 }
+
+/* Easy-Pick Responsive Gacha Banner Grid (No horizontal scrolling!) */
+.gacha-banner-strip {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible !important;
+  padding-bottom: 0 !important;
+}
+
+.gacha-banner-grid-btn {
+  width: 100%;
+  min-width: 0 !important;
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.gacha-banner-grid-btn .gacha-banner-chip-thumb {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0;
+}
+
+.gacha-banner-grid-btn .gacha-banner-chip-name {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gacha-banner-grid-btn .gacha-banner-chip-tag {
+  font-size: 0.7rem;
+}
+
+@media (max-width: 900px) {
+  .gacha-banner-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gacha-banner-strip {
+    grid-template-columns: 1fr;
+  }
+}

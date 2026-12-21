@@ -4063,8 +4063,10 @@
         const isActive = b.id === banner.id;
         const bInfo = getBannerPoolDetails(b);
         const lead = bInfo.featuredCards[0];
+        const ownedInBanner = bInfo.pool.filter((c) => (state.owned[c.id] || 0) > 0).length;
+        const shortName = String(b.name || "").replace(/ตู้คอลเลกชัน\s*/g, "").replace(/ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด\s*/g, "✨ รวมทั้งหมด ");
         return `
-          <button type="button" class="gacha-banner-chip gacha-banner-v3 ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
+          <button type="button" class="gacha-banner-chip gacha-banner-v3 gacha-banner-grid-btn ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
             ${
               lead?.petId && window.MyHavenPetSvg?.renderPetSvg
                 ? `<div class="gacha-banner-chip-thumb gacha-pet-chip-svg" style="background:${escapeHtml(lead.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(lead.petId, "none", lead.stage || 1, Boolean(lead.isShiny))}</div>`
@@ -4073,8 +4075,8 @@
                 : ""
             }
             <span class="gacha-banner-chip-text">
-              <span class="gacha-banner-chip-name">${escapeHtml(b.name)}</span>
-              <span class="gacha-banner-chip-tag">${escapeHtml(b.tag || "CUSTOM")} · ${bInfo.pool.length} ใบ</span>
+              <span class="gacha-banner-chip-name">${escapeHtml(shortName)}</span>
+              <span class="gacha-banner-chip-tag">สะสม ${ownedInBanner}/${bInfo.pool.length} · SSR ${(b.rates?.SSR ?? 5)}%</span>
             </span>
           </button>
         `;
