@@ -1620,6 +1620,7 @@
      PHOTO CARD GAME ARENA SHELL & INITIALIZATION
      ========================================================= */
   const VALID_CARD_SUBTABS = [
+    "snap",
     "clash",
     "hilo",
     "blackjack",
@@ -1635,7 +1636,7 @@
   ];
 
   function switchArcadeSubtab(subtab) {
-    const target = VALID_CARD_SUBTABS.includes(subtab) ? subtab : "clash";
+    const target = VALID_CARD_SUBTABS.includes(subtab) ? subtab : "snap";
     document.querySelectorAll("[data-arcade-subtab]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.arcadeSubtab === target);
     });
@@ -1644,6 +1645,7 @@
     });
     storage.set(SUBTAB_KEY, target);
 
+    if (target === "snap") window.MyHavenPetSnap?.render?.();
     const CG = window.MyHavenCardGames;
     if (CG) {
       if (target === "clash") CG.renderClash();
@@ -1678,13 +1680,14 @@
           <p class="view-subtitle">ศูนย์รวมการ์ดเกมใช้รูปสุดมันส์! ดวลการ์ด 3v3 · ทายพลังสูง-ต่ำ · แบล็คแจ็ค 21 · จับคู่การ์ด และดวล 2 คนแบบเรียลไทม์</p>
         </div>
         <div class="arcade-subtabs cg-game-tabs" role="tablist" aria-label="เลือกการ์ดเกม">
-          <button type="button" class="pill-chip is-active" data-arcade-subtab="clash">⚔️ Card Clash 3v3</button>
+          <button type="button" class="pill-chip is-active" data-arcade-subtab="snap">⚡ Pet Snap!</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="clash">⚔️ Card Clash 3v3</button>
           <button type="button" class="pill-chip" data-arcade-subtab="hilo">🔥 Higher / Lower</button>
           <button type="button" class="pill-chip" data-arcade-subtab="blackjack">🃏 Card 21</button>
           <button type="button" class="pill-chip" data-arcade-subtab="crash">🚀 Rocket Crash</button>
-          <button type="button" class="pill-chip" data-arcade-subtab="slot">🎰 Idol Slot</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="slot">🎰 Pet Slot</button>
           <button type="button" class="pill-chip" data-arcade-subtab="sicbo">🎯 Hi-Lo Dice</button>
-          <button type="button" class="pill-chip" data-arcade-subtab="derby">🏇 Idol Derby</button>
+          <button type="button" class="pill-chip" data-arcade-subtab="derby">🏇 Pet Derby</button>
           <button type="button" class="pill-chip" data-arcade-subtab="rhythm">🕹️ Rhythm Beat</button>
           <button type="button" class="pill-chip" data-arcade-subtab="raid">🦖 Raid Boss</button>
           <button type="button" class="pill-chip" data-arcade-subtab="stocks">📈 Card Stocks</button>
@@ -1693,7 +1696,9 @@
         </div>
       </div>
 
-      <div id="arcade-panel-clash" class="arcade-panel is-active">
+      <div id="arcade-panel-snap" class="arcade-panel is-active"></div>
+
+      <div id="arcade-panel-clash" class="arcade-panel">
         <div id="cg-clash-root"></div>
       </div>
 
