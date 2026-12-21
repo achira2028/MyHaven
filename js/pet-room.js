@@ -475,7 +475,7 @@
     const cost = 50;
     if (!spendDust(cost, "🥚 ฟักไข่สัตว์เลี้ยงลึกลับ")) return;
 
-    const locked = CHIBI_PETS.filter((p) => !p.gachaOnly && !state.unlockedPets.includes(p.id));
+    const locked = CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly && !state.unlockedPets.includes(p.id));
     const shinyRoll = Math.random() < 0.18;
 
     if (locked.length > 0 && Math.random() < 0.6) {
@@ -1545,6 +1545,253 @@
     return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
   }
 
+  function openPetBannerDetailsModal(bannerKey) {
+    let backdrop = document.getElementById("pet-banner-details-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "pet-banner-details-backdrop";
+      backdrop.className = "modal-backdrop";
+      document.body.appendChild(backdrop);
+    }
+
+    const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
+    const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
+    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly);
+    const normalEggPets = CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly);
+
+    let title = "";
+    let badge = "";
+    let desc = "";
+    let tiers = [];
+
+    if (bannerKey === "supreme") {
+      badge = "👑 ULTRA RARE 2.5%";
+      title = "ตู้กาชาร่างเทพสูงสุด (Supreme Deity Ascension)";
+      desc = "ค่าสุ่ม 150 ✧ / ครั้ง (5× = 680 ✧) · การันตีร่างเทพสูงสุด (Stage 5) ทุก 25 ครั้ง (Pity ปัจจุบัน " + (state.supremePity || 0) + "/25)";
+      tiers = [
+        {
+          name: "👑 ร่างเทพสูงสุด (Stage 5 Exclusive)",
+          rate: "2.5% (การันตีที่โรล 25)",
+          cls: "is-supreme",
+          items: SUPREME_DEITY_IDS.map((pid) => {
+            const line = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+            const f5 = line[4] || { name: pid, title: "👑 เทพสูงสุด" };
+            return {
+              svg: window.MyHavenPetSvg?.renderPetSvg(pid, "none", 5, false) || "",
+              name: f5.name,
+              sub: f5.title,
+              rate: "0.625%",
+              owned: getPetEvoStage(pid) >= 5
+            };
+          })
+        },
+        {
+          name: "🏛️ สัตว์เทพร่างต้น (หรือ ผลึกเทพ +140 EXP · +75✧)",
+          rate: "13.65%",
+          cls: "is-mythic",
+          items: deities.map((p) => ({
+            svg: window.MyHavenPetSvg?.renderPetSvg(p.id, "none", 1, false) || "",
+            name: p.name,
+            sub: "สัตว์เทพ Stage 1",
+            rate: "3.41%",
+            owned: state.unlockedPets.includes(p.id)
+          }))
+        },
+        {
+          name: "🎀 ของแต่งหายากเฉพาะกาชา",
+          rate: "35.10%",
+          cls: "is-sr",
+          items: gachaAccs.map((a) => ({
+            icon: a.icon,
+            name: a.label,
+            sub: `ระดับ ${a.rarity || "SR"}`,
+            rate: `${(35.1 / gachaAccs.length).toFixed(2)}%`,
+            owned: state.ownedAccessories.includes(a.id)
+          }))
+        },
+        {
+          name: "🍬 Divine Elixir Candy",
+          rate: "48.75%",
+          cls: "is-r",
+          items: [{ icon: "🍬", name: "Divine Elixir Candy", sub: "+110 EXP · +55 ✧ คืนทุน", rate: "48.75%", owned: false, hideOwned: true }]
+        }
+      ];
+    } else if (bannerKey === "secret") {
+      badge = "🌌 LIMITED MYTHIC";
+      title = "ตู้กาชาร่างลับพิเศษ (Secret Mythic Form)";
+      desc = "ค่าสุ่ม 90 ✧ / ครั้ง (5× = 400 ✧) · การันตีร่างลับ Stage 5 ทุก 10 ครั้ง (Pity ปัจจุบัน " + (state.secretPity || 0) + "/10)";
+      tiers = [
+        {
+          name: "🌌 ร่างลับพิเศษ (Stage 5 Mythic Form)",
+          rate: "12.0% (การันตีที่โรล 10)",
+          cls: "is-supreme",
+          items: SECRET_FORM_IDS.map((pid) => {
+            const line = window.MyHavenPetSvg?.getEvoLine?.(pid) || [];
+            const f5 = line[4] || { name: pid, title: "🌌 ร่างลับ" };
+            return {
+              svg: window.MyHavenPetSvg?.renderPetSvg(pid, "none", 5, false) || "",
+              name: f5.name,
+              sub: f5.title,
+              rate: "3.00%",
+              owned: getPetEvoStage(pid) >= 5
+            };
+          })
+        },
+        {
+          name: "💎 คริสตัลวิวัฒนาการ (+1 Stage ถึง Stage 4)",
+          rate: "30.80%",
+          cls: "is-mythic",
+          items: [{ icon: "💎", name: "คริสตัลวิวัฒนาการ", sub: "อัปขั้นสัตว์ที่เลือกทันที (+100 EXP · +45✧ ถ้าเต็ม)", rate: "30.80%", hideOwned: true }]
+        },
+        {
+          name: "✨ ผงออร่า Shiny",
+          rate: "26.40%",
+          cls: "is-sr",
+          items: [{ icon: "✨", name: "Shiny Essence", sub: "ปลดล็อกสีพิเศษ Shiny (+8% สเตตัส) ให้สัตว์ที่ยังไม่มี", rate: "26.40%", hideOwned: true }]
+        },
+        {
+          name: "🍬 Super Mythic Candy",
+          rate: "30.80%",
+          cls: "is-r",
+          items: [{ icon: "🍬", name: "Super Mythic Candy", sub: "+80 EXP · +40 ✧ คืนทุน", rate: "30.80%", hideOwned: true }]
+        }
+      ];
+    } else if (bannerKey === "divine") {
+      badge = "🏛️ DIVINE PET GACHA";
+      title = "ตู้กาชาสัตว์เทพ & ของแต่งหายาก";
+      desc = "ค่าสุ่ม 60 ✧ / ครั้ง (5× = 270 ✧) · การันตีสัตว์เทพทุก 15 ครั้ง (Pity ปัจจุบัน " + (state.divinePity || 0) + "/15)";
+      tiers = [
+        {
+          name: "👑 สัตว์เทพ MYTHIC (4 ตัวประจำตู้)",
+          rate: "10.0% (การันตีที่โรล 15)",
+          cls: "is-supreme",
+          items: deities.map((p) => ({
+            svg: window.MyHavenPetSvg?.renderPetSvg(p.id, "none", 1, false) || "",
+            name: p.name,
+            sub: "สัตว์เทพหายาก (ถ้าซ้ำได้ Shiny!)",
+            rate: "2.50%",
+            owned: state.unlockedPets.includes(p.id)
+          }))
+        },
+        {
+          name: "🎀 ของแต่งสวมตัวสุดแรร์เฉพาะกาชา",
+          rate: "46.80%",
+          cls: "is-sr",
+          items: gachaAccs.map((a) => ({
+            icon: a.icon,
+            name: a.label,
+            sub: `ระดับ ${a.rarity || "SR"}`,
+            rate: `${(46.8 / gachaAccs.length).toFixed(2)}%`,
+            owned: state.ownedAccessories.includes(a.id)
+          }))
+        },
+        {
+          name: "🏛️ ธีมห้องวิหารเทพเฉพาะกาชา",
+          rate: "25.20%",
+          cls: "is-mythic",
+          items: gachaRooms.map((r) => ({
+            icon: "🏛️",
+            name: r.label,
+            sub: `ธีมห้องระดับ ${r.rarity || "SR"}`,
+            rate: `${(25.2 / gachaRooms.length).toFixed(2)}%`,
+            owned: state.ownedRooms.includes(r.id)
+          }))
+        },
+        {
+          name: "🍬 Rare Candy",
+          rate: "18.00%",
+          cls: "is-r",
+          items: [{ icon: "🍬", name: "Rare Candy", sub: "+45 EXP · +30 ✧ คืนทุน", rate: "18.00%", hideOwned: true }]
+        }
+      ];
+    } else {
+      badge = "🥚 MYSTERY EGG";
+      title = "ตู้ฟักไข่สัตว์เลี้ยงลึกลับ & ✨ ร่าง Shiny";
+      desc = "ค่าฟัก 50 ✧ / ฟอง · ลุ้นปลดสัตว์เลี้ยงทั่วไปที่ยังไม่มี + โอกาสติดร่างสีพิเศษ ✨ Shiny (+8% สเตตัส)!";
+      tiers = [
+        {
+          name: "🐾 สัตว์เลี้ยงทั่วไปที่ฟักได้ (โอกาสติด ✨ Shiny 18%)",
+          rate: "60.0% (เมื่อยังมีตัวที่ยังไม่ปลด)",
+          cls: "is-mythic",
+          items: normalEggPets.map((p) => ({
+            svg: window.MyHavenPetSvg?.renderPetSvg(p.id, "none", 1, !!state.shinyUnlocked?.[p.id]) || "",
+            name: `${p.icon} ${p.name}`,
+            sub: state.shinyUnlocked?.[p.id] ? "✨ มี Shiny แล้ว" : "ลุ้นร่าง Shiny 18%",
+            rate: `${(60 / Math.max(1, normalEggPets.length)).toFixed(1)}%`,
+            owned: state.unlockedPets.includes(p.id)
+          }))
+        },
+        {
+          name: "✨ ปลดล็อกร่าง Shiny ให้สัตว์ที่มีอยู่แล้ว",
+          rate: "18.0% (เพิ่มเป็น 35% เมื่อมีครบทุกตัว)",
+          cls: "is-supreme",
+          items: [{ icon: "✨", name: "Shiny Awakening", sub: "สุ่มปลดสีพิเศษ +8% สเตตัสให้สัตว์ในคลัง", rate: "18–35%", hideOwned: true }]
+        },
+        {
+          name: "🍬 ขนมไข่ลึกลับ (EXP + Stardust)",
+          rate: "ที่เหลือ",
+          cls: "is-r",
+          items: [{ icon: "🍬", name: "Egg Treat Bonus", sub: "+45 EXP · +20 ✧ คืนทุน", rate: "22–65%", hideOwned: true }]
+        }
+      ];
+    }
+
+    backdrop.innerHTML = `
+      <div class="modal-card gacha-details-modal" role="dialog" aria-modal="true" aria-label="รายละเอียดตู้กาชาสัตว์">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title-group">
+            <span class="card-badge badge-violet">${escapeHtml(badge)}</span>
+            <h2 class="card-title">${escapeHtml(title)}</h2>
+          </div>
+          <button type="button" class="icon-del-btn" id="pet-bd-close" title="ปิด">✕</button>
+        </div>
+        <p class="view-subtitle" style="margin:0 0 14px;">${escapeHtml(desc)}</p>
+
+        <div class="pet-details-tiers">
+          ${tiers
+            .map(
+              (t) => `
+              <section class="pet-details-tier ${t.cls || ""}">
+                <div class="pet-details-tier-head">
+                  <strong>${escapeHtml(t.name)}</strong>
+                  <span class="pet-details-tier-rate">${escapeHtml(t.rate)}</span>
+                </div>
+                <div class="pet-details-pool-grid">
+                  ${t.items
+                    .map(
+                      (it) => `
+                      <div class="pet-details-pool-card ${it.owned ? "is-owned" : ""}">
+                        <div class="pet-details-pool-art">
+                          ${it.svg ? it.svg : `<span class="pet-details-pool-ico">${it.icon || "🎁"}</span>`}
+                        </div>
+                        <div class="pet-details-pool-meta">
+                          <strong>${escapeHtml(it.name)}</strong>
+                          <small>${escapeHtml(it.sub || "")}</small>
+                          <div class="gacha-details-meta-row">
+                            <span class="gacha-details-rate-pill">${escapeHtml(it.rate)}</span>
+                            ${it.hideOwned ? "" : `<span class="gacha-details-own ${it.owned ? "is-yes" : ""}">${it.owned ? "✓ มีแล้ว" : "🔒"}</span>`}
+                          </div>
+                        </div>
+                      </div>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </section>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    backdrop.classList.add("is-open");
+    backdrop.querySelector("#pet-bd-close")?.addEventListener("click", () => backdrop.classList.remove("is-open"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("is-open");
+    });
+  }
+
   function renderPetRoom() {
     const host = document.getElementById("pet-room-root");
     if (!host) return;
@@ -1654,6 +1901,7 @@
                 <div class="pet-secret-cta-row">
                   <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-supreme-roll1" ${bal < 150 ? "disabled" : ""}>👑 อัญเชิญเทพสูงสุด 1× (-150 ✧)</button>
                   <button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-supreme-roll5" ${bal < 680 ? "disabled" : ""}>🔥 อัญเชิญเทพสูงสุด 5× (-680 ✧)</button>
+                  <button type="button" class="btn-pill btn-outline btn-sm" data-pet-banner-details="supreme">📋 ดูรายการ &amp; เรท</button>
                 </div>
 
                 ${
@@ -1703,6 +1951,7 @@
                 <div class="pet-secret-cta-row">
                   <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-secret-roll1" ${bal < 90 ? "disabled" : ""}>🌌 สุ่มร่างพิเศษ 1× (-90 ✧)</button>
                   <button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-secret-roll5" ${bal < 400 ? "disabled" : ""}>👑 สุ่มร่างพิเศษ 5× (-400 ✧ · การันตีไว!)</button>
+                  <button type="button" class="btn-pill btn-outline btn-sm" data-pet-banner-details="secret">📋 ดูรายการ &amp; เรท</button>
                 </div>
 
                 ${
@@ -1726,11 +1975,29 @@
                   <span class="count-pill">Pity การันตีเทพ ${state.divinePity || 0}/15</span>
                 </div>
                 <p class="view-subtitle" style="margin:0 0 10px;">
-                  สุ่มลุ้น <strong>4 สัตว์เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 70%!
+                  สุ่มลุ้น <strong>4 สัตว์เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 72%!
                 </p>
+                <div class="pet-secret-showcase-grid" style="margin-bottom:12px;">
+                  ${CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly)
+                    .map((p) => {
+                      const owned = state.unlockedPets.includes(p.id);
+                      return `
+                        <div class="pet-secret-show-card ${owned ? "is-owned" : ""}">
+                          <div class="pet-secret-show-rays" aria-hidden="true"></div>
+                          <div class="pet-secret-show-svg">
+                            ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", 1, false) : ""}
+                          </div>
+                          <strong>${p.icon} ${escapeHtml(p.name)}</strong>
+                          <small>${owned ? "✅ มีแล้ว" : "👑 2.5% ต่อตัว"}</small>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn-pill btn-gacha-violet btn-sm" id="pet-divine-roll1" ${bal < 60 ? "disabled" : ""}>✨ สุ่ม 1 ครั้ง (-60 ✧)</button>
                   <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-divine-roll5" ${bal < 270 ? "disabled" : ""}>👑 สุ่ม 5 ครั้ง (-270 ✧ · ลด 10%!)</button>
+                  <button type="button" class="btn-pill btn-outline btn-sm" data-pet-banner-details="divine">📋 ดูรายการ &amp; เรท</button>
                 </div>
                 ${
                   lastDivineResults.length
@@ -1755,7 +2022,27 @@
                 <p class="view-subtitle" style="margin:0 0 10px;">
                   สุ่มปลดล็อกสัตว์เลี้ยงทั่วไปที่ยังไม่มี หรือลุ้นรับ <strong>✨ ร่าง Shiny สีพิเศษ (+8% สเตตัส)</strong> ให้สัตว์เลี้ยงของคุณ!
                 </p>
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-hatch-egg-btn" ${bal < 50 ? "disabled" : ""}>🥚 ฟักไข่ลึกลับ (-50 ✧)</button>
+                <div class="pet-secret-showcase-grid" style="margin-bottom:12px;">
+                  ${CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly)
+                    .slice(0, 4)
+                    .map((p) => {
+                      const hasShiny = !!state.shinyUnlocked?.[p.id];
+                      return `
+                        <div class="pet-secret-show-card ${hasShiny ? "is-owned" : ""}">
+                          <div class="pet-secret-show-svg">
+                            ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", 1, true) : ""}
+                          </div>
+                          <strong>✨ ${escapeHtml(p.name)}</strong>
+                          <small>${hasShiny ? "✅ มี Shiny แล้ว" : "✨ ลุ้น Shiny 18%"}</small>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-hatch-egg-btn" ${bal < 50 ? "disabled" : ""}>🥚 ฟักไข่ลึกลับ (-50 ✧)</button>
+                  <button type="button" class="btn-pill btn-outline btn-sm" data-pet-banner-details="egg">📋 ดูรายการ &amp; เรท</button>
+                </div>
               </article>
             </div>`
           : `<div class="pet-layout-grid">
@@ -2036,6 +2323,9 @@
       host.querySelector("#pet-divine-roll1")?.addEventListener("click", () => rollDivinePetGacha(1));
       host.querySelector("#pet-divine-roll5")?.addEventListener("click", () => rollDivinePetGacha(5));
       host.querySelector("#pet-hatch-egg-btn")?.addEventListener("click", hatchPetEgg);
+      host.querySelectorAll("[data-pet-banner-details]").forEach((b) =>
+        b.addEventListener("click", () => openPetBannerDetailsModal(b.dataset.petBannerDetails))
+      );
       return;
     }
 

@@ -2586,6 +2586,227 @@
     return all.find((b) => b.id === state.activeBannerId) || all[0] || BUILTIN_BANNERS[0];
   }
 
+  function getBannerPoolDetails(banner) {
+    const b = banner || getActiveBanner();
+    const baseRates = b?.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
+    const evt = getAdminEventConfig();
+    const ssrBoost = Math.max(0, Number(evt.ssrRateBoost) || 0);
+    const rawRates =
+      ssrBoost > 0
+        ? {
+            ...baseRates,
+            SSR: (baseRates.SSR ?? 5) + ssrBoost,
+            N: Math.max(5, (baseRates.N ?? 50) - ssrBoost)
+          }
+        : baseRates;
+
+    const featuredSet = new Set(b?.featuredIds || []);
+    const setFilter = b?.filterSet ? String(b.filterSet).trim() : "";
+    const subFilter = b?.filterSubtitle ? String(b.filterSubtitle).toLowerCase() : "";
+    let filtered = state.cards;
+    if (setFilter) {
+      filtered = filtered.filter((c) => String(c.set || "") === setFilter);
+    }
+    if (subFilter) {
+      filtered = filtered.filter((c) => String(c.subtitle || "").toLowerCase().includes(subFilter));
+    }
+    const pool = filtered.length > 0 ? filtered : state.cards;
+
+    const byRarity = { SSR: [], SR: [], R: [], N: [] };
+    pool.forEach((c) => {
+      if (byRarity[c.rarity]) byRarity[c.rarity].push(c);
+    });
+
+    const activeRarities = RARITY_ORDER.filter((r) => byRarity[r].length > 0);
+    const totalWeight = activeRarities.reduce((sum, r) => sum + (rawRates[r] ?? RARITY_META[r].weight), 0) || 1;
+
+    const effectiveRates = {};
+    const perCardRate = {};
+    RARITY_ORDER.forEach((r) => {
+      const list = byRarity[r];
+      if (!list.length) {
+        effectiveRates[r] = 0;
+        return;
+      }
+      const tierPct = ((rawRates[r] ?? RARITY_META[r].weight) / totalWeight) * 100;
+      effectiveRates[r] = tierPct;
+      const totalSlots = list.reduce((sum, card) => sum + (featuredSet.has(card.id) ? 2 : 1), 0) || 1;
+      list.forEach((card) => {
+        const slots = featuredSet.has(card.id) ? 2 : 1;
+        perCardRate[card.id] = (tierPct * slots) / totalSlots;
+      });
+    });
+
+    const explicitFeatured = (b?.featuredIds || [])
+      .map((id) => pool.find((c) => c.id === id))
+      .filter(Boolean);
+    const featuredCards = [...explicitFeatured];
+    if (featuredCards.length < 4) {
+      const fallbackOrder = [...byRarity.SSR, ...byRarity.SR, ...byRarity.R, ...byRarity.N];
+      for (const c of fallbackOrder) {
+        if (featuredCards.length >= 4) break;
+        if (!featuredCards.some((x) => x.id === c.id)) featuredCards.push(c);
+      }
+    }
+
+    return {
+      banner: b,
+      pool,
+      byRarity,
+      effectiveRates,
+      perCardRate,
+      featuredSet,
+      featuredCards: featuredCards.slice(0, 4),
+      ssrBoost
+    };
+  }
+
+  function openBannerDetailsModal(banner) {
+    const info = getBannerPoolDetails(banner || getActiveBanner());
+    const b = info.banner;
+    const pityMax = getPityThreshold();
+    let activeFilter = "ALL";
+    let searchTerm = "";
+
+    let backdrop = document.getElementById("gacha-banner-details-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "gacha-banner-details-backdrop";
+      backdrop.className = "modal-backdrop";
+      document.body.appendChild(backdrop);
+    }
+
+    const fmtPct = (v) => {
+      if (!v) return "0%";
+      return v >= 1 ? `${v.toFixed(2)}%` : `${v.toFixed(3)}%`;
+    };
+
+    const renderBody = () => {
+      let list = info.pool;
+      if (activeFilter === "FEATURED") {
+        list = info.featuredCards;
+      } else if (RARITY_ORDER.includes(activeFilter)) {
+        list = info.byRarity[activeFilter] || [];
+      }
+      if (searchTerm.trim()) {
+        const q = searchTerm.trim().toLowerCase();
+        list = list.filter((c) => `${c.name} ${c.subtitle || ""} ${c.set || ""}`.toLowerCase().includes(q));
+      }
+
+      const sorted = [...list].sort((a, bCard) => {
+        const fa = info.featuredSet.has(a.id) ? 0 : 1;
+        const fb = info.featuredSet.has(bCard.id) ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        return RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(bCard.rarity);
+      });
+
+      const gridEl = backdrop.querySelector("#gacha-bd-grid");
+      const countEl = backdrop.querySelector("#gacha-bd-shown-count");
+      if (countEl) countEl.textContent = `แสดง ${sorted.length} / ${info.pool.length} ใบ`;
+      if (!gridEl) return;
+
+      if (!sorted.length) {
+        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:24px;">ไม่พบการ์ดที่ตรงกับตัวกรอง</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = sorted
+        .map((c) => {
+          const ownedCnt = state.owned[c.id] || 0;
+          const isFeat = info.featuredSet.has(c.id);
+          const rLower = (c.rarity || "N").toLowerCase();
+          const cardRate = info.perCardRate[c.id] || 0;
+          return `
+            <button type="button" class="gacha-details-item rarity-${rLower} ${ownedCnt > 0 ? "is-owned" : ""}" data-bd-card="${escapeHtml(c.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
+              <div class="gacha-details-thumb">
+                <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
+                ${isFeat ? `<span class="gacha-details-up-badge">★ UP ×2</span>` : ""}
+              </div>
+              <div class="gacha-details-info">
+                <strong class="gacha-details-name">${escapeHtml(c.name)}</strong>
+                <span class="gacha-details-sub">${escapeHtml(c.subtitle || c.set || "")}</span>
+                <div class="gacha-details-meta-row">
+                  <span class="gacha-details-rate-pill">${fmtPct(cardRate)}</span>
+                  <span class="gacha-details-own ${ownedCnt > 0 ? "is-yes" : ""}">${ownedCnt > 0 ? `✓ มีแล้ว ×${ownedCnt}` : "ยังไม่มี"}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      gridEl.querySelectorAll("[data-bd-card]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          backdrop.classList.remove("is-open");
+          openCardModal(btn.dataset.bdCard);
+        });
+      });
+    };
+
+    backdrop.innerHTML = `
+      <div class="modal-card gacha-details-modal" role="dialog" aria-modal="true" aria-label="รายละเอียดตู้กาชา">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title-group">
+            <span class="card-badge badge-violet">${escapeHtml(b.tag || "BANNER")}</span>
+            <h2 class="card-title">${escapeHtml(b.name)}</h2>
+          </div>
+          <button type="button" class="icon-del-btn" id="gacha-bd-close" title="ปิด">✕</button>
+        </div>
+
+        <p class="view-subtitle" style="margin:0 0 12px;">
+          ${escapeHtml(b.desc || "รายละเอียดการ์ดและอัตราการสุ่มทั้งหมดในตู้นี้")}
+          <br />
+          <small>🎯 กติกา Pity: การันตีขั้นต่ำ SR / SSR ทุก <strong>${pityMax}</strong> ครั้ง${info.ssrBoost > 0 ? ` · 🔥 กิจกรรมบูสต์ SSR +${info.ssrBoost}% กำลังทำงาน!` : ""}</small>
+        </p>
+
+        <div class="gacha-details-rate-row">
+          ${RARITY_ORDER.map((r) => {
+            const cnt = info.byRarity[r].length;
+            return `<div class="gacha-details-tier-box rarity-${r.toLowerCase()}">
+              <strong>${r}</strong>
+              <span>${info.effectiveRates[r].toFixed(1)}%</span>
+              <small>${cnt} ใบ</small>
+            </div>`;
+          }).join("")}
+        </div>
+
+        <div class="gacha-details-controls">
+          <div class="cg-chip-group">
+            <button type="button" class="pill-chip is-active" data-bd-filter="ALL">ทั้งหมด (${info.pool.length})</button>
+            <button type="button" class="pill-chip" data-bd-filter="FEATURED">★ ประจำตู้ (${info.featuredCards.length})</button>
+            ${RARITY_ORDER.map((r) => `<button type="button" class="pill-chip" data-bd-filter="${r}">${r} (${info.byRarity[r].length})</button>`).join("")}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="gacha-bd-search" class="field-input" placeholder="ค้นหาชื่อการ์ด / วง..." style="max-width:220px;padding:6px 10px;font-size:0.82rem;" />
+            <span class="quiet-meta" id="gacha-bd-shown-count"></span>
+          </div>
+        </div>
+
+        <div class="gacha-details-grid" id="gacha-bd-grid"></div>
+      </div>
+    `;
+
+    backdrop.classList.add("is-open");
+    renderBody();
+
+    backdrop.querySelector("#gacha-bd-close")?.addEventListener("click", () => backdrop.classList.remove("is-open"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("is-open");
+    });
+    backdrop.querySelectorAll("[data-bd-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.bdFilter;
+        backdrop.querySelectorAll("[data-bd-filter]").forEach((x) => x.classList.toggle("is-active", x === btn));
+        renderBody();
+      });
+    });
+    backdrop.querySelector("#gacha-bd-search")?.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderBody();
+    });
+  }
+
   function rollSingleCard(banner, forceHighRarity = false) {
     const baseRates = banner?.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
     const evt = getAdminEventConfig();
@@ -4018,6 +4239,7 @@
     const dailyReady = canClaimDailyBonus();
     const fortune = getActiveFortune();
     const banner = getActiveBanner();
+    const bannerPool = getBannerPoolDetails(banner);
     const allBanners = getAllBanners();
     const rates = banner.rates || { SSR: 5, SR: 15, R: 30, N: 50 };
     const totalOwnedUnique = state.cards.filter((c) => (state.owned[c.id] || 0) > 0).length;
@@ -4027,10 +4249,15 @@
     const bannerTabsHtml = allBanners
       .map((b) => {
         const isActive = b.id === banner.id;
+        const bInfo = getBannerPoolDetails(b);
+        const lead = bInfo.featuredCards[0];
         return `
           <button type="button" class="gacha-banner-chip ${isActive ? "is-active" : ""}" data-select-banner="${escapeHtml(b.id)}">
-            <span class="gacha-banner-chip-name">${escapeHtml(b.name)}</span>
-            <span class="gacha-banner-chip-tag">${escapeHtml(b.tag || "CUSTOM")}</span>
+            ${lead ? `<img src="${escapeHtml(lead.image || "")}" alt="" class="gacha-banner-chip-thumb" loading="lazy" decoding="async" />` : ""}
+            <span class="gacha-banner-chip-text">
+              <span class="gacha-banner-chip-name">${escapeHtml(b.name)}</span>
+              <span class="gacha-banner-chip-tag">${escapeHtml(b.tag || "CUSTOM")} · ${bInfo.pool.length} ใบ</span>
+            </span>
           </button>
         `;
       })
@@ -4098,17 +4325,52 @@
         </div>
       `;
     } else {
+      const featuredHtml = bannerPool.featuredCards
+        .map((c) => {
+          const rLower = (c.rarity || "SSR").toLowerCase();
+          const isUp = bannerPool.featuredSet.has(c.id);
+          const pct = bannerPool.perCardRate[c.id] || 0;
+          return `
+            <button type="button" class="gacha-featured-card-mini rarity-${rLower}" data-gacha-preview="${escapeHtml(c.id)}" title="คลิกเพื่อดูการ์ดเต็มใบ">
+              <div class="gacha-featured-mini-art">
+                <img src="${escapeHtml(c.image || "")}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" />
+                <span class="gacha-rarity-chip rarity-${rLower}">${escapeHtml(c.rarity)}</span>
+                ${isUp ? `<span class="gacha-featured-up-pill">★ UP</span>` : ""}
+              </div>
+              <span class="gacha-featured-mini-name">${escapeHtml(c.name.split("—")[0].trim())}</span>
+              <small class="gacha-featured-mini-rate">${pct >= 1 ? pct.toFixed(2) : pct.toFixed(3)}%</small>
+            </button>
+          `;
+        })
+        .join("");
+
       stageContent = `
-        <div class="gacha-idle-stage">
-          <div class="gacha-pack-capsule ${banner.id !== "standard" ? "is-rateup" : ""}">
-            <span class="gacha-pack-star">✦</span>
-            <span class="gacha-pack-label">${escapeHtml(banner.tag || "PHOTO CARD")}</span>
-            <span class="gacha-pack-sub">${escapeHtml(banner.name.slice(0, 18))}</span>
+        <div class="gacha-idle-stage is-with-featured">
+          <div class="gacha-idle-top-row">
+            <div class="gacha-pack-capsule ${banner.id !== "standard" ? "is-rateup" : ""}">
+              <span class="gacha-pack-star">✦</span>
+              <span class="gacha-pack-label">${escapeHtml(banner.tag || "PHOTO CARD")}</span>
+              <span class="gacha-pack-sub">${escapeHtml(banner.name.slice(0, 18))}</span>
+            </div>
+            <div class="gacha-idle-copy">
+              <h3>${escapeHtml(banner.name)}</h3>
+              <p>${escapeHtml(banner.desc || "สุ่มการ์ดพร้อมโหมดฉีกซองแบบโต้ตอบ และเอฟเฟกต์ 3D Holo สำหรับ SR & SSR")}</p>
+              <button type="button" class="btn-pill btn-outline btn-sm" data-banner-details-open style="margin-top:8px;">
+                📋 ดูการ์ดทั้งหมด &amp; เรทในตู้ (${bannerPool.pool.length} ใบ)
+              </button>
+            </div>
           </div>
-          <div class="gacha-idle-copy">
-            <h3>${escapeHtml(banner.name)}</h3>
-            <p>${escapeHtml(banner.desc || "สุ่มการ์ดพร้อมโหมดฉีกซองแบบโต้ตอบ และเอฟเฟกต์ 3D Holo สำหรับ SR & SSR")}</p>
-          </div>
+          ${
+            featuredHtml
+              ? `<div class="gacha-banner-featured-strip">
+                  <div class="gacha-banner-featured-head">
+                    <strong>✨ ตัวละครเด่นประจำตู้</strong>
+                    <button type="button" class="text-btn" data-banner-details-open>ดูทั้งหมด &amp; เรท ➔</button>
+                  </div>
+                  <div class="gacha-featured-cards-row">${featuredHtml}</div>
+                </div>`
+              : ""
+          }
         </div>
       `;
     }
@@ -4213,10 +4475,13 @@
           </div>
 
           <div class="gacha-rates-bar" aria-label="อัตราการสุ่มของตู้ปัจจุบัน">
-            <span class="gacha-rate-pill rarity-ssr">SSR ${rates.SSR}%</span>
-            <span class="gacha-rate-pill rarity-sr">SR ${rates.SR}%</span>
-            <span class="gacha-rate-pill rarity-r">R ${rates.R}%</span>
-            <span class="gacha-rate-pill rarity-n">N ${rates.N}%</span>
+            <span class="gacha-rate-pill rarity-ssr">SSR ${bannerPool.effectiveRates.SSR.toFixed(1)}%</span>
+            <span class="gacha-rate-pill rarity-sr">SR ${bannerPool.effectiveRates.SR.toFixed(1)}%</span>
+            <span class="gacha-rate-pill rarity-r">R ${bannerPool.effectiveRates.R.toFixed(1)}%</span>
+            <span class="gacha-rate-pill rarity-n">N ${bannerPool.effectiveRates.N.toFixed(1)}%</span>
+            <button type="button" class="gacha-rates-details-btn" data-banner-details-open title="ดูรายการการ์ดและอัตราการสุ่มทั้งหมดในตู้นี้">
+              📋 เรท &amp; รายการ (${bannerPool.pool.length} ใบ)
+            </button>
           </div>
 
           <div class="gacha-stage-box">
@@ -6831,6 +7096,11 @@
         saveState();
         renderGachaView();
       });
+    });
+
+    // Banner details & drop rate modal
+    root.querySelectorAll("[data-banner-details-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openBannerDetailsModal(getActiveBanner()));
     });
 
     // Pull, Quick Open, Fortune, SFX & Daily actions
