@@ -795,6 +795,157 @@
       .join("");
   }
 
+  function renderArenaSceneSvg(arenaId) {
+    if (arenaId === "cyber") {
+      return `
+        <svg class="pb-scene-svg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cySky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#05081a" />
+              <stop offset="55%" stop-color="#1e1145" />
+              <stop offset="100%" stop-color="#4c1d95" />
+            </linearGradient>
+            <linearGradient id="cySun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="50%" stop-color="#ec4899" />
+              <stop offset="100%" stop-color="#7c3aed" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="380" fill="url(#cySky)" />
+          <!-- Giant Synthwave Neon Sun -->
+          <circle cx="400" cy="175" r="78" fill="url(#cySun)" opacity="0.88" />
+          <g fill="#1e1145" opacity="0.55">
+            <rect x="310" y="182" width="180" height="4" />
+            <rect x="310" y="194" width="180" height="6" />
+            <rect x="310" y="208" width="180" height="8" />
+          </g>
+          <!-- Neon City Skyline -->
+          <g fill="#090d24" stroke="#22d3ee" stroke-width="1.2" opacity="0.92">
+            <rect x="18" y="110" width="54" height="125" /><rect x="82" y="84" width="46" height="151" />
+            <rect x="140" y="132" width="60" height="103" /><rect x="215" y="150" width="42" height="85" />
+            <rect x="542" y="144" width="48" height="91" /><rect x="602" y="112" width="58" height="123" />
+            <rect x="674" y="76" width="50" height="159" /><rect x="736" y="118" width="50" height="117" />
+          </g>
+          <!-- Glowing Laser Floor Grid -->
+          <rect x="0" y="232" width="800" height="148" fill="#0b0920" />
+          <g stroke="#22d3ee" stroke-width="1.3" opacity="0.38">
+            <line x1="0" y1="232" x2="800" y2="232" stroke="#e879f9" stroke-width="2.5" />
+            <line x1="0" y1="254" x2="800" y2="254" /><line x1="0" y1="284" x2="800" y2="284" /><line x1="0" y1="322" x2="800" y2="322" />
+            <line x1="400" y1="232" x2="400" y2="380" /><line x1="340" y1="232" x2="180" y2="380" /><line x1="460" y1="232" x2="620" y2="380" />
+            <line x1="270" y1="232" x2="-40" y2="380" /><line x1="530" y1="232" x2="840" y2="380" />
+          </g>
+          <ellipse cx="400" cy="306" rx="280" ry="44" fill="none" stroke="#e879f9" stroke-width="2" opacity="0.45" />
+        </svg>
+      `;
+    }
+    if (arenaId === "starlight") {
+      return `
+        <svg class="pb-scene-svg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#060818" />
+              <stop offset="55%" stop-color="#1e1042" />
+              <stop offset="100%" stop-color="#3b0764" />
+            </linearGradient>
+            <radialGradient id="stNeb" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="rgba(192,132,252,0.45)" />
+              <stop offset="50%" stop-color="rgba(56,189,248,0.22)" />
+              <stop offset="100%" stop-color="transparent" />
+            </radialGradient>
+          </defs>
+          <rect width="800" height="380" fill="url(#stSky)" />
+          <rect width="800" height="380" fill="url(#stNeb)" />
+          <!-- Crescent Moon & Twinkling Stars -->
+          <circle cx="620" cy="78" r="36" fill="#fef08a" opacity="0.92" />
+          <circle cx="634" cy="70" r="32" fill="#140c30" />
+          <g fill="#ffffff" opacity="0.88">
+            <circle cx="90" cy="48" r="2.2" /><circle cx="170" cy="92" r="1.6" /><circle cx="280" cy="42" r="2.4" />
+            <circle cx="430" cy="64" r="1.8" /><circle cx="510" cy="34" r="2.5" /><circle cx="710" cy="112" r="2" />
+          </g>
+          <!-- Shooting Star -->
+          <line x1="210" y1="54" x2="320" y2="96" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+          <!-- Floating Crystal Pillars -->
+          <polygon points="88,195 104,126 122,195 104,225" fill="#67e8f9" opacity="0.45" />
+          <polygon points="688,185 708,112 728,185 708,215" fill="#c084fc" opacity="0.45" />
+          <!-- Crystal Observatory Floor + Arcane Magic Circle -->
+          <path d="M0 234 Q400 214 800 234 L800 380 L0 380 Z" fill="#170d33" />
+          <ellipse cx="400" cy="306" rx="295" ry="52" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="12 6" opacity="0.55" />
+          <ellipse cx="400" cy="306" rx="210" ry="34" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.5" />
+        </svg>
+      `;
+    }
+    if (arenaId === "sunset") {
+      return `
+        <svg class="pb-scene-svg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="suSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f43f5e" />
+              <stop offset="45%" stop-color="#fb923c" />
+              <stop offset="100%" stop-color="#fde047" />
+            </linearGradient>
+            <linearGradient id="suSea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="220" fill="url(#suSky)" />
+          <circle cx="400" cy="186" r="64" fill="#fef9c3" opacity="0.92" />
+          <!-- Ocean & Sun Reflection -->
+          <rect x="0" y="196" width="800" height="68" fill="url(#suSea)" />
+          <ellipse cx="400" cy="222" rx="96" ry="12" fill="#fde047" opacity="0.55" />
+          <ellipse cx="400" cy="242" rx="145" ry="8" fill="#fef08a" opacity="0.38" />
+          <!-- Golden Sand Beach -->
+          <path d="M0 256 Q400 238 800 256 L800 380 L0 380 Z" fill="#fcd34d" />
+          <path d="M0 264 Q400 248 800 264 L800 380 L0 380 Z" fill="#f59e0b" opacity="0.35" />
+          <!-- Silhouette Palm Trees -->
+          <path d="M36 270 Q54 190 66 120" fill="none" stroke="#451a03" stroke-width="10" stroke-linecap="round" />
+          <path d="M66 120 Q20 104 6 134 M66 120 Q34 86 14 96 M66 120 Q106 94 128 122 M66 120 Q96 116 116 148" fill="none" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+          <path d="M764 270 Q746 190 734 120" fill="none" stroke="#451a03" stroke-width="10" stroke-linecap="round" />
+          <path d="M734 120 Q780 104 794 134 M734 120 Q766 86 786 96 M734 120 Q694 94 672 122" fill="none" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+    // Default: Sakura Shrine (Mt Fuji + Crimson Torii Gate + Blooming Cherry Blossoms!)
+    return `
+      <svg class="pb-scene-svg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f472b6" />
+            <stop offset="48%" stop-color="#fbcfe8" />
+            <stop offset="100%" stop-color="#fef3c7" />
+          </linearGradient>
+          <linearGradient id="skGround" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#86efac" />
+            <stop offset="100%" stop-color="#15803d" />
+          </linearGradient>
+        </defs>
+        <rect width="800" height="250" fill="url(#skSky)" />
+        <circle cx="400" cy="136" r="56" fill="#fffbeb" opacity="0.88" />
+        <!-- Misty Distant Mt Fuji -->
+        <path d="M180 236 L370 118 L430 118 L620 236 Z" fill="#a855f7" opacity="0.32" />
+        <path d="M352 130 L370 118 L430 118 L448 130 L424 140 L400 132 L376 140 Z" fill="#ffffff" opacity="0.85" />
+        <!-- Crimson Torii Gate -->
+        <g fill="#dc2626" stroke="#991b1b" stroke-width="2" opacity="0.9">
+          <rect x="334" y="156" width="132" height="10" rx="4" />
+          <rect x="346" y="176" width="108" height="8" rx="3" />
+          <rect x="358" y="164" width="11" height="76" />
+          <rect x="431" y="164" width="11" height="76" />
+        </g>
+        <!-- Rolling Shrine Grass & Stone Courtyard -->
+        <path d="M0 234 Q400 212 800 234 L800 380 L0 380 Z" fill="url(#skGround)" />
+        <ellipse cx="400" cy="308" rx="320" ry="56" fill="#fef3c7" opacity="0.38" />
+        <!-- Blooming Sakura Canopies in Corners -->
+        <g fill="#f9a8d4" opacity="0.92">
+          <circle cx="34" cy="28" r="58" /><circle cx="102" cy="16" r="46" /><circle cx="16" cy="86" r="40" />
+          <circle cx="766" cy="28" r="58" /><circle cx="698" cy="16" r="46" /><circle cx="784" cy="86" r="40" />
+        </g>
+        <g fill="#fdf2f8" opacity="0.85">
+          <circle cx="120" cy="110" r="4" /><circle cx="240" cy="148" r="3.5" /><circle cx="560" cy="134" r="4" /><circle cx="670" cy="118" r="3.5" />
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetBattle() {
     const host = document.getElementById("pet-battle-root");
     if (!host) return;
@@ -855,6 +1006,7 @@
 
         <!-- Cinematic Pokémon Perspective Arena -->
         <div class="pb-arena-stage pb-v2-stage arena-${battle.arenaId}" id="pb-arena-stage">
+          ${renderArenaSceneSvg(battle.arenaId)}
           <!-- Floating Center Matchup Pill -->
           <div class="pb-stage-pill ${typeAdv > 1 ? "is-super" : typeAdv < 1 ? "is-resist" : ""}">
             <span>${battle.mode === "tower" ? `🗼 ชั้น ${battle.towerFloor}` : `TURN ${battle.turn}`}</span>
