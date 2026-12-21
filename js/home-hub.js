@@ -82,15 +82,6 @@
           </div>
           <span class="hh-portal-arrow">→</span>
         </button>
-
-        <button type="button" class="hh-portal-card is-island" data-hh-go="island">
-          <span class="hh-portal-ico">🏝️</span>
-          <div class="hh-portal-copy">
-            <strong>Island &amp; Carnival</strong>
-            <small>ตู้ปลา Insaniquarium · ตู้คีบตุ๊กตาฟิสิกส์ · ตกปลา &amp; วงล้อ</small>
-          </div>
-          <span class="hh-portal-arrow">→</span>
-        </button>
       </section>
     `;
 

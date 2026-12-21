@@ -3,7 +3,7 @@
  */
 (function () {
   const ACTIVE_TAB_KEY = "myhaven_active_tab";
-  const VALID_TABS = ["home", "pet-room", "chat", "arcade", "island", "gacha", "admin"];
+  const VALID_TABS = ["home", "pet-room", "chat", "arcade", "gacha", "admin"];
 
   const storage = {
     get(key, fallback) {
