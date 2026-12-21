@@ -492,6 +492,36 @@
         { id: "usense", name: "Universe Spider-Sense", icon: "✨", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "สัมผัสจักรวาล ฮีล 65% + บัฟคู่!" },
         { id: "ult", name: "Captain Universe: Cosmic Web", icon: "💥", power: 3.6, status: "stun", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายสูงสุดในเกม: พายุใยจักรวาล Enigma Force!!" }
       ]
+    },
+    "apex-cap": {
+      typeKey: "shogun",
+      type: "👑🛡️ APEX CAPTAIN",
+      moves: [
+        { id: "shield", name: "Vibranium Ricochet", icon: "🛡️", power: 1.38, critBonus: 0.28, spGain: 40, vfx: "slash", desc: "ปาโล่ไวเบรเนียม (+40 SP)" },
+        { id: "worthy", name: "Worthy Mjolnir Combo", icon: "⚡", power: 1.82, status: "stun", statusChance: 0.65, spGain: 30, vfx: "beam", desc: "คอมโบโล่ + ค้อนโยเนียร์ (65% Stun)" },
+        { id: "rally", name: "Avengers Assemble!", icon: "✨", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "ปลุกใจฮีโร่ ฮีล 65% + บัฟคู่!" },
+        { id: "ult", name: "Thunder Shield Impact", icon: "💥", power: 3.6, status: "stun", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย APEX: กระแทกค้อนสายฟ้าใส่โล่!!" }
+      ]
+    },
+    "apex-thor": {
+      typeKey: "cyber",
+      type: "👑⚡ APEX RUNE THOR",
+      moves: [
+        { id: "axe", name: "Stormbreaker Cleave", icon: "🪓", power: 1.4, critBonus: 0.28, spGain: 40, vfx: "slash", desc: "ฟันขวานสตอร์มเบรกเกอร์ (+40 SP)" },
+        { id: "bifrost", name: "Bifrost Rune Storm", icon: "🌩️", power: 1.84, status: "stun", statusChance: 0.68, spGain: 30, vfx: "beam", desc: "พายุรูนไบฟรอสต์ (68% Stun)" },
+        { id: "odin", name: "All-Father Blessing", icon: "👑", healPct: 0.65, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "พรแห่งออลฟาเธอร์ ฮีล 65% + บัฟคู่!" },
+        { id: "ult", name: "Rune King Godblast", icon: "💥", power: 3.62, status: "burn", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย APEX: ลำแสงเทพเจ้า Godblast!!" }
+      ]
+    },
+    "apex-wanda": {
+      typeKey: "void",
+      type: "👑🔮 APEX SCARLET WITCH",
+      moves: [
+        { id: "hex", name: "Chaos Hex Bolt", icon: "🔮", power: 1.38, lifesteal: 0.3, spGain: 40, vfx: "void", desc: "บอลเคออสดูดเลือด 30% (+40 SP)" },
+        { id: "warp", name: "Reality Hex Warp", icon: "❤️", power: 1.84, status: "stun", statusChance: 0.68, spGain: 30, vfx: "beam", desc: "บิดเบือนความจริง (68% Stun)" },
+        { id: "darkhold", name: "Chaos Nexus Regen", icon: "✨", healPct: 0.68, buffAtk: true, buffDef: true, spGain: 28, vfx: "heal", desc: "ฟื้นฟูเคออส ฮีล 68% + บัฟคู่!" },
+        { id: "ult", name: "House of M: Chaos Erasure", icon: "💥", power: 3.65, status: "burn", statusChance: 1.0, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย APEX: ลบความจริงด้วย Chaos Magic!!" }
+      ]
     }
   };
 
@@ -653,7 +683,8 @@
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
-    const bossBonus = (petId === "god-emperor-doom" || petId === "cosmic-spider-man") ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
+    const APEX_IDS = ["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"];
+    const bossBonus = APEX_IDS.includes(petId) ? 1.85 : petId === "madara-uchiha" ? 1.55 : petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar", "thanos", "frieza", "kaido", "madara"].includes(petId) ? 1.3 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;
     const speciesDef = petId === "frost-penguin" ? 1.15 : 1.0;
@@ -665,7 +696,7 @@
       name: form.name,
       title: form.title,
       level,
-      evoStage: (petId === "god-emperor-doom" || petId === "cosmic-spider-man") ? 1 : visStage,
+      evoStage: ["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(petId) ? 1 : visStage,
       powerStage: evoStage,
       isShiny,
       acc,
@@ -990,7 +1021,7 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      if ((atkF.petId === "god-emperor-doom" || atkF.petId === "cosmic-spider-man") && (atkF.transformed || atkF.evoStage >= 2)) {
+      if (["god-emperor-doom", "cosmic-spider-man", "apex-cap", "apex-thor", "apex-wanda"].includes(atkF.petId) && (atkF.transformed || atkF.evoStage >= 2)) {
         spawnDoomSignatureVfx(defSide, Boolean(move.isUlt));
       } else {
         spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
@@ -1104,15 +1135,23 @@
     setTimeout(handleEnemyTurn, 760);
   }
 
+  const APEX_TRANSFORM_META = {
+    "god-emperor-doom": { name: "God Emperor Doom", label: "GOD EMPEROR DOOM", icon: "👑" },
+    "cosmic-spider-man": { name: "Cosmic Spider-Man", label: "COSMIC SPIDER-MAN", icon: "🕷️" },
+    "apex-cap": { name: "Worthy Captain America", label: "WORTHY CAPTAIN AMERICA", icon: "🛡️" },
+    "apex-thor": { name: "Rune King Thor", label: "RUNE KING THOR", icon: "⚡" },
+    "apex-wanda": { name: "Chaos Nexus Scarlet Witch", label: "CHAOS NEXUS SCARLET WITCH", icon: "🔮" }
+  };
+
   function transformGodDoom() {
     if (!battle.active || battle.busy || battle.finished) return;
     const p = getActivePlayer();
-    if (!p || (p.petId !== "god-emperor-doom" && p.petId !== "cosmic-spider-man") || p.transformed) return;
+    const meta = p ? APEX_TRANSFORM_META[p.petId] : null;
+    if (!p || !meta || p.transformed) return;
 
-    const isSpidey = p.petId === "cosmic-spider-man";
     p.transformed = true;
     p.evoStage = 2;
-    p.name = isSpidey ? "Cosmic Spider-Man" : "God Emperor Doom";
+    p.name = meta.name;
     p.isShiny = true;
     p.atk = Math.round(p.atk * 1.45);
     p.def = Math.round(p.def * 1.45);
@@ -1125,13 +1164,11 @@
     p.status = null;
 
     playSfx("win");
-    const label = isSpidey ? "COSMIC SPIDER-MAN" : "GOD EMPEROR DOOM";
-    toast(`👑⚡ แปลงร่างเป็น ${label}! (+45% ATK/DEF · +40% HP · +50% SP)`, "success");
-    battle.logs = [`👑⚡ แปลงร่างเป็น ${label}!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
+    toast(`${meta.icon}⚡ แปลงร่างเป็น ${meta.label}! (+45% ATK/DEF · +40% HP · +50% SP)`, "success");
+    battle.logs = [`${meta.icon}⚡ แปลงร่างเป็น ${meta.label}!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
     renderPetBattle();
 
-    // Spawn Transformation Cinema VFX AFTER renderPetBattle() so DOM isn't wiped!
-    spawnUltCutIn(p, { icon: isSpidey ? "🕷️" : "👑", name: `ASCENSION: ${label}!` });
+    spawnUltCutIn(p, { icon: meta.icon, name: `ASCENSION: ${meta.label}!` });
     spawnDoomSignatureVfx("player", true);
     const stage = document.getElementById("pb-arena-stage");
     if (stage) {
@@ -1141,12 +1178,12 @@
         <div class="pb-asc-pillar"></div>
         <div class="pb-asc-ring is-r1"></div>
         <div class="pb-asc-ring is-r2"></div>
-        <div class="pb-asc-text">👑⚡ ${label} ASCENSION!!</div>
+        <div class="pb-asc-text">${meta.icon}⚡ ${meta.label} ASCENSION!!</div>
       `;
       stage.appendChild(asc);
       setTimeout(() => asc.remove(), 1250);
     }
-    spawnFloatText("player", `👑 ${isSpidey ? "COSMIC FORM!" : "GOD FORM!"} +45% STATS!`, "is-crit");
+    spawnFloatText("player", `${meta.icon} APEX FORM! +45% STATS!`, "is-crit");
   }
 
   function switchPlayerPet(newIdx) {
@@ -1772,9 +1809,9 @@
                 ${
                   battle.consoleTab === "fight"
                     ? `${
-                        (p.petId === "god-emperor-doom" || p.petId === "cosmic-spider-man") && !p.transformed
+                        APEX_TRANSFORM_META[p.petId] && !p.transformed
                           ? `<button type="button" class="pb-transform-btn" id="pb-transform-btn" ${battle.busy ? "disabled" : ""}>
-                              👑⚡ แปลงร่าง: ${p.petId === "cosmic-spider-man" ? "COSMIC SPIDER-MAN" : "GOD EMPEROR DOOM"} (+45% ATK/DEF · +40% HP · +50% SP)
+                              ${APEX_TRANSFORM_META[p.petId].icon}⚡ แปลงร่าง: ${APEX_TRANSFORM_META[p.petId].label} (+45% ATK/DEF · +40% HP · +50% SP)
                             </button>`
                           : ""
                       }

@@ -623,6 +623,42 @@
         "พร้อมแปลงร่างเป็น Cosmic Spider-Man พิชิตทุกจักรวาล! ⚡",
         "พลังอันยิ่งใหญ่ที่สุดในจักรวาล มาพร้อมความรับผิดชอบที่ยิ่งใหญ่ที่สุด!"
       ]
+    },
+    {
+      id: "apex-cap",
+      name: "Worthy Captain America (APEX)",
+      icon: "🛡️",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "apex-trinity",
+      isDeity: true,
+      passive: "👑🛡️⚡ APEX (+85% ทุกสเตตัส · แปลงร่างถือค้อนโยเนียร์กลางศึก!)",
+      lines: ["Avengers... Assemble! 🛡️⚡", "I can do this all day!"]
+    },
+    {
+      id: "apex-thor",
+      name: "Rune King Thor (APEX)",
+      icon: "🪓",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "apex-trinity",
+      isDeity: true,
+      passive: "👑⚡🪓 APEX (+85% ทุกสเตตัส · แปลงร่างเป็น Rune King Thor กลางศึก!)",
+      lines: ["Bring me Doomsday!! ⚡🪓", "พลังแห่ง All-Father สถิตอยู่กับข้า!"]
+    },
+    {
+      id: "apex-wanda",
+      name: "Scarlet Witch (APEX)",
+      icon: "🔮",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      animeBanner: "apex-trinity",
+      isDeity: true,
+      passive: "👑🔮❤️ APEX (+85% ทุกสเตตัส · แปลงร่าง Chaos Nexus กลางศึก!)",
+      lines: ["No more enemies... 🔮❤️", "พลัง Chaos Magic จะบิดเบือนความจริงทั้งสนาม!"]
     }
   ];
 
@@ -663,6 +699,19 @@
   ];
 
   const ANIME_BANNERS = [
+    {
+      id: "apex-trinity",
+      badge: "👑🛡️⚡🔮 APEX TRINITY BANNER · 3 ฮีโร่ระดับสูงสุด!",
+      title: "ตู้พิเศษ APEX Trinity (Captain America · Rune King Thor · Scarlet Witch)",
+      petIds: ["apex-cap", "apex-thor", "apex-wanda"],
+      petId: "apex-wanda",
+      desc: "รวม 3 ฮีโร่ระดับ APEX เสมอ God Doom & Cosmic Spider-Man! ทุกตัวมี 2 ร่าง แปลงร่างกลางศึกได้ +85% สเตตัส + เอฟเฟกต์อลังการ!",
+      cost1: 150,
+      cost5: 680,
+      pityMax: 15,
+      heroBg: "linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 50%, #ca8a04 100%)",
+      accent: "#f43f5e"
+    },
     {
       id: "cosmic-spidey",
       badge: "👑🌌 APEX TRANSCENDENT BANNER · ระดับเดียวกับ God Doom!",

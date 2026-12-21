@@ -187,12 +187,22 @@
       isBuiltin: true
     },
     {
+      id: "apex-trinity",
+      name: "🛡️⚡🔮 ตู้คอลเลกชัน APEX Trinity",
+      tag: "APEX TRINITY",
+      desc: "คอลเลกชัน Worthy Captain America · Rune King Thor · Scarlet Witch 12 ใบไม่ซ้ำ! · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "APEX Trinity",
+      featuredIds: ["petcard-trinity-01-ssr", "petcard-trinity-02-ssr", "petcard-trinity-03-ssr", "petcard-trinity-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
       name: "✨ ตู้รวมการ์ดฮีโร่ทั้งหมด (All-Stars)",
-      tag: "ALL 192 CARDS",
-      desc: "รวมการ์ดฮีโร่ทุกคอลเลกชัน 192 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      tag: "ALL 204 CARDS",
+      desc: "รวมการ์ดฮีโร่ทุกคอลเลกชัน 204 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: ["petcard-apex-01-ssr", "petcard-apex-02-ssr", "petcard-endgame-01-ssr", "petcard-deity2-01-ssr"],
+      featuredIds: ["petcard-trinity-01-ssr", "petcard-trinity-02-ssr", "petcard-trinity-03-ssr", "petcard-apex-01-ssr"],
       isBuiltin: true
     }
   ];
@@ -383,6 +393,15 @@
         ["god-emperor-doom", "God Emperor Doom — Reality Erasure"], ["cosmic-spider-man", "Cosmic Spider-Man — Enigma Force"], ["madara-uchiha", "Madara Uchiha — Ten-Tails Six Paths"], ["thanos", "Thanos — Mad Titan Supreme"],
         ["god-emperor-doom", "Sorcerer Supreme Doom — Eldritch"], ["cosmic-spider-man", "Iron Spider Awakened — 4 Gold Legs"], ["madara-uchiha", "Madara Uchiha — Perfect Susanoo"], ["frieza", "Black Frieza — Galactic Emperor"],
         ["kaido", "Kaido — Flame Bagua Dragon"], ["frieza", "Golden Frieza — Death Beam"], ["madara-uchiha", "Madara — Warring States Gunbai"], ["thanos", "Thanos — Infinity Warlord"]
+      ]
+    },
+    {
+      prefix: "trinity", set: "APEX Trinity", acc: "none",
+      bgs: ["linear-gradient(135deg,#1e3a8a,#dc2626,#fde047)", "linear-gradient(135deg,#0f172a,#0284c7,#facc15)", "linear-gradient(135deg,#450a0a,#ef4444,#fde047)"],
+      pets: [
+        ["apex-cap", "Worthy Captain America — Mjolnir"], ["apex-thor", "Rune King Thor — All-Father"], ["apex-wanda", "Scarlet Witch — Chaos Nexus"], ["apex-wanda", "Scarlet Witch — House of M"],
+        ["apex-cap", "Captain America — Vibranium Shield"], ["apex-thor", "Thor — Stormbreaker Bifrost"], ["apex-wanda", "Scarlet Witch — Darkhold"], ["apex-cap", "Captain America — Assemble!"],
+        ["apex-thor", "Thor — Thunder God"], ["apex-wanda", "Scarlet Witch — Hex Magic"], ["apex-cap", "Captain America — First Avenger"], ["apex-thor", "Thor — Prince of Asgard"]
       ]
     }
   ];
@@ -795,7 +814,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 13;
+  const CATALOG_VERSION = 14;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;
