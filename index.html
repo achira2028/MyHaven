@@ -29,7 +29,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=snap1" />
+  <link rel="stylesheet" href="css/style.css?v=homehub1" />
 </head>
 <body>
   <div class="app-shell">
@@ -151,181 +151,10 @@
 
     <!-- Main Views Container -->
     <main class="main-container">
-      <!-- ==================== HOME VIEW ==================== -->
+      <!-- ==================== HOME VIEW (GAME HUB) ==================== -->
       <section class="view-section is-active" id="view-home" data-view="home">
-        <div id="home-gacha-showcase" class="home-showcase-wrap"></div>
-        <div class="bento-grid home-bento-3">
-          <!-- Column 1: Focus & Sound -->
-          <article class="bento-card editorial-card">
-            <div class="editorial-card-head">
-              <h2 class="editorial-card-title">
-                <span class="ico-badge tone-violet" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 13a8 8 0 0 1 16 0" />
-                    <rect x="3" y="13" width="4" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22" />
-                    <rect x="17" y="13" width="4" height="6.5" rx="2" fill="currentColor" fill-opacity="0.22" />
-                  </svg>
-                </span>
-                Focus &amp; Sound
-              </h2>
-              <span class="quiet-meta" id="pomo-sessions-badge">0 sessions</span>
-            </div>
-
-            <div class="editorial-card-body focus-body">
-              <div class="pomo-modes compact-modes" role="group" aria-label="โหมด Pomodoro">
-                <button type="button" class="pill-chip is-active" data-pomo-mode="focus">25m</button>
-                <button type="button" class="pill-chip" data-pomo-mode="short">5m</button>
-                <button type="button" class="pill-chip" data-pomo-mode="long">15m</button>
-              </div>
-
-              <div class="pomo-clock-box">
-                <div class="pomo-svg-ring" id="pomo-ring">
-                  <svg viewBox="0 0 220 220" class="pomo-svg" aria-hidden="true">
-                    <circle class="pomo-track" cx="110" cy="110" r="96"></circle>
-                    <circle class="pomo-progress" id="pomo-progress-arc" cx="110" cy="110" r="96"></circle>
-                  </svg>
-                  <div class="pomo-inner">
-                    <div class="pomo-time" id="pomo-display">25:00</div>
-                    <div class="pomo-mode-label" id="pomo-mode-label">WORK SESSION</div>
-                    <div class="pomo-circle-controls">
-                      <button type="button" class="pomo-circle-btn is-primary" id="pomo-toggle-btn" title="Start / Pause" aria-label="Start or Pause">Start</button>
-                      <button type="button" class="pomo-circle-btn is-secondary" id="pomo-reset-btn" title="Reset" aria-label="Reset">Reset</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ambient-section">
-                <div class="ambient-head">
-                  <span class="section-mini-title">Ambient</span>
-                  <button type="button" class="text-btn" id="ambience-stop-all">Mute</button>
-                </div>
-                <div class="sound-tracks" id="sound-tracks-list">
-                  <!-- Rendered by home.js -->
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Column 2: Today & Notes -->
-          <article class="bento-card editorial-card">
-            <div class="editorial-card-head">
-              <h2 class="editorial-card-title">
-                <span class="ico-badge tone-sage" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="3.5" width="14" height="17" rx="3" fill="currentColor" fill-opacity="0.16" />
-                    <path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" />
-                  </svg>
-                </span>
-                Today &amp; Notes
-              </h2>
-              <span class="quiet-meta" id="todo-remaining-pill">0 left</span>
-            </div>
-
-            <div class="editorial-card-body today-body">
-              <div class="todo-block">
-                <ul class="todo-list clean-todo-list" id="todo-list">
-                  <!-- Rendered by home.js -->
-                </ul>
-                <form class="add-item-form" id="todo-form">
-                  <input
-                    type="text"
-                    id="todo-input"
-                    class="add-item-input"
-                    placeholder="+ Add a task..."
-                    maxlength="120"
-                    required
-                  />
-                </form>
-              </div>
-
-              <div class="sticky-block">
-                <div class="ambient-head" style="margin-bottom:12px;">
-                  <span class="section-mini-title">Notes</span>
-                  <div style="display:flex;align-items:center;gap:12px;">
-                    <span class="autosave-status" id="sticky-save-status">Saved</span>
-                    <button type="button" class="text-btn" id="add-sticky-btn">+ New</button>
-                  </div>
-                </div>
-                <div class="sticky-board" id="sticky-board">
-                  <!-- Rendered by home.js -->
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Column 3: Meal Roll -->
-          <article class="bento-card editorial-card meal-card">
-            <div class="editorial-card-head">
-              <h2 class="editorial-card-title">
-                <span class="ico-badge tone-peach" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 12.5h16a8 8 0 0 1-16 0Z" fill="currentColor" fill-opacity="0.2" />
-                    <path d="M8.5 20h7M9 8.5c0-1.1.8-1.6.8-2.8M13 8.5c0-1.1.8-1.6.8-2.8M16.5 9.5l3.5-3.5" />
-                  </svg>
-                </span>
-                Meal Roll
-              </h2>
-              <span class="quiet-meta" id="meal-pool-count">0 items</span>
-            </div>
-
-            <div class="editorial-card-body meal-body">
-              <div class="budget-filters centered-filters" id="meal-budget-filters" role="group" aria-label="กรองช่วงงบ">
-                <button type="button" class="pill-chip budget-pill is-active" data-budget="all">All</button>
-                <button type="button" class="pill-chip budget-pill" data-budget="ประหยัด">Budget</button>
-                <button type="button" class="pill-chip budget-pill" data-budget="ปานกลาง">Mid</button>
-                <button type="button" class="pill-chip budget-pill" data-budget="จัดเต็ม">Treat</button>
-              </div>
-
-              <div class="meal-hero-stage" id="meal-result-box">
-                <img src="assets/images/meal-dish.svg" class="meal-editorial-img" alt="เมนูอาหารประจำวัน" />
-                <span class="meal-kicker">Today's pick</span>
-                <div class="meal-result-name" id="meal-result-name">กะเพราหมูกรอบ + ไข่ดาว</div>
-                <div class="meal-result-sub" id="meal-result-tier">งบ: ประหยัด</div>
-              </div>
-
-              <div class="meal-cta-row">
-                <button type="button" class="btn-pill btn-ink" id="meal-randomize-btn">Roll again</button>
-                <button type="button" class="btn-pill btn-outline" id="meal-send-chat-btn">Send to chat</button>
-              </div>
-
-              <details class="meal-pool-details">
-                <summary>Manage meals &amp; history</summary>
-                <form class="meal-add-form" id="meal-add-form">
-                  <div class="meal-form-row">
-                    <input
-                      type="text"
-                      id="meal-name-input"
-                      class="pill-input"
-                      placeholder="เพิ่มเมนูหรือร้านโปรด..."
-                      maxlength="80"
-                      required
-                    />
-                    <select id="meal-budget-select" class="pill-select" aria-label="ช่วงงบ">
-                      <option value="ประหยัด">ประหยัด</option>
-                      <option value="ปานกลาง" selected>ปานกลาง</option>
-                      <option value="จัดเต็ม">จัดเต็ม</option>
-                    </select>
-                  </div>
-                  <button type="submit" class="btn-pill btn-ghost btn-sm">Add meal</button>
-                </form>
-
-                <div class="meal-subpanel">
-                  <div class="subpanel-head">
-                    <h3>Recent</h3>
-                    <button type="button" class="text-btn" id="clear-meal-history-btn">Clear</button>
-                  </div>
-                  <ul class="meal-history-list" id="meal-history-list"></ul>
-                </div>
-
-                <div class="meal-subpanel">
-                  <div class="subpanel-head"><h3>All meals</h3></div>
-                  <ul class="meal-pool-list" id="meal-pool-list"></ul>
-                </div>
-              </details>
-            </div>
-          </article>
-        </div>
+        <div id="home-hub-root" class="hh-root"></div>
+        <div id="home-gacha-showcase" class="home-showcase-wrap" style="margin-top:14px;"></div>
       </section>
 
       <!-- ==================== PET ROOM VIEW ==================== -->
@@ -485,6 +314,7 @@
   <script src="js/arcade.js?v=snap1"></script>
   <script src="js/pet-battle.js?v=new10pets1"></script>
   <script src="js/pet-room.js?v=new10pets1"></script>
+  <script src="js/home-hub.js?v=homehub1"></script>
   <script src="js/atmosphere.js?v=mega1"></script>
 </body>
 </html>
