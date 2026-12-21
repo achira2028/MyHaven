@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Stardust Mini-Games Suite
  * Features:
  *   6.  Crash / Rocket Stardust (Real-time flight multiplier + Auto Cash Out)
@@ -305,7 +305,7 @@
     bet: 25,
     spinning: false,
     reels: [null, null, null],
-    message: "กดหมุนสล็อตการ์ดไอดอล! ออก 3 ใบเหมือนกันรับแจ็กพอต ×15 ✧",
+    message: "กดหมุนสล็อตการ์ดฮีโร่! ออก 3 ใบเหมือนกันรับแจ็กพอต ×15 ✧",
     outcome: "",
     lastWin: 0
   };
@@ -328,7 +328,7 @@
       toast(`✧ เศษดาวไม่พอสำหรับหมุน ${slotState.bet} ✧`, "warn");
       return;
     }
-    if (!spendDust(slotState.bet, "หมุนสล็อตการ์ดไอดอล")) return;
+    if (!spendDust(slotState.bet, "หมุนสล็อตการ์ดฮีโร่")) return;
 
     const reelPool = pickSlotPool();
     slotState.spinning = true;
@@ -409,7 +409,7 @@
           <div class="card-title-group">
             <span class="card-badge badge-violet">IDOL JACKPOT</span>
             <h2 class="card-title">🎰 Idol Card Slot Machine</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">สล็อต 3 ช่องใช้การ์ดไอดอลจริง! ลุ้นแจ็กพอตสูงสุด <strong>×15 ✧</strong></p>
+            <p class="view-subtitle" style="margin:2px 0 0;">สล็อต 3 ช่องใช้การ์ดฮีโร่จริง! ลุ้นแจ็กพอตสูงสุด <strong>×15 ✧</strong></p>
           </div>
           <div class="cg-top-controls">
             <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
@@ -650,7 +650,7 @@
     finished: false,
     winnerLane: -1,
     racers: [],
-    commentary: "เลือกไอดอลตัวเก็ง 1 ใน 5 ลู่ แล้วกดปล่อยตัว!",
+    commentary: "เลือกฮีโร่ตัวเก็ง 1 ใน 5 ลู่ แล้วกดปล่อยตัว!",
     timer: null
   };
 
@@ -670,7 +670,7 @@
     derbyState.racing = false;
     derbyState.finished = false;
     derbyState.winnerLane = -1;
-    derbyState.commentary = "เลือกไอดอลตัวเก็ง 1 ใน 5 ลู่ แล้วกดปล่อยตัว!";
+    derbyState.commentary = "เลือกฮีโร่ตัวเก็ง 1 ใน 5 ลู่ แล้วกดปล่อยตัว!";
   }
 
   function startDerbyRace() {
@@ -747,8 +747,8 @@
         <div class="cg-top-bar">
           <div class="card-title-group">
             <span class="card-badge badge-lime">IDOL DERBY</span>
-            <h2 class="card-title">🏇 Idol Derby — แข่งวิ่งการ์ดไอดอล 5 ลู่</h2>
-            <p class="view-subtitle" style="margin:2px 0 0;">เลือกไอดอลที่คุณเชียร์ วางเดิมพัน Stardust แล้วลุ้น Turbo Burst เข้าเส้นชัย!</p>
+            <h2 class="card-title">🏇 Idol Derby — แข่งวิ่งการ์ดฮีโร่ 5 ลู่</h2>
+            <p class="view-subtitle" style="margin:2px 0 0;">เลือกฮีโร่ที่คุณเชียร์ วางเดิมพัน Stardust แล้วลุ้น Turbo Burst เข้าเส้นชัย!</p>
           </div>
           <div class="cg-top-controls">
             <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>

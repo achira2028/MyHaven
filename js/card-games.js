@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Photo Card Games Engine
  * Uses photo cards from MyHavenGacha (200+ real card images + custom cards)
  * Games:
@@ -347,7 +347,7 @@
     if (ssrCount >= 2) {
       return { label: `👑 All-Star SSR (${ssrCount} ใบ · +10% พลัง)`, bonusPct: 10 };
     }
-    return { label: `🎵 Idol Harmony (+5% พลัง)`, bonusPct: 5 };
+    return { label: `🎵 Hero Harmony (+5% พลัง)`, bonusPct: 5 };
   }
 
   function renderPhotoCardVisual(card, opts = {}) {
@@ -817,8 +817,8 @@
       <article class="bento-card cg-arena-card">
         <div class="cg-top-bar">
           <div class="card-title-group">
-            <span class="card-badge badge-violet">IDOL POWER BATTLE</span>
-            <h2 class="card-title">⚔️ Card Clash — ดวลพลังไอดอล 3 รอบ</h2>
+            <span class="card-badge badge-violet">HERO POWER BATTLE</span>
+            <h2 class="card-title">⚔️ Card Clash — ดวลพลังฮีโร่ 3 รอบ</h2>
             <p class="view-subtitle" style="margin:2px 0 0;">เลือกการ์ดพลังสูง + กดท่าปะทะในคลิกเดียว! ชนะ 2 ใน 3 รอบรับเหรียญกาชา</p>
           </div>
           <div class="cg-top-controls">

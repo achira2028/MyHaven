@@ -40,7 +40,7 @@
       id: "mystic-fantasy",
       name: "🌙 ตู้คอลเลกชัน Mystic Fantasy",
       tag: "MYSTIC PETS",
-      desc: "คอลเลกชันสัตว์เวทมนตร์ 12 ใบไม่ซ้ำ! (Moon Bunny, Zen Panda, Arcane Owl, Star Unicorn, Coral Turtle, Sun Lion) · SSR 12%",
+      desc: "คอลเลกชันฮีโร่เวทมนตร์ 12 ใบไม่ซ้ำ! (Moon Bunny, Zen Panda, Arcane Owl, Star Unicorn, Coral Turtle, Sun Lion) · SSR 12%",
       rates: { SSR: 12, SR: 30, R: 33, N: 25 },
       filterSet: "Mystic Fantasy",
       featuredIds: ["petcard-mystic-01-ssr", "petcard-mystic-02-ssr", "petcard-mystic-03-ssr", "petcard-mystic-04-ssr"],
@@ -420,7 +420,7 @@
     {
       id: "quest-mystic-all",
       title: "🌙 ครบคอลเลกชัน Mystic Fantasy (12/12)",
-      desc: "สะสมการ์ดสัตว์เวทมนตร์คอลเลกชัน Mystic Fantasy ครบทั้ง 12 ใบ",
+      desc: "สะสมการ์ดฮีโร่เวทมนตร์คอลเลกชัน Mystic Fantasy ครบทั้ง 12 ใบ",
       badge: "🌙 Mystic Sage",
       rewardTokens: 10,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Mystic Fantasy").map((c) => c.id)
@@ -6864,7 +6864,7 @@
       <div class="gacha-hero-v3">
         <div class="gacha-hero-top">
           <div>
-            <span class="gacha-hero-kicker">✦ MYHAVEN IDOL PHOTO CARD STUDIO</span>
+            <span class="gacha-hero-kicker">✦ MYHAVEN HERO CARD STUDIO</span>
             <h1 class="gacha-hero-title">Photo Card Gacha</h1>
             <p class="gacha-hero-sub">ฉีกซองสุ่มการ์ด 3D Holo · การันตี Pity 10 · ส่งการ์ดทำภารกิจ · ตลาดการ์ด &amp; ซิงก์ Cloud</p>
             ${eventPillHtml}

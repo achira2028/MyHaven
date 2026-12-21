@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Daily World Raid Boss (Feature 8) & Stardust Card Stock Market (Feature 12)
  */
 (function () {
@@ -131,7 +131,7 @@
       hp: tpl.maxHp,
       totalHits: 0,
       contributors: {},
-      logs: [`🦖 ${tpl.name} ปรากฏตัวแล้ว! รวมพลังการ์ดไอดอลช่วยกันโค่นบอสประจำวัน!`]
+      logs: [`🦖 ${tpl.name} ปรากฏตัวแล้ว! รวมพลังการ์ดฮีโร่ช่วยกันโค่นบอสประจำวัน!`]
     };
   }
 
@@ -445,7 +445,7 @@
 
   const MARKET_NEWS = [
     { symbol: "JENNIE", text: "🔥 JENNIE ขึ้นเทรนด์โลก! นักสะสมแห่ซื้อดันราคาพุ่ง", delta: 0.14 },
-    { symbol: "KPOP", text: "🎤 KPOP คัมแบ็กสเตจสุดปัง! ดัชนีไอดอลบวกแรง", delta: 0.11 },
+    { symbol: "KPOP", text: "🎤 KPOP คัมแบ็กสเตจสุดปัง! ดัชนีฮีโร่บวกแรง", delta: 0.11 },
     { symbol: "TPOP", text: "🌴 TPOP ซัมเมอร์ไวรัล! ความต้องการการ์ดพุ่งสูง", delta: 0.13 },
     { symbol: "SWIM", text: "🌊 SWIM หน้าร้อนมาแรง! วอลุ่มซื้อขายทะลุเป้า", delta: 0.12 },
     { symbol: "ANGEL", text: "👼 ANGEL ปรับฐานเล็กน้อย นักลงทุนรอช้อนซื้อ", delta: -0.09 },

@@ -1,5 +1,5 @@
 ﻿/**
- * MyHaven — Pet & Idol Buddy Room (v2: Live Roaming + Interactive Floor + Screen Companion)
+ * MyHaven — Pet & Hero Buddy Room (v2: Live Roaming + Interactive Floor + Screen Companion)
  * Features:
  * - 4 kawaii Chibi Pets (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime) + Idol Card / Custom Photo Buddy
  * - Live State Machine: idle, walk (waddle + flip), jump/happy, eat (runs to dropped treat!), sleep (floating Zzz)
@@ -1158,7 +1158,7 @@
         return {
           name: state.customName || card.name.split("—")[0].trim(),
           image: card.image,
-          subtitle: `🌟 Idol Buddy · ${card.rarity} (${card.set || "Collection"})`,
+          subtitle: `🌟 Hero Buddy · ${card.rarity} (${card.set || "Collection"})`,
           isPortrait: true
         };
       }
@@ -2155,8 +2155,8 @@
     state.activePetId = petId;
     saveState();
     playSfx("win");
-    const form = line[safeStage - 1] || { name: def.name, title: "⚡ สัตว์พิเศษจากแอดมิน" };
-    speechText = `⚡ ปิก้าจู!! ได้รับสัตว์พิเศษ "${form.name}" จากแอดมินแล้ว!`;
+    const form = line[safeStage - 1] || { name: def.name, title: "⚡ ฮีโร่พิเศษจากแอดมิน" };
+    speechText = `⚡ ปิก้าจู!! ได้รับฮีโร่พิเศษ "${form.name}" จากแอดมินแล้ว!`;
     triggerMythicSummonOverlay(petId, form.name, form.title, safeStage >= 5);
     syncScreenBuddyDom();
     renderPetRoom();
@@ -2211,11 +2211,11 @@
       }
       if (def.animeBanner) {
         const bn = ANIME_BANNERS.find((b) => b.id === def.animeBanner);
-        toast(`🎰 ${def.name} ต้องสุ่มจาก "${bn?.title || "ตู้พิเศษ"}" ในหน้า กาชาสัตว์ & ร่างพิเศษ!`, "warn");
+        toast(`🎰 ${def.name} ต้องสุ่มจาก "${bn?.title || "ตู้พิเศษ"}" ในหน้า กาชาฮีโร่ & ร่างพิเศษ!`, "warn");
         return;
       }
       if (def.adminOnly) {
-        toast(`⚡ ${def.name} เป็นสัตว์พิเศษ Exclusive! ต้องให้แอดมินแจกจากหน้า Admin เท่านั้น`, "warn");
+        toast(`⚡ ${def.name} เป็นฮีโร่พิเศษ Exclusive! ต้องให้แอดมินแจกจากหน้า Admin เท่านั้น`, "warn");
         return;
       }
       if (def.gachaOnly) {
@@ -2240,7 +2240,7 @@
     state.mode = "card";
     state.buddyCardId = cardId;
     showBuddyPicker = false;
-    speechText = "🌟 เปลี่ยนมาเป็น Idol Buddy ประจำห้องแล้ว! ลูบหัวและวิ่งตามได้เหมือนเดิมเลยนะ~";
+    speechText = "🌟 เปลี่ยนมาเป็น Hero Buddy ประจำห้องแล้ว! ลูบหัวและวิ่งตามได้เหมือนเดิมเลยนะ~";
     saveState();
     playSfx("win");
     setPetAction("happy", 1500);
@@ -2290,7 +2290,7 @@
       }
       if (acc.animeBanner) {
         const bn = ANIME_BANNERS.find((b) => b.id === acc.animeBanner);
-        toast(`🎰 "${acc.label}" เป็นของพิเศษจาก "${bn?.title || "ตู้พิเศษ"}"! ไปสุ่มในหน้ากาชาสัตว์ได้เลย`, "warn");
+        toast(`🎰 "${acc.label}" เป็นของพิเศษจาก "${bn?.title || "ตู้พิเศษ"}"! ไปสุ่มในหน้ากาชาฮีโร่ได้เลย`, "warn");
         return;
       }
       if (acc.gachaOnly) {
@@ -2475,13 +2475,13 @@
           name: "💎 คริสตัลวิวัฒนาการ (+1 Stage ถึง Stage 4)",
           rate: "30.80%",
           cls: "is-mythic",
-          items: [{ icon: "💎", name: "คริสตัลวิวัฒนาการ", sub: "อัปขั้นสัตว์ที่เลือกทันที (+100 EXP · +45✧ ถ้าเต็ม)", rate: "30.80%", hideOwned: true }]
+          items: [{ icon: "💎", name: "คริสตัลวิวัฒนาการ", sub: "อัปขั้นฮีโร่ที่เลือกทันที (+100 EXP · +45✧ ถ้าเต็ม)", rate: "30.80%", hideOwned: true }]
         },
         {
           name: "✨ ผงออร่า Shiny",
           rate: "26.40%",
           cls: "is-sr",
-          items: [{ icon: "✨", name: "Shiny Essence", sub: "ปลดล็อกสีพิเศษ Shiny (+8% สเตตัส) ให้สัตว์ที่ยังไม่มี", rate: "26.40%", hideOwned: true }]
+          items: [{ icon: "✨", name: "Shiny Essence", sub: "ปลดล็อกสีพิเศษ Shiny (+8% สเตตัส) ให้ฮีโร่ที่ยังไม่มี", rate: "26.40%", hideOwned: true }]
         },
         {
           name: "🍬 Super Mythic Candy",
@@ -2556,10 +2556,10 @@
           }))
         },
         {
-          name: "✨ ปลดล็อกร่าง Shiny ให้สัตว์ที่มีอยู่แล้ว",
+          name: "✨ ปลดล็อกร่าง Shiny ให้ฮีโร่ที่มีอยู่แล้ว",
           rate: "18.0% (เพิ่มเป็น 35% เมื่อมีครบทุกตัว)",
           cls: "is-supreme",
-          items: [{ icon: "✨", name: "Shiny Awakening", sub: "สุ่มปลดสีพิเศษ +8% สเตตัสให้สัตว์ในคลัง", rate: "18–35%", hideOwned: true }]
+          items: [{ icon: "✨", name: "Shiny Awakening", sub: "สุ่มปลดสีพิเศษ +8% สเตตัสให้ฮีโร่ในคลัง", rate: "18–35%", hideOwned: true }]
         },
         {
           name: "🍬 ขนมไข่ลึกลับ (EXP + Stardust)",
@@ -2571,7 +2571,7 @@
     }
 
     backdrop.innerHTML = `
-      <div class="modal-card gacha-details-modal" role="dialog" aria-modal="true" aria-label="รายละเอียดตู้กาชาสัตว์">
+      <div class="modal-card gacha-details-modal" role="dialog" aria-modal="true" aria-label="รายละเอียดตู้กาชาฮีโร่">
         <div class="card-header" style="margin-bottom:10px;">
           <div class="card-title-group">
             <span class="card-badge badge-violet">${escapeHtml(badge)}</span>
@@ -2684,12 +2684,12 @@
     host.innerHTML = `
       <div class="view-header ${activePetSubtab === "battle" ? "is-compact-battle-head" : ""}">
         <div>
-          <h1 class="view-title">🐾 Pet &amp; Idol Buddy Room</h1>
+          <h1 class="view-title">🐾 Pet &amp; Hero Buddy Room</h1>
           ${activePetSubtab === "battle" ? "" : `<p class="view-subtitle">เลี้ยงน้อง วิวัฒนาการร่างเมก้า และพาลุยสนามประลอง Pokémon Hero Battle รับ EXP + Stardust!</p>`}
         </div>
         <div class="cg-top-controls">
           <button type="button" class="pill-chip ${activePetSubtab === "room" ? "is-active" : ""}" data-pet-subtab="room">🏠 ห้องเลี้ยง &amp; Evo</button>
-          <button type="button" class="pill-chip ${activePetSubtab === "gacha" ? "is-active" : ""}" data-pet-subtab="gacha">🎰 กาชาสัตว์ &amp; ร่างพิเศษ</button>
+          <button type="button" class="pill-chip ${activePetSubtab === "gacha" ? "is-active" : ""}" data-pet-subtab="gacha">🎰 กาชาฮีโร่ &amp; ร่างพิเศษ</button>
           <button type="button" class="pill-chip ${activePetSubtab === "battle" ? "is-active" : ""}" data-pet-subtab="battle">⚔️ Hero Battle</button>
           <button type="button" class="pill-chip ${state.screenBuddyEnabled ? "is-active" : ""}" id="pet-screen-buddy-toggle">
             🐾 ${state.screenBuddyEnabled ? "เที่ยวทุกหน้า (เปิด)" : "พาน้องเที่ยวทุกหน้า"}
@@ -3102,7 +3102,7 @@
             <div class="rm-panel-head">
               <strong>🐾 ฮีโร่ (28 สายพันธุ์ · รวม Avengers · อนิเมะ · 4 บอส 👹)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-jump-gacha-btn">🎰 ไปหน้ากาชาสัตว์</button>
+                <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-jump-gacha-btn">🎰 ไปหน้ากาชาฮีโร่</button>
                 ${
                   state.shinyUnlocked?.[state.activePetId]
                     ? `<button type="button" class="pill-chip ${isPetShiny(state.activePetId) ? "is-active" : ""}" id="pet-toggle-shiny-btn">✨ Shiny ${isPetShiny(state.activePetId) ? "ON" : "OFF"}</button>`

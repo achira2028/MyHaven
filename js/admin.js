@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MyHaven — Admin System, Global Config, Mailbox & Moderation
  * -----------------------------------------------------------
  * - Role & Bootstrap (admins/{uid}: true + Firebase RTDB rules)
@@ -375,12 +375,12 @@
       parts.push(`การ์ด [${gift.cardRarity || "SR"}] ${gift.cardName || gift.cardId}`);
     }
     if (gift.petId === "__ALL__") {
-      parts.push(`🐾 สัตว์เลี้ยงทั้งหมด 21 ตัว (Stage ${gift.petStage || 5}${gift.petShiny ? " + Shiny ✨" : ""})`);
+      parts.push(`🐾 ฮีโร่ทั้งหมด 21 ตัว (Stage ${gift.petStage || 5}${gift.petShiny ? " + Shiny ✨" : ""})`);
     } else if (gift.petId) {
       parts.push(`🐾 ${gift.petName || gift.petId} (Stage ${gift.petStage || 1}${gift.petShiny ? " + Shiny ✨" : ""})`);
     }
     if (gift.accessoryId === "__ALL__") {
-      parts.push("🎀 ของแต่งสัตว์เลี้ยงทั้งหมด");
+      parts.push("🎀 ของแต่งฮีโร่ทั้งหมด");
     } else if (gift.accessoryId) {
       parts.push(`🎀 ของแต่ง: ${gift.accessoryName || gift.accessoryId}`);
     }
@@ -419,7 +419,7 @@
 
     if (payload.petId === "__ALL__" && petRoom?.grantAdminAllPets) {
       petRoom.grantAdminAllPets(Number(payload.petStage) || 5, Boolean(payload.petShiny));
-      extraParts.push(`🐾 ปลดล็อกสัตว์ครบ 21 ตัว (Stage ${payload.petStage || 5}${payload.petShiny ? " ✨" : ""})`);
+      extraParts.push(`🐾 ปลดล็อกฮีโร่ครบ 21 ตัว (Stage ${payload.petStage || 5}${payload.petShiny ? " ✨" : ""})`);
     } else if (payload.petId && petRoom?.grantAdminPet) {
       petRoom.grantAdminPet(payload.petId, Number(payload.petStage) || 1, Boolean(payload.petShiny));
       extraParts.push(`🐾 ${payload.petName || payload.petId}`);
@@ -1110,8 +1110,8 @@
     ].join("");
 
     const petOptions = [
-      `<option value="">— ไม่เสกสัตว์เลี้ยง —</option>`,
-      `<option value="__ALL__">🌟 ปลดล็อกสัตว์เลี้ยงทั้งหมดทุกตัว (${catalog.pets.length} ตัว!)</option>`,
+      `<option value="">— ไม่เสกฮีโร่ —</option>`,
+      `<option value="__ALL__">🌟 ปลดล็อกฮีโร่ทั้งหมดทุกตัว (${catalog.pets.length} ตัว!)</option>`,
       ...catalog.pets.map((p) => {
         const tag = p.bossOnly ? "👹 บอส" : p.adminOnly ? "🛡️ Exclusive" : p.isDeity ? "👑 เทพ" : "🐾";
         return `<option value="${escapeHtml(p.id)}">${tag} ${p.icon} ${escapeHtml(p.name)}</option>`;
@@ -1148,7 +1148,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-conjure-preset="rich">💎 เศรษฐี (+500 ✦ · +50,000 ✧)</button>
-            <button type="button" class="btn-pill btn-gacha-violet btn-sm" data-conjure-preset="all-pets">👑 สัตว์ครบ 24 ตัว (Stage 5 + Shiny ✨)</button>
+            <button type="button" class="btn-pill btn-gacha-violet btn-sm" data-conjure-preset="all-pets">👑 ฮีโร่ครบ 24 ตัว (Stage 5 + Shiny ✨)</button>
             <button type="button" class="btn-pill btn-lime btn-sm" data-conjure-preset="all-decor">🎀 ของแต่ง + ธีมห้องทั้งหมด</button>
             <button type="button" class="btn-pill btn-outline btn-sm" data-conjure-preset="all-cards">🃏 การ์ดทั้งหมดทุกใบ (${allCards.length})</button>
             <button type="button" class="btn-pill btn-ink btn-sm" data-conjure-preset="god-mode">🏆 GOD MODE: ปลดล็อกทุกอย่าง 100%!</button>
@@ -1180,17 +1180,17 @@
             <div class="admin-form-row">
               <div class="field-group" style="flex:1;">
                 <label class="field-label" for="adm-cj-card-search">🔎 ค้นหาการ์ด (${filteredCards.length}/${allCards.length} ใบ)</label>
-                <input type="text" id="adm-cj-card-search" class="field-input" placeholder="พิมพ์ชื่อไอดอล, วง, หรือ SSR..." value="${escapeHtml(conjureCardSearch)}" />
+                <input type="text" id="adm-cj-card-search" class="field-input" placeholder="พิมพ์ชื่อฮีโร่, วง, หรือ SSR..." value="${escapeHtml(conjureCardSearch)}" />
               </div>
               <div class="field-group" style="flex:2;">
-                <label class="field-label" for="adm-cj-card">🃏 เสกการ์ดไอดอล</label>
+                <label class="field-label" for="adm-cj-card">🃏 เสกการ์ดฮีโร่</label>
                 <select id="adm-cj-card" class="field-input">${cardOptions}</select>
               </div>
             </div>
 
             <div class="admin-form-row">
               <div class="field-group" style="flex:2;">
-                <label class="field-label" for="adm-cj-pet">🐾 เสกสัตว์เลี้ยง (ครบ 24 ตัว · รวมเทพ, พิคาชู, โกคู, ลูฟี่, นารูโตะ, 4 บอส)</label>
+                <label class="field-label" for="adm-cj-pet">🐾 เสกฮีโร่ (ครบ 24 ตัว · รวมเทพ, พิคาชู, โกคู, ลูฟี่, นารูโตะ, 4 บอส)</label>
                 <select id="adm-cj-pet" class="field-input">${petOptions}</select>
               </div>
               <div class="field-group" style="flex:1;">
@@ -1207,11 +1207,11 @@
 
             <div class="admin-form-row">
               <div class="field-group" style="flex:1;">
-                <label class="field-label" for="adm-cj-acc">🎀 เสกของแต่งสัตว์เลี้ยง</label>
+                <label class="field-label" for="adm-cj-acc">🎀 เสกของแต่งฮีโร่</label>
                 <select id="adm-cj-acc" class="field-input">${accOptions}</select>
               </div>
               <div class="field-group" style="flex:1;">
-                <label class="field-label" for="adm-cj-room">🏠 เสกธีมห้องสัตว์เลี้ยง</label>
+                <label class="field-label" for="adm-cj-room">🏠 เสกธีมห้องฮีโร่</label>
                 <select id="adm-cj-room" class="field-input">${roomOptions}</select>
               </div>
             </div>
@@ -1400,7 +1400,7 @@
         if (key === "rich") {
           dispatchConjure({ tokens: 500, stardust: 50000 }, "💎 แพ็กเศรษฐีจากแอดมิน!");
         } else if (key === "all-pets") {
-          dispatchConjure({ petId: "__ALL__", petStage: 5, petShiny: true }, "👑 ปลดล็อกสัตว์เลี้ยงครบ 21 ตัว (Stage 5 + Shiny)!");
+          dispatchConjure({ petId: "__ALL__", petStage: 5, petShiny: true }, "👑 ปลดล็อกฮีโร่ครบ 21 ตัว (Stage 5 + Shiny)!");
         } else if (key === "all-decor") {
           dispatchConjure({ accessoryId: "__ALL__", roomId: "__ALL__" }, "🎀 ปลดล็อกของแต่ง & ธีมห้องทั้งหมด!");
         } else if (key === "all-cards") {
