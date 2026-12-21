@@ -782,18 +782,62 @@
     return battle.enemyTeam[battle.enemyIdx];
   }
 
-  function spawnArenaVfx(vfxType, targetSide) {
+  function spawnArenaVfx(vfxType, targetSide, isEpic = false) {
     const stage = document.getElementById("pb-arena-stage");
     if (!stage) return;
+
+    // Trigger Arena Camera Shake + Impact Flash
+    stage.classList.remove("is-pb-shake", "is-pb-shake-hard");
+    void stage.offsetWidth;
+    stage.classList.add(isEpic ? "is-pb-shake-hard" : "is-pb-shake");
+    setTimeout(() => stage.classList.remove("is-pb-shake", "is-pb-shake-hard"), 480);
+
+    if (vfxType !== "heal") {
+      const flash = document.createElement("div");
+      flash.className = `pb-epic-flash is-${vfxType} ${isEpic ? "is-mega-flash" : ""}`;
+      stage.appendChild(flash);
+      setTimeout(() => flash.remove(), 420);
+    }
+
     const fx = document.createElement("div");
-    fx.className = `pb-vfx is-${vfxType} target-${targetSide}`;
-    if (vfxType === "slash") fx.innerHTML = `<span class="pb-vfx-slash-line"></span>`;
-    else if (vfxType === "beam") fx.innerHTML = `<span class="pb-vfx-beam-bar"></span>`;
-    else if (vfxType === "meteor") fx.innerHTML = `<span>🌟</span><span>☄️</span><span>✨</span>`;
-    else if (vfxType === "heal") fx.innerHTML = `<span>💖</span><span>✨</span><span>💚</span>`;
-    else if (vfxType === "void") fx.innerHTML = `<span class="pb-vfx-void-ring"></span>`;
+    fx.className = `pb-vfx pb-epic-vfx is-${vfxType} target-${targetSide} ${isEpic ? "is-epic-scale" : ""}`;
+    if (vfxType === "slash") {
+      fx.innerHTML = `
+        <span class="pb-vfx-slash-line"></span>
+        <span class="pb-vfx-slash-line is-s2"></span>
+        <span class="pb-vfx-slash-line is-s3"></span>
+        <span class="pb-epic-ring"></span>
+        <span class="pb-epic-sparks"><i>✦</i><i>⚡</i><i>✨</i><i>💥</i><i>✦</i><i>✨</i></span>
+      `;
+    } else if (vfxType === "beam") {
+      fx.innerHTML = `
+        <span class="pb-vfx-beam-bar"></span>
+        <span class="pb-vfx-beam-core"></span>
+        <span class="pb-epic-ring is-beam-ring"></span>
+        <span class="pb-epic-sparks"><i>⚡</i><i>✨</i><i>💥</i><i>🌟</i></span>
+      `;
+    } else if (vfxType === "meteor") {
+      fx.innerHTML = `
+        <span class="pb-epic-meteor is-m1">☄️</span>
+        <span class="pb-epic-meteor is-m2">🔥</span>
+        <span class="pb-epic-meteor is-m3">☄️</span>
+        <span class="pb-epic-ring is-fire-ring"></span>
+        <span class="pb-epic-sparks"><i>💥</i><i>🔥</i><i>🌟</i><i>✨</i></span>
+      `;
+    } else if (vfxType === "heal") {
+      fx.innerHTML = `
+        <span class="pb-epic-heal-pillar"></span>
+        <span class="pb-epic-sparks is-heal-sparks"><i>💖</i><i>✨</i><i>💚</i><i>🌟</i><i>💖</i></span>
+      `;
+    } else if (vfxType === "void") {
+      fx.innerHTML = `
+        <span class="pb-vfx-void-ring"></span>
+        <span class="pb-vfx-void-ring is-v2"></span>
+        <span class="pb-epic-sparks"><i>🕳️</i><i>🟣</i><i>⚡</i><i>✨</i></span>
+      `;
+    }
     stage.appendChild(fx);
-    setTimeout(() => fx.remove(), 620);
+    setTimeout(() => fx.remove(), 820);
   }
 
   function spawnFloatText(side, text, cls = "is-dmg") {
@@ -905,7 +949,7 @@
     pulseSlotAnim(attackerSide, attackerSide === "player" ? "is-lunge-right" : "is-lunge-left");
     setTimeout(() => {
       pulseSlotAnim(defSide, "is-hurt");
-      spawnArenaVfx(move.vfx || "slash", defSide);
+      spawnArenaVfx(move.vfx || "slash", defSide, Boolean(move.isUlt || isCrit || typeMult > 1));
       const effLabel = typeMult > 1 ? " SUPER!" : typeMult < 1 ? " (ต้าน)" : "";
       spawnFloatText(
         defSide,

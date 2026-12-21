@@ -17576,3 +17576,130 @@ body.is-pin-locked {
   font-size: 0.64rem;
   color: var(--text-muted);
 }
+
+/* ==================== ULTRA-EPIC BATTLE ATTACK VFX ==================== */
+@keyframes pbArenaShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 4px); }
+  40% { transform: translate(6px, -4px); }
+  60% { transform: translate(-4px, -3px); }
+  80% { transform: translate(4px, 3px); }
+}
+
+@keyframes pbArenaShakeHard {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15% { transform: translate(-11px, 7px) scale(1.02); }
+  30% { transform: translate(11px, -7px) scale(1.02); }
+  45% { transform: translate(-8px, -6px) scale(1.01); }
+  65% { transform: translate(8px, 6px) scale(1.01); }
+  85% { transform: translate(-4px, 2px); }
+}
+
+.pb-arena-stage.is-pb-shake { animation: pbArenaShake 0.36s ease-out; }
+.pb-arena-stage.is-pb-shake-hard { animation: pbArenaShakeHard 0.48s ease-out; }
+
+.pb-epic-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72), rgba(245, 158, 11, 0.28), transparent 72%);
+  animation: pbFlashFade 0.38s ease-out forwards;
+}
+
+.pb-epic-flash.is-beam { background: radial-gradient(circle, rgba(224, 242, 254, 0.85), rgba(56, 189, 248, 0.45), transparent 75%); }
+.pb-epic-flash.is-void { background: radial-gradient(circle, rgba(243, 232, 255, 0.8), rgba(147, 51, 234, 0.5), transparent 75%); }
+.pb-epic-flash.is-meteor { background: radial-gradient(circle, rgba(254, 240, 138, 0.88), rgba(239, 68, 68, 0.5), transparent 75%); }
+.pb-epic-flash.is-mega-flash { animation-duration: 0.46s; filter: saturate(1.4); }
+
+@keyframes pbFlashFade {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.pb-epic-vfx.is-epic-scale {
+  transform: scale(1.28);
+}
+
+.pb-vfx-slash-line.is-s2 {
+  transform: rotate(-38deg) scale(1.15);
+  filter: drop-shadow(0 0 14px #facc15);
+}
+
+.pb-vfx-slash-line.is-s3 {
+  transform: rotate(78deg) scale(1.1);
+  filter: drop-shadow(0 0 16px #38bdf8);
+}
+
+.pb-vfx-beam-core {
+  position: absolute;
+  inset: 16% 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ffffff, #38bdf8, #ffffff, transparent);
+  box-shadow: 0 0 28px #38bdf8, 0 0 54px #8b5cf6;
+  animation: pbFlashFade 0.52s ease-out forwards;
+}
+
+.pb-epic-ring {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 5px solid #fde047;
+  box-shadow: 0 0 22px #f59e0b, inset 0 0 18px #f59e0b;
+  animation: pbShockRing 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pb-epic-ring.is-beam-ring { border-color: #38bdf8; box-shadow: 0 0 26px #38bdf8; }
+.pb-epic-ring.is-fire-ring { border-color: #ef4444; box-shadow: 0 0 28px #f97316; }
+
+@keyframes pbShockRing {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.pb-vfx-void-ring.is-v2 {
+  border-color: #fde047;
+  animation-delay: 0.1s;
+  transform: scale(1.35);
+}
+
+.pb-epic-meteor {
+  position: absolute;
+  font-size: 2.3rem;
+  filter: drop-shadow(0 0 14px #f97316);
+  animation: pbMeteorDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pb-epic-meteor.is-m1 { left: -30px; top: -60px; }
+.pb-epic-meteor.is-m2 { left: 10px; top: -70px; animation-delay: 0.08s; }
+.pb-epic-meteor.is-m3 { left: 40px; top: -55px; animation-delay: 0.14s; }
+
+@keyframes pbMeteorDrop {
+  0% { transform: translate(-40px, -60px) scale(0.6); opacity: 1; }
+  75% { transform: translate(12px, 16px) scale(1.35); opacity: 1; }
+  100% { transform: translate(18px, 22px) scale(1.8); opacity: 0; }
+}
+
+.pb-epic-heal-pillar {
+  position: absolute;
+  width: 96px;
+  height: 220px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.65), rgba(253, 224, 71, 0.55), transparent);
+  filter: blur(4px);
+  animation: pbFlashFade 0.68s ease-out forwards;
+}
+
+.pb-epic-sparks {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  font-size: 1.4rem;
+  animation: pbSparkBurst 0.62s ease-out forwards;
+}
+
+@keyframes pbSparkBurst {
+  0% { transform: scale(0.4) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.85) rotate(24deg); opacity: 0; }
+}
