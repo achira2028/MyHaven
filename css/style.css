@@ -16270,14 +16270,36 @@ body.is-pin-locked {
 }
 
 .lc-marquee {
+  position: relative;
   text-align: center;
-  padding: 7px 10px;
-  font-size: 0.74rem;
+  padding: 10px 10px 8px;
+  font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   color: #fef08a;
-  background: linear-gradient(90deg, #be185d, #7c3aed, #be185d);
-  text-shadow: 0 0 10px rgba(254, 240, 138, 0.85);
+  background: linear-gradient(90deg, #9d174d, #7c3aed, #db2777, #7c3aed, #9d174d);
+  text-shadow: 0 0 12px rgba(254, 240, 138, 0.9);
+  border-bottom: 3px solid #fde047;
+}
+
+.lc-marquee-bulbs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 4px;
+}
+
+.lc-marquee-bulbs span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 8px #fde047;
+  animation: lcBulbBlink 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes lcBulbBlink {
+  from { opacity: 0.35; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
 }
 
 .lc-canvas {

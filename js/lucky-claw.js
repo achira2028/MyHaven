@@ -441,127 +441,230 @@
 
     // Soft ambient shadow
     ctx.beginPath();
-    ctx.arc(2, 4, r, 0, Math.PI * 2);
+    ctx.arc(3, 5, r * 1.02, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(15,23,42,0.22)";
     ctx.fill();
 
-    // Ears / Horns depending on kind
+    // SSR Halo Glow
+    if (def.rarity === "SSR") {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.18, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(253, 224, 71, 0.28)";
+      ctx.fill();
+    }
+
+    // Ears / Horns / Wings depending on kind
     if (def.kind === "bear" || def.kind === "panda") {
-      ctx.fillStyle = def.kind === "panda" ? "#1e293b" : "#92400e";
-      [-r * 0.65, r * 0.65].forEach((ex) => {
-        ctx.beginPath();
-        ctx.arc(ex, -r * 0.72, r * 0.36, 0, Math.PI * 2);
-        ctx.fill();
+      const earCol = def.kind === "panda" ? "#1e293b" : "#b45309";
+      const earIn = def.kind === "panda" ? "#475569" : "#fde68a";
+      [-r * 0.68, r * 0.68].forEach((ex) => {
+        ctx.fillStyle = earCol;
+        ctx.beginPath(); ctx.arc(ex, -r * 0.72, r * 0.38, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = earIn;
+        ctx.beginPath(); ctx.arc(ex, -r * 0.72, r * 0.2, 0, Math.PI * 2); ctx.fill();
       });
     } else if (def.kind === "bunny") {
-      ctx.fillStyle = def.color;
-      ctx.strokeStyle = "#db2777";
-      ctx.lineWidth = 2;
-      [-r * 0.45, r * 0.45].forEach((ex, i) => {
+      [-r * 0.44, r * 0.44].forEach((ex, i) => {
         ctx.save();
-        ctx.translate(ex, -r * 0.85);
-        ctx.rotate(i === 0 ? -0.25 : 0.25);
+        ctx.translate(ex, -r * 0.88);
+        ctx.rotate(i === 0 ? -0.26 : 0.26);
+        ctx.fillStyle = def.color;
+        ctx.strokeStyle = "#db2777";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.26, r * 0.64, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fce7f3";
+        ctx.beginPath(); ctx.ellipse(0, 2, r * 0.12, r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+    } else if (def.kind === "dino") {
+      // Cute yellow dino spikes along top
+      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#ca8a04";
+      ctx.lineWidth = 1.5;
+      [-0.45, 0, 0.45].forEach((a) => {
+        ctx.save();
+        ctx.rotate(a);
         ctx.beginPath();
-        ctx.ellipse(0, 0, r * 0.25, r * 0.62, 0, 0, Math.PI * 2);
+        ctx.moveTo(-5, -r * 0.88);
+        ctx.lineTo(0, -r * 1.24);
+        ctx.lineTo(5, -r * 0.88);
+        ctx.closePath();
         ctx.fill();
         ctx.stroke();
         ctx.restore();
       });
-    } else if (def.kind === "cat" || def.kind === "dragon") {
-      ctx.fillStyle = def.kind === "dragon" ? "#fde047" : def.color;
+    } else if (def.kind === "cat") {
       [-1, 1].forEach((dir) => {
+        ctx.fillStyle = def.color;
+        ctx.strokeStyle = "#a16207";
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(dir * r * 0.3, -r * 0.85);
-        ctx.lineTo(dir * r * 0.82, -r * 1.18);
-        ctx.lineTo(dir * r * 0.82, -r * 0.45);
+        ctx.moveTo(dir * r * 0.28, -r * 0.85);
+        ctx.lineTo(dir * r * 0.85, -r * 1.2);
+        ctx.lineTo(dir * r * 0.84, -r * 0.42);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fda4af";
+        ctx.beginPath();
+        ctx.moveTo(dir * r * 0.42, -r * 0.8);
+        ctx.lineTo(dir * r * 0.74, -r * 1.02);
+        ctx.lineTo(dir * r * 0.74, -r * 0.56);
         ctx.closePath();
         ctx.fill();
       });
+    } else if (def.kind === "dragon") {
+      // Golden wings + horns
+      [-1, 1].forEach((dir) => {
+        ctx.fillStyle = "#fde047";
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(dir * r * 0.78, -2);
+        ctx.lineTo(dir * r * 1.38, -r * 0.55);
+        ctx.lineTo(dir * r * 1.05, r * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(dir * r * 0.3, -r * 0.85);
+        ctx.lineTo(dir * r * 0.65, -r * 1.28);
+        ctx.lineTo(dir * r * 0.65, -r * 0.62);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
     } else if (def.kind === "unicorn") {
+      // Pastel rainbow mane + spiral gold horn
+      ctx.fillStyle = "#f472b6";
+      ctx.beginPath(); ctx.arc(-r * 0.65, -r * 0.42, r * 0.36, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.arc(r * 0.65, -r * 0.42, r * 0.36, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#ca8a04";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(0, -r * 1.38);
-      ctx.lineTo(-r * 0.22, -r * 0.78);
-      ctx.lineTo(r * 0.22, -r * 0.78);
+      ctx.moveTo(0, -r * 1.48);
+      ctx.lineTo(-r * 0.24, -r * 0.76);
+      ctx.lineTo(r * 0.24, -r * 0.76);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
     } else if (def.kind === "alien") {
-      ctx.strokeStyle = "#a855f7";
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#c084fc";
+      ctx.lineWidth = 2.6;
       [-1, 1].forEach((dir) => {
         ctx.beginPath();
         ctx.moveTo(dir * r * 0.4, -r * 0.8);
-        ctx.lineTo(dir * r * 0.68, -r * 1.22);
+        ctx.lineTo(dir * r * 0.7, -r * 1.26);
         ctx.stroke();
         ctx.fillStyle = "#22d3ee";
-        ctx.beginPath();
-        ctx.arc(dir * r * 0.68, -r * 1.22, 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(dir * r * 0.7, -r * 1.26, 4.5, 0, Math.PI * 2); ctx.fill();
       });
     }
 
-    // 3D Shaded Plush Body
-    const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.12, 0, 0, r);
+    // 3D Velvet-Shaded Plush Body
+    const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.38, r * 0.08, 0, 0, r * 1.05);
     grad.addColorStop(0, "#ffffff");
-    grad.addColorStop(0.28, def.color);
-    grad.addColorStop(1, def.color);
+    grad.addColorStop(0.24, def.color);
+    grad.addColorStop(0.85, def.color);
+    grad.addColorStop(1, "rgba(15,23,42,0.42)");
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fillStyle = grad;
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(15,23,42,0.32)";
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "rgba(15,23,42,0.3)";
     ctx.stroke();
 
+    // Soft top-left plush sheen
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.34, -r * 0.4, r * 0.3, r * 0.16, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+
     if (def.kind === "capsule" || def.kind === "goldcap") {
-      // Glossy Gashapon Capsule seam + inner crown
+      // Glossy 3D Gashapon Capsule
       ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI);
+      ctx.arc(0, 0, r - 1, 0, Math.PI);
       ctx.fillStyle = def.accent;
       ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(-r, 0);
-      ctx.lineTo(r, 0);
+      ctx.moveTo(-r + 1, 0);
+      ctx.lineTo(r - 1, 0);
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
       if (def.kind === "goldcap") {
-        ctx.fillStyle = "#fde047";
         ctx.font = "bold 16px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("👑", 0, 6);
       }
-      // Glass highlight
-      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
       ctx.beginPath();
-      ctx.ellipse(-r * 0.35, -r * 0.38, r * 0.28, r * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(-r * 0.36, -r * 0.42, r * 0.3, r * 0.14, -0.5, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Cute Plush Face
+      // Cute Little Paws at bottom
+      ctx.fillStyle = def.accent;
+      ctx.beginPath(); ctx.ellipse(-r * 0.48, r * 0.72, 6, 4.5, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(r * 0.48, r * 0.72, 6, 4.5, 0.3, 0, Math.PI * 2); ctx.fill();
+
+      // Panda eye patches
       if (def.kind === "panda") {
         ctx.fillStyle = "#1e293b";
-        ctx.beginPath(); ctx.ellipse(-r * 0.34, -r * 0.08, 6.5, 5, -0.3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(r * 0.34, -r * 0.08, 6.5, 5, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-r * 0.34, -r * 0.08, 7, 5.2, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(r * 0.34, -r * 0.08, 7, 5.2, 0.3, 0, Math.PI * 2); ctx.fill();
       }
-      // Eyes
-      ctx.fillStyle = def.kind === "dragon" ? "#fde047" : "#18181b";
-      ctx.beginPath(); ctx.arc(-r * 0.34, -r * 0.08, 3.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(r * 0.34, -r * 0.08, 3.3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.arc(-r * 0.31, -r * 0.12, 1.2, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(r * 0.37, -r * 0.12, 1.2, 0, Math.PI * 2); ctx.fill();
 
-      // Rosy cheeks
-      ctx.fillStyle = "rgba(244,114,182,0.55)";
-      ctx.beginPath(); ctx.ellipse(-r * 0.52, r * 0.14, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(r * 0.52, r * 0.14, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      // Expressive Glossy Kawaii Eyes
+      const eyeY = -r * 0.08;
+      if (def.kind === "alien") {
+        [-r * 0.38, 0, r * 0.38].forEach((ex, idx) => {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(ex, idx === 1 ? eyeY - 4 : eyeY, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(ex, idx === 1 ? eyeY - 4 : eyeY, 2.2, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        ctx.fillStyle = def.kind === "dragon" ? "#fde047" : "#18181b";
+        ctx.beginPath(); ctx.arc(-r * 0.34, eyeY, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(r * 0.34, eyeY, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(-r * 0.3, eyeY - 1.3, 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(r * 0.38, eyeY - 1.3, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Rosy Cheeks
+      ctx.fillStyle = "rgba(244,114,182,0.62)";
+      ctx.beginPath(); ctx.ellipse(-r * 0.54, r * 0.14, 4.6, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(r * 0.54, r * 0.14, 4.6, 2.8, 0, 0, Math.PI * 2); ctx.fill();
 
       // Snout / Smile
       ctx.fillStyle = def.accent;
-      ctx.beginPath(); ctx.ellipse(0, r * 0.22, r * 0.3, r * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, r * 0.22, r * 0.32, r * 0.22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = "#451a03";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(0, r * 0.2, 4, 0.2, Math.PI - 0.2); ctx.stroke();
+      ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.arc(0, r * 0.19, 4.2, 0.2, Math.PI - 0.2); ctx.stroke();
+
+      // Cute Collar Bell (Cat) or Bowtie (Bear/Bunny)
+      if (def.kind === "cat") {
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(-10, r * 0.52, 20, 4);
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(0, r * 0.62, 4, 0, Math.PI * 2); ctx.fill();
+      } else if (def.kind === "bear" || def.kind === "bunny") {
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.moveTo(-7, r * 0.54); ctx.lineTo(0, r * 0.6); ctx.lineTo(7, r * 0.54);
+        ctx.lineTo(6, r * 0.7); ctx.lineTo(0, r * 0.62); ctx.lineTo(-6, r * 0.7);
+        ctx.closePath();
+        ctx.fill();
+      }
     }
 
     ctx.restore();
@@ -571,143 +674,182 @@
     const canvas = document.getElementById("lc-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    const t = performance.now() * 0.002;
 
-    // 1. Pastel Arcade Interior Backdrop
+    // 1. Dreamy Mall Arcade Interior Backdrop
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     if (machineMode === "capsule") {
-      bg.addColorStop(0, "#1e1b4b");
-      bg.addColorStop(0.65, "#4c1d95");
-      bg.addColorStop(1, "#312e81");
+      bg.addColorStop(0, "#0f172a");
+      bg.addColorStop(0.5, "#3b0764");
+      bg.addColorStop(1, "#1e1b4b");
     } else {
-      bg.addColorStop(0, "#fdf2f8");
-      bg.addColorStop(0.55, "#ede9fe");
-      bg.addColorStop(1, "#ddd6fe");
+      bg.addColorStop(0, "#fff1f2");
+      bg.addColorStop(0.45, "#fce7f3");
+      bg.addColorStop(1, "#e0e7ff");
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle polka dots / arcade stars
-    ctx.fillStyle = machineMode === "capsule" ? "rgba(253,224,71,0.12)" : "rgba(236,72,153,0.08)";
-    for (let gx = 32; gx < W; gx += 46) {
-      for (let gy = 38; gy < H - 40; gy += 46) {
+    // Ceiling Spotlight Beams
+    const spotCol = machineMode === "capsule" ? "rgba(250, 204, 21, 0.11)" : "rgba(255, 255, 255, 0.36)";
+    [180, 390].forEach((sx) => {
+      const beam = ctx.createLinearGradient(sx, 0, sx, H * 0.85);
+      beam.addColorStop(0, spotCol);
+      beam.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(sx - 28, 0);
+      ctx.lineTo(sx + 28, 0);
+      ctx.lineTo(sx + 105, H * 0.88);
+      ctx.lineTo(sx - 105, H * 0.88);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Floating Pastel Star Pattern
+    ctx.fillStyle = machineMode === "capsule" ? "rgba(253,224,71,0.16)" : "rgba(236,72,153,0.11)";
+    for (let gx = 36; gx < W; gx += 58) {
+      for (let gy = 44; gy < H - 56; gy += 54) {
+        const pulse = 3 + Math.sin(t + gx * 0.05) * 1.1;
         ctx.beginPath();
-        ctx.arc(gx, gy, 4, 0, Math.PI * 2);
+        ctx.arc(gx, gy, pulse, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    // 2. Overhead Steel Rail
-    ctx.fillStyle = "#475569";
-    ctx.fillRect(0, 14, W, 8);
-    ctx.fillStyle = "#94a3b8";
-    ctx.fillRect(0, 15, W, 3);
+    // 2. Chrome Overhead Gantry Rail
+    const railGrad = ctx.createLinearGradient(0, 10, 0, 22);
+    railGrad.addColorStop(0, "#e2e8f0");
+    railGrad.addColorStop(0.5, "#64748b");
+    railGrad.addColorStop(1, "#334155");
+    ctx.fillStyle = railGrad;
+    ctx.fillRect(0, 12, W, 10);
 
     // 3. Laser Aim Guide (when idle)
     if (claw.state === "idle") {
       ctx.save();
       ctx.setLineDash([6, 6]);
-      ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.5)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(claw.x, claw.y + 38);
+      ctx.moveTo(claw.x, claw.y + 42);
       ctx.lineTo(claw.x, FLOOR_Y);
+      ctx.stroke();
+      // Target crosshair circle at bottom
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(claw.x, FLOOR_Y - 14, 10, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
       ctx.stroke();
       ctx.restore();
     }
 
-    // 4. Prize Chute (Left Side)
-    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    // 4. Illuminated Prize Chute (Left Side)
+    const chuteBg = ctx.createLinearGradient(0, WALL_TOP, 0, H);
+    chuteBg.addColorStop(0, "rgba(30, 27, 75, 0.72)");
+    chuteBg.addColorStop(1, "rgba(15, 23, 42, 0.94)");
+    ctx.fillStyle = chuteBg;
     ctx.fillRect(0, WALL_TOP, CHUTE_W, H - WALL_TOP);
     ctx.fillStyle = "#fde047";
     ctx.font = "bold 12px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("🎁 DROP", CHUTE_W / 2, WALL_TOP + 24);
-    ctx.fillText("CHUTE", CHUTE_W / 2, WALL_TOP + 40);
+    ctx.fillText("🎁 PRIZE", CHUTE_W / 2, WALL_TOP + 24);
+    ctx.fillStyle = `rgba(253, 224, 71, ${(0.45 + Math.sin(t * 3) * 0.45).toFixed(2)})`;
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText("⬇", CHUTE_W / 2, WALL_TOP + 46);
 
     // 5. All Plushies in the Pile
     for (const it of items) {
       if (!it.won) drawPlushie(ctx, it);
     }
 
-    // 6. Chute Glass Divider Wall
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    // 6. Acrylic Glass Divider Wall
+    const wallGrad = ctx.createLinearGradient(CHUTE_W - 4, WALL_TOP, CHUTE_W + 4, WALL_TOP);
+    wallGrad.addColorStop(0, "rgba(255,255,255,0.85)");
+    wallGrad.addColorStop(1, "rgba(236,72,153,0.45)");
+    ctx.fillStyle = wallGrad;
     ctx.fillRect(CHUTE_W - 4, WALL_TOP, 8, H - WALL_TOP);
     ctx.strokeStyle = "#ec4899";
     ctx.lineWidth = 2;
     ctx.strokeRect(CHUTE_W - 4, WALL_TOP, 8, H - WALL_TOP);
 
-    // 7. Steel Cable + Articulated Mechanical Claw
+    // 7. Braided Steel Cable + Articulated Mechanical Claw
     ctx.strokeStyle = "#334155";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.moveTo(claw.x, 22);
     ctx.lineTo(claw.x, claw.y);
     ctx.stroke();
 
     // Trolley Carriage
-    ctx.fillStyle = "#64748b";
-    ctx.fillRect(claw.x - 18, 10, 36, 15);
+    ctx.fillStyle = "#475569";
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(claw.x - 20, 8, 40, 17, 6);
+    ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = claw.state === "idle" ? "#22c55e" : "#ef4444";
     ctx.beginPath();
-    ctx.arc(claw.x, 17, 3.5, 0, Math.PI * 2);
+    ctx.arc(claw.x, 16.5, 4, 0, Math.PI * 2);
     ctx.fill();
 
-    // Articulated Prongs (with Pendulum Sway)
+    // Articulated Chrome Prongs (with Pendulum Sway)
     ctx.save();
     ctx.translate(claw.x, claw.y);
     ctx.rotate(claw.sway);
 
-    // Center motor hub
-    ctx.fillStyle = "#94a3b8";
+    const hubGrad = ctx.createLinearGradient(-14, 0, 14, 18);
+    hubGrad.addColorStop(0, "#f8fafc");
+    hubGrad.addColorStop(1, "#64748b");
+    ctx.fillStyle = hubGrad;
     ctx.strokeStyle = "#1e293b";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(-13, 0, 26, 16, 5);
+    ctx.roundRect(-14, 0, 28, 17, 6);
     ctx.fill();
     ctx.stroke();
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.arc(0, 8.5, 3.8, 0, Math.PI * 2); ctx.fill();
 
     const angle = 0.12 + claw.prongOpen * 0.56;
-    // Left steel prong
-    ctx.save();
-    ctx.translate(-9, 13);
-    ctx.rotate(angle);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(-16, 18);
-    ctx.lineTo(-6, 36);
-    ctx.lineTo(-1, 33);
-    ctx.lineTo(-9, 18);
-    ctx.lineTo(5, 3);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.translate(dir * 9, 13);
+      ctx.rotate(-dir * angle);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(dir * 16, 18);
+      ctx.lineTo(dir * 6, 37);
+      ctx.lineTo(dir * 1, 34);
+      ctx.lineTo(dir * 9, 18);
+      ctx.lineTo(-dir * 5, 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
     ctx.restore();
 
-    // Right steel prong
-    ctx.save();
-    ctx.translate(9, 13);
-    ctx.rotate(-angle);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(16, 18);
-    ctx.lineTo(6, 36);
-    ctx.lineTo(1, 33);
-    ctx.lineTo(9, 18);
-    ctx.lineTo(-5, 3);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.restore();
-
-    // 8. Floor ledge
-    ctx.fillStyle = "#ec4899";
+    // 8. Neon Floor Ledge
+    const floorGrad = ctx.createLinearGradient(CHUTE_W, FLOOR_Y, W, FLOOR_Y);
+    floorGrad.addColorStop(0, "#ec4899");
+    floorGrad.addColorStop(0.5, "#a855f7");
+    floorGrad.addColorStop(1, "#ec4899");
+    ctx.fillStyle = floorGrad;
     ctx.fillRect(CHUTE_W, FLOOR_Y, W - CHUTE_W, 12);
 
-    // 9. Confetti Particles
+    // 9. Diagonal Glass Reflection Glare
+    ctx.save();
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.beginPath();
+    ctx.moveTo(30, 0); ctx.lineTo(120, 0); ctx.lineTo(35, H); ctx.lineTo(-40, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 10. Confetti Particles
     for (const p of particles) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
@@ -785,7 +927,10 @@
           </div>
 
           <div class="lc-cabinet-frame">
-            <div class="lc-marquee">★ LUCKY CLAW MACHINE · PHYSICS ARCADE ★</div>
+            <div class="lc-marquee">
+              <div class="lc-marquee-bulbs" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<span style="animation-delay:${(i % 2) * 0.35}s;"></span>`).join("")}</div>
+              <span>★ LUCKY CLAW MACHINE · ARCADE ★</span>
+            </div>
             <canvas id="lc-canvas" width="${W}" height="${H}" class="lc-canvas"></canvas>
 
             <!-- Tactile Arcade Control Deck -->
