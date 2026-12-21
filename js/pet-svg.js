@@ -320,6 +320,115 @@
         </g>
       `;
     }
+    /* --- Franchise Special Accessories (Pokémon / Dragon Ball / One Piece / Naruto) --- */
+    if (accId === "poke_cap") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M62 50 Q100 18 138 50 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.4" />
+          <path d="M74 48 Q100 32 126 48 Z" fill="#ffffff" />
+          <path d="M90 42 Q100 36 110 42" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+          <rect x="56" y="46" width="88" height="7" rx="3.5" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
+        </g>
+      `;
+    }
+    if (accId === "poke_ball") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="154" cy="54" r="13" fill="#ffffff" stroke="#18181b" stroke-width="2.4" />
+          <path d="M141 54 A13 13 0 0 1 167 54 Z" fill="#ef4444" stroke="#18181b" stroke-width="2" />
+          <line x1="141" y1="54" x2="167" y2="54" stroke="#18181b" stroke-width="3" />
+          <circle cx="154" cy="54" r="4.2" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+        </g>
+      `;
+    }
+    if (accId === "poke_thunder") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <polygon points="34,42 46,42 38,56 48,56 32,76 38,60 28,60" fill="#fde047" stroke="#ca8a04" stroke-width="1.8" />
+          <polygon points="166,42 154,42 162,56 152,56 168,76 162,60 172,60" fill="#fde047" stroke="#ca8a04" stroke-width="1.8" />
+        </g>
+      `;
+    }
+    if (accId === "db_4star") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="156" cy="52" r="14" fill="#f97316" stroke="#c2410c" stroke-width="2.2" />
+          <circle cx="151" cy="46" r="4" fill="#fef08a" opacity="0.65" />
+          <text x="148" y="54" font-size="7" fill="#dc2626">★★</text>
+          <text x="148" y="61" font-size="7" fill="#dc2626">★★</text>
+        </g>
+      `;
+    }
+    if (accId === "db_nimbus") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M36 164 Q44 148 64 152 Q84 140 104 150 Q126 140 144 152 Q164 150 164 166 Q100 178 36 164 Z" fill="#fde047" stroke="#d97706" stroke-width="2.2" opacity="0.92" />
+        </g>
+      `;
+    }
+    if (accId === "db_scouter") {
+      return `
+        <g class="pet-part-shades" transform="translate(0, ${yOffset})">
+          <rect x="106" y="72" width="32" height="18" rx="5" fill="rgba(34,197,94,0.45)" stroke="#16a34a" stroke-width="2.4" />
+          <rect x="136" y="75" width="9" height="14" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+          <circle cx="122" cy="81" r="4" fill="none" stroke="#86efac" stroke-width="1.4" />
+        </g>
+      `;
+    }
+    if (accId === "op_strawhat") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <ellipse cx="100" cy="48" rx="48" ry="11" fill="#facc15" stroke="#a16207" stroke-width="2.4" />
+          <path d="M70 48 C70 22, 130 22, 130 48 Z" fill="#facc15" stroke="#a16207" stroke-width="2.4" />
+          <path d="M72 44 Q100 52 128 44 L130 48 Q100 56 70 48 Z" fill="#dc2626" />
+        </g>
+      `;
+    }
+    if (accId === "op_gumfruit") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="44" cy="54" r="13" fill="#9333ea" stroke="#581c87" stroke-width="2.2" />
+          <path d="M44 41 Q48 33 54 35" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" />
+          <text x="37" y="59" font-size="11" fill="#e9d5ff">🌀</text>
+        </g>
+      `;
+    }
+    if (accId === "op_jolly") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <rect x="142" y="26" width="34" height="24" rx="4" fill="#18181b" stroke="#facc15" stroke-width="1.8" />
+          <line x1="142" y1="24" x2="142" y2="72" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+          <text x="150" y="43" font-size="13">☠️</text>
+        </g>
+      `;
+    }
+    if (accId === "nr_headband") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <rect x="62" y="46" width="76" height="12" rx="5" fill="#1e293b" />
+          <rect x="80" y="47" width="40" height="10" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+          <text x="95" y="55" font-size="8.5" fill="#1e293b">🌀</text>
+        </g>
+      `;
+    }
+    if (accId === "nr_kunai") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <path d="M156 26 L166 44 L156 54 L146 44 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+          <rect x="154" y="54" width="4" height="14" fill="#fde047" />
+          <circle cx="156" cy="71" r="4" fill="none" stroke="#334155" stroke-width="2" />
+        </g>
+      `;
+    }
+    if (accId === "nr_rasengan") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="42" cy="56" r="14" fill="#38bdf8" opacity="0.88" />
+          <circle cx="42" cy="56" r="9" fill="#bae6fd" />
+          <circle cx="42" cy="56" r="4.5" fill="#ffffff" />
+        </g>
+      `;
+    }
     return "";
   }
 

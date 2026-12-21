@@ -1273,33 +1273,6 @@
         </div>
       </div>
       ${panelHtml}
-      ${
-        activeAdminSubtab === "overview" || activeAdminSubtab === "users" || activeAdminSubtab === "conjure"
-          ? `<article class="bento-card" style="margin-top:16px;border:1.5px solid #facc15;background:linear-gradient(135deg, rgba(254,240,138,0.16), rgba(245,158,11,0.1));">
-              <div class="card-header" style="margin-bottom:8px;">
-                <div class="card-title-group">
-                  <span class="card-badge badge-amber">ADMIN EXCLUSIVE LEGENDS</span>
-                  <h2 class="card-title">⚡ แจกตัวพิเศษ Exclusive (พิคาชู · โกคู · ลูฟี่ · นารูโตะ)</h2>
-                </div>
-              </div>
-              <p class="view-subtitle" style="margin:0 0 12px;">
-                ตัวละคร Exclusive ทั้ง 4 ตัวไม่สามารถซื้อหรือสุ่มได้ — กดเสกให้ตัวเอง (ร่างสูงสุด Stage 5) หรือส่งเข้า Mailbox แจกผู้เล่นทุกคนได้ทันที!
-              </p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-admin-grant-excl="pikachu">⚡ เสกพิคาชู (Stage 5)</button>
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-admin-grant-excl="goku">🥋 เสกโกคู (Ultra Instinct)</button>
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-admin-grant-excl="luffy">👒 เสกลูฟี่ (Gear 5 นิกะ)</button>
-                <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-admin-grant-excl="naruto">🍥 เสกนารูโตะ (Baryon Mode)</button>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn-pill btn-lime btn-sm" data-admin-mail-excl="pikachu">🎁 แจกพิคาชูทั้งห้อง</button>
-                <button type="button" class="btn-pill btn-lime btn-sm" data-admin-mail-excl="goku">🎁 แจกโกคูทั้งห้อง</button>
-                <button type="button" class="btn-pill btn-lime btn-sm" data-admin-mail-excl="luffy">🎁 แจกลูฟี่ทั้งห้อง</button>
-                <button type="button" class="btn-pill btn-lime btn-sm" data-admin-mail-excl="naruto">🎁 แจกนารูโตะทั้งห้อง</button>
-              </div>
-            </article>`
-          : ""
-      }
     `;
 
     bindAdminEvents(root);
@@ -1490,53 +1463,6 @@
       }
 
       dispatchConjure(payload, title, message);
-    });
-
-    // Admin Exclusive Legends (Pikachu, Goku, Luffy, Naruto) Quick Grant & Broadcast
-    const EXCL_LABELS = {
-      pikachu: { icon: "⚡", name: "พิคาชู (Pikachu)" },
-      goku: { icon: "🥋", name: "โกคู (Goku)" },
-      luffy: { icon: "👒", name: "ลูฟี่ (Luffy)" },
-      naruto: { icon: "🍥", name: "นารูโตะ (Naruto)" }
-    };
-    root.querySelectorAll("[data-admin-grant-excl]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pid = btn.dataset.adminGrantExcl;
-        const meta = EXCL_LABELS[pid] || { icon: "⭐", name: pid };
-        if (window.MyHavenPetRoom?.grantAdminPet?.(pid, 5, false)) {
-          toast(`${meta.icon} เสก ${meta.name} ร่างสูงสุด Stage 5 เข้า Pet Room เรียบร้อย!`, "success");
-        }
-      });
-    });
-    root.querySelectorAll("[data-admin-mail-excl]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const pid = btn.dataset.adminMailExcl;
-        const meta = EXCL_LABELS[pid] || { icon: "⭐", name: pid };
-        if (!FB || !FB.db) {
-          toast("ต้องเชื่อมต่อ Firebase เพื่อส่งของขวัญเข้า Mailbox", "warn");
-          return;
-        }
-        try {
-          const id = `excl_${pid}_${Date.now()}`;
-          await FB.getGlobalGiftsRef(id).set({
-            id,
-            title: `${meta.icon} ของขวัญพิเศษจากแอดมิน: ${meta.name}!`,
-            message: `ยินดีด้วย! แอดมินแจกตัวละคร Exclusive "${meta.name}" มาให้คุณแล้ว กดรับเพื่อพาเข้า Pet Room ได้เลย!`,
-            tokens: 0,
-            stardust: 50,
-            petId: pid,
-            petName: meta.name,
-            petStage: 1,
-            petShiny: false,
-            fromName: currentUser?.displayName || currentUser?.email || "Admin",
-            createdAt: Date.now(),
-            createdBy: currentUser?.uid || "admin"
-          });
-          toast(`🎁 ส่ง ${meta.icon} ${meta.name} เข้า Mailbox ให้ทุกคนเรียบร้อย!`, "success");
-        } catch (err) {
-          toast(`ส่งไม่สำเร็จ: ${err?.message || err}`, "warn");
-        }
-      });
     });
 
     // Overview: jump to Gacha Manage

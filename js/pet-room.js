@@ -241,14 +241,14 @@
       image: "assets/pets/boba-shiba.jpg",
       unlockCost: 0,
       gachaOnly: true,
-      adminOnly: true,
+      animeBanner: "pokemon",
       isDeity: true,
-      passive: "🛡️ Admin Exclusive: สเตตัส +25% & สายฟ้าสิบล้านโวลต์!",
+      passive: "⚡ Pokémon Special: สเตตัส +25% & สายฟ้าสิบล้านโวลต์!",
       lines: [
         "ปิก้า~ ปิก้าจู!! ⚡💛",
         "ปิก้า ปิก้า! พร้อมปล่อยแสนโวลต์ใส่ศัตรูแล้ว! ⚡",
         "ปิก้า~ ลูบแก้มแดงๆ เบาๆ นะ เดี๋ยวไฟช็อต! ✨",
-        "ปิก้าจู! ขอบคุณแอดมินที่พามาอยู่ด้วยนะ!"
+        "ปิก้าจู! ไปเป็นโปเกมอนมาสเตอร์ด้วยกันนะ!"
       ]
     },
     {
@@ -258,9 +258,9 @@
       image: "assets/pets/boba-shiba.jpg",
       unlockCost: 0,
       gachaOnly: true,
-      adminOnly: true,
+      animeBanner: "dragonball",
       isDeity: true,
-      passive: "🛡️ Anime Exclusive: สเตตัส +25% & พลังคลื่นเต่า + บอลเก็งกิ!",
+      passive: "🐉 Dragon Ball Special: สเตตัส +25% & พลังคลื่นเต่า + บอลเก็งกิ!",
       lines: [
         "หวัดดี! ฉันชื่อโกคู! มาฝึกวิชาด้วยกันเถอะ! 🥋🔥",
         "พลังคลื่นเต่าาาาา!! ฮ่าาาา!! ⚡",
@@ -275,9 +275,9 @@
       image: "assets/pets/boba-shiba.jpg",
       unlockCost: 0,
       gachaOnly: true,
-      adminOnly: true,
+      animeBanner: "onepiece",
       isDeity: true,
-      passive: "🛡️ Anime Exclusive: สเตตัส +25% & หมัดยางยืดเกียร์ 5 นิกะ!",
+      passive: "👒 One Piece Special: สเตตัส +25% & หมัดยางยืดเกียร์ 5 นิกะ!",
       lines: [
         "ฉันจะเป็นราชาโจรสลัดให้ได้เลย!! 👒🏴‍☠️",
         "ชิชิชิ! เนื้ออยู่ไหนน้าาา~ 🍖",
@@ -292,9 +292,9 @@
       image: "assets/pets/star-fox.jpg",
       unlockCost: 0,
       gachaOnly: true,
-      adminOnly: true,
+      animeBanner: "naruto",
       isDeity: true,
-      passive: "🛡️ Anime Exclusive: สเตตัส +25% & กระสุนวงจักร + โหมดแบริออน!",
+      passive: "🍥 Naruto Special: สเตตัส +25% & กระสุนวงจักร + โหมดแบริออน!",
       lines: [
         "ฉันจะต้องเป็นโฮคาเงะให้ได้เลย ดัตเตะบาโย! 🍥🦊",
         "คาถาแยกเงาพันร่าง!! กระสุนวงจักร!! 💙",
@@ -385,7 +385,70 @@
     { id: "charizard_flames", label: "มงกุฎเพลิงลิซาร์ดอน", icon: "🔥", cost: 0, bossOnly: true, bossName: "Charizard" },
     { id: "gengar_aura", label: "วิญญาณเงาเก็งการ์", icon: "👻", cost: 0, bossOnly: true, bossName: "Gengar" },
     { id: "mewtwo_psychic", label: "วงแหวนพลังจิตมิวทู", icon: "🔮", cost: 0, bossOnly: true, bossName: "Mewtwo" },
-    { id: "rayquaza_delta", label: "ตราเดลต้าเร็คควอซา", icon: "🐉", cost: 0, bossOnly: true, bossName: "Rayquaza" }
+    { id: "rayquaza_delta", label: "ตราเดลต้าเร็คควอซา", icon: "🐉", cost: 0, bossOnly: true, bossName: "Rayquaza" },
+    { id: "poke_cap", label: "หมวกเทรนเนอร์ซาโตชิ", icon: "🧢", cost: 0, animeBanner: "pokemon", rarity: "SR" },
+    { id: "poke_ball", label: "มอนสเตอร์บอลลอยข้างตัว", icon: "🔴", cost: 0, animeBanner: "pokemon", rarity: "SR" },
+    { id: "poke_thunder", label: "ออร่าสายฟ้าพิคาชู", icon: "⚡", cost: 0, animeBanner: "pokemon", rarity: "SSR" },
+    { id: "db_4star", label: "ดราก้อนบอล 4 ดาว", icon: "🔮", cost: 0, animeBanner: "dragonball", rarity: "SSR" },
+    { id: "db_nimbus", label: "เมฆสีทอง (Nimbus)", icon: "☁️", cost: 0, animeBanner: "dragonball", rarity: "SR" },
+    { id: "db_scouter", label: "สเกาเตอร์วัดพลัง", icon: "📟", cost: 0, animeBanner: "dragonball", rarity: "SR" },
+    { id: "op_strawhat", label: "หมวกฟางในตำนาน", icon: "👒", cost: 0, animeBanner: "onepiece", rarity: "SSR" },
+    { id: "op_gumfruit", label: "ผลโกมุ โกมุ (ปีศาจ)", icon: "🍈", cost: 0, animeBanner: "onepiece", rarity: "SR" },
+    { id: "op_jolly", label: "ธงโจรสลัดหมวกฟาง", icon: "🏴‍☠️", cost: 0, animeBanner: "onepiece", rarity: "SR" },
+    { id: "nr_headband", label: "ผ้าคาดหน้าผากโคโนฮะ", icon: "🌀", cost: 0, animeBanner: "naruto", rarity: "SR" },
+    { id: "nr_kunai", label: "คุไนเทพอัสนี", icon: "🗡️", cost: 0, animeBanner: "naruto", rarity: "SR" },
+    { id: "nr_rasengan", label: "ลูกแก้วกระสุนวงจักร", icon: "🔵", cost: 0, animeBanner: "naruto", rarity: "SSR" }
+  ];
+
+  const ANIME_BANNERS = [
+    {
+      id: "pokemon",
+      badge: "⚡ POKÉMON COLLAB BANNER",
+      title: "ตู้พิเศษ Pokémon — พิคาชู (Pikachu)",
+      petId: "pikachu",
+      desc: "สุ่มลุ้น พิคาชู (Pikachu) 10% พร้อมของแต่งจากเรื่อง: หมวกเทรนเนอร์, มอนสเตอร์บอล, ออร่าสายฟ้า!",
+      cost1: 80,
+      cost5: 360,
+      pityMax: 12,
+      accent: "linear-gradient(135deg, rgba(250,204,21,0.18), rgba(239,68,68,0.12))",
+      border: "#facc15"
+    },
+    {
+      id: "dragonball",
+      badge: "🐉 DRAGON BALL COLLAB BANNER",
+      title: "ตู้พิเศษ Dragon Ball — โกคู (Goku)",
+      petId: "goku",
+      desc: "สุ่มลุ้น โกคู (Goku · ร่าง Ultra Instinct!) 10% พร้อมของแต่ง: ดราก้อนบอล 4 ดาว, เมฆสีทอง, สเกาเตอร์!",
+      cost1: 80,
+      cost5: 360,
+      pityMax: 12,
+      accent: "linear-gradient(135deg, rgba(249,115,22,0.18), rgba(56,189,248,0.14))",
+      border: "#f97316"
+    },
+    {
+      id: "onepiece",
+      badge: "👒 ONE PIECE COLLAB BANNER",
+      title: "ตู้พิเศษ One Piece — ลูฟี่ (Luffy)",
+      petId: "luffy",
+      desc: "สุ่มลุ้น ลูฟี่ (Luffy · เกียร์ 5 นิกะ!) 10% พร้อมของแต่ง: หมวกฟางในตำนาน, ผลโกมุ โกมุ, ธงโจรสลัด!",
+      cost1: 80,
+      cost5: 360,
+      pityMax: 12,
+      accent: "linear-gradient(135deg, rgba(220,38,38,0.16), rgba(250,204,21,0.14))",
+      border: "#ef4444"
+    },
+    {
+      id: "naruto",
+      badge: "🍥 NARUTO COLLAB BANNER",
+      title: "ตู้พิเศษ Naruto — นารูโตะ (Naruto)",
+      petId: "naruto",
+      desc: "สุ่มลุ้น นารูโตะ (Naruto · โหมดแบริออน!) 10% พร้อมของแต่ง: ผ้าคาดหน้าผากโคโนฮะ, คุไนเทพอัสนี, กระสุนวงจักร!",
+      cost1: 80,
+      cost5: 360,
+      pityMax: 12,
+      accent: "linear-gradient(135deg, rgba(245,158,11,0.18), rgba(59,130,246,0.14))",
+      border: "#f59e0b"
+    }
   ];
 
   const BOSS_ACCESSORY_MAP = {
@@ -1555,7 +1618,7 @@
     const cost = count === 5 ? 270 : 60;
     if (!spendDust(cost, `🏛️ สุ่มกาชาสัตว์เทพ ×${count}`)) return;
 
-    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly);
+    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly && !p.animeBanner);
     const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
     const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
     const results = [];
@@ -1641,6 +1704,115 @@
     });
   }
 
+  function rollAnimeBannerGacha(bannerId, count = 1) {
+    const banner = ANIME_BANNERS.find((b) => b.id === bannerId);
+    if (!banner) return;
+    const cost = count === 5 ? banner.cost5 : banner.cost1;
+    if (!spendDust(cost, `${banner.title} ×${count}`)) return;
+
+    if (!state.animePity || typeof state.animePity !== "object") state.animePity = {};
+    const bannerAccs = ACCESSORIES.filter((a) => a.animeBanner === bannerId);
+    const petDef = CHIBI_PETS.find((p) => p.id === banner.petId);
+    const line = window.MyHavenPetSvg?.getEvoLine?.(banner.petId) || [];
+    const results = [];
+
+    for (let i = 0; i < count; i++) {
+      state.animePity[bannerId] = (state.animePity[bannerId] || 0) + 1;
+      const hitChar = state.animePity[bannerId] >= banner.pityMax || Math.random() < 0.1;
+
+      if (hitChar) {
+        state.animePity[bannerId] = 0;
+        if (!state.unlockedPets.includes(banner.petId)) {
+          state.unlockedPets.push(banner.petId);
+          state.petEvoStages[banner.petId] = 1;
+          state.petSelectedForm[banner.petId] = 1;
+          state.mode = "pet";
+          state.activePetId = banner.petId;
+          results.push({
+            rarity: "SUPREME",
+            icon: petDef?.icon || "⭐",
+            label: `${petDef?.name || banner.petId}`,
+            sub: "ตัวพิเศษประจำตู้! (NEW!)",
+            petId: banner.petId,
+            stage: 1,
+            shiny: false,
+            isNew: true
+          });
+        } else if (getPetEvoStage(banner.petId) < (line.length || 5)) {
+          const nextS = getPetEvoStage(banner.petId) + 1;
+          state.petEvoStages[banner.petId] = nextS;
+          state.petSelectedForm[banner.petId] = nextS;
+          const nextForm = line[nextS - 1] || { name: petDef?.name };
+          results.push({
+            rarity: "SUPREME",
+            icon: "🧬",
+            label: `${nextForm.name}`,
+            sub: `อัปเกรดร่าง Stage ${nextS} อัตโนมัติ!`,
+            petId: banner.petId,
+            stage: nextS,
+            shiny: false,
+            isNew: true
+          });
+        } else if (!state.shinyUnlocked[banner.petId]) {
+          state.shinyUnlocked[banner.petId] = true;
+          state.shinyActive[banner.petId] = true;
+          results.push({
+            rarity: "SUPREME",
+            icon: "✨",
+            label: `✨ SHINY ${petDef?.name}!`,
+            sub: "ปลดล็อกร่างสีพิเศษ!",
+            petId: banner.petId,
+            stage: 5,
+            shiny: true,
+            isNew: true
+          });
+        } else {
+          gainExp(220);
+          addDust(80, "", false);
+          results.push({
+            rarity: "SUPREME",
+            icon: petDef?.icon || "⭐",
+            label: `${petDef?.name}`,
+            sub: "ซ้ำเต็มแล้ว → +220 EXP · +80 ✧",
+            petId: banner.petId,
+            stage: 5,
+            shiny: isPetShiny(banner.petId)
+          });
+        }
+        continue;
+      }
+
+      const roll = Math.random();
+      if (roll < 0.55 && bannerAccs.length > 0) {
+        const missing = bannerAccs.filter((a) => !state.ownedAccessories.includes(a.id));
+        const acc = missing.length > 0
+          ? missing[Math.floor(Math.random() * missing.length)]
+          : bannerAccs[Math.floor(Math.random() * bannerAccs.length)];
+        if (!state.ownedAccessories.includes(acc.id)) {
+          state.ownedAccessories.push(acc.id);
+          state.activeAccessory = acc.id;
+          results.push({ rarity: acc.rarity || "SR", icon: acc.icon, label: `ของพิเศษ: ${acc.label}`, sub: "สวมใส่ได้ทุกตัว!", isNew: true });
+        } else {
+          addDust(35, "", false);
+          gainExp(35);
+          results.push({ rarity: acc.rarity || "SR", icon: acc.icon, label: `${acc.label}`, sub: "ซ้ำ → +35 ✧ · +35 EXP" });
+        }
+      } else {
+        gainExp(70);
+        addDust(35, "", false);
+        results.push({ rarity: "R", icon: "🍬", label: "Anime Training Candy", sub: "+70 Pet EXP · +35 ✧" });
+      }
+    }
+
+    saveState();
+    syncScreenBuddyDom();
+    renderPetRoom();
+    triggerPetSummonCinema({
+      bannerTitle: `${banner.title} ×${count}`,
+      results
+    });
+  }
+
   function grantAdminPet(petId = "pikachu", evoStage = 1, makeShiny = false) {
     const def = CHIBI_PETS.find((p) => p.id === petId);
     if (!def) return false;
@@ -1714,6 +1886,11 @@
     if (!state.unlockedPets.includes(petId)) {
       if (def.bossOnly) {
         toast(`👹 ${def.name} เป็นบอสโปเกมอน! ต้องไปตีชนะใน "⚔️ Pet Battle → 👹 Boss Raid" เพื่อจับมาเล่น`, "warn");
+        return;
+      }
+      if (def.animeBanner) {
+        const bn = ANIME_BANNERS.find((b) => b.id === def.animeBanner);
+        toast(`🎰 ${def.name} ต้องสุ่มจาก "${bn?.title || "ตู้พิเศษ"}" ในหน้า กาชาสัตว์ & ร่างพิเศษ!`, "warn");
         return;
       }
       if (def.adminOnly) {
@@ -1790,6 +1967,11 @@
         toast(`👹 "${acc.label}" เป็นของแต่งประจำตัวบอส ${acc.bossName}! ต้องตีชนะใน Boss Raid ก่อน`, "warn");
         return;
       }
+      if (acc.animeBanner) {
+        const bn = ANIME_BANNERS.find((b) => b.id === acc.animeBanner);
+        toast(`🎰 "${acc.label}" เป็นของพิเศษจาก "${bn?.title || "ตู้พิเศษ"}"! ไปสุ่มในหน้ากาชาสัตว์ได้เลย`, "warn");
+        return;
+      }
       if (acc.gachaOnly) {
         toast(`✨ "${acc.label}" เป็นของแต่งเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
         return;
@@ -1841,15 +2023,66 @@
 
     const gachaAccs = ACCESSORIES.filter((a) => a.gachaOnly);
     const gachaRooms = ROOM_THEMES.filter((r) => r.gachaOnly);
-    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly);
-    const normalEggPets = CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly);
+    const deities = CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly && !p.animeBanner);
+    const normalEggPets = CHIBI_PETS.filter((p) => !p.gachaOnly && !p.adminOnly && !p.bossOnly && !p.animeBanner);
 
     let title = "";
     let badge = "";
     let desc = "";
     let tiers = [];
 
-    if (bannerKey === "supreme") {
+    const animeBn = ANIME_BANNERS.find((b) => b.id === bannerKey);
+    if (animeBn) {
+      const petDef = CHIBI_PETS.find((p) => p.id === animeBn.petId);
+      const line = window.MyHavenPetSvg?.getEvoLine?.(animeBn.petId) || [];
+      const f5 = line[4] || { name: petDef?.name, title: "ร่างสูงสุด" };
+      const bnAccs = ACCESSORIES.filter((a) => a.animeBanner === animeBn.id);
+      const curPity = (state.animePity && state.animePity[animeBn.id]) || 0;
+      badge = animeBn.badge;
+      title = animeBn.title;
+      desc = `ค่าสุ่ม ${animeBn.cost1} ✧ / ครั้ง (5× = ${animeBn.cost5} ✧) · การันตีตัวละครประจำตู้ทุก ${animeBn.pityMax} ครั้ง (Pity ปัจจุบัน ${curPity}/${animeBn.pityMax}) · ถ้าสุ่มซ้ำจะอัปร่างวิวัฒนาการให้อัตโนมัติ!`;
+      tiers = [
+        {
+          name: `👑 ตัวละครพิเศษประจำตู้ (${petDef?.name || animeBn.petId})`,
+          rate: `10.0% (การันตีที่โรล ${animeBn.pityMax})`,
+          cls: "is-supreme",
+          items: [
+            {
+              svg: window.MyHavenPetSvg?.renderPetSvg(animeBn.petId, "none", 1, false) || "",
+              name: `${petDef?.icon || "⭐"} ${petDef?.name} (ร่างต้น)`,
+              sub: "ปลดล็อกตัวละคร + ซ้ำอัป Stage!",
+              rate: "10.0%",
+              owned: state.unlockedPets.includes(animeBn.petId)
+            },
+            {
+              svg: window.MyHavenPetSvg?.renderPetSvg(animeBn.petId, "none", 5, false) || "",
+              name: `👑 ${f5.name} (Stage 5)`,
+              sub: f5.title,
+              rate: "วิวัฒนาการได้!",
+              owned: getPetEvoStage(animeBn.petId) >= 5
+            }
+          ]
+        },
+        {
+          name: "🎀 ของแต่งพิเศษจากในเรื่อง (สวมใส่ได้ทุกตัว!)",
+          rate: "49.50%",
+          cls: "is-sr",
+          items: bnAccs.map((a) => ({
+            icon: a.icon,
+            name: a.label,
+            sub: `ระดับ ${a.rarity || "SR"}`,
+            rate: `${(49.5 / Math.max(1, bnAccs.length)).toFixed(2)}%`,
+            owned: state.ownedAccessories.includes(a.id)
+          }))
+        },
+        {
+          name: "🍬 Anime Training Candy",
+          rate: "40.50%",
+          cls: "is-r",
+          items: [{ icon: "🍬", name: "Anime Training Candy", sub: "+70 Pet EXP · +35 ✧ คืนทุน", rate: "40.50%", hideOwned: true }]
+        }
+      ];
+    } else if (bannerKey === "supreme") {
       badge = "👑 ULTRA RARE 2.5%";
       title = "ตู้กาชาร่างเทพสูงสุด (Supreme Deity Ascension)";
       desc = "ค่าสุ่ม 150 ✧ / ครั้ง (5× = 680 ✧) · การันตีร่างเทพสูงสุด (Stage 5) ทุก 25 ครั้ง (Pity ปัจจุบัน " + (state.supremePity || 0) + "/25)";
@@ -2154,6 +2387,63 @@
           ? `<div id="pet-battle-root"></div>`
           : activePetSubtab === "gacha"
           ? `<div class="pet-gacha-hub-grid">
+              <!-- 4 SPECIAL ANIME / FRANCHISE COLLAB BANNERS -->
+              ${ANIME_BANNERS.map((bn) => {
+                const petDef = CHIBI_PETS.find((p) => p.id === bn.petId);
+                const line = window.MyHavenPetSvg?.getEvoLine?.(bn.petId) || [];
+                const f5 = line[4] || { name: petDef?.name || bn.petId };
+                const owned = state.unlockedPets.includes(bn.petId);
+                const curStage = getPetEvoStage(bn.petId);
+                const bnAccs = ACCESSORIES.filter((a) => a.animeBanner === bn.id);
+                const curPity = (state.animePity && state.animePity[bn.id]) || 0;
+                return `
+                  <article class="bento-card" style="border:1.5px solid ${bn.border};background:${bn.accent};">
+                    <div class="pet-secret-banner-head">
+                      <div>
+                        <span class="pet-supreme-pill">${escapeHtml(bn.badge)}</span>
+                        <h3 class="pet-supreme-title" style="font-size:1.05rem;">${escapeHtml(bn.title)}</h3>
+                        <p class="pet-secret-sub">${escapeHtml(bn.desc)}</p>
+                      </div>
+                      <span class="count-pill">Pity ${curPity}/${bn.pityMax}</span>
+                    </div>
+
+                    <div class="pet-secret-showcase-grid" style="margin-bottom:10px;">
+                      <div class="pet-secret-show-card is-supreme-card ${owned ? "is-owned" : ""}">
+                        <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                        <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 1, false) || ""}</div>
+                        <strong>${petDef?.icon || "⭐"} ${escapeHtml(petDef?.name || bn.petId)}</strong>
+                        <small>${owned ? `✅ มีแล้ว (St.${curStage})` : "🔒 10% หน้าตู้"}</small>
+                      </div>
+                      <div class="pet-secret-show-card is-supreme-card ${curStage >= 5 ? "is-owned" : ""}">
+                        <div class="pet-secret-show-rays is-gold-rays" aria-hidden="true"></div>
+                        <div class="pet-secret-show-svg">${window.MyHavenPetSvg?.renderPetSvg(bn.petId, "none", 5, false) || ""}</div>
+                        <strong>👑 ${escapeHtml(f5.name)}</strong>
+                        <small>ร่างสูงสุด Stage 5</small>
+                      </div>
+                      ${bnAccs
+                        .slice(0, 2)
+                        .map((a) => {
+                          const hasA = state.ownedAccessories.includes(a.id);
+                          return `
+                            <div class="pet-secret-show-card ${hasA ? "is-owned" : ""}">
+                              <div class="pet-secret-show-svg" style="font-size:2.4rem;display:flex;align-items:center;justify-content:center;">${a.icon}</div>
+                              <strong>${escapeHtml(a.label)}</strong>
+                              <small>${hasA ? "✅ มีแล้ว" : `🎀 ของพิเศษ (${a.rarity})`}</small>
+                            </div>
+                          `;
+                        })
+                        .join("")}
+                    </div>
+
+                    <div class="pet-secret-cta-row">
+                      <button type="button" class="btn-pill btn-gacha-violet btn-sm" data-anime-roll1="${bn.id}" ${bal < bn.cost1 ? "disabled" : ""}>✨ สุ่ม 1× (-${bn.cost1} ✧)</button>
+                      <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-anime-roll5="${bn.id}" ${bal < bn.cost5 ? "disabled" : ""}>🔥 สุ่ม 5× (-${bn.cost5} ✧)</button>
+                      <button type="button" class="btn-pill btn-outline btn-sm" data-pet-banner-details="${bn.id}">📋 ดูรายการ &amp; เรท</button>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+
               <!-- ULTRA-RARE SUPREME DEITY ASCENSION GACHA BANNER -->
               <article class="bento-card pet-supreme-banner-card">
                 <div class="pet-secret-banner-head">
@@ -2263,7 +2553,7 @@
                   สุ่มลุ้น <strong>4 สัตว์เทพ (ฟีนิกซ์ · กิเลน · เฟนรีร์ · วาฬเทพ)</strong> 10% · ของแต่งสวมตัวสุดแรร์ &amp; ธีมวิหารเทพ 72%!
                 </p>
                 <div class="pet-secret-showcase-grid" style="margin-bottom:12px;">
-                  ${CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly)
+                  ${CHIBI_PETS.filter((p) => p.isDeity && !p.adminOnly && !p.bossOnly && !p.animeBanner)
                     .map((p) => {
                       const owned = state.unlockedPets.includes(p.id);
                       return `
@@ -2504,7 +2794,7 @@
                       ${window.MyHavenPetSvg ? window.MyHavenPetSvg.renderPetSvg(p.id, "none", pStage, pShiny) : `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`}
                     </div>
                     <strong>${p.icon} ${escapeHtml(p.name)}${state.shinyUnlocked?.[p.id] ? " ✨" : ""}</strong>
-                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.bossOnly ? "👹 ตีบอสจับมาเล่น" : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
+                    <small>${active ? "กำลังเลี้ยง" : unlocked ? `Stage ${pStage}` : p.bossOnly ? "👹 ตีบอสจับมาเล่น" : p.animeBanner ? "🎰 ตู้พิเศษอนิเมะ" : p.adminOnly ? "🛡️ แอดมินแจกเท่านั้น" : p.gachaOnly ? "🏛️ กาชาสัตว์เทพ" : `ปลด ${p.unlockCost} ✧`}</small>
                   </button>
                 `;
               }).join("")}
@@ -2547,7 +2837,7 @@
                 const active = state.activeAccessory === a.id;
                 return `
                   <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pet-acc="${a.id}">
-                    ${a.icon} ${a.label}${owned ? "" : a.bossOnly ? ` (👹 ${a.bossName})` : a.gachaOnly ? " (🏛️ กาชา)" : ` (${a.cost} ✧)`}
+                    ${a.icon} ${a.label}${owned ? "" : a.bossOnly ? ` (👹 ${a.bossName})` : a.animeBanner ? " (🎰 ตู้พิเศษ)" : a.gachaOnly ? " (🏛️ กาชา)" : ` (${a.cost} ✧)`}
                   </button>
                 `;
               }).join("")}
@@ -2608,6 +2898,12 @@
       host.querySelector("#pet-divine-roll1")?.addEventListener("click", () => rollDivinePetGacha(1));
       host.querySelector("#pet-divine-roll5")?.addEventListener("click", () => rollDivinePetGacha(5));
       host.querySelector("#pet-hatch-egg-btn")?.addEventListener("click", hatchPetEgg);
+      host.querySelectorAll("[data-anime-roll1]").forEach((b) =>
+        b.addEventListener("click", () => rollAnimeBannerGacha(b.dataset.animeRoll1, 1))
+      );
+      host.querySelectorAll("[data-anime-roll5]").forEach((b) =>
+        b.addEventListener("click", () => rollAnimeBannerGacha(b.dataset.animeRoll5, 5))
+      );
       host.querySelectorAll("[data-pet-banner-details]").forEach((b) =>
         b.addEventListener("click", () => openPetBannerDetailsModal(b.dataset.petBannerDetails))
       );
