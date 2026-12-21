@@ -1,8 +1,10 @@
 /**
- * MyHaven — Pet & Idol Buddy Room
- * Combines 4 kawaii Chibi Pets (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime)
- * with Idol Card / Custom Photo Buddy support, Evolution Aura, Care Stats,
- * Treasure Hunt (Idle Stardust & Gacha Token Rewards), and Room Decor Shop.
+ * MyHaven — Pet & Idol Buddy Room (v2: Live Roaming + Interactive Floor + Screen Companion)
+ * Features:
+ * - 4 kawaii Chibi Pets (Mochi Cat, Boba Shiba, Star Fox, Cosmic Slime) + Idol Card / Custom Photo Buddy
+ * - Live State Machine: idle, walk (waddle + flip), jump/happy, eat (runs to dropped treat!), sleep (floating Zzz)
+ * - Click/Tap anywhere on the room floor and your pet runs over to follow you!
+ * - Optional Floating Screen Companion ("🐾 พาน้องเที่ยวทุกหน้า") that roams the bottom edge across all tabs!
  */
 (function () {
   const { storage, escapeHtml, toast } = window.MyHaven;
@@ -112,15 +114,39 @@
       ownedAccessories: ["none"],
       activeRoom: "cozy",
       ownedRooms: ["cozy"],
-      hunt: null // { tierId, startedAt, endsAt }
+      screenBuddyEnabled: false,
+      hunt: null
     };
   }
 
   let state = { ...createDefaultState(), ...(storage.get(PET_STATE_KEY, {}) || {}) };
-  let speechText = "แตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
+  let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
   let huntTicker = null;
+
+  /* ==================== LIVE ROAMING MOTION ENGINE ==================== */
+  const motion = {
+    x: 50, // percentage 14..86
+    targetX: 50,
+    facing: 1, // 1 right, -1 left
+    action: "idle", // idle | walk | happy | eat | sleep
+    actionUntil: 0,
+    nextWanderAt: Date.now() + 2600,
+    treat: null, // { x, icon }
+    rafId: null,
+    lastFrame: performance.now()
+  };
+
+  /* ==================== SCREEN COMPANION MOTION ==================== */
+  const screenBuddy = {
+    x: 18, // vw 6..92
+    targetX: 45,
+    facing: 1,
+    walking: true,
+    nextMoveAt: Date.now() + 3000,
+    el: null
+  };
 
   function saveState() {
     storage.set(PET_STATE_KEY, state);
@@ -218,18 +244,208 @@
     };
   }
 
-  function spawnHeartFloat(container) {
+  function spawnHeartFloat(container, glyphs = ["💖", "✨", "💛", "🌟", "🐾"], xPct = null) {
     if (!container) return;
-    const glyphs = ["💖", "✨", "💛", "🌟", "🐾"];
     const el = document.createElement("span");
     el.className = "pet-float-heart";
     el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-    el.style.left = `${35 + Math.random() * 30}%`;
+    el.style.left = `${xPct !== null ? xPct : motion.x}%`;
     container.appendChild(el);
     setTimeout(() => el.remove(), 950);
   }
 
-  function handlePetTap() {
+  function setPetAction(action, durationMs = 2000) {
+    motion.action = action;
+    motion.actionUntil = Date.now() + durationMs;
+    syncPetDomPosition();
+  }
+
+  function commandWalkTo(targetPct) {
+    const clamped = Math.max(14, Math.min(86, targetPct));
+    motion.targetX = clamped;
+    motion.facing = clamped >= motion.x ? 1 : -1;
+    motion.action = "walk";
+    motion.actionUntil = 0;
+    motion.nextWanderAt = Date.now() + 5500;
+    syncPetDomPosition();
+  }
+
+  function dropTreatAndChase(icon) {
+    const treatX = motion.x > 50 ? 22 + Math.random() * 22 : 56 + Math.random() * 24;
+    motion.treat = { x: Math.round(treatX), icon };
+    motion.targetX = motion.treat.x;
+    motion.facing = motion.targetX >= motion.x ? 1 : -1;
+    motion.action = "walk";
+    motion.actionUntil = 0;
+    renderTreatDom();
+  }
+
+  function renderTreatDom() {
+    const floor = document.getElementById("pet-avatar-stage");
+    if (!floor) return;
+    let treatEl = floor.querySelector(".pet-dropped-treat");
+    if (!motion.treat) {
+      if (treatEl) treatEl.remove();
+      return;
+    }
+    if (!treatEl) {
+      treatEl = document.createElement("span");
+      treatEl.className = "pet-dropped-treat";
+      floor.appendChild(treatEl);
+    }
+    treatEl.textContent = motion.treat.icon;
+    treatEl.style.left = `${motion.treat.x}%`;
+  }
+
+  function syncPetDomPosition() {
+    const mover = document.getElementById("pet-mover-wrap");
+    if (!mover) return;
+    mover.style.left = `${motion.x.toFixed(2)}%`;
+    mover.dataset.action = motion.action;
+    mover.dataset.facing = motion.facing < 0 ? "left" : "right";
+
+    const zzz = mover.querySelector(".pet-zzz-float");
+    if (zzz) zzz.hidden = motion.action !== "sleep";
+  }
+
+  function syncScreenBuddyDom() {
+    if (!state.screenBuddyEnabled) {
+      if (screenBuddy.el) {
+        screenBuddy.el.remove();
+        screenBuddy.el = null;
+      }
+      return;
+    }
+
+    const idMeta = getDisplayIdentity();
+    const accMeta = ACCESSORIES.find((a) => a.id === state.activeAccessory) || ACCESSORIES[0];
+
+    if (!screenBuddy.el) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "myhaven-screen-buddy";
+      btn.className = "screen-buddy-widget";
+      btn.title = "แตะเพื่อลูบหัวน้อง!";
+      btn.innerHTML = `
+        <span class="sb-acc" aria-hidden="true"></span>
+        <img alt="MyHaven Buddy" />
+        <span class="sb-shadow" aria-hidden="true"></span>
+      `;
+      btn.addEventListener("click", () => {
+        state.mood = Math.min(100, state.mood + 4);
+        state.totalPetsCount += 1;
+        gainExp(4);
+        playSfx("flip");
+        btn.classList.remove("is-hop");
+        void btn.offsetWidth;
+        btn.classList.add("is-hop");
+        const pop = document.createElement("span");
+        pop.className = "sb-heart";
+        pop.textContent = "💖";
+        btn.appendChild(pop);
+        setTimeout(() => pop.remove(), 800);
+        const petDef = getActivePetDef();
+        toast(`${petDef.icon} ${idMeta.name}: "${petDef.lines[Math.floor(Math.random() * petDef.lines.length)]}"`, "info");
+      });
+      document.body.appendChild(btn);
+      screenBuddy.el = btn;
+    }
+
+    const img = screenBuddy.el.querySelector("img");
+    if (img && img.getAttribute("src") !== idMeta.image) {
+      img.setAttribute("src", idMeta.image);
+    }
+    const acc = screenBuddy.el.querySelector(".sb-acc");
+    if (acc) {
+      acc.textContent = accMeta.id !== "none" ? accMeta.icon : "";
+    }
+    screenBuddy.el.style.left = `${screenBuddy.x.toFixed(2)}vw`;
+    screenBuddy.el.dataset.facing = screenBuddy.facing < 0 ? "left" : "right";
+    screenBuddy.el.classList.toggle("is-walking", screenBuddy.walking);
+  }
+
+  function startMotionLoop() {
+    if (motion.rafId) return;
+    motion.lastFrame = performance.now();
+
+    function step(now) {
+      const dt = Math.min(0.05, (now - motion.lastFrame) / 1000);
+      motion.lastFrame = now;
+      const wall = Date.now();
+
+      // 1. Room Pet motion (only when Pet Room tab is visible)
+      const roomVisible = document.getElementById("view-pet-room")?.classList.contains("is-active");
+      if (roomVisible && !document.hidden) {
+        if (motion.action === "walk") {
+          const diff = motion.targetX - motion.x;
+          const speed = motion.treat ? 34 : 20; // % per second (runs faster for treats!)
+          if (Math.abs(diff) <= speed * dt + 0.4) {
+            motion.x = motion.targetX;
+            if (motion.treat) {
+              const eatenIcon = motion.treat.icon;
+              motion.treat = null;
+              renderTreatDom();
+              setPetAction("eat", 1600);
+              spawnHeartFloat(document.getElementById("pet-avatar-stage"), [eatenIcon, "✨", "💖"]);
+              playSfx("streak");
+            } else {
+              motion.action = "idle";
+              motion.nextWanderAt = wall + 2800 + Math.random() * 3200;
+            }
+          } else {
+            motion.x += Math.sign(diff) * speed * dt;
+            motion.facing = diff >= 0 ? 1 : -1;
+          }
+        } else if (motion.action === "happy" || motion.action === "eat" || motion.action === "sleep") {
+          if (motion.actionUntil > 0 && wall >= motion.actionUntil) {
+            motion.action = "idle";
+            motion.nextWanderAt = wall + 2200 + Math.random() * 2600;
+          }
+        } else if (wall >= motion.nextWanderAt) {
+          // Autonomous cozy behavior
+          const roll = Math.random();
+          if (roll < 0.72) {
+            const nextX = 16 + Math.random() * 68;
+            commandWalkTo(nextX);
+          } else if (roll < 0.88) {
+            setPetAction("happy", 1300);
+          } else {
+            setPetAction("sleep", 3600);
+          }
+          motion.nextWanderAt = wall + 4000 + Math.random() * 3500;
+        }
+        syncPetDomPosition();
+      }
+
+      // 2. Floating Screen Companion motion (across all tabs!)
+      if (state.screenBuddyEnabled && !document.hidden) {
+        if (screenBuddy.walking) {
+          const diff = screenBuddy.targetX - screenBuddy.x;
+          const spd = 4.2; // vw/sec
+          if (Math.abs(diff) <= spd * dt + 0.15) {
+            screenBuddy.x = screenBuddy.targetX;
+            screenBuddy.walking = false;
+            screenBuddy.nextMoveAt = wall + 3000 + Math.random() * 4500;
+          } else {
+            screenBuddy.x += Math.sign(diff) * spd * dt;
+            screenBuddy.facing = diff >= 0 ? 1 : -1;
+          }
+        } else if (wall >= screenBuddy.nextMoveAt) {
+          screenBuddy.targetX = 8 + Math.random() * 82;
+          screenBuddy.facing = screenBuddy.targetX >= screenBuddy.x ? 1 : -1;
+          screenBuddy.walking = true;
+        }
+        syncScreenBuddyDom();
+      }
+
+      motion.rafId = requestAnimationFrame(step);
+    }
+
+    motion.rafId = requestAnimationFrame(step);
+  }
+
+  function handlePetTap(e) {
+    if (e) e.stopPropagation();
     applyStatDecay();
     state.mood = Math.min(100, state.mood + 6);
     state.totalPetsCount += 1;
@@ -237,16 +453,9 @@
     speechText = petDef.lines[Math.floor(Math.random() * petDef.lines.length)];
     gainExp(5);
     playSfx("flip");
-
-    const stage = document.getElementById("pet-avatar-stage");
-    spawnHeartFloat(stage);
-    const avatar = document.getElementById("pet-avatar-btn");
-    if (avatar) {
-      avatar.classList.remove("is-boing");
-      void avatar.offsetWidth;
-      avatar.classList.add("is-boing");
-    }
+    setPetAction("happy", 1400);
     renderPetRoom();
+    spawnHeartFloat(document.getElementById("pet-avatar-stage"));
   }
 
   function feedPet(tier) {
@@ -261,10 +470,11 @@
       state.lastFreeSnackAt = now;
       state.hunger = Math.min(100, state.hunger + 20);
       state.mood = Math.min(100, state.mood + 5);
-      speechText = "ง่ำๆ ขนมฟรีอร่อยจังเลย~ 🍪";
+      speechText = "ง่ำๆ วิ่งไปงับขนมฟรีแล้ว อร่อยจัง~ 🍪";
       gainExp(10);
       playSfx("flip");
       renderPetRoom();
+      dropTreatAndChase("🍪");
       return;
     }
 
@@ -272,10 +482,11 @@
       if (!spendDust(15, "อาหารพรีเมียมให้น้อง")) return;
       state.hunger = Math.min(100, state.hunger + 48);
       state.mood = Math.min(100, state.mood + 15);
-      speechText = "ว้าว! อาหารพรีเมียมหอมมาก อร่อยสุดๆ! 🍣✨";
+      speechText = "ว้าว! ซูชิพรีเมียมหอมมาก วิ่งไปกินเลย! 🍣✨";
       gainExp(30);
       playSfx("streak");
       renderPetRoom();
+      dropTreatAndChase("🍣");
       return;
     }
 
@@ -288,6 +499,7 @@
       gainExp(80);
       playSfx("win");
       renderPetRoom();
+      dropTreatAndChase("🍰");
     }
   }
 
@@ -300,10 +512,12 @@
     state.energy = Math.max(0, state.energy - 12);
     state.mood = Math.min(100, state.mood + 26);
     state.hunger = Math.max(5, state.hunger - 6);
-    speechText = "เย้! เล่นด้วยกันสนุกจังเลย~ 🎾💖";
+    speechText = "เย้! วิ่งเล่นด้วยกันสนุกจังเลย~ 🎾💖";
     gainExp(22);
     playSfx("streak");
+    setPetAction("happy", 1800);
     renderPetRoom();
+    dropTreatAndChase("🎾");
   }
 
   function restPet() {
@@ -313,6 +527,7 @@
     speechText = "คร่อกฟี้... งีบหลับสบายจัง พลังกลับมาเต็มแล้ว! 😴⚡";
     saveState();
     playSfx("guard");
+    setPetAction("sleep", 5000);
     renderPetRoom();
   }
 
@@ -369,6 +584,7 @@
     } else {
       addDust(finalDust, `🐾 น้องคาบสมบัติมาฝาก${isCrit ? " (CRIT ×2!)" : ""}`, isCrit ? "SSR" : "SR");
     }
+    setPetAction("happy", 2200);
     playSfx("win");
     renderPetRoom();
   }
@@ -386,6 +602,8 @@
     state.activePetId = petId;
     speechText = def.lines[0];
     saveState();
+    setPetAction("happy", 1400);
+    syncScreenBuddyDom();
     renderPetRoom();
   }
 
@@ -393,9 +611,11 @@
     state.mode = "card";
     state.buddyCardId = cardId;
     showBuddyPicker = false;
-    speechText = "🌟 เปลี่ยนมาเป็น Idol Buddy ประจำห้องแล้ว! ลูบหัวได้เหมือนเดิมเลยนะ~";
+    speechText = "🌟 เปลี่ยนมาเป็น Idol Buddy ประจำห้องแล้ว! ลูบหัวและวิ่งตามได้เหมือนเดิมเลยนะ~";
     saveState();
     playSfx("win");
+    setPetAction("happy", 1500);
+    syncScreenBuddyDom();
     renderPetRoom();
   }
 
@@ -423,6 +643,7 @@
         speechText = "📸 อัปโหลดรูป Buddy ส่วนตัวเรียบร้อยแล้ว!";
         saveState();
         playSfx("win");
+        syncScreenBuddyDom();
         renderPetRoom();
       };
       img.src = reader.result;
@@ -441,6 +662,7 @@
     }
     state.activeAccessory = accId;
     saveState();
+    syncScreenBuddyDom();
     renderPetRoom();
   }
 
@@ -523,16 +745,19 @@
       <div class="view-header">
         <div>
           <h1 class="view-title">🐾 Pet &amp; Idol Buddy Room</h1>
-          <p class="view-subtitle">เลี้ยงน้อง Chibi สุดคิวท์ หรือเลือกการ์ดไอดอล/รูปตัวเองมาเป็น Buddy คู่ใจ ลูบหัว ให้อาหาร และส่งเดินหาสมบัติรับ Stardust &amp; เหรียญกาชา!</p>
+          <p class="view-subtitle">น้องเดินเล่นได้จริงในห้อง! แตะพื้นให้น้องวิ่งตาม · โยนขนมให้น้องวิ่งงับ · หรือเปิดโหมดพาน้องเดินเล่นทุกแท็บ</p>
         </div>
         <div class="cg-top-controls">
+          <button type="button" class="pill-chip ${state.screenBuddyEnabled ? "is-active" : ""}" id="pet-screen-buddy-toggle">
+            🐾 ${state.screenBuddyEnabled ? "กำลังเดินเล่นทุกหน้า (เปิดอยู่)" : "พาน้องเที่ยวทุกหน้า"}
+          </button>
           <span class="cg-dust-wallet-pill">✧ ${bal.toLocaleString()}</span>
           <span class="count-pill">Lv.${state.level} · ${evo.label}</span>
         </div>
       </div>
 
       <div class="pet-layout-grid">
-        <!-- Main Interactive Stage -->
+        <!-- Main Interactive Roaming Stage -->
         <article class="bento-card pet-stage-card room-theme-${state.activeRoom}">
           <div class="pet-stage-top">
             <div>
@@ -545,12 +770,17 @@
 
           <div class="pet-speech-bubble">${escapeHtml(speechText)}</div>
 
-          <div class="pet-avatar-stage evo-${evo.stage}" id="pet-avatar-stage">
-            <button type="button" class="pet-avatar-btn ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
-              ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
-              <img src="${escapeHtml(idMeta.image)}" alt="${escapeHtml(idMeta.name)}" />
-            </button>
-            <div class="pet-tap-hint">แตะตัวน้องเพื่อลูบหัว (+Mood &amp; +EXP)</div>
+          <div class="pet-roam-stage evo-${evo.stage}" id="pet-avatar-stage" title="คลิกตรงไหนก็ได้บนพื้นให้น้องวิ่งไปหา!">
+            <div class="pet-floor-line" aria-hidden="true"></div>
+            <div class="pet-mover-wrap" id="pet-mover-wrap" data-action="${motion.action}" data-facing="${motion.facing < 0 ? "left" : "right"}" style="left:${motion.x.toFixed(2)}%;">
+              <span class="pet-zzz-float" ${motion.action === "sleep" ? "" : "hidden"}>Zzz</span>
+              <button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
+                ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
+                <img src="${escapeHtml(idMeta.image)}" alt="${escapeHtml(idMeta.name)}" />
+              </button>
+              <div class="pet-ground-shadow" aria-hidden="true"></div>
+            </div>
+            <div class="pet-tap-hint">👆 แตะบนพื้นให้น้องวิ่งตาม · แตะตัวน้องเพื่อลูบหัว</div>
           </div>
 
           <!-- Level & EXP Bar -->
@@ -587,7 +817,7 @@
             <button type="button" class="btn-pill btn-gacha-gold btn-sm" id="pet-feed-royal" ${bal < 40 ? "disabled" : ""}>
               👑 Royal Feast (-40 ✧)
             </button>
-            <button type="button" class="btn-pill btn-outline btn-sm" id="pet-play-btn">🎾 เล่นด้วยกัน</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" id="pet-play-btn">🎾 โยนบอลเล่น</button>
             <button type="button" class="btn-pill btn-ghost btn-sm" id="pet-rest-btn">😴 พักผ่อน</button>
           </div>
         </article>
@@ -688,6 +918,29 @@
       </div>
     `;
 
+    renderTreatDom();
+
+    host.querySelector("#pet-screen-buddy-toggle")?.addEventListener("click", () => {
+      state.screenBuddyEnabled = !state.screenBuddyEnabled;
+      saveState();
+      syncScreenBuddyDom();
+      toast(
+        state.screenBuddyEnabled
+          ? "🐾 พาน้องออกมาเดินเล่นทุกหน้าแล้ว! ลองสลับไปแท็บอื่นดูได้เลย"
+          : "🏠 พาน้องกลับเข้าห้องแล้ว",
+        "success"
+      );
+      renderPetRoom();
+    });
+
+    host.querySelector("#pet-avatar-stage")?.addEventListener("click", (e) => {
+      if (e.target.closest("#pet-avatar-btn")) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      commandWalkTo(pct);
+    });
+
     host.querySelector("#pet-avatar-btn")?.addEventListener("click", handlePetTap);
     host.querySelector("#pet-rename-btn")?.addEventListener("click", () => {
       const next = window.prompt("ตั้งชื่อเล่นให้น้อง / Buddy ของคุณ:", state.customName || idMeta.name);
@@ -769,6 +1022,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderPetRoom();
+    syncScreenBuddyDom();
     startTicker();
+    startMotionLoop();
   });
 })();
