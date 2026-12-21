@@ -264,6 +264,41 @@
         </g>
       `;
     }
+    if (accId === "charizard_flames") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <path d="M72 44 Q78 16 90 34 Q100 6 110 34 Q122 16 128 44 Q100 38 72 44 Z" fill="#f97316" stroke="#dc2626" stroke-width="2.2" />
+          <path d="M84 42 Q92 22 100 32 Q108 22 116 42 Z" fill="#fef08a" />
+        </g>
+      `;
+    }
+    if (accId === "gengar_aura") {
+      return `
+        <g class="pet-part-acc pet-orbit-stars" transform="translate(0, ${yOffset})">
+          <circle cx="38" cy="68" r="9" fill="#9333ea" stroke="#f472b6" stroke-width="2" opacity="0.9" />
+          <circle cx="162" cy="68" r="9" fill="#9333ea" stroke="#f472b6" stroke-width="2" opacity="0.9" />
+          <circle cx="100" cy="18" r="8" fill="#581c87" stroke="#ef4444" stroke-width="2" />
+          <circle cx="97" cy="17" r="1.8" fill="#fde047" /><circle cx="103" cy="17" r="1.8" fill="#fde047" />
+        </g>
+      `;
+    }
+    if (accId === "mewtwo_psychic") {
+      return `
+        <g class="pet-part-acc pet-mega-aura-ring" transform="translate(0, ${yOffset})">
+          <ellipse cx="100" cy="24" rx="34" ry="9" fill="none" stroke="#c084fc" stroke-width="3.2" />
+          <circle cx="66" cy="24" r="5" fill="#e879f9" /><circle cx="134" cy="24" r="5" fill="#e879f9" />
+        </g>
+      `;
+    }
+    if (accId === "rayquaza_delta") {
+      return `
+        <g class="pet-part-acc" transform="translate(0, ${yOffset})">
+          <polygon points="100,6 118,36 82,36" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linejoin="round" />
+          <polygon points="100,13 111,32 89,32" fill="#fde047" opacity="0.85" />
+          <path d="M44 46 Q100 18 156 46" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+        </g>
+      `;
+    }
     return "";
   }
 

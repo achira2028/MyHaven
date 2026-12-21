@@ -330,8 +330,19 @@
     { id: "cat_headphones", label: "หูฟังเกมมิ่ง", icon: "🎧", cost: 0, gachaOnly: true, rarity: "SR" },
     { id: "demon_horns", label: "เขาปีศาจน้อย", icon: "😈", cost: 0, gachaOnly: true, rarity: "SR" },
     { id: "angel_wings", label: "ปีกนางฟ้าจิ๋ว", icon: "🪽", cost: 0, gachaOnly: true, rarity: "SR" },
-    { id: "golden_aura", label: "ออร่าเทพทองคำ", icon: "✨", cost: 0, gachaOnly: true, rarity: "SSR" }
+    { id: "golden_aura", label: "ออร่าเทพทองคำ", icon: "✨", cost: 0, gachaOnly: true, rarity: "SSR" },
+    { id: "charizard_flames", label: "มงกุฎเพลิงลิซาร์ดอน", icon: "🔥", cost: 0, bossOnly: true, bossName: "Charizard" },
+    { id: "gengar_aura", label: "วิญญาณเงาเก็งการ์", icon: "👻", cost: 0, bossOnly: true, bossName: "Gengar" },
+    { id: "mewtwo_psychic", label: "วงแหวนพลังจิตมิวทู", icon: "🔮", cost: 0, bossOnly: true, bossName: "Mewtwo" },
+    { id: "rayquaza_delta", label: "ตราเดลต้าเร็คควอซา", icon: "🐉", cost: 0, bossOnly: true, bossName: "Rayquaza" }
   ];
+
+  const BOSS_ACCESSORY_MAP = {
+    charizard: "charizard_flames",
+    gengar: "gengar_aura",
+    mewtwo: "mewtwo_psychic",
+    rayquaza: "rayquaza_delta"
+  };
 
   const ROOM_THEMES = [
     { id: "cozy", label: "🏠 ห้องอุ่น Cozy", cost: 0 },
@@ -1383,15 +1394,29 @@
       state.petEvoStages[petId] = 1;
       state.petSelectedForm[petId] = 1;
     }
+
+    // Also unlock the Boss's signature wearable accessory!
+    const sigAccId = BOSS_ACCESSORY_MAP[petId];
+    const sigAcc = sigAccId ? ACCESSORIES.find((a) => a.id === sigAccId) : null;
+    let accUnlockedNow = false;
+    if (sigAcc && !state.ownedAccessories.includes(sigAcc.id)) {
+      state.ownedAccessories.push(sigAcc.id);
+      accUnlockedNow = true;
+    }
+
     state.mode = "pet";
     state.activePetId = petId;
     saveState();
     playSfx("win");
     const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
     const form = line[0] || { name: def.name, title: "👹 บอสโปเกมอน" };
-    speechText = `👹🎉 จับบอส "${form.name}" สำเร็จ!! นำมาเลี้ยงและลงทีมต่อสู้ได้แล้ว!`;
-    if (isNew) {
-      triggerMythicSummonOverlay(petId, `${form.name} (CAPTURED!)`, `👹 พิชิตบอสสำเร็จ! ปลดล็อกมาเล่นได้แล้ว!`, true);
+    const accNote = sigAcc ? ` + ของแต่งประจำตัว ${sigAcc.icon} ${sigAcc.label}` : "";
+    speechText = `👹🎉 จับบอส "${form.name}" สำเร็จ!${accNote}`;
+    if (accUnlockedNow && sigAcc) {
+      toast(`🎁 ได้รับของแต่งประจำตัวบอส: ${sigAcc.icon} ${sigAcc.label}! (สวมใส่ได้ทุกตัวในห้องสัตว์เลี้ยง)`, "success");
+    }
+    if (isNew || accUnlockedNow) {
+      triggerMythicSummonOverlay(petId, `${form.name} (CAPTURED!)`, `👹 ปลดล็อกบอสมาเล่นได้แล้ว${accNote}!`, true);
     }
     syncScreenBuddyDom();
     renderPetRoom();
@@ -1476,6 +1501,10 @@
     const acc = ACCESSORIES.find((a) => a.id === accId);
     if (!acc) return;
     if (!state.ownedAccessories.includes(accId)) {
+      if (acc.bossOnly) {
+        toast(`👹 "${acc.label}" เป็นของแต่งประจำตัวบอส ${acc.bossName}! ต้องตีชนะใน Boss Raid ก่อน`, "warn");
+        return;
+      }
       if (acc.gachaOnly) {
         toast(`✨ "${acc.label}" เป็นของแต่งเฉพาะตู้กาชาสัตว์เทพ! ลองสุ่มตู้ด้านบนได้เลย`, "warn");
         return;
@@ -1946,7 +1975,7 @@
                 const active = state.activeAccessory === a.id;
                 return `
                   <button type="button" class="pill-chip ${active ? "is-active" : ""}" data-pet-acc="${a.id}">
-                    ${a.icon} ${a.label}${owned ? "" : a.gachaOnly ? " (🏛️ กาชา)" : ` (${a.cost} ✧)`}
+                    ${a.icon} ${a.label}${owned ? "" : a.bossOnly ? ` (👹 ${a.bossName})` : a.gachaOnly ? " (🏛️ กาชา)" : ` (${a.cost} ✧)`}
                   </button>
                 `;
               }).join("")}
