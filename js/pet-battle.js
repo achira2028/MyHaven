@@ -1113,6 +1113,12 @@
     p.defBuff = true;
     p.status = null;
 
+    playSfx("win");
+    toast("👑⚡ แปลงร่างเป็น God Emperor Doom! (+45% ATK/DEF · +40% HP · +50% SP)", "success");
+    battle.logs = [`👑⚡ Sorcerer Supreme Doom แปลงร่างเป็น GOD EMPEROR DOOM!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
+    renderPetBattle();
+
+    // Spawn Transformation Cinema VFX AFTER renderPetBattle() so DOM isn't wiped!
     spawnUltCutIn(p, { icon: "👑", name: "ASCENSION: GOD EMPEROR DOOM!" });
     spawnDoomSignatureVfx("player", true);
     const stage = document.getElementById("pb-arena-stage");
@@ -1126,13 +1132,9 @@
         <div class="pb-asc-text">👑⚡ GOD EMPEROR ASCENSION!!</div>
       `;
       stage.appendChild(asc);
-      setTimeout(() => asc.remove(), 1200);
+      setTimeout(() => asc.remove(), 1250);
     }
     spawnFloatText("player", "👑 GOD FORM! +45% STATS!", "is-crit");
-    playSfx("win");
-    toast("👑⚡ แปลงร่างเป็น God Emperor Doom! (+45% ATK/DEF · +40% HP · +50% SP)", "success");
-    battle.logs = [`👑⚡ Sorcerer Supreme Doom แปลงร่างเป็น GOD EMPEROR DOOM!! (+45% ATK/DEF · +30% MaxHP · +50% SP)`, ...battle.logs].slice(0, 7);
-    renderPetBattle();
   }
 
   function switchPlayerPet(newIdx) {
