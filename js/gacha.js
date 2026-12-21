@@ -3650,7 +3650,7 @@
     return true;
   }
 
-  function grantAdminReward({ tokens = 0, stardust = 0, cardId = "", cardRarity = "", sourceTitle = "ของขวัญจากแอดมิน" } = {}) {
+  function grantAdminReward({ tokens = 0, stardust = 0, cardId = "", cardRarity = "", unlockAllCards = false, pityReady = false, sourceTitle = "ของขวัญจากแอดมิน" } = {}) {
     const parts = [];
     let sfxKind = "SR";
     const t = Math.max(0, Math.floor(Number(tokens) || 0));
@@ -3658,15 +3658,21 @@
 
     if (t > 0) {
       state.tokens += t;
-      parts.push(`+${t} เหรียญ ✦`);
+      parts.push(`+${t.toLocaleString()} เหรียญ ✦`);
       if (t >= 10) sfxKind = "SSR";
     }
     if (d > 0) {
       state.stardust += d;
-      parts.push(`+${d} เศษดาว ✧`);
+      parts.push(`+${d.toLocaleString()} เศษดาว ✧`);
       if (d >= 500) sfxKind = "SSR";
     }
-    if (cardId || cardRarity) {
+    if (unlockAllCards) {
+      state.cards.forEach((c) => {
+        if ((state.owned[c.id] || 0) <= 0) state.owned[c.id] = 1;
+      });
+      parts.push(`ปลดล็อกการ์ดทั้งหมด (${state.cards.length} ใบ!)`);
+      sfxKind = "SSR";
+    } else if (cardId || cardRarity) {
       const card = pickRewardCard({ cardId, cardRarity: cardRarity || "SR" });
       if (card) {
         state.owned[card.id] = (state.owned[card.id] || 0) + 1;
@@ -3674,6 +3680,12 @@
         if (card.rarity === "SSR") sfxKind = "SSR";
       }
     }
+    if (pityReady) {
+      state.pityCount = Math.max(0, getPityThreshold() - 1);
+      parts.push("การันตี Pity รอบถัดไป!");
+    }
+
+    if (parts.length === 0) return false;
 
     saveState();
     updateTopbarWallet(true);

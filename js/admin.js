@@ -44,6 +44,8 @@
   let codeCreateType = "bundle";
   let expandedClaimsCode = "";
   let giftTargetUid = "__ALL__";
+  let conjureTargetUid = "__SELF__";
+  let conjureCardSearch = "";
 
   // Active Firebase listener refs for clean teardown
   let activeListeners = [];
@@ -333,21 +335,92 @@
 
   function formatGiftRewardSummary(gift) {
     const parts = [];
-    if (Number(gift.tokens) > 0) parts.push(`+${gift.tokens} เหรียญ ✦`);
-    if (Number(gift.stardust) > 0) parts.push(`+${gift.stardust} เศษดาว ✧`);
-    if (gift.cardId || gift.cardName) {
+    if (Number(gift.tokens) > 0) parts.push(`+${Number(gift.tokens).toLocaleString()} เหรียญ ✦`);
+    if (Number(gift.stardust) > 0) parts.push(`+${Number(gift.stardust).toLocaleString()} เศษดาว ✧`);
+    if (gift.unlockAllCards) {
+      parts.push("🃏 ปลดล็อกการ์ดทั้งหมดทุกใบ!");
+    } else if (gift.cardId || gift.cardName) {
       parts.push(`การ์ด [${gift.cardRarity || "SR"}] ${gift.cardName || gift.cardId}`);
     }
+    if (gift.petId === "__ALL__") {
+      parts.push(`🐾 สัตว์เลี้ยงทั้งหมด 21 ตัว (Stage ${gift.petStage || 5}${gift.petShiny ? " + Shiny ✨" : ""})`);
+    } else if (gift.petId) {
+      parts.push(`🐾 ${gift.petName || gift.petId} (Stage ${gift.petStage || 1}${gift.petShiny ? " + Shiny ✨" : ""})`);
+    }
+    if (gift.accessoryId === "__ALL__") {
+      parts.push("🎀 ของแต่งสัตว์เลี้ยงทั้งหมด");
+    } else if (gift.accessoryId) {
+      parts.push(`🎀 ของแต่ง: ${gift.accessoryName || gift.accessoryId}`);
+    }
+    if (gift.roomId === "__ALL__") {
+      parts.push("🏠 ธีมห้องทั้งหมด");
+    } else if (gift.roomId) {
+      parts.push(`🏠 ธีมห้อง: ${gift.roomName || gift.roomId}`);
+    }
+    if (Number(gift.petExp) > 0) parts.push(`⭐ +${Number(gift.petExp).toLocaleString()} Pet EXP`);
+    if (gift.unlockAllBadges) parts.push("🏅 เข็มกลัดยิมครบทั้ง 8 ยิม");
+    if (gift.pityReady) parts.push("🎯 การันตี Pity รอบถัดไป");
     return parts.join(" · ") || "ของขวัญพิเศษ";
+  }
+
+  function applyConjurePayloadLocally(payload, sourceTitle = "ของขวัญจากแอดมิน") {
+    const gacha = window.MyHavenGacha;
+    const petRoom = window.MyHavenPetRoom;
+    const petBattle = window.MyHavenPetBattle;
+    const extraParts = [];
+
+    if (
+      gacha &&
+      typeof gacha.grantAdminReward === "function" &&
+      (Number(payload.tokens) > 0 || Number(payload.stardust) > 0 || payload.cardId || payload.cardRarity || payload.unlockAllCards || payload.pityReady)
+    ) {
+      gacha.grantAdminReward({
+        tokens: Number(payload.tokens) || 0,
+        stardust: Number(payload.stardust) || 0,
+        cardId: payload.cardId || "",
+        cardRarity: payload.cardRarity || "",
+        unlockAllCards: Boolean(payload.unlockAllCards),
+        pityReady: Boolean(payload.pityReady),
+        sourceTitle
+      });
+    }
+
+    if (payload.petId === "__ALL__" && petRoom?.grantAdminAllPets) {
+      petRoom.grantAdminAllPets(Number(payload.petStage) || 5, Boolean(payload.petShiny));
+      extraParts.push(`🐾 ปลดล็อกสัตว์ครบ 21 ตัว (Stage ${payload.petStage || 5}${payload.petShiny ? " ✨" : ""})`);
+    } else if (payload.petId && petRoom?.grantAdminPet) {
+      petRoom.grantAdminPet(payload.petId, Number(payload.petStage) || 1, Boolean(payload.petShiny));
+      extraParts.push(`🐾 ${payload.petName || payload.petId}`);
+    }
+
+    if (payload.accessoryId && petRoom?.grantAdminAccessory) {
+      petRoom.grantAdminAccessory(payload.accessoryId);
+      extraParts.push(payload.accessoryId === "__ALL__" ? "🎀 ของแต่งทั้งหมด" : `🎀 ${payload.accessoryName || payload.accessoryId}`);
+    }
+
+    if (payload.roomId && petRoom?.grantAdminRoom) {
+      petRoom.grantAdminRoom(payload.roomId);
+      extraParts.push(payload.roomId === "__ALL__" ? "🏠 ธีมห้องทั้งหมด" : `🏠 ${payload.roomName || payload.roomId}`);
+    }
+
+    if (Number(payload.petExp) > 0 && petRoom?.grantBattleExp) {
+      petRoom.grantBattleExp(Number(payload.petExp));
+      extraParts.push(`⭐ +${Number(payload.petExp).toLocaleString()} Pet EXP`);
+    }
+
+    if (payload.unlockAllBadges && petBattle?.grantAdminAllBadges) {
+      petBattle.grantAdminAllBadges();
+      extraParts.push("🏅 เข็มกลัด 8 ยิมครบ!");
+    }
+
+    if (extraParts.length > 0) {
+      toast(`🪄 เสกสำเร็จ! ${extraParts.join(" · ")}`, "success");
+    }
+    syncUserProfile();
   }
 
   async function claimGift(gift) {
     if (!gift || gift.isClaimed) return;
-    const gacha = window.MyHavenGacha;
-    if (!gacha || typeof gacha.grantAdminReward !== "function") {
-      toast("ระบบ Gacha ยังไม่พร้อมรับของขวัญ", "warn");
-      return;
-    }
 
     if (gift.scope === "personal") {
       if (FB && FB.db && currentUser) {
@@ -374,21 +447,9 @@
       }
     }
 
-    gacha.grantAdminReward({
-      tokens: Number(gift.tokens) || 0,
-      stardust: Number(gift.stardust) || 0,
-      cardId: gift.cardId || "",
-      cardRarity: gift.cardRarity || "",
-      sourceTitle: gift.title || "ของขวัญจากแอดมิน"
-    });
-
-    if (gift.petId && window.MyHavenPetRoom?.grantAdminPet) {
-      window.MyHavenPetRoom.grantAdminPet(gift.petId, Number(gift.petStage) || 1, Boolean(gift.petShiny));
-    }
-
+    applyConjurePayloadLocally(gift, gift.title || "ของขวัญจากแอดมิน");
     updateMailboxBadge();
     renderMailboxModal();
-    syncUserProfile();
   }
 
   function renderMailboxModal() {
@@ -985,6 +1046,179 @@
     }
   }
 
+  function renderConjureSubtab() {
+    const users = Object.values(usersMap || {})
+      .map((u) => u && (u.profile || u))
+      .filter((u) => u && u.uid)
+      .sort((a, b) => (Number(b.lastSeen) || 0) - (Number(a.lastSeen) || 0));
+
+    const gacha = window.MyHavenGacha;
+    const allCards = gacha && typeof gacha.getAllCards === "function" ? gacha.getAllCards() : [];
+    const filteredCards = conjureCardSearch.trim()
+      ? allCards.filter((c) => `${c.name} ${c.subtitle || ""} ${c.set || ""} ${c.rarity || ""}`.toLowerCase().includes(conjureCardSearch.trim().toLowerCase()))
+      : allCards;
+
+    const catalog = window.MyHavenPetRoom?.getCatalog?.() || { pets: [], accessories: [], rooms: [] };
+
+    const targetOptions = [
+      `<option value="__SELF__" ${conjureTargetUid === "__SELF__" ? "selected" : ""}>⚡ ตัวเองทันที (Instant Self-Grant)</option>`,
+      `<option value="__ALL__" ${conjureTargetUid === "__ALL__" ? "selected" : ""}>🌍 แจกทุกคนทั้งห้อง (Broadcast Mailbox)</option>`,
+      ...users.map(
+        (u) =>
+          `<option value="${escapeHtml(u.uid)}" ${conjureTargetUid === u.uid ? "selected" : ""}>👤 ${escapeHtml(u.displayName || u.email || u.uid)} (${escapeHtml(u.uid.slice(0, 6))}…)</option>`
+      )
+    ].join("");
+
+    const cardOptions = [
+      `<option value="">— ไม่เสกการ์ด —</option>`,
+      `<option value="__ALL_CARDS__">👑 ปลดล็อกการ์ดทั้งหมดทุกใบ (${allCards.length} ใบ!)</option>`,
+      `<option value="__RANDOM_SSR__">✨ สุ่มการ์ด SSR 1 ใบ</option>`,
+      `<option value="__RANDOM_SR__">💜 สุ่มการ์ด SR 1 ใบ</option>`,
+      ...filteredCards.map((c) => `<option value="${escapeHtml(c.id)}">[${escapeHtml(c.rarity)}] ${escapeHtml(c.name)}</option>`)
+    ].join("");
+
+    const petOptions = [
+      `<option value="">— ไม่เสกสัตว์เลี้ยง —</option>`,
+      `<option value="__ALL__">🌟 ปลดล็อกสัตว์เลี้ยงทั้งหมดทุกตัว (${catalog.pets.length} ตัว!)</option>`,
+      ...catalog.pets.map((p) => {
+        const tag = p.bossOnly ? "👹 บอส" : p.adminOnly ? "🛡️ Exclusive" : p.isDeity ? "👑 เทพ" : "🐾";
+        return `<option value="${escapeHtml(p.id)}">${tag} ${p.icon} ${escapeHtml(p.name)}</option>`;
+      })
+    ].join("");
+
+    const accOptions = [
+      `<option value="">— ไม่เสกของแต่ง —</option>`,
+      `<option value="__ALL__">🎀 ปลดล็อกของแต่งทั้งหมด (${catalog.accessories.length - 1} ชิ้น!)</option>`,
+      ...catalog.accessories
+        .filter((a) => a.id !== "none")
+        .map((a) => {
+          const tag = a.bossOnly ? `👹 ${a.bossName}` : a.gachaOnly ? "🏛️ กาชา" : "ร้านค้า";
+          return `<option value="${escapeHtml(a.id)}">${a.icon} ${escapeHtml(a.label)} (${tag})</option>`;
+        })
+    ].join("");
+
+    const roomOptions = [
+      `<option value="">— ไม่เสกธีมห้อง —</option>`,
+      `<option value="__ALL__">🏠 ปลดล็อกธีมห้องทั้งหมด (${catalog.rooms.length} ธีม!)</option>`,
+      ...catalog.rooms.map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.label)}${r.gachaOnly ? " (🏛️ กาชา)" : ""}</option>`)
+    ].join("");
+
+    return `
+      <article class="bento-card editorial-card" style="margin-bottom:16px;border:1.5px solid rgba(168,85,247,0.55);background:linear-gradient(135deg, rgba(139,92,246,0.12), rgba(245,158,11,0.08));">
+        <div class="editorial-card-head">
+          <h2 class="editorial-card-title">⚡ เสกด่วน 1 คลิก (Quick God Mode Presets)</h2>
+          <span class="admin-chip is-event">ใช้กับผู้รับที่เลือกด้านล่าง</span>
+        </div>
+        <div class="editorial-card-body">
+          <div class="field-group" style="margin-bottom:12px;">
+            <label class="field-label" for="adm-conjure-target">🎯 เลือกเป้าหมายที่จะเสกให้ (ตัวเอง / คนอื่น / ทุกคน)</label>
+            <select id="adm-conjure-target" class="field-input">${targetOptions}</select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-pill btn-gacha-gold btn-sm" data-conjure-preset="rich">💎 เศรษฐี (+500 ✦ · +50,000 ✧)</button>
+            <button type="button" class="btn-pill btn-gacha-violet btn-sm" data-conjure-preset="all-pets">👑 สัตว์ครบ 21 ตัว (Stage 5 + Shiny ✨)</button>
+            <button type="button" class="btn-pill btn-lime btn-sm" data-conjure-preset="all-decor">🎀 ของแต่ง + ธีมห้องทั้งหมด</button>
+            <button type="button" class="btn-pill btn-outline btn-sm" data-conjure-preset="all-cards">🃏 การ์ดทั้งหมดทุกใบ (${allCards.length})</button>
+            <button type="button" class="btn-pill btn-ink btn-sm" data-conjure-preset="god-mode">🏆 GOD MODE: ปลดล็อกทุกอย่าง 100%!</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card editorial-card">
+        <div class="editorial-card-head">
+          <h2 class="editorial-card-title">🪄 เสกของแบบละเอียด (เลือกผสมได้ทุกอย่างในเกม!)</h2>
+        </div>
+        <div class="editorial-card-body">
+          <form id="admin-conjure-form" class="admin-form-stack">
+            <div class="admin-form-row">
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-tokens">✦ เหรียญสุ่ม (Tokens)</label>
+                <input type="number" id="adm-cj-tokens" class="field-input" min="0" max="999999" value="0" />
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-stardust">✧ เศษดาว (Stardust)</label>
+                <input type="number" id="adm-cj-stardust" class="field-input" min="0" max="9999999" value="0" />
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-exp">⭐ Pet EXP</label>
+                <input type="number" id="adm-cj-exp" class="field-input" min="0" max="999999" value="0" />
+              </div>
+            </div>
+
+            <div class="admin-form-row">
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-card-search">🔎 ค้นหาการ์ด (${filteredCards.length}/${allCards.length} ใบ)</label>
+                <input type="text" id="adm-cj-card-search" class="field-input" placeholder="พิมพ์ชื่อไอดอล, วง, หรือ SSR..." value="${escapeHtml(conjureCardSearch)}" />
+              </div>
+              <div class="field-group" style="flex:2;">
+                <label class="field-label" for="adm-cj-card">🃏 เสกการ์ดไอดอล</label>
+                <select id="adm-cj-card" class="field-input">${cardOptions}</select>
+              </div>
+            </div>
+
+            <div class="admin-form-row">
+              <div class="field-group" style="flex:2;">
+                <label class="field-label" for="adm-cj-pet">🐾 เสกสัตว์เลี้ยง (ครบ 21 ตัว · รวมเทพ, พิคาชู, 4 บอส)</label>
+                <select id="adm-cj-pet" class="field-input">${petOptions}</select>
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-stage">🧬 ร่างวิวัฒนาการ (Stage)</label>
+                <select id="adm-cj-stage" class="field-input">
+                  <option value="1">Stage 1 (ร่างต้น)</option>
+                  <option value="2">Stage 2</option>
+                  <option value="3">Stage 3</option>
+                  <option value="4">Stage 4 (Mega)</option>
+                  <option value="5" selected>Stage 5 (สูงสุด / เทพสูงสุด)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-form-row">
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-acc">🎀 เสกของแต่งสัตว์เลี้ยง</label>
+                <select id="adm-cj-acc" class="field-input">${accOptions}</select>
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-room">🏠 เสกธีมห้องสัตว์เลี้ยง</label>
+                <select id="adm-cj-room" class="field-input">${roomOptions}</select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:16px;flex-wrap:wrap;padding:6px 0;">
+              <label class="admin-toggle-label">
+                <input type="checkbox" id="adm-cj-shiny" />
+                <span>✨ ติดร่าง Shiny สีพิเศษ</span>
+              </label>
+              <label class="admin-toggle-label">
+                <input type="checkbox" id="adm-cj-badges" />
+                <span>🏅 ปลดล็อกเข็มกลัดยิมครบ 8 ยิม + เคลียร์บอส</span>
+              </label>
+              <label class="admin-toggle-label">
+                <input type="checkbox" id="adm-cj-pity" />
+                <span>🎯 ตั้งค่า Pity กาชาการันตีรอบหน้า</span>
+              </label>
+            </div>
+
+            <div class="admin-form-row">
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-title">หัวข้อจดหมาย (กรณีส่งให้คนอื่น)</label>
+                <input type="text" id="adm-cj-title" class="field-input" maxlength="80" value="🪄 ของขวัญพิเศษจากแอดมิน!" />
+              </div>
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="adm-cj-msg">ข้อความแนบ (ไม่บังคับ)</label>
+                <input type="text" id="adm-cj-msg" class="field-input" maxlength="160" placeholder="แอดมินเสกของพิเศษมาให้แล้ว!" />
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-pill btn-gacha-gold">🪄 เสกของเดี๋ยวนี้!</button>
+            </div>
+          </form>
+        </div>
+      </article>
+    `;
+  }
+
   function renderAdminView() {
     const root = document.getElementById("admin-root");
     if (!root) return;
@@ -1003,15 +1237,17 @@
     }
 
     const panelHtml =
-      activeAdminSubtab === "codes"
-        ? renderCodesSubtab()
-        : activeAdminSubtab === "events"
-          ? renderEventsSubtab()
-          : activeAdminSubtab === "users"
-            ? renderUsersSubtab()
-            : activeAdminSubtab === "moderation"
-              ? renderModerationSubtab()
-              : renderOverviewSubtab();
+      activeAdminSubtab === "conjure"
+        ? renderConjureSubtab()
+        : activeAdminSubtab === "codes"
+          ? renderCodesSubtab()
+          : activeAdminSubtab === "events"
+            ? renderEventsSubtab()
+            : activeAdminSubtab === "users"
+              ? renderUsersSubtab()
+              : activeAdminSubtab === "moderation"
+                ? renderModerationSubtab()
+                : renderOverviewSubtab();
 
     root.innerHTML = `
       <div class="view-header">
@@ -1025,9 +1261,10 @@
             </span>
             Admin Control Center
           </h1>
-          <p class="view-subtitle">จัดการประกาศ โค้ดรางวัลกลาง บัฟกิจกรรม สมาชิก ส่งของขวัญ และดูแลห้องทั้งหมดแบบ Realtime</p>
+          <p class="view-subtitle">เสกของทุกอย่างในเกม จัดการประกาศ โค้ดรางวัลกลาง บัฟกิจกรรม สมาชิก ส่งของขวัญ และดูแลห้องทั้งหมดแบบ Realtime</p>
         </div>
         <div class="vault-subtabs" role="tablist" aria-label="แท็บย่อย Admin">
+          <button type="button" class="pill-chip ${activeAdminSubtab === "conjure" ? "is-active" : ""}" data-admin-subtab="conjure">🪄 เสกของทุกอย่าง</button>
           <button type="button" class="pill-chip ${activeAdminSubtab === "overview" ? "is-active" : ""}" data-admin-subtab="overview">ภาพรวม &amp; ประกาศ</button>
           <button type="button" class="pill-chip ${activeAdminSubtab === "codes" ? "is-active" : ""}" data-admin-subtab="codes">โค้ดกลาง</button>
           <button type="button" class="pill-chip ${activeAdminSubtab === "events" ? "is-active" : ""}" data-admin-subtab="events">กิจกรรม &amp; เรท</button>
@@ -1072,6 +1309,180 @@
           loadModerationData();
         }
       });
+    });
+
+    // Omnipotent Conjure Panel helper: dispatch to self OR Mailbox
+    async function dispatchConjure(payload, title = "🪄 ของขวัญพิเศษจากแอดมิน!", message = "") {
+      const target = root.querySelector("#adm-conjure-target")?.value || conjureTargetUid || "__SELF__";
+      conjureTargetUid = target;
+
+      const hasAnything =
+        Number(payload.tokens) > 0 ||
+        Number(payload.stardust) > 0 ||
+        Number(payload.petExp) > 0 ||
+        payload.cardId ||
+        payload.cardRarity ||
+        payload.unlockAllCards ||
+        payload.petId ||
+        payload.accessoryId ||
+        payload.roomId ||
+        payload.unlockAllBadges ||
+        payload.pityReady;
+
+      if (!hasAnything) {
+        toast("กรุณาเลือกของที่จะเสกอย่างน้อย 1 อย่างครับ", "warn");
+        return;
+      }
+
+      if (target === "__SELF__") {
+        applyConjurePayloadLocally(payload, title);
+        return;
+      }
+
+      if (!FB || !FB.db) {
+        toast("ต้องเชื่อมต่อ Firebase เพื่อส่งของเข้า Mailbox ให้ผู้เล่นอื่น", "warn");
+        return;
+      }
+
+      const giftId = `cj_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const giftDoc = {
+        id: giftId,
+        title,
+        message,
+        ...payload,
+        fromName: currentUser?.displayName || currentUser?.email || "Admin",
+        createdAt: Date.now(),
+        claimed: false
+      };
+
+      try {
+        if (target === "__ALL__") {
+          await FB.getGlobalGiftsRef(giftId).set(giftDoc);
+          toast("🌍🪄 เสกของส่งเข้า Mailbox ให้ทุกคนทั้งห้องเรียบร้อย!", "success");
+        } else {
+          await FB.getUserRef(target, `gifts/${giftId}`).set(giftDoc);
+          toast("🎁🪄 เสกของส่งเข้า Mailbox ผู้เล่นที่เลือกเรียบร้อย!", "success");
+        }
+      } catch (err) {
+        toast(`ส่งของไม่สำเร็จ: ${err?.message || err}`, "warn");
+      }
+    }
+
+    root.querySelector("#adm-conjure-target")?.addEventListener("change", (e) => {
+      conjureTargetUid = e.target.value;
+    });
+
+    root.querySelector("#adm-cj-card-search")?.addEventListener("input", (e) => {
+      conjureCardSearch = e.target.value;
+      renderAdminView();
+      const inp = document.getElementById("adm-cj-card-search");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    });
+
+    root.querySelectorAll("[data-conjure-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.conjurePreset;
+        if (key === "rich") {
+          dispatchConjure({ tokens: 500, stardust: 50000 }, "💎 แพ็กเศรษฐีจากแอดมิน!");
+        } else if (key === "all-pets") {
+          dispatchConjure({ petId: "__ALL__", petStage: 5, petShiny: true }, "👑 ปลดล็อกสัตว์เลี้ยงครบ 21 ตัว (Stage 5 + Shiny)!");
+        } else if (key === "all-decor") {
+          dispatchConjure({ accessoryId: "__ALL__", roomId: "__ALL__" }, "🎀 ปลดล็อกของแต่ง & ธีมห้องทั้งหมด!");
+        } else if (key === "all-cards") {
+          dispatchConjure({ unlockAllCards: true }, "🃏 ปลดล็อกการ์ดทั้งหมดทุกใบในเกม!");
+        } else if (key === "god-mode") {
+          dispatchConjure(
+            {
+              tokens: 999,
+              stardust: 99999,
+              petExp: 25000,
+              unlockAllCards: true,
+              petId: "__ALL__",
+              petStage: 5,
+              petShiny: true,
+              accessoryId: "__ALL__",
+              roomId: "__ALL__",
+              unlockAllBadges: true,
+              pityReady: true
+            },
+            "🏆 GOD MODE — ปลดล็อกทุกอย่างในเกม 100%!"
+          );
+        }
+      });
+    });
+
+    root.querySelector("#admin-conjure-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tokens = Math.max(0, Math.floor(Number(root.querySelector("#adm-cj-tokens")?.value) || 0));
+      const stardust = Math.max(0, Math.floor(Number(root.querySelector("#adm-cj-stardust")?.value) || 0));
+      const petExp = Math.max(0, Math.floor(Number(root.querySelector("#adm-cj-exp")?.value) || 0));
+      const cardSel = root.querySelector("#adm-cj-card")?.value || "";
+      const petSel = root.querySelector("#adm-cj-pet")?.value || "";
+      const petStage = Number(root.querySelector("#adm-cj-stage")?.value) || 5;
+      const petShiny = Boolean(root.querySelector("#adm-cj-shiny")?.checked);
+      const accSel = root.querySelector("#adm-cj-acc")?.value || "";
+      const roomSel = root.querySelector("#adm-cj-room")?.value || "";
+      const unlockAllBadges = Boolean(root.querySelector("#adm-cj-badges")?.checked);
+      const pityReady = Boolean(root.querySelector("#adm-cj-pity")?.checked);
+      const title = root.querySelector("#adm-cj-title")?.value.trim() || "🪄 ของขวัญพิเศษจากแอดมิน!";
+      const message = root.querySelector("#adm-cj-msg")?.value.trim() || "";
+
+      const catalog = window.MyHavenPetRoom?.getCatalog?.() || { pets: [], accessories: [], rooms: [] };
+      const payload = {
+        tokens,
+        stardust,
+        petExp,
+        unlockAllBadges,
+        pityReady
+      };
+
+      if (cardSel === "__ALL_CARDS__") {
+        payload.unlockAllCards = true;
+      } else if (cardSel === "__RANDOM_SSR__") {
+        payload.cardRarity = "SSR";
+        payload.cardName = "การ์ดสุ่ม SSR";
+      } else if (cardSel === "__RANDOM_SR__") {
+        payload.cardRarity = "SR";
+        payload.cardName = "การ์ดสุ่ม SR";
+      } else if (cardSel) {
+        const foundCard = window.MyHavenGacha?.getAllCards?.().find((c) => c.id === cardSel);
+        if (foundCard) {
+          payload.cardId = foundCard.id;
+          payload.cardName = foundCard.name;
+          payload.cardRarity = foundCard.rarity;
+        }
+      }
+
+      if (petSel) {
+        payload.petId = petSel;
+        payload.petStage = petStage;
+        payload.petShiny = petShiny;
+        if (petSel !== "__ALL__") {
+          const foundPet = catalog.pets.find((p) => p.id === petSel);
+          if (foundPet) payload.petName = foundPet.name;
+        }
+      }
+
+      if (accSel) {
+        payload.accessoryId = accSel;
+        if (accSel !== "__ALL__") {
+          const foundAcc = catalog.accessories.find((a) => a.id === accSel);
+          if (foundAcc) payload.accessoryName = foundAcc.label;
+        }
+      }
+
+      if (roomSel) {
+        payload.roomId = roomSel;
+        if (roomSel !== "__ALL__") {
+          const foundRm = catalog.rooms.find((r) => r.id === roomSel);
+          if (foundRm) payload.roomName = foundRm.label;
+        }
+      }
+
+      dispatchConjure(payload, title, message);
     });
 
     // Admin Exclusive Pikachu Grant Buttons

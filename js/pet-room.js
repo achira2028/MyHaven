@@ -2466,13 +2466,79 @@
     }
   });
 
+  function grantAdminAccessory(accId) {
+    if (accId === "__ALL__") {
+      ACCESSORIES.forEach((a) => {
+        if (!state.ownedAccessories.includes(a.id)) state.ownedAccessories.push(a.id);
+      });
+      saveState();
+      syncScreenBuddyDom();
+      renderPetRoom();
+      return true;
+    }
+    const acc = ACCESSORIES.find((a) => a.id === accId);
+    if (!acc) return false;
+    if (!state.ownedAccessories.includes(acc.id)) state.ownedAccessories.push(acc.id);
+    state.activeAccessory = acc.id;
+    saveState();
+    syncScreenBuddyDom();
+    renderPetRoom();
+    return true;
+  }
+
+  function grantAdminRoom(roomId) {
+    if (roomId === "__ALL__") {
+      ROOM_THEMES.forEach((r) => {
+        if (!state.ownedRooms.includes(r.id)) state.ownedRooms.push(r.id);
+      });
+      saveState();
+      renderPetRoom();
+      return true;
+    }
+    const rm = ROOM_THEMES.find((r) => r.id === roomId);
+    if (!rm) return false;
+    if (!state.ownedRooms.includes(rm.id)) state.ownedRooms.push(rm.id);
+    state.activeRoom = rm.id;
+    saveState();
+    renderPetRoom();
+    return true;
+  }
+
+  function grantAdminAllPets(evoStage = 5, makeShiny = false) {
+    CHIBI_PETS.forEach((p) => {
+      if (!state.unlockedPets.includes(p.id)) state.unlockedPets.push(p.id);
+      const line = window.MyHavenPetSvg?.getEvoLine?.(p.id) || [];
+      const maxS = line.length || 4;
+      const targetS = Math.max(1, Math.min(maxS, Number(evoStage) || 1));
+      if (targetS > getPetEvoStage(p.id)) state.petEvoStages[p.id] = targetS;
+      state.petSelectedForm[p.id] = targetS;
+      if (makeShiny) {
+        state.shinyUnlocked[p.id] = true;
+        state.shinyActive[p.id] = true;
+      }
+    });
+    saveState();
+    playSfx("win");
+    syncScreenBuddyDom();
+    renderPetRoom();
+    return true;
+  }
+
   window.MyHavenPetRoom = {
     render: renderPetRoom,
     grantBattleExp(amount) {
       gainExp(amount);
     },
     grantAdminPet,
+    grantAdminAllPets,
+    grantAdminAccessory,
+    grantAdminRoom,
     unlockBossPet,
+    getCatalog: () => ({
+      pets: CHIBI_PETS.map((p) => ({ ...p })),
+      accessories: ACCESSORIES.map((a) => ({ ...a })),
+      rooms: ROOM_THEMES.map((r) => ({ ...r }))
+    }),
     getUnlockedPets: () => [...state.unlockedPets],
     getDisplayFormStage,
     isPetShiny

@@ -1333,6 +1333,17 @@
 
   window.MyHavenPetBattle = {
     render: renderPetBattle,
-    startBattle
+    startBattle,
+    grantAdminAllBadges() {
+      GYMS.forEach((g) => {
+        if (!stats.badges.includes(g.id)) stats.badges.push(g.id);
+      });
+      BOSSES.forEach((b) => {
+        if (!stats.defeatedBosses.includes(b.id)) stats.defeatedBosses.push(b.id);
+      });
+      saveStats();
+      if (document.getElementById("pet-battle-root")) renderPetBattle();
+      return true;
+    }
   };
 })();
