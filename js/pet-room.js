@@ -308,6 +308,7 @@
       activeRoom: "cozy",
       ownedRooms: ["cozy"],
       petEvoStages: {},
+      petSelectedForm: {},
       shinyUnlocked: {},
       shinyActive: {},
       divinePity: 0,
@@ -320,6 +321,7 @@
 
   let state = { ...createDefaultState(), ...(storage.get(PET_STATE_KEY, {}) || {}) };
   if (!state.petEvoStages || typeof state.petEvoStages !== "object") state.petEvoStages = {};
+  if (!state.petSelectedForm || typeof state.petSelectedForm !== "object") state.petSelectedForm = {};
   if (!state.shinyUnlocked || typeof state.shinyUnlocked !== "object") state.shinyUnlocked = {};
   if (!state.shinyActive || typeof state.shinyActive !== "object") state.shinyActive = {};
   if (typeof state.divinePity !== "number") state.divinePity = 0;
@@ -455,6 +457,27 @@
     return Math.max(1, Math.min(maxStage, raw));
   }
 
+  function getDisplayFormStage(petId = state.activePetId) {
+    const unlocked = getPetEvoStage(petId);
+    const chosen = Number(state.petSelectedForm?.[petId]);
+    if (chosen >= 1 && chosen <= unlocked) return chosen;
+    return unlocked;
+  }
+
+  function selectPetForm(petId, stage) {
+    const unlocked = getPetEvoStage(petId);
+    const target = Math.max(1, Math.min(unlocked, Number(stage) || 1));
+    state.petSelectedForm[petId] = target;
+    saveState();
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
+    const form = line[target - 1];
+    playSfx("flip");
+    speechText = `✨ สลับมาใช้ร่าง "${form?.name || `Stage ${target}`}" แล้ว! (พลังสเตตัสยังเต็มตามร่างสูงสุดเหมือนเดิม!)`;
+    toast(`✨ เปลี่ยนร่างแสดงผลเป็น ${form?.name || `Stage ${target}`} แล้ว!`, "success");
+    syncScreenBuddyDom();
+    renderPetRoom();
+  }
+
   function getEvoInfo(petId = state.activePetId) {
     const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [
       { stage: 1, name: "Starter", title: "ร่างต้น", reqLevel: 1 },
@@ -463,14 +486,15 @@
       { stage: 4, name: "Mega", title: "🧬 ร่างเมก้า", reqLevel: 15, isMega: true }
     ];
     const curStage = getPetEvoStage(petId);
-    const curForm = line[curStage - 1] || line[0];
+    const displayStage = getDisplayFormStage(petId);
+    const curForm = line[displayStage - 1] || line[0];
     const nextForm = line[curStage] || null;
     const stoneCost = curStage === 1 ? 80 : curStage === 2 ? 150 : curStage === 3 ? 250 : 350;
     const isNextMega = Boolean(nextForm && nextForm.isMega);
     const isNextSecret = Boolean(nextForm && nextForm.isSecret);
     const isNextSupreme = Boolean(nextForm && nextForm.isSupreme);
     const readyByLevel = Boolean(nextForm && !nextForm.gachaOnlyForm && state.level >= nextForm.reqLevel);
-    return { line, curStage, maxStage: line.length, curForm, nextForm, stoneCost, isNextMega, isNextSecret, isNextSupreme, readyByLevel };
+    return { line, curStage, displayStage, maxStage: line.length, curForm, nextForm, stoneCost, isNextMega, isNextSecret, isNextSupreme, readyByLevel };
   }
 
   function triggerEvolution(useStone = false) {
@@ -514,6 +538,7 @@
 
     setTimeout(() => {
       state.petEvoStages[state.activePetId] = info.nextForm.stage;
+      state.petSelectedForm[state.activePetId] = info.nextForm.stage;
       saveState();
       evolvingNow = false;
       speechText = info.isNextSecret
@@ -542,8 +567,8 @@
   }
 
   function getEvolutionInfo(level) {
-    const curStage = state.mode === "pet" ? getPetEvoStage(state.activePetId) : level >= 15 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
-    const isSupDeity = curStage >= 5 && SUPREME_DEITY_IDS.includes(state.activePetId);
+    const curStage = state.mode === "pet" ? getDisplayFormStage(state.activePetId) : level >= 15 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
+    const isSupDeity = curStage >= 5 && (SUPREME_DEITY_IDS.includes(state.activePetId) || state.activePetId === "pikachu");
     if (isSupDeity) return { stage: "supreme", label: "👑 ร่างเทพสูงสุด (SUPREME)", badge: "👑 SUPREME DEITY FORM" };
     if (curStage >= 5) return { stage: "secret", label: "🌌 ร่างลับมิธิค (SECRET)", badge: "🌌 SECRET MYTHIC FORM" };
     if (curStage === 4) return { stage: "mega", label: "🧬 ร่างเมก้า (MEGA)", badge: "🧬 MEGA EVOLUTION" };
@@ -718,7 +743,7 @@
       screenBuddy.el = btn;
     }
 
-    const evoStage = getPetEvoStage(state.activePetId);
+    const evoStage = getDisplayFormStage(state.activePetId);
     const shinyFlag = isPetShiny(state.activePetId);
     const rigKey = useSvgRig ? `svg:${state.activePetId}:${state.activeAccessory}:${evoStage}:${shinyFlag ? 1 : 0}` : `img:${idMeta.image}:${state.activeAccessory}`;
     if (screenBuddy.el.dataset.rigKey !== rigKey) {
@@ -1020,6 +1045,7 @@
 
         if (getPetEvoStage(pickedId) < 5) {
           state.petEvoStages[pickedId] = 5;
+          state.petSelectedForm[pickedId] = 5;
           state.mode = "pet";
           state.activePetId = pickedId;
           wonSupreme = { petId: pickedId, name: f5.name, title: f5.title };
@@ -1106,6 +1132,7 @@
 
         if (getPetEvoStage(pickedId) < 5) {
           state.petEvoStages[pickedId] = 5;
+          state.petSelectedForm[pickedId] = 5;
           state.mode = "pet";
           state.activePetId = pickedId;
           wonSecret = { petId: pickedId, name: f5.name, title: f5.title };
@@ -1266,6 +1293,7 @@
     if (safeStage > cur) {
       state.petEvoStages[petId] = safeStage;
     }
+    state.petSelectedForm[petId] = safeStage;
     if (makeShiny) {
       state.shinyUnlocked[petId] = true;
       state.shinyActive[petId] = true;
@@ -1491,7 +1519,7 @@
               ${
                 state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
                   ? `<button type="button" class="pet-live-char-btn" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
-                       ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.curStage, isPetShiny(state.activePetId))}
+                       ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.displayStage, isPetShiny(state.activePetId))}
                      </button>`
                   : `<button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
                        ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
@@ -1589,22 +1617,22 @@
             state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
               ? `<article class="bento-card">
                   <div class="rm-panel-head">
-                    <strong>📖 สายวิวัฒนาการ &amp; ร่างพิเศษ (Evo Dex)</strong>
-                    <span class="count-pill">${evoInfo.curStage === 5 ? "🌌 SECRET" : evoInfo.curStage === 4 ? "🧬 MEGA" : `Stage ${evoInfo.curStage} / ${evoInfo.maxStage}`}</span>
+                    <strong>📖 สายวิวัฒนาการ — กดเลือกร่างที่ปลดล็อกแล้วได้!</strong>
+                    <span class="count-pill">ใช้ร่าง ${evoInfo.displayStage} / ปลดแล้ว ${evoInfo.curStage}</span>
                   </div>
                   <div class="pet-evodex-grid ${evoInfo.maxStage >= 5 ? "is-5col" : "is-4col"}">
                     ${evoInfo.line
                       .map((f) => {
                         const unlocked = evoInfo.curStage >= f.stage;
-                        const isCurrent = evoInfo.curStage === f.stage;
+                        const isSelected = evoInfo.displayStage === f.stage;
                         return `
-                          <div class="pet-evodex-card ${f.isSecret ? "is-secret-slot" : f.isMega ? "is-mega-slot" : ""} ${isCurrent ? "is-current" : ""} ${!unlocked ? "is-locked" : ""}">
+                          <button type="button" class="pet-evodex-card ${f.isSupreme ? "is-secret-slot" : f.isSecret ? "is-secret-slot" : f.isMega ? "is-mega-slot" : ""} ${isSelected ? "is-current" : ""} ${!unlocked ? "is-locked" : ""}" data-pet-select-form="${f.stage}" ${!unlocked ? "disabled" : ""}>
                             <div class="pet-evodex-art">
-                              ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, "none", f.stage)}
+                              ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, "none", f.stage, isPetShiny(state.activePetId))}
                             </div>
-                            <strong>${unlocked ? escapeHtml(f.name) : f.isSecret ? "🌌 ???" : f.isMega ? "🧬 ???" : "???"}</strong>
-                            <small>${unlocked ? escapeHtml(f.title) : `Lv.${f.reqLevel} / ${f.isSecret ? "🌌 Crystal" : f.isMega ? "🧬 Stone" : "💎 Stone"}`}</small>
-                          </div>
+                            <strong>${unlocked ? escapeHtml(f.name) : f.isSupreme ? "👑 ???" : f.isSecret ? "🌌 ???" : f.isMega ? "🧬 ???" : "???"}</strong>
+                            <small>${isSelected ? "✅ กำลังใช้ร่างนี้" : unlocked ? "👆 กดสลับใช้" : f.gachaOnlyForm ? "👑 กาชาร่างเทพ" : `Lv.${f.reqLevel} / Stone`}</small>
+                          </button>
                         `;
                       })
                       .join("")}
@@ -1917,6 +1945,12 @@
     host.querySelector("#pet-hunt-claim-btn")?.addEventListener("click", claimTreasureHunt);
     host.querySelector("#pet-hunt-speed-btn")?.addEventListener("click", speedUpHunt);
 
+    host.querySelectorAll("[data-pet-select-form]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (b.disabled) return;
+        selectPetForm(state.activePetId, Number(b.dataset.petSelectForm));
+      })
+    );
     host.querySelector("#pet-supreme-roll1")?.addEventListener("click", () => rollSupremeDeityGacha(1));
     host.querySelector("#pet-supreme-roll5")?.addEventListener("click", () => rollSupremeDeityGacha(5));
     host.querySelector("#pet-secret-roll1")?.addEventListener("click", () => rollSecretFormGacha(1));
@@ -2000,6 +2034,7 @@
     },
     grantAdminPet,
     getUnlockedPets: () => [...state.unlockedPets],
+    getDisplayFormStage,
     isPetShiny
   };
 

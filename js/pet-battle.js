@@ -315,9 +315,10 @@
     window.MyHavenCardGames?.playSfx?.(type);
   }
 
-  function buildFighter(petId, level, evoStage, mult = 1.0, isShiny = false, acc = "none") {
+  function buildFighter(petId, level, evoStage, mult = 1.0, isShiny = false, acc = "none", displayStage = null) {
     const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [];
-    const form = line[Math.max(0, Math.min(line.length - 1, evoStage - 1))] || { name: petId, title: "Pet" };
+    const visStage = Math.max(1, Math.min(line.length || 5, Number(displayStage) || evoStage));
+    const form = line[Math.max(0, Math.min(line.length - 1, visStage - 1))] || { name: petId, title: "Pet" };
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
     const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId);
@@ -332,7 +333,8 @@
       name: form.name,
       title: form.title,
       level,
-      evoStage,
+      evoStage: visStage,
+      powerStage: evoStage,
       isShiny,
       acc,
       maxHp,
@@ -358,8 +360,9 @@
     const ordered = [activeId, ...unlocked.filter((id) => id !== activeId)].slice(0, 3);
     return ordered.map((pid, idx) => {
       const stage = Math.max(1, Math.min(5, Number(raw.petEvoStages?.[pid]) || 1));
+      const dispStage = window.MyHavenPetRoom?.getDisplayFormStage?.(pid) || stage;
       const shiny = Boolean(window.MyHavenPetRoom?.isPetShiny?.(pid));
-      return buildFighter(pid, level, stage, 1.0, shiny, idx === 0 ? acc : "none");
+      return buildFighter(pid, level, stage, 1.0, shiny, idx === 0 ? acc : "none", dispStage);
     });
   }
 
