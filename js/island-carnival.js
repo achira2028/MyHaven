@@ -1313,7 +1313,7 @@
         : activeSubtab === "wheel"
         ? renderWheelSubtab()
         : activeSubtab === "claw"
-        ? renderClawSubtab()
+        ? `<div id="island-lucky-claw-root"></div>`
         : activeSubtab === "scratch"
         ? renderScratchSubtab()
         : renderFishingSubtab();
@@ -1365,6 +1365,10 @@
 
     if (activeSubtab === "insaniquarium") {
       window.MyHavenInsaniquarium?.render?.();
+      return;
+    }
+    if (activeSubtab === "claw") {
+      window.MyHavenLuckyClaw?.render?.();
       return;
     }
 
