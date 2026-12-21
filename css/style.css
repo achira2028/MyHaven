@@ -11898,3 +11898,383 @@ body.is-pin-locked {
     height: 54px;
   }
 }
+
+/* ==================== FULL-BODY 2D LIVE SVG PET RIGS ==================== */
+.pet-live-char-btn {
+  width: 172px;
+  height: 172px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+  transition: filter 0.2s ease;
+}
+
+.pet-roam-stage.evo-star .pet-live-char-btn {
+  filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.45));
+}
+
+.pet-roam-stage.evo-royal .pet-live-char-btn {
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.65));
+}
+
+.pet-live-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.pet-mover-wrap[data-facing="left"] .pet-live-svg,
+.screen-buddy-widget[data-facing="left"] .pet-live-svg {
+  transform: scaleX(-1);
+}
+
+/* Body-level actions */
+.pet-mover-wrap[data-action="idle"] .pet-live-char-btn {
+  animation: petBreath 3s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="walk"] .pet-live-char-btn {
+  animation: petWaddle 0.42s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="happy"] .pet-live-char-btn {
+  animation: petHappyHop 0.48s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="eat"] .pet-live-char-btn {
+  animation: petChomp 0.34s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="sleep"] .pet-live-char-btn {
+  animation: petSleepBreath 2.6s ease-in-out infinite;
+}
+
+/* Articulated Tail Wag */
+.pet-part-tail {
+  transform-box: fill-box;
+  transform-origin: 10% 85%;
+  animation: petTailWag 1.6s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="happy"] .pet-part-tail,
+.pet-mover-wrap[data-action="walk"] .pet-part-tail {
+  animation-duration: 0.45s;
+}
+
+@keyframes petTailWag {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(14deg); }
+}
+
+/* Articulated Ears Twitch */
+.pet-ear-left {
+  transform-box: fill-box;
+  transform-origin: 65% 90%;
+  animation: petEarLeft 3.8s ease-in-out infinite;
+}
+
+.pet-ear-right {
+  transform-box: fill-box;
+  transform-origin: 35% 90%;
+  animation: petEarRight 4.3s ease-in-out infinite;
+}
+
+@keyframes petEarLeft {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-10deg); }
+  95% { transform: rotate(4deg); }
+}
+
+@keyframes petEarRight {
+  0%, 80%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(10deg); }
+  92% { transform: rotate(-4deg); }
+}
+
+/* Stepping Paws when walking */
+.pet-mover-wrap[data-action="walk"] .pet-paw-left,
+.screen-buddy-widget[data-action="walk"] .pet-paw-left {
+  animation: petPawStepA 0.38s ease-in-out infinite;
+}
+
+.pet-mover-wrap[data-action="walk"] .pet-paw-right,
+.screen-buddy-widget[data-action="walk"] .pet-paw-right {
+  animation: petPawStepB 0.38s ease-in-out infinite;
+}
+
+@keyframes petPawStepA {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes petPawStepB {
+  0%, 100% { transform: translateY(-9px); }
+  50% { transform: translateY(0); }
+}
+
+/* Auto Eye Blinking */
+.pet-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes petBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+.pet-pupils {
+  transition: transform 0.08s linear;
+}
+
+/* Facial Expression Switching */
+.pet-eyes-happy,
+.pet-eyes-sleep,
+.pet-mouth-eat {
+  display: none;
+}
+
+.pet-mover-wrap[data-action="happy"] .pet-eyes-normal,
+.pet-mover-wrap[data-action="sleep"] .pet-eyes-normal {
+  display: none;
+}
+
+.pet-mover-wrap[data-action="happy"] .pet-eyes-happy {
+  display: inline;
+}
+
+.pet-mover-wrap[data-action="happy"] .pet-cheek {
+  opacity: 0.78;
+}
+
+.pet-mover-wrap[data-action="sleep"] .pet-eyes-sleep {
+  display: inline;
+}
+
+.pet-mover-wrap[data-action="eat"] .pet-mouth-normal,
+.pet-mover-wrap[data-action="happy"] .pet-mouth-normal {
+  display: none;
+}
+
+.pet-mover-wrap[data-action="eat"] .pet-mouth-eat,
+.pet-mover-wrap[data-action="happy"] .pet-mouth-eat {
+  display: inline;
+}
+
+.pet-part-halo {
+  animation: petHaloFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes petHaloFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Frameless Full-Body SVG Screen Companion */
+.screen-buddy-widget.is-svg-buddy {
+  width: 76px;
+  height: 76px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
+}
+
+.screen-buddy-widget .sb-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .screen-buddy-widget.is-svg-buddy {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+/* ==================== POKÉMON-STYLE EVOLUTION FX & EVO DEX ==================== */
+.pet-wing-left {
+  transform-box: fill-box;
+  transform-origin: 90% 80%;
+  animation: petWingFlapL 1.15s ease-in-out infinite;
+}
+
+.pet-wing-right {
+  transform-box: fill-box;
+  transform-origin: 10% 80%;
+  animation: petWingFlapR 1.15s ease-in-out infinite;
+}
+
+@keyframes petWingFlapL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes petWingFlapR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.pet-orbit-stars {
+  animation: petOrbitFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes petOrbitFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+.pet-mover-wrap.is-evolving .pet-live-char-btn {
+  animation: petPokemonEvolve 0.24s ease-in-out infinite !important;
+}
+
+@keyframes petPokemonEvolve {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+  }
+  50% {
+    transform: scale(1.18);
+    filter: brightness(5) contrast(0.3) drop-shadow(0 0 30px #fde047);
+  }
+}
+
+.pet-evo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--border-soft, rgba(0, 0, 0, 0.08));
+  font-size: 0.84rem;
+}
+
+.pet-evo-banner.is-ready {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(168, 85, 247, 0.16));
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.pet-evo-banner.is-max {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(16, 185, 129, 0.14));
+  border-color: rgba(245, 158, 11, 0.45);
+  justify-content: center;
+}
+
+.pet-evo-pulse {
+  animation: petEvoBtnPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes petEvoBtnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.pet-evodex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pet-evodex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  font-size: 0.76rem;
+}
+
+.pet-evodex-card.is-current {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.pet-evodex-art {
+  width: 72px;
+  height: 72px;
+}
+
+.pet-evodex-card.is-locked .pet-evodex-art {
+  filter: brightness(0) opacity(0.32);
+}
+
+.pet-evodex-card small {
+  font-size: 0.68rem;
+  color: var(--text-muted, #6b7280);
+}
+
+/* --- Stage 4 Unique Mega Evolution FX --- */
+.pet-evodex-grid.is-4col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pet-evodex-card.is-mega-slot {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(34, 211, 238, 0.1));
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+.pet-evodex-card.is-mega-slot.is-current {
+  border-color: #ec4899;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.28);
+}
+
+.pet-roam-stage.evo-mega .pet-live-char-btn {
+  filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.65)) drop-shadow(0 0 28px rgba(34, 211, 238, 0.45));
+}
+
+.pet-mega-aura-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petMegaSpin 14s linear infinite;
+}
+
+@keyframes petMegaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pet-mover-wrap.is-mega-evolving .pet-live-char-btn {
+  animation: petMegaFlash 0.2s ease-in-out infinite !important;
+}
+
+@keyframes petMegaFlash {
+  0% {
+    transform: scale(1);
+    filter: brightness(1.4) drop-shadow(0 0 16px #22d3ee);
+  }
+  50% {
+    transform: scale(1.24);
+    filter: brightness(5.5) hue-rotate(120deg) drop-shadow(0 0 36px #ec4899);
+  }
+  100% {
+    transform: scale(1.06);
+    filter: brightness(2.2) hue-rotate(240deg) drop-shadow(0 0 24px #fde047);
+  }
+}
+
+.pet-evo-banner.is-mega-ready {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(34, 211, 238, 0.16));
+  border-color: rgba(236, 72, 153, 0.45);
+}
+
+@media (max-width: 768px) {
+  .pet-evodex-grid.is-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

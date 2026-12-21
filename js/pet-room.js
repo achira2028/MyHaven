@@ -114,12 +114,15 @@
       ownedAccessories: ["none"],
       activeRoom: "cozy",
       ownedRooms: ["cozy"],
+      petEvoStages: {},
       screenBuddyEnabled: false,
       hunt: null
     };
   }
 
   let state = { ...createDefaultState(), ...(storage.get(PET_STATE_KEY, {}) || {}) };
+  if (!state.petEvoStages || typeof state.petEvoStages !== "object") state.petEvoStages = {};
+  let evolvingNow = false;
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";
@@ -176,11 +179,85 @@
     return 60 + (level - 1) * 40;
   }
 
+  function getPetEvoStage(petId = state.activePetId) {
+    const raw = Number(state.petEvoStages?.[petId]) || 1;
+    return Math.max(1, Math.min(4, raw));
+  }
+
+  function getEvoInfo(petId = state.activePetId) {
+    const line = window.MyHavenPetSvg?.getEvoLine?.(petId) || [
+      { stage: 1, name: "Starter", title: "ร่างต้น", reqLevel: 1 },
+      { stage: 2, name: "Evolved", title: "ร่าง 2", reqLevel: 5 },
+      { stage: 3, name: "Final", title: "ร่าง 3", reqLevel: 10 },
+      { stage: 4, name: "Mega", title: "🧬 ร่างเมก้า", reqLevel: 15, isMega: true }
+    ];
+    const curStage = getPetEvoStage(petId);
+    const curForm = line[curStage - 1] || line[0];
+    const nextForm = line[curStage] || null;
+    const stoneCost = curStage === 1 ? 80 : curStage === 2 ? 150 : 250;
+    const isNextMega = Boolean(nextForm && nextForm.isMega);
+    const readyByLevel = Boolean(nextForm && state.level >= nextForm.reqLevel);
+    return { line, curStage, curForm, nextForm, stoneCost, isNextMega, readyByLevel };
+  }
+
+  function triggerEvolution(useStone = false) {
+    if (evolvingNow || state.mode !== "pet") return;
+    const info = getEvoInfo(state.activePetId);
+    if (!info.nextForm) {
+      toast("🧬 น้องอยู่ในร่างเมก้า (MEGA MAX) สูงสุดแล้ว!", "info");
+      return;
+    }
+
+    const stoneLabel = info.isNextMega ? "🧬 หินเมก้า (Mega Stone)" : "💎 หินวิวัฒนาการ";
+    if (!info.readyByLevel) {
+      if (!useStone) {
+        toast(`ต้องถึง Lv.${info.nextForm.reqLevel} ก่อน (หรือใช้ ${stoneLabel} -${info.stoneCost} ✧)`, "warn");
+        return;
+      }
+      if (!spendDust(info.stoneCost, `${stoneLabel} → ${info.nextForm.name}`)) return;
+    }
+
+    evolvingNow = true;
+    speechText = info.isNextMega
+      ? `🧬 MEGA EVOLUTION!! พลังเมก้ากำลังตื่นขึ้นในตัว ${info.curForm.name}!!`
+      : `✨ อะไรน่ะ!? ${info.curForm.name} กำลังจะวิวัฒนาการ!!`;
+    playSfx("crit");
+    renderPetRoom();
+
+    const mover = document.getElementById("pet-mover-wrap");
+    if (mover) {
+      mover.classList.add(info.isNextMega ? "is-mega-evolving" : "is-evolving");
+    }
+
+    setTimeout(() => {
+      state.petEvoStages[state.activePetId] = info.nextForm.stage;
+      saveState();
+      evolvingNow = false;
+      speechText = info.isNextMega
+        ? `🧬 MEGA EVOLUTION สำเร็จ!! แปลงร่างเป็น "${info.nextForm.name}" (${info.nextForm.title}) สุดแกร่ง!! 🔥`
+        : `🎉 ยินดีด้วย! วิวัฒนาการเป็น "${info.nextForm.name}" (${info.nextForm.title}) สำเร็จ! 🌟`;
+      setPetAction("happy", 2800);
+      playSfx("win");
+      toast(
+        `${info.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการสำเร็จ!"} ${info.curForm.name} → ${info.nextForm.name}`,
+        "success"
+      );
+      syncScreenBuddyDom();
+      renderPetRoom();
+      const stageEl = document.getElementById("pet-avatar-stage");
+      const burstIcons = info.isNextMega ? ["🧬", "🔥", "👑", "✨", "🌟", "💎"] : ["✨", "🌟", "👑", "💫"];
+      for (let i = 0; i < (info.isNextMega ? 10 : 6); i++) {
+        setTimeout(() => spawnHeartFloat(stageEl, burstIcons, 20 + Math.random() * 60), i * 80);
+      }
+    }, info.isNextMega ? 2000 : 1650);
+  }
+
   function getEvolutionInfo(level) {
-    if (level >= 10) return { stage: "royal", label: "👑 ร่างเทพมีออร่า", badge: "EVOLVED MAX" };
-    if (level >= 5) return { stage: "star", label: "✨ วัยโตเปล่งประกาย", badge: "STAR STAGE" };
-    if (level >= 2) return { stage: "junior", label: "🐣 วัยซนกำลังโต", badge: "JUNIOR" };
-    return { stage: "baby", label: "🥚 น้องใหม่แกะกล่อง", badge: "BABY" };
+    const curStage = state.mode === "pet" ? getPetEvoStage(state.activePetId) : level >= 15 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
+    if (curStage >= 4) return { stage: "mega", label: "🧬 ร่างเมก้า (MEGA)", badge: "🧬 MEGA EVOLUTION" };
+    if (curStage === 3) return { stage: "royal", label: "👑 ร่าง 3 (Final)", badge: "STAGE 3 · FINAL" };
+    if (curStage === 2) return { stage: "star", label: "✨ ร่าง 2 (Evolved)", badge: "STAGE 2 · EVOLVED" };
+    return { stage: "baby", label: "🥚 ร่างต้น (Stage 1)", badge: "STAGE 1" };
   }
 
   function applyStatDecay() {
@@ -236,10 +313,11 @@
         isPortrait: true
       };
     }
+    const evoInfo = getEvoInfo(petDef.id);
     return {
-      name: state.customName || petDef.name,
+      name: state.customName || evoInfo.curForm.name,
       image: petDef.image,
-      subtitle: `${petDef.icon} ${petDef.passive}`,
+      subtitle: `${petDef.icon} ${evoInfo.curForm.title} · ${petDef.passive}`,
       isPortrait: false
     };
   }
@@ -319,6 +397,7 @@
 
     const idMeta = getDisplayIdentity();
     const accMeta = ACCESSORIES.find((a) => a.id === state.activeAccessory) || ACCESSORIES[0];
+    const useSvgRig = state.mode === "pet" && Boolean(window.MyHavenPetSvg?.renderPetSvg);
 
     if (!screenBuddy.el) {
       const btn = document.createElement("button");
@@ -326,11 +405,7 @@
       btn.id = "myhaven-screen-buddy";
       btn.className = "screen-buddy-widget";
       btn.title = "แตะเพื่อลูบหัวน้อง!";
-      btn.innerHTML = `
-        <span class="sb-acc" aria-hidden="true"></span>
-        <img alt="MyHaven Buddy" />
-        <span class="sb-shadow" aria-hidden="true"></span>
-      `;
+      btn.innerHTML = `<span class="sb-body"></span>`;
       btn.addEventListener("click", () => {
         state.mood = Math.min(100, state.mood + 4);
         state.totalPetsCount += 1;
@@ -345,22 +420,27 @@
         btn.appendChild(pop);
         setTimeout(() => pop.remove(), 800);
         const petDef = getActivePetDef();
-        toast(`${petDef.icon} ${idMeta.name}: "${petDef.lines[Math.floor(Math.random() * petDef.lines.length)]}"`, "info");
+        toast(`${petDef.icon} ${getDisplayIdentity().name}: "${petDef.lines[Math.floor(Math.random() * petDef.lines.length)]}"`, "info");
       });
       document.body.appendChild(btn);
       screenBuddy.el = btn;
     }
 
-    const img = screenBuddy.el.querySelector("img");
-    if (img && img.getAttribute("src") !== idMeta.image) {
-      img.setAttribute("src", idMeta.image);
-    }
-    const acc = screenBuddy.el.querySelector(".sb-acc");
-    if (acc) {
-      acc.textContent = accMeta.id !== "none" ? accMeta.icon : "";
+    const evoStage = getPetEvoStage(state.activePetId);
+    const rigKey = useSvgRig ? `svg:${state.activePetId}:${state.activeAccessory}:${evoStage}` : `img:${idMeta.image}:${state.activeAccessory}`;
+    if (screenBuddy.el.dataset.rigKey !== rigKey) {
+      screenBuddy.el.dataset.rigKey = rigKey;
+      screenBuddy.el.classList.toggle("is-svg-buddy", useSvgRig);
+      const bodySpan = screenBuddy.el.querySelector(".sb-body");
+      if (bodySpan) {
+        bodySpan.innerHTML = useSvgRig
+          ? window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoStage)
+          : `${accMeta.id !== "none" ? `<span class="sb-acc" aria-hidden="true">${accMeta.icon}</span>` : ""}<img src="${escapeHtml(idMeta.image)}" alt="MyHaven Buddy" />`;
+      }
     }
     screenBuddy.el.style.left = `${screenBuddy.x.toFixed(2)}vw`;
     screenBuddy.el.dataset.facing = screenBuddy.facing < 0 ? "left" : "right";
+    screenBuddy.el.dataset.action = screenBuddy.walking ? "walk" : "idle";
     screenBuddy.el.classList.toggle("is-walking", screenBuddy.walking);
   }
 
@@ -563,12 +643,13 @@
 
     const baseDust = tier.minDust + Math.floor(Math.random() * (tier.maxDust - tier.minDust + 1));
     const levelMult = 1 + Math.min(0.8, (state.level - 1) * 0.06);
+    const evoMult = 1 + (getPetEvoStage(state.activePetId) - 1) * 0.15;
     const moodBonus = state.mood >= 80 ? 1.15 : 1.0;
     const shibaBonus = state.activePetId === "boba-shiba" ? 1.25 : 1.0;
     const critChance = state.activePetId === "star-fox" ? 0.35 : 0.14;
     const isCrit = Math.random() < critChance;
 
-    const finalDust = Math.round(baseDust * levelMult * moodBonus * shibaBonus * (isCrit ? 2 : 1));
+    const finalDust = Math.round(baseDust * levelMult * evoMult * moodBonus * shibaBonus * (isCrit ? 2 : 1));
     const tokenChance = Math.min(1, tier.tokenChance + (state.activePetId === "mochi-cat" ? 0.2 : 0));
     const tokens = Math.random() < tokenChance ? (isCrit && tier.id === "long" ? 2 : 1) : 0;
 
@@ -695,6 +776,7 @@
     const bal = getDust();
     const idMeta = getDisplayIdentity();
     const evo = getEvolutionInfo(state.level);
+    const evoInfo = getEvoInfo(state.activePetId);
     const expNeed = getExpNeeded(state.level);
     const expPct = Math.min(100, Math.round((state.exp / expNeed) * 100));
     const accMeta = ACCESSORIES.find((a) => a.id === state.activeAccessory) || ACCESSORIES[0];
@@ -772,16 +854,46 @@
 
           <div class="pet-roam-stage evo-${evo.stage}" id="pet-avatar-stage" title="คลิกตรงไหนก็ได้บนพื้นให้น้องวิ่งไปหา!">
             <div class="pet-floor-line" aria-hidden="true"></div>
-            <div class="pet-mover-wrap" id="pet-mover-wrap" data-action="${motion.action}" data-facing="${motion.facing < 0 ? "left" : "right"}" style="left:${motion.x.toFixed(2)}%;">
+            <div class="pet-mover-wrap ${evolvingNow ? "is-evolving" : ""}" id="pet-mover-wrap" data-action="${motion.action}" data-facing="${motion.facing < 0 ? "left" : "right"}" style="left:${motion.x.toFixed(2)}%;">
               <span class="pet-zzz-float" ${motion.action === "sleep" ? "" : "hidden"}>Zzz</span>
-              <button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
-                ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
-                <img src="${escapeHtml(idMeta.image)}" alt="${escapeHtml(idMeta.name)}" />
-              </button>
+              ${
+                state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
+                  ? `<button type="button" class="pet-live-char-btn" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
+                       ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, state.activeAccessory, evoInfo.curStage)}
+                     </button>`
+                  : `<button type="button" class="pet-avatar-btn is-roaming ${idMeta.isPortrait ? "is-portrait" : ""}" id="pet-avatar-btn" title="แตะเพื่อลูบหัวน้อง!">
+                       ${accMeta.id !== "none" ? `<span class="pet-acc-badge">${accMeta.icon}</span>` : ""}
+                       <img src="${escapeHtml(idMeta.image)}" alt="${escapeHtml(idMeta.name)}" />
+                     </button>`
+              }
               <div class="pet-ground-shadow" aria-hidden="true"></div>
             </div>
-            <div class="pet-tap-hint">👆 แตะบนพื้นให้น้องวิ่งตาม · แตะตัวน้องเพื่อลูบหัว</div>
+            <div class="pet-tap-hint">👆 แตะบนพื้นให้น้องวิ่งตาม · ขยับเมาส์ให้น้องมองตาม · แตะตัวน้องเพื่อลูบหัว</div>
           </div>
+
+          ${
+            state.mode === "pet" && evoInfo.nextForm
+              ? `<div class="pet-evo-banner ${evoInfo.isNextMega ? "is-mega-ready" : ""} ${evoInfo.readyByLevel ? "is-ready" : ""}">
+                  <div>
+                    <strong>${evoInfo.isNextMega ? "🧬 ปลดล็อกร่างเมก้า:" : "✨ วิวัฒนาการขั้นต่อไป:"} ${escapeHtml(evoInfo.nextForm.name)} (${escapeHtml(evoInfo.nextForm.title)})</strong>
+                    <div class="quiet-meta">${
+                      evoInfo.readyByLevel
+                        ? "พร้อมแปลงร่างฟรีแล้ว! กดปุ่มเลย!"
+                        : `ปลดล็อกฟรีที่ Lv.${evoInfo.nextForm.reqLevel} (ตอนนี้ Lv.${state.level}) หรือใช้ ${evoInfo.isNextMega ? "🧬 หินเมก้า" : "💎 หินวิวัฒนาการ"} ได้เลย`
+                    }</div>
+                  </div>
+                  ${
+                    evoInfo.readyByLevel
+                      ? `<button type="button" class="btn-pill btn-gacha-gold btn-sm pet-evo-pulse" id="pet-evolve-free-btn" ${evolvingNow ? "disabled" : ""}>${evoInfo.isNextMega ? "🧬 MEGA EVOLVE!" : "✨ วิวัฒนาการเลย!"}</button>`
+                      : `<button type="button" class="btn-pill ${evoInfo.isNextMega ? "btn-gacha-gold" : "btn-gacha-violet"} btn-sm" id="pet-evolve-stone-btn" ${evolvingNow || bal < evoInfo.stoneCost ? "disabled" : ""}>${evoInfo.isNextMega ? "🧬 ใช้หินเมก้า" : "💎 หินวิวัฒนาการ"} (-${evoInfo.stoneCost} ✧)</button>`
+                  }
+                </div>`
+              : state.mode === "pet"
+              ? `<div class="pet-evo-banner is-max">
+                  <strong>🧬 ${escapeHtml(evoInfo.curForm.name)} — ร่างเมก้าสูงสุดแล้ว! (+45% รางวัลหาสมบัติ)</strong>
+                </div>`
+              : ""
+          }
 
           <!-- Level & EXP Bar -->
           <div class="pet-exp-row">
@@ -832,6 +944,35 @@
             </div>
             ${huntHtml}
           </article>
+
+          <!-- Pokémon-style Evolution Dex -->
+          ${
+            state.mode === "pet" && window.MyHavenPetSvg?.renderPetSvg
+              ? `<article class="bento-card">
+                  <div class="rm-panel-head">
+                    <strong>📖 สายวิวัฒนาการ &amp; ร่างเมก้า (Evo Dex)</strong>
+                    <span class="count-pill">${evoInfo.curStage === 4 ? "🧬 MEGA" : `Stage ${evoInfo.curStage} / 4`}</span>
+                  </div>
+                  <div class="pet-evodex-grid is-4col">
+                    ${evoInfo.line
+                      .map((f) => {
+                        const unlocked = evoInfo.curStage >= f.stage;
+                        const isCurrent = evoInfo.curStage === f.stage;
+                        return `
+                          <div class="pet-evodex-card ${f.isMega ? "is-mega-slot" : ""} ${isCurrent ? "is-current" : ""} ${!unlocked ? "is-locked" : ""}">
+                            <div class="pet-evodex-art">
+                              ${window.MyHavenPetSvg.renderPetSvg(state.activePetId, "none", f.stage)}
+                            </div>
+                            <strong>${unlocked ? escapeHtml(f.name) : f.isMega ? "🧬 ???" : "???"}</strong>
+                            <small>${unlocked ? escapeHtml(f.title) : `Lv.${f.reqLevel} / ${f.isMega ? "🧬 Mega Stone" : "💎 Stone"}`}</small>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                </article>`
+              : ""
+          }
 
           <!-- Choose Chibi Pet OR Idol Card / Custom Photo Buddy -->
           <article class="bento-card">
@@ -941,6 +1082,25 @@
       commandWalkTo(pct);
     });
 
+    // Live pointer eye-tracking for the full-body 2D SVG character!
+    host.querySelector("#pet-avatar-stage")?.addEventListener("pointermove", (e) => {
+      const pupils = host.querySelector("#pet-avatar-btn .pet-pupils");
+      const btn = host.querySelector("#pet-avatar-btn");
+      if (!pupils || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.42;
+      const dirFlip = motion.facing < 0 ? -1 : 1;
+      const dx = Math.max(-3, Math.min(3, ((e.clientX - cx) / 55) * dirFlip));
+      const dy = Math.max(-2.5, Math.min(2.5, (e.clientY - cy) / 55));
+      pupils.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+
+    host.querySelector("#pet-avatar-stage")?.addEventListener("pointerleave", () => {
+      const pupils = host.querySelector("#pet-avatar-btn .pet-pupils");
+      if (pupils) pupils.style.transform = "";
+    });
+
     host.querySelector("#pet-avatar-btn")?.addEventListener("click", handlePetTap);
     host.querySelector("#pet-rename-btn")?.addEventListener("click", () => {
       const next = window.prompt("ตั้งชื่อเล่นให้น้อง / Buddy ของคุณ:", state.customName || idMeta.name);
@@ -950,6 +1110,8 @@
         renderPetRoom();
       }
     });
+    host.querySelector("#pet-evolve-free-btn")?.addEventListener("click", () => triggerEvolution(false));
+    host.querySelector("#pet-evolve-stone-btn")?.addEventListener("click", () => triggerEvolution(true));
     host.querySelector("#pet-feed-free")?.addEventListener("click", () => feedPet("free"));
     host.querySelector("#pet-feed-prem")?.addEventListener("click", () => feedPet("premium"));
     host.querySelector("#pet-feed-royal")?.addEventListener("click", () => feedPet("royal"));
