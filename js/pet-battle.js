@@ -317,6 +317,106 @@
         { id: "dance", name: "Dragon Dance", icon: "✨", healPct: 0.34, buffAtk: true, buffDef: true, spGain: 24, vfx: "heal", desc: "ระบำมังกร ฮีล 34% + บัฟคู่!" },
         { id: "ult", name: "Dragon Ascent", icon: "☄️", power: 2.75, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: พุ่งทะยาน Dragon Ascent!" }
       ]
+    },
+    "sakura-deer": {
+      typeKey: "fairy",
+      type: "🌸 Fairy",
+      moves: [
+        { id: "petal", name: "Petal Dash", icon: "🌸", power: 1.05, spGain: 32, vfx: "slash", desc: "พุ่งกลีบซากุระ (+32 SP)" },
+        { id: "bloom", name: "Blossom Beam", icon: "🌺", power: 1.38, critBonus: 0.22, spGain: 25, vfx: "beam", desc: "ลำแสงบุปผา CRIT สูง!" },
+        { id: "spring", name: "Spring Blessing", icon: "💖", healPct: 0.42, buffDef: true, spGain: 22, vfx: "heal", desc: "ฮีล 42% + ตั้งเกราะ!" },
+        { id: "ult", name: "Eternal Sakura Storm", icon: "🌸", power: 2.4, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: พายุซากุระนิรันดร์!" }
+      ]
+    },
+    "ember-fox": {
+      typeKey: "shogun",
+      type: "🔥 Shogun",
+      moves: [
+        { id: "spark", name: "Ember Tail", icon: "🔥", power: 1.08, spGain: 32, vfx: "slash", desc: "ฟาดหางไฟ (+32 SP)" },
+        { id: "blaze", name: "Foxfire Barrage", icon: "🦊", power: 1.44, status: "burn", statusChance: 0.48, spGain: 25, vfx: "meteor", desc: "ลูกไฟจิ้งจอก (48% 🔥Burn)" },
+        { id: "warm", name: "Flame Spirit", icon: "✨", healPct: 0.3, buffAtk: true, spGain: 25, vfx: "heal", desc: "ฮีล 30% + ATK+30%" },
+        { id: "ult", name: "Nova Foxfire", icon: "☄️", power: 2.48, status: "burn", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: เพลิงจิ้งจอกโนวา!" }
+      ]
+    },
+    "cloud-sheep": {
+      typeKey: "frost",
+      type: "☁️ Frost",
+      moves: [
+        { id: "puff", name: "Cloud Ram", icon: "☁️", power: 1.04, spGain: 32, vfx: "slash", desc: "พุ่งชนปุยเมฆ (+32 SP)" },
+        { id: "hail", name: "Nimbus Hail", icon: "❄️", power: 1.36, status: "freeze", statusChance: 0.36, spGain: 25, vfx: "beam", desc: "ลูกเห็บเมฆา (36% ❄️Freeze)" },
+        { id: "fleece", name: "Heavenly Fleece", icon: "🛡️", healPct: 0.44, buffDef: true, spGain: 20, vfx: "heal", desc: "ฮีล 44% + เกราะเมฆา!" },
+        { id: "ult", name: "Aurora Tempest", icon: "🌌", power: 2.38, status: "freeze", statusChance: 0.7, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: พายุออโรรา!" }
+      ]
+    },
+    "thunder-tiger": {
+      typeKey: "cyber",
+      type: "⚡ Cyber",
+      moves: [
+        { id: "claw", name: "Volt Claw", icon: "⚡", power: 1.12, spGain: 36, vfx: "slash", desc: "กรงเล็บสายฟ้า (+36 SP)" },
+        { id: "roar", name: "Thunder Roar", icon: "🌩️", power: 1.46, status: "stun", statusChance: 0.42, spGain: 25, vfx: "beam", desc: "คำรามอัสนี (42% ⚡Stun)" },
+        { id: "surge", name: "Raijin Charge", icon: "🔋", healPct: 0.28, buffAtk: true, spGain: 28, vfx: "heal", desc: "ฮีล 28% + ATK+30%" },
+        { id: "ult", name: "Plasma Fang Strike", icon: "⚡", power: 2.52, status: "stun", statusChance: 0.75, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตาย: เขี้ยวพลาสมาไรจิน!" }
+      ]
+    },
+    "crystal-whale": {
+      typeKey: "void",
+      type: "💎 Void",
+      moves: [
+        { id: "prism", name: "Prism Fin", icon: "💎", power: 1.06, lifesteal: 0.28, spGain: 32, vfx: "void", desc: "ครีบผลึกดูดเลือด 28%" },
+        { id: "pulse", name: "Diamond Pulse", icon: "🔮", power: 1.44, spGain: 25, vfx: "beam", desc: "คลื่นเพชรทะลวง!" },
+        { id: "shell", name: "Crystal Sanctuary", icon: "✨", healPct: 0.4, buffDef: true, spGain: 22, vfx: "heal", desc: "ฮีล 40% + เกราะผลึก" },
+        { id: "ult", name: "Starlight Tsunami", icon: "🌊", power: 2.46, lifesteal: 0.3, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตาย: สึนามิดารา!" }
+      ]
+    },
+    "emerald-griffin": {
+      typeKey: "dragon",
+      type: "🦅 Dragon",
+      moves: [
+        { id: "talon", name: "Jade Talon", icon: "🦅", power: 1.12, critBonus: 0.2, spGain: 32, vfx: "slash", desc: "กรงเล็บมรกต CRIT สูง!" },
+        { id: "gale", name: "Emerald Gale", icon: "🌪️", power: 1.46, critBonus: 0.26, spGain: 25, vfx: "beam", desc: "พายุมรกต CRIT แรง!" },
+        { id: "soar", name: "Sky Sovereign", icon: "💚", healPct: 0.32, buffAtk: true, spGain: 24, vfx: "heal", desc: "ฮีล 32% + ATK+30%" },
+        { id: "ult", name: "Emerald Dive Bomb", icon: "☄️", power: 2.54, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตาย: พุ่งชนมรกตเวหา!" }
+      ]
+    },
+    "chrono-dragon": {
+      typeKey: "dragon",
+      type: "👑⏳ Deity Time",
+      moves: [
+        { id: "tick", name: "Chrono Fang", icon: "⏳", power: 1.18, spGain: 36, vfx: "slash", desc: "เขี้ยวกาลเวลา (+36 SP)" },
+        { id: "warp", name: "Time Distortion", icon: "🌀", power: 1.54, status: "stun", statusChance: 0.48, spGain: 26, vfx: "void", desc: "บิดเบือนเวลา (48% ⚡Stun)" },
+        { id: "rewind", name: "Temporal Rewind", icon: "✨", healPct: 0.48, buffDef: true, buffAtk: true, spGain: 22, vfx: "heal", desc: "ย้อนเวลา ฮีล 48% + บัฟคู่!" },
+        { id: "ult", name: "Infinity Roar of Time", icon: "☄️", power: 2.78, status: "stun", statusChance: 0.85, spCost: 100, vfx: "beam", isUlt: true, desc: "ท่าไม้ตายเทพ: คำรามหยุดกาลเวลา!" }
+      ]
+    },
+    "void-seraph": {
+      typeKey: "void",
+      type: "👑🪽 Deity Void",
+      moves: [
+        { id: "feather", name: "Eclipse Feather", icon: "🪽", power: 1.16, lifesteal: 0.3, spGain: 35, vfx: "void", desc: "ขนนกมืดดูดเลือด 30%" },
+        { id: "judg", name: "Void Judgement", icon: "🔮", power: 1.54, status: "freeze", statusChance: 0.44, spGain: 26, vfx: "beam", desc: "พิพากษามิติ (44% ❄️Freeze)" },
+        { id: "halo", name: "Seraphic Grace", icon: "💖", healPct: 0.5, buffDef: true, spGain: 22, vfx: "heal", desc: "พรเทวทูต ฮีล 50% + เกราะ!" },
+        { id: "ult", name: "Abyssal Ascension", icon: "🌌", power: 2.78, lifesteal: 0.35, spCost: 100, vfx: "void", isUlt: true, desc: "ท่าไม้ตายเทพ: จุติห้วงมิติ!" }
+      ]
+    },
+    "storm-pegasus": {
+      typeKey: "cyber",
+      type: "👑🌩️ Deity Storm",
+      moves: [
+        { id: "hoof", name: "Gale Hoof", icon: "🌩️", power: 1.18, spGain: 36, vfx: "slash", desc: "เกือกพายุ (+36 SP)" },
+        { id: "zeus", name: "Zeus Thunderbolt", icon: "⚡", power: 1.55, status: "stun", statusChance: 0.52, spGain: 26, vfx: "beam", desc: "สายฟ้าซุส (52% ⚡Stun)" },
+        { id: "sky", name: "Olympian Wind", icon: "✨", healPct: 0.44, buffAtk: true, spGain: 25, vfx: "heal", desc: "สายลมเทพ ฮีล 44% + ATK+!" },
+        { id: "ult", name: "Celestial Tempest", icon: "☄️", power: 2.8, status: "stun", statusChance: 0.85, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายเทพ: มหาพายุสวรรค์!" }
+      ]
+    },
+    "crimson-kitsune": {
+      typeKey: "shogun",
+      type: "👑🦊 Deity Flame",
+      moves: [
+        { id: "tail", name: "Nine-Tail Lash", icon: "🦊", power: 1.18, spGain: 36, vfx: "slash", desc: "ฟาดเก้าหาง (+36 SP)" },
+        { id: "ama", name: "Amaterasu Flame", icon: "🔥", power: 1.56, status: "burn", statusChance: 0.58, spGain: 26, vfx: "meteor", desc: "เพลิงสุริยเทพ (58% 🔥Burn)" },
+        { id: "shrine", name: "Divine Fox Blessing", icon: "✨", healPct: 0.46, buffAtk: true, spGain: 24, vfx: "heal", desc: "พรจิ้งจอกเทพ ฮีล 46% + ATK+" },
+        { id: "ult", name: "Crimson Sunburst", icon: "☀️", power: 2.82, status: "burn", statusChance: 0.95, spCost: 100, vfx: "meteor", isUlt: true, desc: "ท่าไม้ตายเทพ: สุริยันเก้าหาง!" }
+      ]
     }
   };
 
@@ -473,7 +573,7 @@
     const form = line[Math.max(0, Math.min(line.length - 1, visStage - 1))] || { name: petId, title: "Pet" };
     const evoMult = 1 + (evoStage - 1) * 0.25;
     const shinyMult = isShiny ? 1.08 : 1.0;
-    const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"].includes(petId);
+    const isDeity = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"].includes(petId);
     const bossBonus = petId === "rayquaza" ? 1.32 : petId === "mewtwo" ? 1.28 : ["charizard", "gengar"].includes(petId) ? 1.22 : 1.0;
     const deityMult = petId === "pikachu" ? (evoStage >= 5 ? 1.42 : 1.25) : isDeity ? (evoStage >= 5 ? 1.38 : 1.15) : bossBonus;
     const speciesAtk = petId === "sky-dragon" ? 1.12 : 1.0;

@@ -429,6 +429,104 @@
         "เหนือชั้นเมฆคืออาณาเขตของข้า!",
         "พร้อมใช้ Dragon Ascent ถล่มทุกยิมแล้ว!"
       ]
+    },
+    {
+      id: "sakura-deer",
+      name: "Sakura Deer",
+      icon: "🌸",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 140,
+      passive: "🌸 ฮีลแรงขึ้น +20% & เพิ่มความสุขสัตว์เลี้ยงไวขึ้น!",
+      lines: ["กลีบซากุระปลิวสวยจังเลย~ 🌸", "มาเดินเล่นในสวนด้วยกันนะ! ✨"]
+    },
+    {
+      id: "ember-fox",
+      name: "Ember Fox",
+      icon: "🔥",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 145,
+      passive: "🔥 โอกาสติด Burn +45% & ดาเมจไฟแรงขึ้น!",
+      lines: ["หางไฟฉันอุ่นมากเลยนะ ลองจับดูสิ! 🔥", "พร้อมลุยศึกแล้ว! 🦊"]
+    },
+    {
+      id: "cloud-sheep",
+      name: "Cloud Sheep",
+      icon: "☁️",
+      image: "assets/pets/mochi-cat.jpg",
+      unlockCost: 135,
+      passive: "☁️ เกราะป้องกัน +18% & ฟื้นฟูพลังงานไว!",
+      lines: ["ขนเมฆนุ่มฟูสุดๆ เลยน้า~ ☁️", "ง่วงจัง ขอนอนกอดหน่อย~ 💤"]
+    },
+    {
+      id: "thunder-tiger",
+      name: "Thunder Tiger",
+      icon: "⚡",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 160,
+      passive: "⚡ โอกาส Stun +38% & เก็บเกจ SP ไวสุดๆ!",
+      lines: ["โฮก! พยัคฆ์สายฟ้าพร้อมพุ่งชนแล้ว! ⚡", "ใครกล้าท้าประลอง เข้ามาเลย! 🐯"]
+    },
+    {
+      id: "crystal-whale",
+      name: "Crystal Whale",
+      icon: "💎",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 155,
+      passive: "💎 ดูดเลือด +25% & โบนัส Stardust จากการผจญภัย!",
+      lines: ["ว่ายข้ามทะเลดวงดาวกันเถอะ~ 💎", "ผลึกคริสตัลส่องประกายแล้ว! ✨"]
+    },
+    {
+      id: "emerald-griffin",
+      name: "Emerald Griffin",
+      icon: "🦅",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 165,
+      passive: "🦅 CRIT +22% & โจมตีทะลุเกราะใน Pet Battle!",
+      lines: ["กางปีกมรกตทะยานขึ้นฟ้า! 🦅", "สายตาเหยี่ยวพร้อมเล็งจุดอ่อนแล้ว! 💚"]
+    },
+    {
+      id: "chrono-dragon",
+      name: "Chrono Dragon",
+      icon: "⏳",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑⏳ สัตว์เทพกาลเวลา: สเตตัส +32% & ควบคุมเวลา!",
+      lines: ["เวลาทั้งจักรวาลอยู่ในกำมือข้า ⏳🐉", "อดีตและอนาคตล้วนเป็นของเจ้า!"]
+    },
+    {
+      id: "void-seraph",
+      name: "Void Seraph",
+      icon: "🪽",
+      image: "assets/pets/cosmic-slime.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑🪽 มหาเทวทูตมิติมืด: สเตตัส +32% & ดูดเลือดมิติ!",
+      lines: ["ปีกแห่งความมืดจะโอบกอดและปกป้องเจ้า 🪽✨", "จงรับคำพิพากษาแห่งมิติ!"]
+    },
+    {
+      id: "storm-pegasus",
+      name: "Storm Pegasus",
+      icon: "🌩️",
+      image: "assets/pets/boba-shiba.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑🌩️ เทพเพกาซัสพายุ: สเตตัส +32% & สายฟ้าแห่งซุส!",
+      lines: ["ทะยานเหนือเมฆพายุไปด้วยกัน! 🌩️🦄", "สายฟ้าแห่งฟากฟ้าพร้อมคำรามแล้ว! ⚡"]
+    },
+    {
+      id: "crimson-kitsune",
+      name: "Crimson Kitsune",
+      icon: "🦊",
+      image: "assets/pets/star-fox.jpg",
+      unlockCost: 0,
+      gachaOnly: true,
+      isDeity: true,
+      passive: "👑🦊 เทพจิ้งจอกเก้าหาง: สเตตัส +32% & เพลิงสุริยเทพ!",
+      lines: ["เปลวเพลิงเก้าหางจะแผดเผาทุกอุปสรรค! 🦊🔥", "ขอพรจากข้าสิ แล้วข้าจะบันดาลให้~ ✨"]
     }
   ];
 
@@ -604,7 +702,7 @@
   let featuredSecretPetId = "mochi-cat";
 
   const SECRET_FORM_IDS = ["mochi-cat", "boba-shiba", "star-fox", "sky-dragon"];
-  const SUPREME_DEITY_IDS = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan"];
+  const SUPREME_DEITY_IDS = ["solar-phoenix", "celestial-qilin", "abyssal-fenrir", "astral-leviathan", "chrono-dragon", "void-seraph", "storm-pegasus", "crimson-kitsune"];
   let speechText = "แตะพื้นห้องให้น้องวิ่งตาม หรือแตะตัวน้องเพื่อลูบหัวได้เลย~ 💖";
   let showBuddyPicker = false;
   let buddySearch = "";

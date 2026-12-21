@@ -194,6 +194,76 @@
       { stage: 2, name: "Sky Rayquaza", title: "🐉 เร็คควอซาจ้าวเวหา", reqLevel: 5 },
       { stage: 3, name: "Emerald Rayquaza", title: "🐉 เร็คควอซามรกต", reqLevel: 10 },
       { stage: 4, name: "Mega Rayquaza", title: "🧬 เมก้าเร็คควอซาเดลต้า", reqLevel: 15, isMega: true }
+    ],
+    "sakura-deer": [
+      { stage: 1, name: "Sakura Fawn", title: "🌸 ลูกกวางซากุระ", reqLevel: 1 },
+      { stage: 2, name: "Blossom Deer", title: "🌸 กวางบุปผา", reqLevel: 4 },
+      { stage: 3, name: "Shrine Stag", title: "🌸 กวางศักดิ์สิทธิ์", reqLevel: 8 },
+      { stage: 4, name: "Mega Sakura Stag", title: "🧬 เมก้ากวางซากุระ", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Eternal Spring Deer", title: "👑🌸 จ้าววสันต์ซากุระ", reqLevel: 16, isSecret: true }
+    ],
+    "ember-fox": [
+      { stage: 1, name: "Ember Kit", title: "🔥 ลูกจิ้งจอกเพลิง", reqLevel: 1 },
+      { stage: 2, name: "Flame Fox", title: "🔥 จิ้งจอกอัคคี", reqLevel: 4 },
+      { stage: 3, name: "Inferno Fox", title: "🔥 จิ้งจอกเพลิงคลั่ง", reqLevel: 8 },
+      { stage: 4, name: "Mega Solar Fox", title: "🧬 เมก้าจิ้งจอกสุริยัน", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Nova Blaze Fox", title: "👑🔥 จิ้งจอกเพลิงโนวา", reqLevel: 16, isSecret: true }
+    ],
+    "cloud-sheep": [
+      { stage: 1, name: "Cloud Lamb", title: "☁️ ลูกแกะเมฆา", reqLevel: 1 },
+      { stage: 2, name: "Fluffy Cloud", title: "☁️ แกะปุยเมฆ", reqLevel: 4 },
+      { stage: 3, name: "Nimbus Ram", title: "☁️ แกะพายุเมฆ", reqLevel: 8 },
+      { stage: 4, name: "Mega Aurora Ram", title: "🧬 เมก้าแกะออโรรา", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Celestial Fleece", title: "👑☁️ แกะสวรรค์นิมบัส", reqLevel: 16, isSecret: true }
+    ],
+    "thunder-tiger": [
+      { stage: 1, name: "Spark Cub", title: "⚡ ลูกเสือสายฟ้า", reqLevel: 1 },
+      { stage: 2, name: "Volt Tiger", title: "⚡ เสืออัสนี", reqLevel: 4 },
+      { stage: 3, name: "Tempest Tiger", title: "⚡ พยัคฆ์สายฟ้า", reqLevel: 8 },
+      { stage: 4, name: "Mega Raijin Tiger", title: "🧬 เมก้าพยัคฆ์ไรจิน", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Plasma Emperor", title: "👑⚡ จักรพรรดิอัสนี", reqLevel: 16, isSecret: true }
+    ],
+    "crystal-whale": [
+      { stage: 1, name: "Gem Calf", title: "💎 ลูกวาฬคริสตัล", reqLevel: 1 },
+      { stage: 2, name: "Prism Whale", title: "💎 วาฬปริซึม", reqLevel: 4 },
+      { stage: 3, name: "Diamond Whale", title: "💎 วาฬเพชรทะเลลึก", reqLevel: 8 },
+      { stage: 4, name: "Mega Star Whale", title: "🧬 เมก้าวาฬดารา", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Cosmic Crystal Whale", title: "👑💎 วาฬผลึกจักรวาล", reqLevel: 16, isSecret: true }
+    ],
+    "emerald-griffin": [
+      { stage: 1, name: "Jade Chick", title: "🦅 ลูกกริฟฟินมรกต", reqLevel: 1 },
+      { stage: 2, name: "Wind Griffin", title: "🦅 กริฟฟินวายุ", reqLevel: 4 },
+      { stage: 3, name: "Emerald Griffin", title: "🦅 กริฟฟินมรกต", reqLevel: 8 },
+      { stage: 4, name: "Mega Sky Griffin", title: "🧬 เมก้ากริฟฟินเวหา", reqLevel: 12, isMega: true },
+      { stage: 5, name: "Sovereign Griffin", title: "👑🦅 ราชันย์กริฟฟิน", reqLevel: 16, isSecret: true }
+    ],
+    "chrono-dragon": [
+      { stage: 1, name: "Chrono Hatchling", title: "⏳ ลูกมังกรกาลเวลา", reqLevel: 1 },
+      { stage: 2, name: "Temporal Drake", title: "⏳ มังกรข้ามเวลา", reqLevel: 5 },
+      { stage: 3, name: "Aeon Dragon", title: "⏳ มังกรนิรันดร์", reqLevel: 10 },
+      { stage: 4, name: "Mega Chrono Dragon", title: "🧬 เมก้ามังกรกาลเวลา", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Infinity Chrono God", title: "👑⏳ เทพมังกรอนันตกาล", reqLevel: 20, isSupreme: true }
+    ],
+    "void-seraph": [
+      { stage: 1, name: "Dusk Cherub", title: "🪽 ภูตมิติมืด", reqLevel: 1 },
+      { stage: 2, name: "Eclipse Angel", title: "🪽 เทพคราส", reqLevel: 5 },
+      { stage: 3, name: "Void Seraph", title: "🪽 เทวทูตมิติมืด", reqLevel: 10 },
+      { stage: 4, name: "Mega Arch-Seraph", title: "🧬 เมก้าอาร์คเซราฟ", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Omnipotent Seraph", title: "👑🪽 มหาเทวทูตนิรันดร์", reqLevel: 20, isSupreme: true }
+    ],
+    "storm-pegasus": [
+      { stage: 1, name: "Gale Foal", title: "🌩️ ลูกม้าพายุ", reqLevel: 1 },
+      { stage: 2, name: "Thunder Steed", title: "🌩️ อาชาอัสนี", reqLevel: 5 },
+      { stage: 3, name: "Storm Pegasus", title: "🌩️ เพกาซัสพายุ", reqLevel: 10 },
+      { stage: 4, name: "Mega Zeus Pegasus", title: "🧬 เมก้าเพกาซัสซุส", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Sky Sovereign Pegasus", title: "👑🌩️ เทพเพกาซัสจ้าวฟ้า", reqLevel: 20, isSupreme: true }
+    ],
+    "crimson-kitsune": [
+      { stage: 1, name: "Ruby Kitsune", title: "🦊 ลูกจิ้งจอกทับทิม", reqLevel: 1 },
+      { stage: 2, name: "Five-Tail Kitsune", title: "🦊 จิ้งจอกห้าหาง", reqLevel: 5 },
+      { stage: 3, name: "Crimson Kitsune", title: "🦊 จิ้งจอกเก้าหางเทพ", reqLevel: 10 },
+      { stage: 4, name: "Mega Amaterasu Fox", title: "🧬 เมก้าจิ้งจอกสุริยเทพ", reqLevel: 15, isMega: true },
+      { stage: 5, name: "Divine Nine-Tail God", title: "👑🦊 มหาเทพเก้าหาง", reqLevel: 20, isSupreme: true }
     ]
   };
 
@@ -1898,10 +1968,72 @@
     `;
   }
 
+  /* ==================== NEW COLLECTION: 6 NORMAL + 4 DEITY PETS ==================== */
+  const NEW_PET_THEMES = {
+    "sakura-deer":     { body: "#fbcfe8", stroke: "#be185d", belly: "#fff1f2", ear: "#f472b6", aura: "#f9a8d4", badge: "🌸", horns: "antler" },
+    "ember-fox":       { body: "#fb923c", stroke: "#9a3412", belly: "#fef3c7", ear: "#ef4444", aura: "#f97316", badge: "🔥", horns: "fox" },
+    "cloud-sheep":     { body: "#f8fafc", stroke: "#64748b", belly: "#e0f2fe", ear: "#bae6fd", aura: "#38bdf8", badge: "☁️", horns: "cloud" },
+    "thunder-tiger":   { body: "#facc15", stroke: "#854d0e", belly: "#fef9c3", ear: "#1e293b", aura: "#fde047", badge: "⚡", horns: "tiger" },
+    "crystal-whale":   { body: "#38bdf8", stroke: "#0369a1", belly: "#e0f2fe", ear: "#a855f7", aura: "#818cf8", badge: "💎", horns: "fin" },
+    "emerald-griffin": { body: "#34d399", stroke: "#065f46", belly: "#fef3c7", ear: "#f59e0b", aura: "#10b981", badge: "🦅", horns: "wings" },
+    "chrono-dragon":   { body: "#0f172a", stroke: "#38bdf8", belly: "#fde047", ear: "#f59e0b", aura: "#38bdf8", badge: "⏳", horns: "deity-dragon", isDeity: true },
+    "void-seraph":     { body: "#312e81", stroke: "#e879f9", belly: "#f5d0fe", ear: "#c084fc", aura: "#e879f9", badge: "🪽", horns: "deity-wings", isDeity: true },
+    "storm-pegasus":   { body: "#e0f2fe", stroke: "#0284c7", belly: "#fef08a", ear: "#38bdf8", aura: "#fde047", badge: "🌩️", horns: "deity-pegasus", isDeity: true },
+    "crimson-kitsune": { body: "#dc2626", stroke: "#fef08a", belly: "#fffbeb", ear: "#f59e0b", aura: "#fb923c", badge: "🦊", horns: "deity-tails", isDeity: true }
+  };
+
+  function renderNewCollectionPet(petId, accId, evoStage = 1) {
+    const t = NEW_PET_THEMES[petId] || NEW_PET_THEMES["sakura-deer"];
+    const isEvo3 = evoStage >= 3;
+    const isMega = evoStage >= 4;
+    const isSupreme = evoStage >= 5;
+    return `
+      <svg class="pet-live-svg evo-form-${evoStage}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${isMega ? `<circle class="pet-mega-aura-ring" cx="100" cy="100" r="84" fill="none" stroke="${t.aura}" stroke-width="${isSupreme ? 4.2 : 3.2}" stroke-dasharray="14 6" opacity="0.9" />` : ""}
+        ${isSupreme ? `<circle cx="100" cy="100" r="72" fill="${t.aura}" opacity="0.16" />` : ""}
+        ${
+          t.horns === "wings" || t.horns === "deity-wings" || t.horns === "deity-pegasus" || t.horns === "deity-dragon" || isMega
+            ? `<g class="pet-mega-wings">
+                <g class="pet-wing-left"><path d="M68 118 C18 88, 10 42, 42 32 C56 54, 64 78, 72 104 Z" fill="${t.aura}" stroke="${t.stroke}" stroke-width="2.6" opacity="0.92" /></g>
+                <g class="pet-wing-right"><path d="M132 118 C182 88, 190 42, 158 32 C144 54, 136 78, 128 104 Z" fill="${t.aura}" stroke="${t.stroke}" stroke-width="2.6" opacity="0.92" /></g>
+              </g>`
+            : ""
+        }
+        ${
+          t.horns === "deity-tails" || t.horns === "fox"
+            ? `<g class="pet-part-tail">
+                <path d="M132 146 C172 146, 184 114, 166 92 C158 110, 146 126, 128 134 Z" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.4" />
+                ${t.isDeity || isEvo3 ? `<path d="M68 146 C28 146, 16 114, 34 92 C42 110, 54 126, 72 134 Z" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.4" />` : ""}
+              </g>`
+            : ""
+        }
+        <g class="pet-paw-left"><ellipse cx="78" cy="168" rx="14" ry="10" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.4" /></g>
+        <g class="pet-paw-right"><ellipse cx="122" cy="168" rx="14" ry="10" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.4" /></g>
+        <ellipse cx="100" cy="136" rx="44" ry="36" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.8" />
+        <ellipse cx="100" cy="142" rx="28" ry="24" fill="${t.belly}" />
+        <g class="pet-part-head">
+          ${
+            t.horns === "antler"
+              ? `<path d="M74 54 L60 22 M66 38 L52 34 M126 54 L140 22 M134 38 L148 34" stroke="#92400e" stroke-width="4.5" stroke-linecap="round" />`
+              : `<g class="pet-ear-left"><polygon points="66,64 52,26 88,50" fill="${t.ear}" stroke="${t.stroke}" stroke-width="2.4" /></g>
+                 <g class="pet-ear-right"><polygon points="134,64 148,26 112,50" fill="${t.ear}" stroke="${t.stroke}" stroke-width="2.4" /></g>`
+          }
+          ${t.isDeity ? `<ellipse cx="100" cy="30" rx="24" ry="6" fill="none" stroke="#fde047" stroke-width="3.2" />` : ""}
+          <ellipse cx="100" cy="84" rx="42" ry="35" fill="${t.body}" stroke="${t.stroke}" stroke-width="2.8" />
+          ${t.horns === "tiger" ? `<path d="M90 54 L100 66 L110 54 M66 80 L76 84 M134 80 L124 84" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none" />` : ""}
+          ${renderEyesAndMouth(82, 98, t.isDeity ? "#fde047" : "#0f172a", "#ffffff")}
+          <text x="92" y="150" font-size="16">${t.badge}</text>
+          ${renderAccessorySvg(accId, -4)}
+        </g>
+      </svg>
+    `;
+  }
+
   function renderPetSvg(petId, accId = "none", evoStage = 1, isShiny = false) {
     const s = Math.max(1, Math.min(5, Number(evoStage) || 1));
     let svg = "";
-    if (petId === "boba-shiba") svg = renderBobaShiba(accId, s);
+    if (NEW_PET_THEMES[petId]) svg = renderNewCollectionPet(petId, accId, s);
+    else if (petId === "boba-shiba") svg = renderBobaShiba(accId, s);
     else if (petId === "star-fox") svg = renderStarFox(accId, s);
     else if (petId === "cosmic-slime") svg = renderCosmicSlime(accId, s);
     else if (petId === "sky-dragon") svg = renderSkyDragon(accId, s);

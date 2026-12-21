@@ -87,12 +87,32 @@
       isBuiltin: true
     },
     {
+      id: "woodland-sky",
+      name: "🌿 ตู้คอลเลกชัน Woodland & Sky (ใหม่!)",
+      tag: "NEW 6 PETS",
+      desc: "คอลเลกชันสัตว์เลี้ยงใหม่ 6 ตัว 12 ใบไม่ซ้ำ! (Sakura Deer, Ember Fox, Cloud Sheep, Thunder Tiger, Crystal Whale, Emerald Griffin) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Woodland & Sky",
+      featuredIds: ["petcard-wood-01-ssr", "petcard-wood-02-ssr", "petcard-wood-03-ssr", "petcard-wood-04-ssr"],
+      isBuiltin: true
+    },
+    {
+      id: "mythic-deities-2",
+      name: "🌌 ตู้คอลเลกชัน Mythic Deities II (สัตว์เทพใหม่!)",
+      tag: "DEITIES II",
+      desc: "คอลเลกชันสัตว์เทพชุด 2 ทั้ง 4 ตัว 12 ใบไม่ซ้ำ! (Chrono Dragon, Void Seraph, Storm Pegasus, Crimson Kitsune) · SSR 12%",
+      rates: { SSR: 12, SR: 30, R: 33, N: 25 },
+      filterSet: "Mythic Deities II",
+      featuredIds: ["petcard-deity2-01-ssr", "petcard-deity2-02-ssr", "petcard-deity2-03-ssr", "petcard-deity2-04-ssr"],
+      isBuiltin: true
+    },
+    {
       id: "standard",
       name: "✨ ตู้รวมการ์ดสัตว์เลี้ยงทั้งหมด (All-Stars)",
-      tag: "ALL 72 CARDS",
-      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 72 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
+      tag: "ALL 96 CARDS",
+      desc: "รวมการ์ดสัตว์เลี้ยงทุกคอลเลกชัน 96 ใบ · เรตมาตรฐาน N 50% · R 30% · SR 15% · SSR 5%",
       rates: { SSR: 5, SR: 15, R: 30, N: 50 },
-      featuredIds: ["petcard-deity-01-ssr", "petcard-poke-04-ssr", "petcard-anime-01-ssr", "petcard-av-01-ssr"],
+      featuredIds: ["petcard-deity2-01-ssr", "petcard-deity2-04-ssr", "petcard-wood-01-ssr", "petcard-av-01-ssr"],
       isBuiltin: true
     }
   ];
@@ -180,7 +200,35 @@
     { id: "petcard-av-09-r", name: "Doctor Doom — Iron Mask", subtitle: "Avengers: Doomsday · Stage 2", set: "Avengers: Doomsday", rarity: "R", petId: "doctor-doom", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#166534,#4ade80)", isDefault: true },
     { id: "petcard-av-10-r", name: "Iron Man — Arc Repulsor", subtitle: "Avengers: Doomsday · Stage 2", set: "Avengers: Doomsday", rarity: "R", petId: "iron-man", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#dc2626,#fbbf24)", isDefault: true },
     { id: "petcard-av-11-n", name: "Thor — Prince of Asgard", subtitle: "Avengers: Doomsday · Stage 1", set: "Avengers: Doomsday", rarity: "N", petId: "thor", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#2563eb,#93c5fd)", isDefault: true },
-    { id: "petcard-av-12-n", name: "Spider-Man — Friendly Neighbor", subtitle: "Avengers: Doomsday · Stage 1", set: "Avengers: Doomsday", rarity: "N", petId: "spider-man", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#60a5fa)", isDefault: true }
+    { id: "petcard-av-12-n", name: "Spider-Man — Friendly Neighbor", subtitle: "Avengers: Doomsday · Stage 1", set: "Avengers: Doomsday", rarity: "N", petId: "spider-man", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#60a5fa)", isDefault: true },
+
+    // ==================== 7. WOODLAND & SKY — 6 NEW NORMAL PETS (12 cards) ====================
+    { id: "petcard-wood-01-ssr", name: "Sakura Deer — Eternal Spring", subtitle: "Woodland & Sky · Stage 5 Shiny", set: "Woodland & Sky", rarity: "SSR", petId: "sakura-deer", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#f472b6,#fbcfe8,#fde047)", isDefault: true },
+    { id: "petcard-wood-02-ssr", name: "Ember Fox — Nova Blaze", subtitle: "Woodland & Sky · Stage 5 Shiny", set: "Woodland & Sky", rarity: "SSR", petId: "ember-fox", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#dc2626,#f97316,#fef08a)", isDefault: true },
+    { id: "petcard-wood-03-ssr", name: "Thunder Tiger — Plasma Emperor", subtitle: "Woodland & Sky · Stage 5 Shiny", set: "Woodland & Sky", rarity: "SSR", petId: "thunder-tiger", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#1e293b,#eab308,#fde047)", isDefault: true },
+    { id: "petcard-wood-04-ssr", name: "Emerald Griffin — Sky Sovereign", subtitle: "Woodland & Sky · Stage 5 Shiny", set: "Woodland & Sky", rarity: "SSR", petId: "emerald-griffin", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#065f46,#10b981,#fde047)", isDefault: true },
+    { id: "petcard-wood-05-sr", name: "Cloud Sheep — Aurora Ram", subtitle: "Woodland & Sky · Stage 4 Mega", set: "Woodland & Sky", rarity: "SR", petId: "cloud-sheep", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0284c7,#7dd3fc,#e0f2fe)", isDefault: true },
+    { id: "petcard-wood-06-sr", name: "Crystal Whale — Star Whale", subtitle: "Woodland & Sky · Stage 4 Mega", set: "Woodland & Sky", rarity: "SR", petId: "crystal-whale", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#1e3a8a,#38bdf8,#c084fc)", isDefault: true },
+    { id: "petcard-wood-07-sr", name: "Sakura Deer — Shrine Stag", subtitle: "Woodland & Sky · Stage 3", set: "Woodland & Sky", rarity: "SR", petId: "sakura-deer", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#db2777,#f9a8d4)", isDefault: true },
+    { id: "petcard-wood-08-sr", name: "Thunder Tiger — Tempest", subtitle: "Woodland & Sky · Stage 3", set: "Woodland & Sky", rarity: "SR", petId: "thunder-tiger", stage: 3, isShiny: false, bg: "linear-gradient(135deg,#854d0e,#facc15)", isDefault: true },
+    { id: "petcard-wood-09-r", name: "Ember Fox — Flame Fox", subtitle: "Woodland & Sky · Stage 2", set: "Woodland & Sky", rarity: "R", petId: "ember-fox", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#ea580c,#fdba74)", isDefault: true },
+    { id: "petcard-wood-10-r", name: "Emerald Griffin — Wind Wing", subtitle: "Woodland & Sky · Stage 2", set: "Woodland & Sky", rarity: "R", petId: "emerald-griffin", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#059669,#6ee7b7)", isDefault: true },
+    { id: "petcard-wood-11-n", name: "Cloud Sheep — Fluffy Lamb", subtitle: "Woodland & Sky · Stage 1", set: "Woodland & Sky", rarity: "N", petId: "cloud-sheep", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#38bdf8,#e0f2fe)", isDefault: true },
+    { id: "petcard-wood-12-n", name: "Crystal Whale — Gem Calf", subtitle: "Woodland & Sky · Stage 1", set: "Woodland & Sky", rarity: "N", petId: "crystal-whale", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#6366f1,#93c5fd)", isDefault: true },
+
+    // ==================== 8. MYTHIC DEITIES II — 4 NEW DEITY PETS (12 cards) ====================
+    { id: "petcard-deity2-01-ssr", name: "Chrono Dragon — Infinity God", subtitle: "Mythic Deities II · Stage 5 Shiny", set: "Mythic Deities II", rarity: "SSR", petId: "chrono-dragon", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0f172a,#0284c7,#fde047)", isDefault: true },
+    { id: "petcard-deity2-02-ssr", name: "Void Seraph — Omnipotent", subtitle: "Mythic Deities II · Stage 5 Shiny", set: "Mythic Deities II", rarity: "SSR", petId: "void-seraph", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#1e1b4b,#a855f7,#f472b6)", isDefault: true },
+    { id: "petcard-deity2-03-ssr", name: "Storm Pegasus — Sky Sovereign", subtitle: "Mythic Deities II · Stage 5 Shiny", set: "Mythic Deities II", rarity: "SSR", petId: "storm-pegasus", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#0369a1,#38bdf8,#fef08a)", isDefault: true },
+    { id: "petcard-deity2-04-ssr", name: "Crimson Kitsune — Nine-Tail God", subtitle: "Mythic Deities II · Stage 5 Shiny", set: "Mythic Deities II", rarity: "SSR", petId: "crimson-kitsune", stage: 5, isShiny: true, bg: "linear-gradient(135deg,#991b1b,#f97316,#fde047)", isDefault: true },
+    { id: "petcard-deity2-05-sr", name: "Chrono Dragon — Mega Aeon", subtitle: "Mythic Deities II · Stage 4 Mega", set: "Mythic Deities II", rarity: "SR", petId: "chrono-dragon", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0f172a,#38bdf8)", isDefault: true },
+    { id: "petcard-deity2-06-sr", name: "Void Seraph — Arch-Seraph", subtitle: "Mythic Deities II · Stage 4 Mega", set: "Mythic Deities II", rarity: "SR", petId: "void-seraph", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#312e81,#c084fc)", isDefault: true },
+    { id: "petcard-deity2-07-sr", name: "Storm Pegasus — Zeus Steed", subtitle: "Mythic Deities II · Stage 4 Mega", set: "Mythic Deities II", rarity: "SR", petId: "storm-pegasus", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#0284c7,#fde047)", isDefault: true },
+    { id: "petcard-deity2-08-sr", name: "Crimson Kitsune — Amaterasu", subtitle: "Mythic Deities II · Stage 4 Mega", set: "Mythic Deities II", rarity: "SR", petId: "crimson-kitsune", stage: 4, isShiny: false, bg: "linear-gradient(135deg,#b91c1c,#f59e0b)", isDefault: true },
+    { id: "petcard-deity2-09-r", name: "Chrono Dragon — Temporal Drake", subtitle: "Mythic Deities II · Stage 2", set: "Mythic Deities II", rarity: "R", petId: "chrono-dragon", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#1e3a8a,#60a5fa)", isDefault: true },
+    { id: "petcard-deity2-10-r", name: "Void Seraph — Eclipse Angel", subtitle: "Mythic Deities II · Stage 2", set: "Mythic Deities II", rarity: "R", petId: "void-seraph", stage: 2, isShiny: false, bg: "linear-gradient(135deg,#4c1d95,#e879f9)", isDefault: true },
+    { id: "petcard-deity2-11-n", name: "Storm Pegasus — Gale Foal", subtitle: "Mythic Deities II · Stage 1", set: "Mythic Deities II", rarity: "N", petId: "storm-pegasus", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#38bdf8,#bae6fd)", isDefault: true },
+    { id: "petcard-deity2-12-n", name: "Crimson Kitsune — Ruby Kit", subtitle: "Mythic Deities II · Stage 1", set: "Mythic Deities II", rarity: "N", petId: "crimson-kitsune", stage: 1, isShiny: false, bg: "linear-gradient(135deg,#ef4444,#fca5a5)", isDefault: true }
   ];
 
   const SET_QUESTS = [
@@ -231,6 +279,22 @@
       badge: "🛡️ Multiverse Hero",
       rewardTokens: 12,
       requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Avengers: Doomsday").map((c) => c.id)
+    },
+    {
+      id: "quest-woodland-all",
+      title: "🌿 ครบคอลเลกชัน Woodland & Sky (12/12)",
+      desc: "สะสมการ์ดสัตว์เลี้ยงใหม่ทั้ง 6 ตัวครบ 12 ใบ",
+      badge: "🌿 Woodland Keeper",
+      rewardTokens: 12,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Woodland & Sky").map((c) => c.id)
+    },
+    {
+      id: "quest-deities2-all",
+      title: "🌌 ครบคอลเลกชัน Mythic Deities II (12/12)",
+      desc: "สะสมการ์ดสัตว์เทพชุด 2 ครบทั้ง 12 ใบ",
+      badge: "🌌 Mythic Sovereign",
+      rewardTokens: 15,
+      requiredIds: DEFAULT_CARDS.filter((c) => c.set === "Mythic Deities II").map((c) => c.id)
     }
   ];
 
@@ -546,7 +610,7 @@
     return img.replace(/(assets\/cards\/[a-zA-Z0-9_-]+)\.jpe?g$/i, "$1.webp");
   }
 
-  const CATALOG_VERSION = 8;
+  const CATALOG_VERSION = 9;
 
   function isLegacyIdolCard(c) {
     if (!c) return true;
