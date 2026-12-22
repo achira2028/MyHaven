@@ -1033,6 +1033,7 @@
 
   let albumFilter = "ALL";
   let albumSetFilter = "ALL";
+  let albumSearch = "";
   let albumStatusFilter = "ALL"; // ALL | OWNED | MISSING
   let albumSort = "default"; // default | rarity | owned | name
   let lastPullResults = [];
@@ -4825,7 +4826,9 @@
       const sOk = albumSetFilter === "ALL" || (c.set || "Custom") === albumSetFilter;
       const owned = (state.owned[c.id] || 0) > 0;
       const stOk = albumStatusFilter === "ALL" || (albumStatusFilter === "OWNED" ? owned : !owned);
-      return rOk && sOk && stOk;
+      const q = albumSearch.trim().toLowerCase();
+      const qOk = !q || (c.set || "Custom").toLowerCase().includes(q) || (owned && String(c.name).toLowerCase().includes(q));
+      return rOk && sOk && stOk && qOk;
     });
 
     if (albumSort === "rarity") {
@@ -4899,6 +4902,7 @@
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="gacha-album-search" class="field-input" value="${escapeHtml(albumSearch)}" placeholder="ค้นหาชื่อการ์ด / เซ็ต..." style="max-width:200px;padding:6px 10px;font-size:0.8rem;" aria-label="ค้นหาการ์ด" />
             <select id="gacha-album-sort" class="pill-select" style="width:auto;padding:6px 12px;font-size:0.8rem;" aria-label="จัดเรียงการ์ด">
               <option value="default" ${albumSort === "default" ? "selected" : ""}>เรียง: ค่าเริ่มต้น</option>
               <option value="rarity" ${albumSort === "rarity" ? "selected" : ""}>เรียง: หายากสุด (SSR→N)</option>
@@ -7333,6 +7337,16 @@
         albumSetFilter = btn.dataset.albumSet;
         renderGachaView();
       });
+    });
+    root.querySelector("#gacha-album-search")?.addEventListener("input", (e) => {
+      albumSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderGachaView();
+      const el = document.querySelector("#gacha-album-search");
+      if (el) {
+        el.focus();
+        try { el.setSelectionRange(pos, pos); } catch (_) {}
+      }
     });
     root.querySelector("#gacha-album-sort")?.addEventListener("change", (e) => {
       albumSort = e.target.value;
