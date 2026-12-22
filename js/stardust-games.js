@@ -1,4 +1,4 @@
-﻿/**
+/**
  * MyHaven — Stardust Mini-Games Suite
  * Features:
  *   6.  Crash / Rocket Stardust (Real-time flight multiplier + Auto Cash Out)
@@ -434,7 +434,7 @@
                   ${
                     card.petId && window.MyHavenPetSvg?.renderPetSvg
                       ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(card.bg || "#6366f1")};padding:6px;">${window.MyHavenPetSvg.renderPetSvg(card.petId, "none", card.stage || 1, Boolean(card.isShiny))}</div>`
-                      : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" />`
+                      : `<img src="${escapeHtml(card.image || "")}" alt="${escapeHtml(card.name)}" loading="lazy" decoding="async" />`
                   }
                   <span class="sg-slot-rarity rarity-${r}">${escapeHtml(card.rarity)}</span>
                   <div class="sg-slot-name">${escapeHtml(shortName(card))}</div>
@@ -774,7 +774,7 @@
                     ${
                       r.card.petId && window.MyHavenPetSvg?.renderPetSvg
                         ? `<div class="gacha-pet-mini-thumb" style="background:${escapeHtml(r.card.bg || "#6366f1")};">${window.MyHavenPetSvg.renderPetSvg(r.card.petId, "none", r.card.stage || 1, Boolean(r.card.isShiny))}</div>`
-                        : `<img src="${escapeHtml(r.card.image || "")}" alt="${escapeHtml(shortName(r.card))}" />`
+                        : `<img src="${escapeHtml(r.card.image || "")}" alt="${escapeHtml(shortName(r.card))}" loading="lazy" decoding="async" />`
                     }
                     ${r.bursting ? `<span class="sg-burst-spark">⚡</span>` : ""}
                   </div>
