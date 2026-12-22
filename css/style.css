@@ -18297,3 +18297,8 @@ html[data-site-theme="sakura"] body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-iteration-count: 1 !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ==================== PERFORMANCE: smoother scrolling on big grids ==================== */
+.gacha-album-card { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+html { -webkit-tap-highlight-color: transparent; }
+button, .pill-chip, .btn-pill { touch-action: manipulation; }

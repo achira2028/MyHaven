@@ -34,7 +34,11 @@
     document.body.appendChild(canvas);
     ctx = canvas.getContext("2d");
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resizeCanvas, 150);
+    });
     return canvas;
   }
 
