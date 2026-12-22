@@ -18284,3 +18284,16 @@ html[data-site-theme="sakura"] body {
   .hh-member.is-center-doom { width: 162px; }
   .hh-doom-headline h1 { font-size: 1.45rem; }
 }
+
+/* ==================== PERFORMANCE: Hero aura & infinite animations ==================== */
+.hh-member { will-change: transform; transform: translateZ(0); backface-visibility: hidden; contain: layout paint; }
+@media (max-width: 600px) {
+  .hh-member.is-aura-blue,
+  .hh-member.is-aura-cyan,
+  .hh-member.is-aura-crimson,
+  .hh-member.is-aura-gold { filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 6px 8px rgba(0,0,0,0.6)); }
+  .hh-member.is-center-doom { filter: drop-shadow(0 0 14px rgba(34,197,94,0.7)) drop-shadow(0 8px 10px rgba(0,0,0,0.7)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
